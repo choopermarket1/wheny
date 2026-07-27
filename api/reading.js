@@ -292,11 +292,16 @@ export default async function handler(req, res) {
 
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-    // --- 모델: 전 모드 Sonnet 5 ---
-    // Haiku 4.5 A/B 테스트(2026-07) 결과 롤백: 표가 없거나 범위 밖이면 Haiku가 연도를 지어냄
-    // (예: 2026년인데 "올해는 2025년 을사년"). Sonnet은 "데이터가 없다"고 답함.
-    // 절감폭이 2배(인트로 할인 중)뿐이라 지어내기 리스크 대비 이득이 없다고 판단.
-    const MODEL = "claude-sonnet-5";
+    // --- 모델 선택 (2026-07) ---
+    // 유료 핵심 산출물(정밀 해석·궁합)은 최고 품질 Opus 4.8, 무료 무제한 질문(후속·채팅)은 Sonnet 5.
+    //   원가: 정밀 해석 1건 ≈ 215원(Opus) / 후속·채팅 1건 ≈ 40~90원(Sonnet). 판매가 3,900원 대비 원가율 5~7%.
+    //   Opus는 Sonnet보다 상위 모델이라 아래 연도-지어내기 리스크는 오히려 더 낮음.
+    // [기록] Haiku 4.5 A/B(2026-07) 롤백: 표 밖 범위에서 Haiku가 연도를 지어냄(예: 2026년인데 "2025년 을사년"). Sonnet/Opus는 "데이터 없음"이라 답함.
+    // env로 즉시 조정: WHENY_MODEL(유료 핵심) / WHENY_MODEL_CHAT(무료 질문).
+    const isPaidCore = compat || (!chat && !focused); // 궁합 or 솔로 정밀 해석
+    const MODEL = isPaidCore
+      ? (process.env.WHENY_MODEL || "claude-opus-4-8")
+      : (process.env.WHENY_MODEL_CHAT || "claude-sonnet-5");
 
     // --- 스트리밍: 텍스트를 실시간으로 흘려보냄(체감속도 ↑) ---
     if (stream) {
