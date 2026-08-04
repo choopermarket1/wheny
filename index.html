@@ -743,8 +743,6 @@ const O2W={火:["불"],土:["흙"],水:["물"],木:["공기","불"],金:["공기
 const TEACHERS={
   dokseol:{nm:"불여사",em:"🐯",ds:"욕쟁이·팩폭",cv:"--hong"},
   wiro:{nm:"금자 할머니",em:"🌷",ds:"다정·위로",cv:"--cheong"},
-  coach:{nm:"마담 로사",em:"🧭",ds:"시크·전략",cv:"--nam"},
-  shin:{nm:"무월",em:"🔮",ds:"신끼·영험",cv:"--hwang"},
   dosa:{nm:"백운도사",em:"⛰",ds:"묵직·직언",cv:"--san"},
   doryeong:{nm:"서하 도령",em:"🌸",ds:"설렘·응원",cv:"--rok"},
 };
@@ -1774,7 +1772,7 @@ function restoreSession(){try{
   document.getElementById('hanja').value=s.hanja||'';document.getElementById('tz').value=s.tz;
   if(document.getElementById('lang')){document.getElementById('lang').value=s.lang;setLang(s.lang);}
   setCal(s.cal||'sol');document.getElementById('leap').checked=!!s.leap;
-  setMode('solo');pick(s.persona||'dokseol');
+  setMode('solo');pick(TEACHERS[s.persona]?s.persona:'dokseol'); // 삭제된 선생님이 저장돼 있으면 기본값으로
   run();
   if(s.chat&&s.chat.length){CTX.chat=s.chat;renderChat();}
   const b=document.querySelector('.restore-banner');if(b)b.remove();
