@@ -228,7 +228,10 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       hasKey: !!process.env.ANTHROPIC_API_KEY,
-      model: "claude-sonnet-5",
+      // 실제 사용 모델을 그대로 노출 → 배포/env 반영 여부를 브라우저에서 바로 확인 가능
+      model: process.env.WHENY_MODEL || "claude-sonnet-5",           // 정밀해석·궁합
+      modelFocus: process.env.WHENY_MODEL_FOCUS || "claude-sonnet-5", // 후속 질문
+      modelChat: process.env.WHENY_MODEL_CHAT || "claude-haiku-4-5",  // 채팅
       paywall: !!process.env.PORTONE_API_SECRET,   // 결제 켜짐 여부
       price: PRICE,
       storeId: process.env.PORTONE_STORE_ID || "",     // 프론트 결제창용(공개키)
@@ -292,16 +295,25 @@ export default async function handler(req, res) {
 
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-    // --- 모델 선택 (2026-07) ---
-    // 유료 핵심 산출물(정밀 해석·궁합)은 최고 품질 Opus 4.8, 무료 무제한 질문(후속·채팅)은 Sonnet 5.
-    //   원가: 정밀 해석 1건 ≈ 215원(Opus) / 후속·채팅 1건 ≈ 40~90원(Sonnet). 판매가 3,900원 대비 원가율 5~7%.
-    //   Opus는 Sonnet보다 상위 모델이라 아래 연도-지어내기 리스크는 오히려 더 낮음.
-    // [기록] Haiku 4.5 A/B(2026-07) 롤백: 표 밖 범위에서 Haiku가 연도를 지어냄(예: 2026년인데 "2025년 을사년"). Sonnet/Opus는 "데이터 없음"이라 답함.
-    // env로 즉시 조정: WHENY_MODEL(유료 핵심) / WHENY_MODEL_CHAT(무료 질문).
+    // --- 모델 선택 (2026-08 비용 절감) ---
+    // 유료 핵심(정밀 해석·궁합)=Sonnet 5, 후속 질문=Sonnet 5, 채팅=Haiku 4.5.
+    //   원가: 정밀해석 ≈80~120원 / 궁합 ≈65~95원 / 후속질문 ≈50~77원 / 채팅 ≈21원.
+    //   (Sonnet 5는 2026-08-31까지 도입가 $2/$10, 이후 $3/$15 → 위 범위의 위쪽 값이 됨)
+    //
+    // ⚠️ [롤백 이력 — 지우지 말 것] Haiku 4.5 A/B(2026-07) 롤백: 표 밖 범위에서 Haiku가
+    //    연도를 지어냄(예: 2026년인데 "2025년 을사년"). Sonnet/Opus는 "데이터 없음"이라 답함.
+    //    FACT_RULE(할루시네이션 차단 프롬프트)이 이미 적용된 상태에서 발생 → 프롬프트로는 못 막는다.
+    //    2026-08 재도입: 채팅에 한해 비용 우선으로 다시 Haiku. 연도 오답 신고가 뜨면
+    //    Vercel env에서 WHENY_MODEL_CHAT=claude-sonnet-5 로 즉시 롤백(배포 불필요).
+    //
+    // env로 즉시 조정(배포 없이): WHENY_MODEL(유료 핵심) / WHENY_MODEL_FOCUS(후속질문) / WHENY_MODEL_CHAT(채팅).
     const isPaidCore = compat || (!chat && !focused); // 궁합 or 솔로 정밀 해석
     const MODEL = isPaidCore
-      ? (process.env.WHENY_MODEL || "claude-opus-4-8")
-      : (process.env.WHENY_MODEL_CHAT || "claude-sonnet-5");
+      ? (process.env.WHENY_MODEL || "claude-sonnet-5")
+      : focused
+        // 후속 질문은 특정 연·월을 콕 집어 묻는 경로라 연도 정확도가 가장 민감 → Sonnet 유지
+        ? (process.env.WHENY_MODEL_FOCUS || "claude-sonnet-5")
+        : (process.env.WHENY_MODEL_CHAT || "claude-haiku-4-5");
 
     // --- 스트리밍: 텍스트를 실시간으로 흘려보냄(체감속도 ↑) ---
     if (stream) {
