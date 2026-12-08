@@ -122,7 +122,27 @@
   .tm-row.tm-locked{opacity:.75}
   .golden.locked{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 8%,var(--card)),var(--card))}
   .golden.locked .gt-year{color:var(--gold);opacity:.85}
+  .oh-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:10px 0 0}
+  .oh-li{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--paperdim)}
+  .oh-li i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .oh-li b{color:var(--paper);font-variant-numeric:tabular-nums}
+  .oh-cap{margin:7px 0 0!important;font-size:11.5px!important;color:var(--dim)!important;text-align:center;line-height:1.5}
   .lockcard-btn{width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer}
+  /* 해외(Gumroad) 라이선스 키 잠금해제 */
+  .lc-key{margin-top:11px;text-align:left}
+  .lc-key-toggle{background:none;border:0;padding:0;color:var(--paperdim);font-family:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .lc-key-toggle:hover{color:var(--gold2)}
+  .lc-key-body{margin-top:10px;padding:12px 13px;background:color-mix(in srgb,var(--gold) 5%,var(--ink));border:1px solid color-mix(in srgb,var(--gold) 24%,transparent);border-radius:11px}
+  .lc-key-hint{margin:0 0 9px!important;font-size:12px!important;line-height:1.55!important;color:var(--paperdim)}
+  .lc-key-row{display:flex;gap:6px}
+  .lc-key-row input{flex:1;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--paper);font-family:inherit;font-size:13px}
+  .lc-key-row input:focus{outline:none;border-color:var(--gold)}
+  .lc-key-row button{flex:none;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:9px;padding:0 13px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .lc-key-row button:disabled{opacity:.6;cursor:default}
+  .lc-key-msg{margin:8px 0 0!important;font-size:12px!important;line-height:1.5!important;color:var(--gold2);min-height:1em}
+  .lc-key-reopen{display:inline-block;margin-top:8px;font-size:12px;color:var(--paperdim);text-decoration:underline;text-underline-offset:3px}
+  .lc-key-reopen:hover{color:var(--gold2)}
+  @media (max-width:420px){.lc-key-row{flex-wrap:wrap}.lc-key-row button{width:100%;padding:10px 12px}}
   .lockcard-g{margin-top:11px;font-size:12px;color:var(--green,#8fbf86)}
   .lockcard-teaser{position:relative;text-align:left;margin:2px 0 16px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 6%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:12px;overflow:hidden}
   .lk-real{font-size:13.5px;line-height:1.6;color:var(--paper,#e8e2d4);margin-bottom:9px}
@@ -243,6 +263,13 @@
     font-size:15px;font-family:inherit;cursor:pointer}
   .redo{padding:13px;background:transparent;border:1px solid var(--line);border-radius:13px;color:var(--dim);
     font-size:14px;font-family:inherit;cursor:pointer}
+  .saveh{padding:13px;background:transparent;border:1px dashed color-mix(in srgb,var(--gold) 65%,transparent);border-radius:13px;color:var(--gold2);
+    font-size:14px;font-family:inherit;cursor:pointer;font-weight:700}
+  .saveh-hint{margin:2px 0 0!important;font-size:11.5px!important;color:var(--dim)!important;text-align:center;line-height:1.5}
+  .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a1a22;border:1px solid var(--gold);color:var(--paper);
+    padding:11px 16px;border-radius:12px;font-size:13px;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:88vw;text-align:center;line-height:1.5}
+  .lc-key-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px}
+  .lc-key-paste{background:none;border:0;padding:0;color:var(--gold2);font-family:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .followups{display:flex;flex-wrap:wrap;gap:8px}
   .ask{flex:1;min-width:140px;padding:13px 14px;background:color-mix(in srgb,var(--tc) 9%,var(--card2));
     border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-radius:11px;
@@ -752,6 +779,8 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
 
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script><!-- Lemonsqueezy 오버레이 결제 -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script><!-- Gumroad 결제 오버레이(해외 $4.90) — 아래 숨김 링크를 programmatic 클릭해 연다 -->
+<a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
 <script>
 /* ===== 공통 천문 ===== */
@@ -1001,16 +1030,24 @@ const DATE_SUF={ko:['년','월','일'],ja:['年','月','日'],zh:['年','月','�
 const HOURS=[[23,'자시','밤 11~1시'],[1,'축시','새벽 1~3시'],[3,'인시','새벽 3~5시'],[5,'묘시','아침 5~7시'],[7,'진시','아침 7~9시'],[9,'사시','오전 9~11시'],[11,'오시','낮 11~1시'],[13,'미시','낮 1~3시'],[15,'신시','오후 3~5시'],[17,'유시','저녁 5~7시'],[19,'술시','저녁 7~9시'],[21,'해시','밤 9~11시']];
 const HCLOCK={23:'23:00–01:00',1:'01:00–03:00',3:'03:00–05:00',5:'05:00–07:00',7:'07:00–09:00',9:'09:00–11:00',11:'11:00–13:00',13:'13:00–15:00',15:'15:00–17:00',17:'17:00–19:00',19:'19:00–21:00',21:'21:00–23:00'};
 const TZLABEL=[[9,{ko:'한국·일본 (UTC+9)',ja:'韓国·日本 (UTC+9)',en:'Korea/Japan (UTC+9)',zh:'韩国·日本 (UTC+9)'}],[8,{ko:'중국·대만 (UTC+8)',ja:'中国·台湾 (UTC+8)',en:'China/Taiwan (UTC+8)',zh:'中国·台湾 (UTC+8)'}],[-5,{ko:'미국 동부 (UTC-5)',ja:'米国東部 (UTC-5)',en:'US East (UTC-5)',zh:'美国东部 (UTC-5)'}],[-8,{ko:'미국 서부 (UTC-8)',ja:'米国西部 (UTC-8)',en:'US West (UTC-8)',zh:'美国西部 (UTC-8)'}],[0,{ko:'영국 (UTC+0)',ja:'英国 (UTC+0)',en:'UK (UTC+0)',zh:'英国 (UTC+0)'}]];
-// --- 결제(포트원) 상태. 서버 헬스체크로 켜짐 여부·키를 받아옴. PAID_ID 있으면 이 세션 AI 잠금 해제.
-// ★ 무료 공개 스위치: true면 서버 페이월이 켜져 있어도 결제창을 절대 띄우지 않고 전 기능 무료(잠금도 해제).
-//   정식 유료화 때 false로 바꾸고 배포하면 끝. (백엔드는 PORTONE_API_SECRET 유무로 별도 제어)
-const FREE_LAUNCH=!new URLSearchParams(location.search).has('pay'); // 기본 무료. URL에 ?pay 붙이면 결제 켜짐(테스트/오픈용)
+// --- 결제 상태: 국내(한국어)=PortOne / 해외(EN·JA·ZH)=Gumroad $4.90 실결제. 서버 헬스체크로 설정을 받아옴.
+// ★ 국내 무료 공개(FREE_LAUNCH): 포트원/토스 신규 MID 심사 완료 전까지 한국어 사용자에게는 결제창을 띄우지 않고 전 기능 무료.
+//   URL에 ?pay 를 붙이면 국내 결제 테스트 모드(기존과 동일). 해외는 무료 영역 너머가 항상 잠금(유료).
+const PAY_TEST=QS.has('pay');
+function isFreeLaunch(){return LANG==='ko'&&!PAY_TEST;} // 국내 한정 무료 공개 — 정식 유료화 땐 이 함수만 false로
 const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개인화·긴급성) — 미러링26 인사이트
-const LS_CHECKOUT='https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7'; // Lemonsqueezy 정밀리포트 결제(오버레이). 비우면 PortOne 폴백.
-let PAY={on:false,price:5900,storeId:"",channelKey:""},PAID_ID=null;
+/* ===== 해외 실결제 = Gumroad ($4.90) =====
+   · 결제창: gumroad.js 오버레이(페이지 안 iframe)로 연다 — 외부 탭 이동 없음. 실패 시 '결제 창 열기' 링크로 폴백
+   · 잠금 해제: Gumroad 라이선스 키를 /api/gumroad-verify 로 검증 → localStorage에 영속(새로고침해도 유지)
+   · Lemon Squeezy 승인 후에는 서버 env LEMON_CHECKOUT_URL 만 넣으면 그쪽 결제로 자동 전환(코드 수정 불필요) */
+const GUMROAD_URL='https://choopermarket.gumroad.com/l/wheny';
+const GUMROAD_PRODUCT_ID='cbbokz';
+const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링크: https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7)
+let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
 (async function initPay(){
   try{const r=await fetch('/api/reading');if(!r.ok)return;const h=await r.json();
-    PAY={on:!!h.paywall,price:h.price||5900,storeId:h.storeId||"",channelKey:h.channelKey||""};
+    PAY={on:!!h.paywall,price:h.price||5900,priceUSD:h.priceUSD||4.9,storeId:h.storeId||"",channelKey:h.channelKey||"",
+      checkout:h.checkout||PAY.checkout};
   }catch(e){}
 })();
 function won(n){return n.toLocaleString('ko-KR')+'원';}
@@ -1040,25 +1077,196 @@ const DISCLAIM={ko:'본 서비스의 해석은 오락·문화 탐색·자기 이
   ja:'本サービスは娯楽・文化探究・自己理解のための参考情報であり、医療・法律・財務の助言ではありません。',
   zh:'本服务仅供娱乐、文化探索与自我了解参考，不构成医疗、法律或财务建议。'};
 function disclaimerTxt(){return lv(DISCLAIM);}
-/* ===== 결제(PG) — 언어별 분기: 한국어=PortOne(국내) / 그 외=Lemon Squeezy(글로벌) =====
-   · 서버 헬스체크(/api/reading)가 paywall 여부와 PortOne 키를 PAY로 내려줌
-   · 국내: PortOne 카드결제(PortOne.requestPayment) / 글로벌: Lemon Squeezy 오버레이(LS_CHECKOUT)
-   · 실제 키·Live 전환은 각 PG 콘솔에서 하고, 여기서는 provider만 갈아끼우면 된다.
-   · FREE_LAUNCH(무료 공개) 또는 이미 결제(PAID_ID)면 어느 provider도 열지 않음. */
+/* ===== 결제(PG) — 언어별 분기: 한국어=PortOne(국내) / 그 외=Gumroad $4.90(해외) =====
+   · 서버 헬스체크(/api/reading)가 paywall 여부·PortOne 키·체크아웃 설정을 PAY로 내려줌
+   · 국내: PortOne 카드결제(PortOne.requestPayment) / 해외: Gumroad 결제창 + 라이선스 키 잠금해제
+   · Lemon Squeezy 승인 후: 서버 env LEMON_CHECKOUT_URL 만 넣으면 lemonsqueezy provider로 자동 전환
+   · 무료 공개(국내) 또는 이미 결제(PAID_ID)면 어느 provider도 열지 않음. */
 const PG={
   portone:{id:'portone',ready:()=>!!(PAY.on&&PAY.storeId&&PAY.channelKey&&window.PortOne),pay:()=>openPortone()},
-  lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!LS_CHECKOUT&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
+  gumroad:{id:'gumroad',ready:()=>!!checkoutUrl('gumroad'),pay:()=>openGumroad()},
+  lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!checkoutUrl('lemonsqueezy')&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
 };
-function payProviderId(){return LANG==='ko'?'portone':'lemonsqueezy';} // 국내 계정=PortOne, 해외 계정=Lemon Squeezy
+function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'gumroad';}
+function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(c.gumroad||GUMROAD_URL))||'').trim();}
+function payProviderId(){return LANG==='ko'?'portone':checkoutProvider();} // 국내=PortOne, 해외=Gumroad(또는 Lemon)
 function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
-function payFallback(){const p=PG[payProviderId()==='portone'?'lemonsqueezy':'portone'];return (p&&p.ready())?p:null;}
 const PAY_L={
   preparing:{ko:'결제 준비 중이에요. 잠시 후 다시 시도해주세요.',en:'Payment is warming up — please try again in a moment.',ja:'決済の準備中です。しばらくして再度お試しください。',zh:'支付正在准备中，请稍后再试。'},
   canceled:{ko:'결제가 취소됐거나 실패했어요.',en:'Payment was canceled or failed.',ja:'決済がキャンセルされたか失敗しました。',zh:'支付被取消或失败。'},
   failed:{ko:'결제 처리 중 문제가 생겼어요. 다시 시도해주세요.',en:'Something went wrong during payment. Please try again.',ja:'決済処理中に問題が発生しました。もう一度お試しください。',zh:'支付处理出现问题，请重试。'}
 };
 function pl(k){const m=PAY_L[k]||{};return m[LANG]||m.ko;}
-// ── Lemon Squeezy 오버레이(글로벌) ──
+/* ===== 해외 라이선스 키 잠금해제 문구 ===== */
+const LIC_L={
+  ko:{toggle:'이미 결제했어요 · 라이선스 키 입력',
+    hint:'Gumroad 결제 후 받은 라이선스 키(영수증·메일)를 붙여넣으면 이 화면에서 바로 열립니다.',
+    ph:'라이선스 키 붙여넣기',btn:'확인하고 잠금 해제',checking:'키를 확인하는 중…',ok:'확인됐어요 — 잠금을 풀어요…',
+    need:'영수증에 있는 라이선스 키를 붙여넣어 주세요.',
+    invalid:'키가 맞지 않아요. Gumroad 영수증의 키를 확인해 주세요. 영수증에 키가 없다면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',
+    unavailable:'지금은 키 확인이 잠시 안 돼요. 1분 뒤 다시 시도해 주세요.',
+    error:'확인 중 문제가 생겼어요. 다시 시도해 주세요.',
+    opened:'새 창에서 결제를 마친 뒤, 영수증에 있는 라이선스 키를 여기에 붙여넣으면 바로 열립니다.',
+    blocked:'브라우저가 결제 창을 막았어요. 아래 “결제 창 열기”로 $4.90 결제를 마치고 라이선스 키를 붙여넣어 주세요.',
+    reopen:'결제 창 열기 · $4.90',secure:'안전 결제 · Gumroad',
+    paste:'클립보드에서 붙여넣기',overlayOpening:'결제 창을 여는 중…',
+    overlayOpened:'위 결제 화면에서 $4.90 결제를 끝내면 라이선스 키가 보입니다. 키를 아래에 붙여넣으면 바로 열립니다.',
+    first:'먼저 사주 리포트를 만든 뒤 저장할 수 있어요.'},
+  en:{toggle:'Already purchased? Enter your license key',
+    hint:'Right after checkout, Gumroad shows your license key on the receipt page and emails it to you. Paste it here to unlock this screen immediately.',
+    ph:'Paste your license key',btn:'Verify & unlock',checking:'Checking your key…',ok:'Verified — unlocking…',
+    need:'Please paste the license key from your Gumroad receipt.',
+    invalid:'That key didn’t work. Check the license key on your Gumroad receipt. If your receipt shows no license key, email choopermarket1@gmail.com and we’ll unlock it for you.',
+    unavailable:'Key verification is temporarily unavailable. Please try again in a minute.',
+    error:'Something went wrong while checking. Please try again.',
+    opened:'Checkout opened in a new tab. When your $4.90 payment is done, paste the license key from your receipt here — this screen unlocks right away.',
+    blocked:'Your browser blocked the checkout window. Tap “Open checkout” below, finish the $4.90 payment, then paste your license key here.',
+    reopen:'Open checkout · $4.90',secure:'Secure checkout · Gumroad',
+    paste:'Paste from clipboard',overlayOpening:'Opening secure checkout…',
+    overlayOpened:'Finish the $4.90 payment above and your license key appears there. Paste it below and this screen unlocks instantly.',
+    first:'Please generate your reading first, then save it.'},
+  ja:{toggle:'購入済みの方 · ライセンスキーを入力',
+    hint:'Gumroadの決済後、レシートページとメールにライセンスキーが表示されます。ここに貼り付けると、この画面がすぐに開きます。',
+    ph:'ライセンスキーを貼り付け',btn:'確認してロック解除',checking:'キーを確認中…',ok:'確認できました — ロックを解除します…',
+    need:'レシートに記載のライセンスキーを貼り付けてください。',
+    invalid:'キーが合いません。Gumroadのレシートのキーをご確認ください。レシートにキーが無い場合は choopermarket1@gmail.com までご連絡いただければすぐに解除します。',
+    unavailable:'現在キーの確認ができません。1分後にもう一度お試しください。',
+    error:'確認中に問題が発生しました。もう一度お試しください。',
+    opened:'新しいタブで決済を済ませたら、レシートのライセンスキーをここに貼り付けてください。すぐにこの画面が開きます。',
+    blocked:'ブラウザが決済ウィンドウをブロックしました。下の「決済画面を開く」で$4.90を決済し、ライセンスキーを貼り付けてください。',
+    reopen:'決済画面を開く · $4.90',secure:'安全決済 · Gumroad',
+    paste:'クリップボードから貼り付け',overlayOpening:'決済画面を開いています…',
+    overlayOpened:'上の決済画面で $4.90 を支払うとライセンスキーが表示されます。下に貼り付けるとすぐに開きます。',
+    first:'先に鑑定を生成してから保存できます。'},
+  zh:{toggle:'已购买？输入许可证密钥',
+    hint:'付款后，Gumroad 会在收据页面显示许可证密钥并发送到你的邮箱。粘贴到这里即可立即解锁本页。',
+    ph:'粘贴许可证密钥',btn:'验证并解锁',checking:'正在验证密钥…',ok:'验证成功 — 正在解锁…',
+    need:'请粘贴 Gumroad 收据上的许可证密钥。',
+    invalid:'密钥不正确。请核对 Gumroad 收据上的密钥。若收据上没有密钥，请发邮件到 choopermarket1@gmail.com，我们会立即为你解锁。',
+    unavailable:'暂时无法验证密钥，请稍等一分钟再试。',
+    error:'验证时出现问题，请重试。',
+    opened:'已在新标签页打开结算。完成 $4.90 付款后，把收据上的许可证密钥粘贴到这里，本页会立即解锁。',
+    blocked:'浏览器拦截了结算窗口。请点击下方「打开结算」，完成 $4.90 付款后粘贴许可证密钥。',
+    reopen:'打开结算 · $4.90',secure:'安全支付 · Gumroad',
+    paste:'从剪贴板粘贴',overlayOpening:'正在打开结算…',
+    overlayOpened:'在上方结算中完成 $4.90 付款后，会显示许可证密钥。粘贴到下方即可立即解锁。',
+    first:'请先生成解读，再保存文件。'}
+};
+/* ===== 유료 잠금해제 상태 영속화(Gumroad 라이선스·PortOne 테스트 공통) =====
+   · PAID_ID = 잠금해제 증표. Gumroad는 'gumroad:<라이선스 키>' — 서버가 매 요청 Gumroad에 재검증
+   · localStorage(wheny_access) 보관 → 새로고침·재방문에도 유지 */
+const ACCESS_KEY='wheny_access';
+function providerName(){return payProviderId();}
+function markPaid(id,info){
+  if(!id)return;PAID_ID=id;
+  try{localStorage.setItem(ACCESS_KEY,JSON.stringify({id,via:(info&&info.via)||providerName(),email:(info&&info.email)||'',ts:Date.now()}));}catch(e){}
+  if((info&&info.via)==='gumroad')gumroadOverlayClose(); // 키 검증 성공 → 열려 있던 결제 오버레이 정리
+  document.querySelectorAll('.lockcard').forEach(e=>e.remove());
+  document.querySelectorAll('.lockblur').forEach(e=>e.classList.remove('lockblur'));
+  if(typeof trackEvent==='function'){try{trackEvent('paid_unlock',{via:(info&&info.via)||providerName()});}catch(e){}}
+}
+function clearPaid(){PAID_ID=null;try{localStorage.removeItem(ACCESS_KEY);}catch(e){}}
+function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)||'null');if(a&&a.id){PAID_ID=a.id;return a;}}catch(e){}return null;}
+function gumroadCheckoutUrl(){const u=checkoutUrl('gumroad');if(!u)return '';return u+(u.includes('?')?'&':'?')+'wanted=true';}
+async function verifyLicenseKey(k){
+  try{
+    const r=await fetch('/api/gumroad-verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({license_key:k})});
+    if(!r.ok)return {valid:false,reason:'unavailable'};
+    return await r.json();
+  }catch(e){return {valid:false,reason:'error'};}
+}
+function toggleLicenseBox(btn){const b=btn&&btn.parentElement?btn.parentElement.querySelector('.lc-key-body'):null;if(!b)return;b.style.display=b.style.display==='none'?'block':'none';const i=b.querySelector('input');if(b.style.display==='block'&&i)setTimeout(()=>i.focus(),60);}
+// 클립보드에서 라이선스 키 원클릭 입력(권한 거부·in-app 브라우저면 포커스만)
+async function pasteLicense(btn){
+  const root=btn&&btn.closest?btn.closest('.lc-key-body'):document.querySelector('.lc-key-body');
+  const input=root?root.querySelector('input'):null;if(!input)return;
+  try{const t=await navigator.clipboard.readText();if(t&&t.trim()){input.value=t.trim();verifyLicense(input);return;}}catch(e){}
+  input.focus();
+}
+function licenseBoxHTML(){
+  if(LANG==='ko')return ''; // 국내는 PortOne(테스트) 경로 — 라이선스 키 없음
+  const T=lv(LIC_L);
+  return `<div class="lc-key"><button type="button" class="lc-key-toggle" onclick="toggleLicenseBox(this)">${T.toggle}</button>
+    <div class="lc-key-body" style="display:none">
+      <p class="lc-key-hint">${T.hint}</p>
+      <div class="lc-key-row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${T.ph}" onkeydown="if(event.key==='Enter'){verifyLicense(this);return false}"><button type="button" onclick="verifyLicense(this.parentElement.querySelector('input'))">${T.btn}</button></div>
+      <p class="lc-key-msg" aria-live="polite"></p>
+      <div class="lc-key-foot"><button type="button" class="lc-key-paste" onclick="pasteLicense(this)">${T.paste}</button><a class="lc-key-reopen" href="${gumroadCheckoutUrl()}" target="_blank" rel="noopener">${T.reopen}</a></div>
+    </div></div>`;
+}
+function openLicenseBox(msg){
+  const card=document.querySelector('.lockcard');if(!card)return;
+  const b=card.querySelector('.lc-key-body');if(!b)return;
+  b.style.display='block';
+  const m=b.querySelector('.lc-key-msg');if(msg&&m)m.textContent=msg;
+  try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+}
+// ── Gumroad 오버레이(외부 탭 이동 최소화) ──
+// gumroad.js가 페이지 내 숨김 링크에 자체 overlay 클릭 핸들러를 붙인다(shadow DOM iframe).
+// 핸들러가 없다면(스크립트 차단·로딩 실패) 클릭이 탭 이동으로 이어지지 않도록 capture에서 막고,
+// 라이선스 박스의 '결제 창 열기' 링크로 폴백한다.
+function gumroadOverlayOpen(){
+  const link=document.getElementById('gumroadOverlayLink');
+  if(!link)return false;
+  link.addEventListener('click',e=>e.preventDefault(),{capture:true,once:true});
+  try{link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));return true;}catch(e){return false;}
+}
+function gumroadOverlayVisible(){
+  for(const el of document.body.children){const sr=el.shadowRoot;if(!sr)continue;const box=sr.querySelector('div.fixed.inset-0');if(box&&box.style.display!=='none')return true;}
+  return false;
+}
+function gumroadOverlayClose(){
+  for(const el of document.body.children){const sr=el.shadowRoot;if(!sr)continue;const box=sr.querySelector('div.fixed.inset-0');if(box&&box.style.display!=='none'){box.style.display='none';try{document.body.style.overflow='';}catch(e){}}}
+}
+function openGumroad(){
+  const T=lv(LIC_L);
+  openLicenseBox(T.overlayOpening);
+  const tried=gumroadOverlayOpen();
+  if(tried){
+    setTimeout(()=>{openLicenseBox(gumroadOverlayVisible()?T.overlayOpened:T.blocked);},1200); // iframe 로드 확인 후 안내 교체
+  }else{
+    openLicenseBox(T.blocked);
+  }
+  if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'gumroad',overlay:tried});}catch(e){}}
+  return false; // 결제 완료(라이선스 키 검증) 전에는 잠금 유지
+}
+async function verifyLicense(src){
+  const T=lv(LIC_L);
+  const root=(src&&src.closest)?src.closest('.lc-key-body'):document.querySelector('.lc-key-body');
+  const input=root?root.querySelector('input'):null;
+  const msg=root?root.querySelector('.lc-key-msg'):null;
+  const btn=root?root.querySelector('button'):null;
+  const k=((src&&src.tagName==='INPUT')?src.value:((input&&input.value)||'')).trim();
+  if(!k){if(msg)msg.textContent=T.need;if(input)input.focus();return;}
+  if(msg)msg.textContent=T.checking;
+  if(btn)btn.disabled=true;
+  const v=await verifyLicenseKey(k);
+  if(btn)btn.disabled=false;
+  if(v&&v.valid){
+    if(msg)msg.textContent=T.ok;
+    markPaid('gumroad:'+k,{via:'gumroad',email:v.email||''});
+    afterUnlock();
+    return;
+  }
+  if(msg)msg.textContent=(v&&(v.reason==='unavailable'||v.reason==='error'))?T.unavailable:T.invalid;
+}
+// 결제 완료 후: 잠금 카드 제거 + 유료 콘텐츠 재생성(한 번의 결제로 이 화면 전체가 열림)
+function afterUnlock(){
+  document.querySelectorAll('.lockcard').forEach(e=>e.remove());
+  document.querySelectorAll('.lockblur').forEach(e=>e.classList.remove('lockblur'));
+  if(!CTX)return;
+  if(mode==='compat')runCompat();else run();
+}
+// 결제 완료 리다이렉트(?gumroad_key=...)로 들어온 경우 자동 검증 — Gumroad 상품의 '구매 후 리디렉트'에 넣을 수 있다
+async function initLicenseFromUrl(){
+  const k=(QS.get('gumroad_key')||QS.get('license_key')||QS.get('license')||'').trim();
+  if(!k)return;
+  try{const u=new URL(location.href);['gumroad_key','license_key','license'].forEach(p=>u.searchParams.delete(p));history.replaceState({},'',u.pathname+u.search+(u.hash||''));}catch(e){}
+  const v=await verifyLicenseKey(k);
+  if(v&&v.valid){markPaid('gumroad:'+k,{via:'gumroad',email:v.email||''});afterUnlock();}
+  else{openLicenseBox(lv(LIC_L).invalid);}
+}
+// ── Lemon Squeezy 오버레이(해외 — 승인 후 env LEMON_CHECKOUT_URL 켜면 활성) ──
 let _lsReady=false,_lsResolve=null;
 function lsInit(){
   if(_lsReady)return true;
@@ -1067,7 +1275,7 @@ function lsInit(){
   window.LemonSqueezy.Setup({eventHandler:(e)=>{
     if(e&&e.event&&/Checkout\.Success/i.test(e.event)){
       PAID_ID='ls-'+(e.data&&e.data.order&&e.data.order.data&&e.data.order.data.id||Date.now());
-      markPaid(PAID_ID); // ⚠️ 실매출 전 서버 웹훅 검증 필요(클라 이벤트는 우회 가능)
+      markPaid(PAID_ID,{via:'lemonsqueezy'}); // ⚠️ 실매출 전 서버 웹훅 검증 필요(클라 이벤트는 우회 가능)
       if(_lsResolve){_lsResolve(true);_lsResolve=null;}
       try{window.LemonSqueezy.Url.Close();}catch(_){}
     }
@@ -1075,9 +1283,11 @@ function lsInit(){
   _lsReady=true;return true;
 }
 function openLemonsqueezy(){
+  const u=checkoutUrl('lemonsqueezy');
+  if(!u){alert(pl('preparing'));return Promise.resolve(false);}
   if(!lsInit()){alert(pl('preparing'));return Promise.resolve(false);}
   return new Promise((resolve)=>{ _lsResolve=resolve;
-    try{window.LemonSqueezy.Url.Open(LS_CHECKOUT+(LS_CHECKOUT.includes('?')?'&':'?')+'embed=1');}
+    try{window.LemonSqueezy.Url.Open(u+(u.includes('?')?'&':'?')+'embed=1');}
     catch(e){resolve(false);} });
 }
 // ── PortOne 카드결제(국내) ──
@@ -1095,16 +1305,16 @@ async function openPortone(){
     return true;
   }catch(e){alert(pl('failed'));return false;}
 }
-// 결제창 띄우고 성공하면 PAID_ID 세팅. 이미 냈으면 통과. 페이월 꺼져있으면 그냥 통과.
+// 결제창 띄우고 성공하면 PAID_ID 세팅. 이미 냈으면 통과. 무료 공개(국내)·잠금 아님·이미 결제면 그냥 통과.
 async function ensurePaid(){
-  if(FREE_LAUNCH)return true; // 무료 공개 기간: 결제창 절대 안 띄움
+  if(!isLocked())return true;
   if(PAID_ID)return true;
-  const p=payProvider()||payFallback(); // 언어별 provider → 미설정이면 다른 PG로 폴백
+  const p=payProvider();
   if(!p){alert(pl('preparing'));return false;}
   return await p.pay();
 }
-// ── 미래 잠금(blur) 메커니즘: 결제 켜졌고(아직 안 냈으면) 미래 '연도/월'을 가림 → 결제 유도. 페이월 꺼짐=항상 다 보임.
-function isLocked(){return !FREE_LAUNCH&&!PAID_ID;}
+// ── 미래 잠금(blur) 메커니즘: 잠금 상태면 미래 '연도/월'을 가린다 → 결제 유도. 국내 무료 공개·결제 완료=항상 다 보임.
+function isLocked(){return !PAID_ID&&!isFreeLaunch();}
 function lockYr(y){return isLocked()?`<span class="lk">${IC.lock}</span>`:y;} // 미래 연도 마스킹(과거·현재는 그대로)
 async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();else run();}} // 결제 성공 시 그 언어로 재생성(연도 공개)
 /* ===== 잠금 카드 문구 — "39,800원 정밀 사주를 1달 한정 5,900원($4.90)에 즉시 잠금 해제" 톤 ===== */
@@ -1139,8 +1349,9 @@ function lockCTA(){
   <p class="lc-desc">${L.desc}</p>
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="lockcard-btn" onclick="unlock()">${L.btn} →</button>
-  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span></div>
+  <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>
+  ${licenseBoxHTML()}
+  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${LANG==='ko'?'':`<span>✓ ${lv(LIC_L).secure}</span>`}</div>
   <p class="lockcard-disc">${disclaimerTxt()}</p>
 </div>`;
 }
@@ -1297,6 +1508,23 @@ const YEAR_THEME_I18N={
   zh:{정재:"财运·稳定",편재:"大财·异性运",정관:"事业·责任运",편관:"挑战·名誉运",식신:"表达·启动运",상관:"跳槽·才能运",정인:"学业·文书·贵人运",편인:"资格·转换运",비견:"竞争·独立运",겁재:"注意支出"},
 };
 function yearTheme(ss){return (YEAR_THEME_I18N[LANG]||YEAR_THEME_I18N.ko)[ss]||ss;}
+// 오행 이름 — 해외 사용자용 일상어. 레이더 라벨이 한자만이라 뜻을 모르는 문제를 보완
+const OHWORD={
+  ko:{木:'성장',火:'열정',土:'안정',金:'결단',水:'유연'},
+  en:{木:'Growth',火:'Passion',土:'Stability',金:'Drive',水:'Flow'},
+  ja:{木:'成長',火:'情熱',土:'安定',金:'決断',水:'柔軟'},
+  zh:{木:'成长',火:'热情',土:'稳定',金:'决断',水:'变通'}
+};
+const OHCOL={木:'#8fbf86',火:'#e0655a',土:'#e8b84b',金:'#dcd0b5',水:'#7f95cf'};
+function ohWords(){return OHWORD[LANG]||OHWORD.en;}
+function ohLegend(el){
+  if(LANG==='ko')return '';
+  const W=ohWords();
+  const cap={en:'Growth · Passion · Stability · Drive · Flow — the five energies your chart is built from. None is “better”; the mix just shows where your strengths sit.',
+    ja:'成長・情熱・安定・決断・柔軟 — あなたの命式をつくる5つの気。多い少ないに良し悪しはなく、強みの場所を示すだけです。',
+    zh:'成长·热情·稳定·决断·变通 — 构成你命盘的五行能量。多少没有好坏，只说明你的强项在哪里。'}[LANG]||'';
+  return `<div class="oh-legend">${['木','火','土','金','水'].map(e=>`<span class="oh-li"><i style="background:${OHCOL[e]}"></i>${W[e]}<b>${(el&&el[e])||0}</b></span>`).join('')}</div><p class="oh-cap">${cap}</p>`;
+}
 const HEALTH={木:"간·눈·근육(유연성)",火:"심장·혈압·표현력",土:"위장·소화·중심",金:"폐·대장·결단력",水:"신장·호르몬·융통성"};
 const CLOSER={
   dokseol:["핑계 대지 말고 움직여.","알면서 왜 안 해.","엄살은 그만.","이번엔 진짜 챙겨.","시간 없다, 정신 차려."],
@@ -1698,7 +1926,7 @@ async function runCompat(){
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),60000);let acc='';
   try{
     const res=await fetch("/api/reading",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({mode:"compat",stream:true,chart:A,chartB:B,persona:picked,lang:LANG,paymentId:PAID_ID})});
-    if(!res.ok){let m="";try{m=(await res.json()).error||""}catch(_){} throw new Error(m||("연결 오류 "+res.status));}
+    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearPaid();const lc=lockCTA();if(lc){box.innerHTML=lc;return;}} throw new Error(j.error||("연결 오류 "+res.status));}
     box.innerHTML=`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.gauge}${L.title(A,B)}</h3>
       ${L.chips(A,B)}
       <div class="ai-out" id="compatStream" style="margin-top:14px"><span class="cur">▍</span></div></div>`;
@@ -1989,6 +2217,8 @@ function run(){
     <div class="actions">
       ${storyBlock()}
       <button class="aibtn" style="animation:none" onclick="downloadPdf()">${IC.file||''}📄 ${pdfP(LANG).save} (50p+)</button>
+      <button class="saveh" onclick="saveReportHtml()">${lv(SAVE_L).btn}</button>
+      <p class="saveh-hint">${lv(SAVE_L).hint}</p>
       <button class="share" onclick="shareCard()">${IC.cam}이 소름 이미지로 저장·공유</button>
       <button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">↑ 다른 선생님으로 다시 보기</button>
     </div>`;
@@ -2000,9 +2230,9 @@ function run(){
 }
 // 외국어 결과(A안): 시각요소는 그대로 + 본문은 AI가 그 언어로 스트리밍 생성
 const FI18N={
-  en:{reads:'reads your chart',kfHero:'K-FORTUNE · YOUR KOREAN NAME &amp; TIMING',aiReading:'Your Reading',ohaeng:'Five Elements Balance',lifegraph:'Life Graph · Luck Cycles',myeongsik:'Your Four Pillars',ask:'Ask more',askDesc:'Type any question — answered in your language.',ph:'Ask anything…',send:'Send',note:'Chart, luck cycles & signs are real calculations. Your reading is written by AI.',compat:'Compatibility',me:'Me',partner:'Partner',readingCompat:'is reading your compatibility',askCompat:'Ask more about this match',askCompatDesc:'Ask about reunion, marriage, their true feelings — <b style="color:var(--gold)">tap or type</b>. Both charts read together.',phCompat:'Ask about this match…',shareCompat:'Share match',redo:'View again',chatCue:'<b style="color:var(--paper)">Ask anything you want.</b> Your reader remembers the conversation and keeps going — <b style="color:var(--gold)">free</b>.',phEx:'e.g. Should I change jobs this year?'},
-  ja:{reads:'があなたを占います',kfHero:'K-FORTUNE · 韓国名とタイミング',aiReading:'あなたの鑑定',ohaeng:'五行バランス',lifegraph:'人生グラフ · 大運の流れ',myeongsik:'あなたの四柱',ask:'もっと聞く',askDesc:'何でも質問してください — あなたの言語で答えます。',ph:'質問を入力…',send:'送信',note:'命式・大運・星座は実際の計算値。鑑定はAIが作成します。',compat:'相性',me:'あなた',partner:'お相手',readingCompat:'が二人の相性を占っています',askCompat:'相性についてもっと聞く',askCompatDesc:'復縁・結婚・本音まで <b style="color:var(--gold)">タップor直接</b> 質問を — 二人の命式を一緒に見ます。',phCompat:'相性について質問…',shareCompat:'相性をシェア',redo:'もう一度見る',chatCue:'<b style="color:var(--paper)">何でも直接聞いてOK。</b>前の会話を覚えて続けて答えます — <b style="color:var(--gold)">無料</b>。',phEx:'例) 今年転職してもいい？'},
-  zh:{reads:'为你解读',kfHero:'K-FORTUNE · 韩国名与时机',aiReading:'你的解读',ohaeng:'五行平衡',lifegraph:'人生曲线 · 大运走势',myeongsik:'你的四柱',ask:'继续提问',askDesc:'输入任何问题 — 用你的语言回答。',ph:'输入问题…',send:'发送',note:'命盘·大运·星座为真实推算。解读由AI生成。',compat:'合婚',me:'我',partner:'对方',readingCompat:'正在为两人合婚',askCompat:'继续询问合婚',askCompatDesc:'复合·结婚·对方心意都可 <b style="color:var(--gold)">点击或直接</b> 提问 — 一起看两人命盘。',phCompat:'询问合婚…',shareCompat:'分享合婚',redo:'重新查看',chatCue:'<b style="color:var(--paper)">什么都可以直接问。</b>老师会记住对话继续回答 — <b style="color:var(--gold)">免费</b>。',phEx:'例) 我今年适合跳槽吗？'}
+  en:{reads:'reads your chart',kfHero:'K-FORTUNE · YOUR KOREAN NAME &amp; TIMING',aiReading:'Your Reading',ohaeng:'Five Elements — in plain words',lifegraph:'Life Graph · Luck Cycles',myeongsik:'Your Four Pillars',ask:'Ask more',askDesc:'Type any question — answered in your language.',ph:'Ask anything…',send:'Send',note:'Chart, luck cycles & signs are real calculations. Your reading is written by AI.',compat:'Compatibility',me:'Me',partner:'Partner',readingCompat:'is reading your compatibility',askCompat:'Ask more about this match',askCompatDesc:'Ask about reunion, marriage, their true feelings — <b style="color:var(--gold)">tap or type</b>. Both charts read together.',phCompat:'Ask about this match…',shareCompat:'Share match',redo:'View again',chatCue:'<b style="color:var(--paper)">Ask anything you want.</b> Your reader remembers the conversation and keeps going — <b style="color:var(--gold)">free</b>.',phEx:'e.g. Should I change jobs this year?'},
+  ja:{reads:'があなたを占います',kfHero:'K-FORTUNE · 韓国名とタイミング',aiReading:'あなたの鑑定',ohaeng:'五行（5つの気）',lifegraph:'人生グラフ · 大運の流れ',myeongsik:'あなたの四柱',ask:'もっと聞く',askDesc:'何でも質問してください — あなたの言語で答えます。',ph:'質問を入力…',send:'送信',note:'命式・大運・星座は実際の計算値。鑑定はAIが作成します。',compat:'相性',me:'あなた',partner:'お相手',readingCompat:'が二人の相性を占っています',askCompat:'相性についてもっと聞く',askCompatDesc:'復縁・結婚・本音まで <b style="color:var(--gold)">タップor直接</b> 質問を — 二人の命式を一緒に見ます。',phCompat:'相性について質問…',shareCompat:'相性をシェア',redo:'もう一度見る',chatCue:'<b style="color:var(--paper)">何でも直接聞いてOK。</b>前の会話を覚えて続けて答えます — <b style="color:var(--gold)">無料</b>。',phEx:'例) 今年転職してもいい？'},
+  zh:{reads:'为你解读',kfHero:'K-FORTUNE · 韩国名与时机',aiReading:'你的解读',ohaeng:'五行（五种能量）',lifegraph:'人生曲线 · 大运走势',myeongsik:'你的四柱',ask:'继续提问',askDesc:'输入任何问题 — 用你的语言回答。',ph:'输入问题…',send:'发送',note:'命盘·大运·星座为真实推算。解读由AI生成。',compat:'合婚',me:'我',partner:'对方',readingCompat:'正在为两人合婚',askCompat:'继续询问合婚',askCompatDesc:'复合·结婚·对方心意都可 <b style="color:var(--gold)">点击或直接</b> 提问 — 一起看两人命盘。',phCompat:'询问合婚…',shareCompat:'分享合婚',redo:'重新查看',chatCue:'<b style="color:var(--paper)">什么都可以直接问。</b>老师会记住对话继续回答 — <b style="color:var(--gold)">免费</b>。',phEx:'例) 我今年适合跳槽吗？'}
 };
 function renderForeign(t,d,w,noTime,conv){
   const F=FI18N[LANG]||FI18N.en;
@@ -2012,7 +2242,7 @@ function renderForeign(t,d,w,noTime,conv){
     ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     ${isLocked()?lockCTA():''}
-    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}</div>
+    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>
@@ -2026,7 +2256,9 @@ function renderForeign(t,d,w,noTime,conv){
       <div class="chat-cue">${IC.chat}<span>${isLocked()?({ko:`<b style="color:var(--paper)">AI에게 직접 묻기</b>는 잠금 해제 후 이어집니다 — 무제한 질문 포함 <b style="color:var(--gold)">${priceMain()}</b>`,en:`<b style="color:var(--paper)">Ask the AI</b> after unlocking — unlimited questions included, <b style="color:var(--gold)">${priceMain()}</b>`,ja:`<b style="color:var(--paper)">AIへの質問</b>は解放後 — 無制限の質問込み <b style="color:var(--gold)">${priceMain()}</b>`,zh:`<b style="color:var(--paper)">向 AI 提问</b>解锁后 — 含无限提问 <b style="color:var(--gold)">${priceMain()}</b>`})[LANG]:F.chatCue}</span></div>
       <div id="more" class="chat-thread"></div>
       <div class="chat-in"><input id="chatText" placeholder="${F.phEx}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${F.send}</button></div></div>
-    <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button></div>
+    <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button>
+      <button class="saveh" onclick="saveReportHtml()">${lv(SAVE_L).btn}</button>
+      <p class="saveh-hint">${lv(SAVE_L).hint}</p></div>
     <div class="note">${F.note}</div>`;
   saveSession();
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
@@ -2042,7 +2274,7 @@ async function autoForeignReport(attempt){
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),80000);let acc='';
   try{
     const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({stream:true,mode:locked?'teaser':undefined,chart:CTX.chart,persona:CTX.persona,lang:LANG,paymentId:PAID_ID})});
-    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
+    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);clearPaid();box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
     clearInterval(_t);
     if(res.body&&res.body.getReader){box.innerHTML='<span class="cur">▍</span>';const reader=res.body.getReader(),dec=new TextDecoder();while(true){const {done,value}=await reader.read();if(done)break;acc+=dec.decode(value,{stream:true});box.innerHTML=mdToHtml(acc)+'<span class="cur">▍</span>';}}
     else{const data=await res.json();acc=data.reading||'';}
@@ -2306,7 +2538,7 @@ async function sendChat(text){
   let acc='';
   try{
     const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({mode:'chat',stream:true,chart:CTX.chart,chartB:CTX.chartB,persona:CTX.persona,lang:LANG,messages:CTX.chat,paymentId:PAID_ID})});
-    if(!res.ok){let m="";try{m=(await res.json()).error||""}catch(_){} throw new Error(m||("연결 오류 "+res.status));}
+    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearPaid();try{renderChat();}catch(e){}const lc=lockCTA();if(lc){const r=document.getElementById('result');if(r)r.insertAdjacentHTML('beforeend',lc);}} throw new Error(j.error||("연결 오류 "+res.status));}
     if(res.body&&res.body.getReader){
       clearInterval(CHAT_TIMER);
       renderStreamStart();
@@ -2620,7 +2852,7 @@ async function askAI(){
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),75000);let acc='';
   try{
     const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({stream:true,chart:CTX.chart,persona:CTX.persona,lang:LANG,paymentId:PAID_ID})});
-    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
+    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);clearPaid();box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
     clearInterval(_t);
     if(res.body&&res.body.getReader){
       box.innerHTML=`<div class="ai-out" id="reportStream"><span class="cur">▍</span></div>`;
@@ -2707,7 +2939,7 @@ const STATIC_I18N={
   en:{n1:'Your chart, luck cycles & signs are <b>real astronomical calculations</b>.',n2:'Lunar dates use approximate conversion (leap-month edge years corrected with official solar-term data).',n3:'The <b>reader\'s full reading</b> is provided after payment.',n3free:'<b style="color:#8fbf86">Free launch period</b> — the full reading, questions and compatibility are all free right now, no payment needed.',freeNote:'<b style="color:#8fbf86">Free launch period</b> — everything is free right now, no payment',
       pTag:'Paid product',pName:'Wheny Full Saju Reading',pDesc:'The reader reads your chart (saju) and Western astrology directly for a detailed reading of <b style="color:#c7bfa9">love, marriage, wealth, career, health & timing</b>. Includes follow-up questions & compatibility. Digital content delivered online right after payment.',cur:'KRW',trustKasi:'KASI ephemeris data',trustRefund:'100% refund guarantee',trustSecure:'Secure checkout',
       badge:'Launch price',hook:'<b>When</b> you marry, switch jobs, come into money — down to the year and month',g1:'The <b>year & month</b> your love & marriage luck peaks',g2:'When wealth flows in — and where it leaks',g3:'Best <b>timing</b> for career, job change, business',g4:'Name reading + compatibility (both charts)',g5:'<b>Unlimited follow-up questions</b> (remembers you)',anchor:'Offline reading $25–40 · phone reading $25',guarantee:'100% refund if canceled before the reading is generated',cta:'Unlock my timing now',
-      pay:'Payment: credit/debit card, etc. (PG: PortOne)',deliver:'Delivery: shown online immediately after payment',refundLbl:'Refund',refundLink:'Refund & withdrawal policy',refundTail:' applies (full refund if canceled before the reading is generated).',
+      pay:'Payment: card or PayPal via Gumroad (secure checkout, $4.90)',deliver:'Delivery: shown online immediately after payment',refundLbl:'Refund',refundLink:'Refund & withdrawal policy',refundTail:' applies (full refund if canceled before the reading is generated).',
       fTerms:'Terms',fPrivacy:'Privacy Policy',fRefund:'Refund & Withdrawal',lBiz:'Company',lRep:'CEO',lReg:'Business Reg. No.',lMail:'E-commerce Reg. No.',lAddr:'Address',lTel:'Support',lEmail:'Email',lHost:'Hosting',disc:'Readings are for reference/entertainment and do not replace professional advice.',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       obEyebrow:'K-FORTUNE · NEW TO SAJU?',obTitle:'Koreans read the eight characters of your birth.<br>They become your <b style="color:#e7d3a1">Korean name</b> — and your <b style="color:#e7d3a1">when</b>.',
       ob1t:'Your Korean name is real',ob1d:'In Korea a hanja name is chosen from the chart to fill the element it lacks. You get the name, the hanja, and the reason it fits — not a translation of your name.',
@@ -2717,19 +2949,19 @@ const STATIC_I18N={
   ja:{n1:'命式・大運・星座は実際の<b>万年暦・天文計算値</b>です。',n2:'旧暦は近似変換（閏月の境界年は公式の節気データで補正）。',n3:'<b>占い師の詳しい鑑定</b>は決済後に提供されます。',n3free:'<b style="color:#8fbf86">今は無料公開期間</b> — 決済なしで詳しい鑑定・質問・相性まですべてご利用いただけます。',freeNote:'今は<b style="color:#8fbf86">無料公開期間</b> — 決済なしですべて利用できます',
       pTag:'有料商品のご案内',pName:'Wheny 精密四柱鑑定',pDesc:'占い師が命式（四柱推命）と西洋占星術を直接読み、<b style="color:#c7bfa9">恋愛・結婚・財運・仕事・健康・タイミング</b>を詳しく鑑定します。追加質問・相性も含む、決済後すぐオンライン提供のデジタルコンテンツです。',cur:'ウォン',trustKasi:'KASI暦データ基準の万年暦',trustRefund:'100%返金保証',trustSecure:'安全決済',
       badge:'ローンチ特価',hook:'結婚・転職・お金が<b>「いつ」</b>か — 年と月まで的確に',g1:'恋愛・結婚運が弾ける<b>年・月</b>',g2:'お金が入る時期と漏れる穴',g3:'仕事・転職・事業の最適<b>タイミング</b>',g4:'姓名判断＋相性（お相手の命式も）',g5:'占い師への<b>無制限の追加質問</b>（会話を記憶）',anchor:'対面鑑定3〜5万ウォン・電話相談3万ウォン',guarantee:'鑑定生成前のキャンセルは100%返金',cta:'今すぐ私のタイミングを見る',
-      pay:'決済手段: クレジット・デビットカード等（決済代行 PortOne）',deliver:'提供方法: 決済完了後すぐ画面でオンライン提供',refundLbl:'返金',refundLink:'返金・キャンセル方針',refundTail:'に従います（コンテンツ生成前のキャンセルは全額返金）。',
+      pay:'決済手段: クレジットカード・PayPal（Gumroad 安全決済 · $4.90）',deliver:'提供方法: 決済完了後すぐ画面でオンライン提供',refundLbl:'返金',refundLink:'返金・キャンセル方針',refundTail:'に従います（コンテンツ生成前のキャンセルは全額返金）。',
       fTerms:'利用規約',fPrivacy:'プライバシーポリシー',fRefund:'返金・キャンセル',lBiz:'商号',lRep:'代表者',lReg:'事業者登録番号',lMail:'通信販売業申告番号',lAddr:'住所',lTel:'カスタマーセンター',lEmail:'メール',lHost:'ホスティング提供',disc:'本サービスの鑑定は参考・娯楽用であり、専門的な助言に代わるものではありません。',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       wTitle:'なぜWhenyなのか',w1t:'「いつ」を年・月まで特定します',w1d:'耳ざわりの良い占いではありません。<b style="color:#c7bfa9">韓国天文研究院(KASI)暦データ基準の万年暦</b>で節気を分単位まで計算し、結婚・転職・お金が<b style="color:#e7d3a1">何年何月</b>かを根拠とともに示します。',w2t:'まず過去が当たるか確かめてから',w2d:'無料鑑定がまず<b style="color:#c7bfa9">あなたの過去の転機</b>(流れが変わった年齢)を当てるか確認してください。過去が当たってこそ未来も信じられます。生成前のキャンセルは<b style="color:#8fbf86">100%返金</b>。',obEyebrow:'K-FORTUNE · 四柱推命とは？',obTitle:'生まれた八文字が、<b style="color:#e7d3a1">韓国名</b>と<b style="color:#e7d3a1">「いつ」</b>になる。',ob1t:'本物の韓国名',ob1d:'韓国では命式に足りない気を漢字の名前で補います。名前・漢字・その理由まで一度に受け取れます。',ob2t:'性格ではなく年表',ob2d:'四柱推命は六十干支と10年単位の大運で、恋愛・お金・仕事の転機を年と月で示します。',ob3t:'計算してから、人として読む',ob3d:'命式は分単位で計算し、太陽・月の星座と照らし合わせたうえで、選んだ占い師が読みます。'},
   zh:{n1:'命盘·大运·星座为真实的<b>万年历·天文推算值</b>。',n2:'农历为近似换算（闰月边界年以官方节气数据校正）。',n3:'<b>老师的精细解读</b>在付款后提供。',n3free:'<b style="color:#8fbf86">现为免费公开期</b> — 无需付款即可使用精细解读·提问·合婚全部功能。',freeNote:'现为<b style="color:#8fbf86">免费公开期</b> — 无需付款即可全部使用',
       pTag:'付费商品说明',pName:'Wheny 精密八字解读',pDesc:'老师直接研读命盘（八字）与西洋占星，详细解读<b style="color:#c7bfa9">恋爱·婚姻·财运·事业·健康·时机</b>。含追问与合婚，付款后即时在线提供的数字内容。',cur:'韩元',trustKasi:'基于KASI节气·农历数据',trustRefund:'100%退款保证',trustSecure:'安全支付',
       badge:'上线特价',hook:'结婚·跳槽·财运<b>「何时」</b>——精确到年和月',g1:'恋爱·婚姻运爆发的<b>年·月</b>',g2:'财运进账的时机与漏财之处',g3:'事业·跳槽·创业的最佳<b>时机</b>',g4:'姓名学＋合婚（含对方命盘）',g5:'向老师<b>无限追问</b>（记住对话）',anchor:'线下算命3~5万韩元·电话咨询3万韩元',guarantee:'内容生成前取消可100%退款',cta:'立即查看我的时机',
-      pay:'支付方式: 信用卡·借记卡等（支付代行 PortOne）',deliver:'提供方式: 付款完成后即时在页面在线提供',refundLbl:'退款',refundLink:'退款·撤销政策',refundTail:'（内容生成前取消可全额退款）。',
+      pay:'支付方式: 信用卡·PayPal（Gumroad 安全结算 · $4.90）',deliver:'提供方式: 付款完成后即时在页面在线提供',refundLbl:'退款',refundLink:'退款·撤销政策',refundTail:'（内容生成前取消可全额退款）。',
       fTerms:'服务条款',fPrivacy:'隐私政策',fRefund:'退款·撤销',lBiz:'商号',lRep:'代表',lReg:'营业执照号',lMail:'通信销售申告号',lAddr:'地址',lTel:'客服',lEmail:'邮箱',lHost:'主机托管',disc:'本服务的解读仅供参考·娱乐，不能替代专业咨询。',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       wTitle:'为什么选 Wheny',w1t:'把「何时」精确到年和月',w1d:'不是只说好话的运势。以<b style="color:#c7bfa9">韩国天文研究院(KASI)节气·农历数据的万年历</b>将节气计算到分钟级，结婚·跳槽·财运<b style="color:#e7d3a1">在哪年哪月</b>，连同依据一并点破。',w2t:'先验证过去，再决定付费',w2d:'先看免费解读能否说中<b style="color:#c7bfa9">你过去的转折点</b>(人生转向的年龄)。过去说得准，未来才值得信。内容生成前取消<b style="color:#8fbf86">100%退款</b>。',obEyebrow:'K-FORTUNE · 初识八字？',obTitle:'你出生的八个字，会成为你的<b style="color:#e7d3a1">韩国名字</b>与<b style="color:#e7d3a1">「何时」</b>。',ob1t:'真正的韩国名字',ob1d:'在韩国，人们用汉字名补足命盘所缺之气。名字、汉字与其中的理由，一次给你。',ob2t:'不是性格，而是时间表',ob2d:'八字以六十甲子与十年大运，把爱情、金钱、事业的转折落到具体年份与月份。',ob3t:'先计算，再由人解读',ob3d:'命盘精确到分钟推算，并与太阳·月亮星座交叉验证，再由老师解读。'},
 };
 function renderStatic(){
   const s=STATIC_I18N[LANG]||STATIC_I18N.en||STATIC_I18N.ko;
-  const nt=document.getElementById('disclaimer');if(nt)nt.innerHTML=`${s.n1}<br>${s.n2}<br>${FREE_LAUNCH?s.n3free:s.n3}`;
+  const nt=document.getElementById('disclaimer');if(nt)nt.innerHTML=`${s.n1}<br>${s.n2}<br>${isFreeLaunch()?s.n3free:s.n3}`;
   const chk='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8fbf86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M3 8.5l3.5 3.5 6.5-8"/></svg>';
   /* 런칭가 한 줄(폼 CTA 아래) */
   const pl=document.getElementById('priceLine');
@@ -2759,7 +2991,7 @@ function renderStatic(){
     <div style="display:grid;gap:10px;margin:18px 0 20px;border-top:1px solid #2b2f3a;padding-top:16px">${[s.g1,s.g2,s.g3,s.g4,s.g5].map(g=>`<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#d8d2c4">${chk}<span>${g}</span></div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center;color:#9aa892;font-size:12px;font-weight:600">${[s.trustKasi,s.trustRefund,s.trustSecure].map(x=>`<span style="display:inline-flex;align-items:center;gap:5px">${chk}${x}</span>`).join('')}</div>
     <button onclick="unlockOrForm()" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">${s.cta} · ${priceMain()} →</button>
-    ${FREE_LAUNCH?`<div style="text-align:center;margin-top:13px;background:rgba(143,191,134,.10);border:1px solid rgba(143,191,134,.35);border-radius:11px;padding:10px 12px;color:#c7d9c2;font-size:13px">${s.freeNote}</div>`:`<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:13px;color:#8fbf86;font-size:12.5px">${chk}<span>${s.guarantee}</span></div>`}
+    ${isFreeLaunch()?`<div style="text-align:center;margin-top:13px;background:rgba(143,191,134,.10);border:1px solid rgba(143,191,134,.35);border-radius:11px;padding:10px 12px;color:#c7d9c2;font-size:13px">${s.freeNote}</div>`:`<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:13px;color:#8fbf86;font-size:12.5px">${chk}<span>${s.guarantee}</span></div>`}
     <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${s.pay}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
     <p style="margin:12px 0 0;color:#5c5749;font-size:11px;line-height:1.65">${disclaimerTxt()}</p>`;
   const ft=document.getElementById('bizfooter');if(ft)ft.innerHTML=`<div style="margin-bottom:10px">
@@ -2897,6 +3129,8 @@ applyLang(v);markLang(v);
 }
 (()=>{const sel=document.getElementById('lang');if(sel)sel.innerHTML=LANG_META.map(m=>`<option value="${m.c}">${m.label}</option>`).join('');})();
 applyLang(LANG);markLang(LANG);
+restoreAccess();      // 이 기기에서 이미 잠금해제한 기록(localStorage) 복원 — 첫 렌더 전에 적용
+initLicenseFromUrl(); // ?gumroad_key=... 로 돌아온 경우 자동 검증·잠금해제
 </script>
 <style>
   #pdfDoc{display:none}
@@ -4032,6 +4266,68 @@ function pdfToolbarI18N(){return ({
       steps:'① 目标 <b>“另存为PDF”</b> → ② 开启 <b>背景图形</b> → ③ 关闭 <b>页眉和页脚</b> → ④ 点 <b>保存</b> 并选择文件夹',
       file:'文件名',close:'关闭',tip:'未弹出请按 <b>Ctrl+P</b>(Mac 为 <b>⌘+P</b>)'}
 })[LANG]||({btn:'🖨 Save as PDF / Print',folder:'Hit Save and you can pick any folder',steps:'Destination “Save as PDF” → Background graphics ON → Headers and footers OFF → Save',file:'File name',close:'Close',tip:'No dialog? Press Ctrl+P'});}
+/* ===== 리포트 .html 한번에 저장 (모바일·틱톡 인앱 브라우저 대웅) =====
+   50p+ PDF는 인쇄창 기반이라 모바일에서 막히기 쉽다 → 현재 화면(명식·차트·AI 해석)을
+   스스로 완결되는 HTML 파일로 묶어 바로 내려받는다. 열어서 인쇄하면 그대로 PDF가 된다. */
+const SAVE_L={
+  ko:{btn:'📥 리포트 저장 (.html)',hint:'모바일(틱톡 인앱 포함)에서 파일로 바로 소장 — 열어서 인쇄하면 PDF가 됩니다.',
+    ok:'저장했어요. 파일 앱에서 열어보세요.',fail:'저장을 시작하지 못했어요. 브라우저 인쇄 버튼으로 PDF 저장을 시도해주세요.'},
+  en:{btn:'📥 Save report (.html)',hint:'Works on mobile, incl. in-app browsers — open it anytime; print it to get a PDF.',
+    ok:'Saved. Open it from your Files app.',fail:'Couldn’t start the download. Try the print button to save as PDF.'},
+  ja:{btn:'📥 鑑定書を保存 (.html)',hint:'スマホ(アプリ内ブラウザ含)でもファイル保存 — 開いて印刷すればPDFになります。',
+    ok:'保存しました。ファイルアプリから開けます。',fail:'保存を開始できませんでした。印刷ボタンでPDF保存をお試しください。'},
+  zh:{btn:'📥 保存报告 (.html)',hint:'手机（含应用内浏览器）也能存成文件 — 打开后打印即可转成PDF。',
+    ok:'已保存，可在文件App中打开。',fail:'无法开始下载。请用打印按钮保存为PDF。'}
+};
+function flash(msg){
+  try{const d=document.createElement('div');d.className='flash';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>{try{d.remove();}catch(e){}},3400);}catch(e){}
+}
+function saveReportHtml(){
+  const S=lv(SAVE_L);
+  if(isLocked()){const lc=document.querySelector('.lockcard');if(lc){lc.scrollIntoView({behavior:'smooth',block:'center'});}return;}
+  const src=document.getElementById('result');
+  if(!src||!((src.textContent||'').trim())||!CTX){alert(S.fail);return;}
+  let inner='';
+  try{
+    const clone=src.cloneNode(true);
+    clone.querySelectorAll('button,input,textarea,select,.chat-in,.followups,.lockcard,.story9,.actions,#rvform,.rv-write,.rv-stars,.saved-hd,.typing,.cur').forEach(e=>e.remove());
+    // 이미지 경로 절대화(저장한 파일을 다른 앱에서 열어도 초상 등이 보이게)
+    clone.querySelectorAll('img').forEach(im=>{
+      ['src','onerror'].forEach(a=>{const v=im.getAttribute(a)||'';if(v)im.setAttribute(a,v.replace(/(^|['"(])(img\/)/g,(m,p1)=>p1+location.origin+'/'));});
+    });
+    inner=clone.innerHTML;
+  }catch(e){alert(S.fail);return;}
+  const styles=[...document.querySelectorAll('style')].map(s=>s.textContent||'').join('\n');
+  const nm=(CTX&&CTX.tname)||'Wheny';
+  const d=new Date(),p2=n=>String(n).padStart(2,'0');
+  const stamp=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`;
+  const ttl=({ko:'정밀 사주 리포트',en:'Full Saju Reading',ja:'精密四柱鑑定書',zh:'精密八字解读'})[LANG]||'Full Saju Reading';
+  const doc=`<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheny · ${ttl} · ${stamp}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>${styles}</style>
+<style>html,body{background:#0e0e13!important;color:#e8e2d4;margin:0}body{padding:18px 14px 44px;font-family:"Noto Serif KR","Noto Sans KR",serif}
+.saved-hd{max-width:760px;margin:0 auto 16px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,97,.28)}
+.saved-hd .k{font-size:11px;letter-spacing:.16em;color:#c9a961;font-weight:800}
+.saved-hd b{display:block;font-size:19px;color:#e7d3a1;margin-top:4px}
+.saved-hd span{font-size:12px;color:#9a9280}
+.saved-ft{max-width:760px;margin:26px auto 0;padding-top:12px;border-top:1px solid rgba(201,169,97,.28);font-size:11.5px;color:#7d7768;line-height:1.7}
+#result{max-width:760px;margin:0 auto}img,svg{max-width:100%}</style></head>
+<body>
+<div class="saved-hd"><div class="k">WHENY · K-FORTUNE</div><b>${ttl}</b><span>${nm} · ${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}</span></div>
+<div id="result">${inner}</div>
+<div class="saved-ft">wheny.vercel.app · ${disclaimerTxt()}</div>
+</body></html>`;
+  try{
+    const blob=new Blob([doc],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=`wheny-${LANG}-${stamp}.html`;a.rel='noopener';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{try{URL.revokeObjectURL(url);a.remove();}catch(e){}},2000);
+    flash(S.ok);
+  }catch(e){alert(S.fail);}
+}
 function downloadPdf(){
   if(isLocked()){ // 50p+ 정밀서는 유료 혜택 — 잠금 카드로 안내
     const lc=document.getElementById('lockCard');
