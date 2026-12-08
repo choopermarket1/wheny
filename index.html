@@ -606,6 +606,27 @@
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>/* 결제 흐름 카운터: 이벤트별 하루 1회(브라우저 기준)만 /api/track 으로 전송. 개인정보 없음 */
+(function(){
+  var D=new Date(Date.now()+324e5).toISOString().slice(0,10),S;
+  try{S=sessionStorage.getItem('wt_src');}catch(e){}
+  if(!S){var q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('utm_source')||'').toLowerCase(),h='';
+    if(!r){try{h=new URL(document.referrer).hostname;}catch(e){}
+      r=!h||h===location.hostname?'direct':/tiktok/.test(h)?'tiktok':/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/threads/.test(h)?'threads':/t\.co$|twitter|x\.com/.test(h)?'x':/youtu/.test(h)?'youtube':/google|bing|yahoo|naver|duckduckgo/.test(h)?'search':'other';}
+    S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
+  window.trackEvent=function(ev,meta){try{
+    var k='wt:'+D+':'+ev;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
+    var l=(typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'';
+    var b=JSON.stringify({e:ev,l:String(l).slice(0,2),s:S,v:(meta&&meta.via)||''});
+    if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));
+    else fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});
+  }catch(e){}};
+  window.addEventListener('load',function(){trackEvent('visit');
+    var n=0,t=setInterval(function(){var r=document.getElementById('result');
+      if(r&&r.children.length)trackEvent('result_view');
+      if(document.querySelector('.lockcard'))trackEvent('paywall_view');
+      if(++n>400)clearInterval(t);},1500);});
+})();</script>
 </head>
 <body>
 <script>/* GitHub Pages엔 AI 백엔드가 없음 → 자동으로 Vercel(정식) 버전으로 이동 */
