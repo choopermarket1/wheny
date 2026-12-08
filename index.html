@@ -476,6 +476,60 @@
   .rv-btns{display:flex;gap:9px;justify-content:flex-end}
   .rv-cancel{background:transparent;border:1px solid var(--line);color:var(--paperdim);border-radius:10px;padding:9px 15px;font-family:inherit;font-size:13px;cursor:pointer}
   .rv-submit{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
+
+  /* ── K-FORTUNE 컨셉 배지(글로벌 모드) ── */
+  .kf-kick{display:inline-flex;align-items:center;gap:9px;margin:16px 0 -10px;padding:6px 14px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);
+    border-radius:999px;background:color-mix(in srgb,var(--gold) 11%,var(--card));color:var(--gold2);
+    font-size:10.5px;letter-spacing:2.6px;font-weight:800;white-space:nowrap}
+  .kf-kick i{font-style:normal;letter-spacing:.4px;font-size:10.5px;color:var(--gold);opacity:.9}
+  .kf-hero{margin:0 0 12px;font-size:10.5px;letter-spacing:2.2px;font-weight:800;color:var(--gold);text-align:center}
+  @media(max-width:400px){.kf-kick{font-size:9.5px;letter-spacing:2px;padding:5px 11px}}
+  /* ── 틱톡(Astra) 유입 배지 ── */
+  .astra{display:flex;align-items:flex-start;gap:11px;margin:0 0 14px;padding:13px 15px;border-radius:14px;
+    border:1px solid var(--goldLine);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,var(--card)),var(--card));
+    box-shadow:inset 0 1px 0 rgba(231,211,161,.07)}
+  .astra .ow{flex:none;width:29px;height:29px;color:var(--gold2);margin-top:1px}
+  .astra .ow svg{width:100%;height:100%;display:block}
+  .astra .ax{flex:1;min-width:0;font-size:12.5px;line-height:1.6;color:var(--paperdim);word-break:keep-all;overflow-wrap:anywhere}
+  .astra .ax b{color:var(--gold2);font-weight:800}
+  .astra .hd{display:inline-block;margin-left:6px;font-size:10.5px;letter-spacing:.4px;color:var(--gold);border:1px solid var(--goldLine);
+    border-radius:999px;padding:3px 9px;white-space:nowrap;background:rgba(201,169,97,.08);vertical-align:1px}
+  @media(max-width:400px){.astra .ax{font-size:12px}.astra .hd{font-size:10px;padding:2px 8px}}
+  /* ── 한국 이름 = 결과 상단 하이라이트 ── */
+  .knm.knm-top{background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),
+      linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);
+    box-shadow:0 26px 60px -38px rgba(201,169,97,.6),inset 0 1px 0 rgba(231,211,161,.10);position:relative;overflow:hidden}
+  .knm.knm-top::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85}
+  .knm.knm-top .knm-kick{font-size:10px;letter-spacing:2.2px;color:var(--gold);font-weight:700;text-align:center;margin:0 0 9px}
+  .knm.knm-top h3{justify-content:center;color:var(--gold2);font-size:11.5px;letter-spacing:.14em}
+  .knm.knm-top .knm-hanja{font-size:clamp(34px,10.5vw,46px)}
+  .knm-story{margin-top:14px;width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#1a1408!important;
+    border:0!important;font-weight:800!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+  .knm-story .ic{color:#1a1408;margin-right:0}
+  .knm-story-note{text-align:center;font-size:11px;color:var(--dim);margin-top:7px;letter-spacing:.2px;word-break:keep-all}
+  /* ── 9:16 스토리 카드 저장 영역 ── */
+  .story9{padding:16px 15px;border-radius:15px;border:1px solid var(--goldLine);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 7%,var(--card)),var(--card))}
+  .story9 .s9-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 8px;margin-bottom:12px;text-align:center}
+  .story9 .s9-h b{font-size:14px;color:var(--gold2);font-weight:800}
+  .story9 .s9-h span{font-size:11.5px;color:var(--dim);word-break:keep-all}
+  .story9 .s9-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .story9 .s9-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;
+    padding:11px 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);
+    background:color-mix(in srgb,var(--gold) 10%,var(--ink2));color:var(--paper);font-family:inherit;cursor:pointer;transition:.15s}
+  .story9 .s9-grid button:hover,.story9 .s9-grid button:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--ink2))}
+  .story9 .s9-grid button b{font-size:13.5px;font-weight:800;color:var(--gold2);letter-spacing:.2px;word-break:keep-all}
+  .story9 .s9-grid button i{font-style:normal;font-size:11px;color:var(--dim);word-break:keep-all}
+  @media(max-width:340px){.story9 .s9-grid{grid-template-columns:1fr}}
+  @media(min-width:768px){
+    .wrap{max-width:640px}
+    .astra{padding:15px 18px}.astra .ax{font-size:13px}
+    .knm.knm-top{padding:26px 26px 24px}
+    .story9{padding:20px}.story9 .s9-grid button{min-height:68px}
+    .story9 .s9-grid button b{font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -510,15 +564,19 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <circle cx="43" cy="22" r=".8" fill="#e7d3a1" opacity=".7"/>
     </svg>
     <div class="brand">When<span class="y">y</span></div>
+    <div id="kfKick"></div>
     <div class="tagline"><b>언제</b>인지까지 말해주는 사주</div>
     <div class="tagsub">사주 만세력 × 서양 점성술 교차검증</div>
   </header>
+
+  <!-- 틱톡(@wheny.owl)·글로벌 유입 배지 — Astra 세계관 연결 한 줄 (applyLang에서 언어별 렌더) -->
+  <div id="astraBadge"></div>
 
   <!-- 영어권 온보딩(사주가 뭔지 모르는 유저용 다리) — 해당 언어에만 렌더 -->
   <div id="onboard"></div>
 
   <div class="card" id="form">
-    <div class="concern" role="group" aria-label="가장 궁금한 주제">
+    <div class="concern" id="concernGroup" role="group" aria-label="Most curious topic">
       <div class="concern-t" id="concernT">가장 궁금한 주제는?</div>
       <div class="concern-chips" id="concernChips"></div>
     </div>
@@ -531,10 +589,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
     </div>
     <label id="dateLbl">생년월일 (양력)</label>
-    <div class="drow"><select id="dY" aria-label="연도"></select><select id="dM" aria-label="월"></select><select id="dD" aria-label="일"></select></div>
+    <div class="drow"><select id="dY" aria-label="Year"></select><select id="dM" aria-label="Month"></select><select id="dD" aria-label="Day"></select></div>
     <input type="hidden" id="date" value="" /><!-- ⚠ 기본 생년월일 금지: 값이 있으면 사용자가 안 고른 날짜로 리포트가 나감 -->
     <div class="leap" id="leapWrap" style="display:none">
-      <input type="checkbox" id="leap" /><label for="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
+      <input type="checkbox" id="leap" /><label for="leap" data-t="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
     </div>
     <div class="row">
       <div><label data-t="btime">태어난 시</label><select id="time">
@@ -838,7 +896,33 @@ function ttsBtn(){return `<button class="ttsbtn" onclick="speakEl(this)" aria-la
 const HEART=`<span class="hm"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 17.3S2.6 12.4 2.6 7.4A3.8 3.8 0 0 1 10 5.1a3.8 3.8 0 0 1 7.4 2.3c0 5-7.4 9.9-7.4 9.9z"/></svg></span>`;
 // 라벨 앞 이모지 제거 (모던 텍스트 칩)
 function noEmoji(s){return String(s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}️⭐⭕]+\s*/u,'');}
-let picked="dokseol",cal="sol",CTX=null,mode="solo",LANG="ko";
+let picked="dokseol",cal="sol",CTX=null,mode="solo";
+/* ===== 언어·주제·유입경로 URL 부트스트랩 (틱톡 글로벌 유입) =====
+   ?lang=ko|en|ja|zh        > 저장된 선택값(localStorage) > navigator.language > ko
+   ?topic=overall|love|wealth|career|business|relationships → 고민 주제 칩 자동 선택
+   ?ref=tiktok              → Astra(부엉이) 유입 배지 + 글로벌 기본 언어
+   ※ 한국어 사용자(navigator ko)는 기존과 똑같이 한국어로 열린다. */
+const QS=new URLSearchParams(location.search);
+const LANGS=['ko','en','ja','zh'];
+const PARAM_LANG=(QS.get('lang')||'').trim().toLowerCase().slice(0,2);
+const SAVED_LANG=(()=>{try{
+  const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');
+  const v=(s&&s.lang)||localStorage.getItem('wheny_lang')||'';
+  return LANGS.indexOf(v)>=0?v:'';
+}catch(e){return '';}})();
+const BROWSER_LANG=(()=>{
+  const raw=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  const p=String(raw).toLowerCase().slice(0,2);
+  if(p==='ko')return 'ko';
+  if(p==='ja')return 'ja';
+  if(p==='zh')return 'zh';
+  return p?'en':''; // 한·일·중이 아니면 글로벌 기본은 영어
+})();
+const REF=(QS.get('ref')||'').trim().toLowerCase();
+const FROM_TIKTOK=REF==='tiktok';
+const LANG_SRC=LANGS.indexOf(PARAM_LANG)>=0?'url':(SAVED_LANG?'saved':(BROWSER_LANG?'browser':'default'));
+let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'ko'));
+if(LANG_SRC==='url'){try{localStorage.setItem('wheny_lang',LANG);}catch(e){}} // 링크로 들어온 언어는 기억
 // 드롭다운 다국어 데이터
 const DATE_SUF={ko:['년','월','일'],ja:['年','月','日'],zh:['年','月','日'],en:['','','']};
 const HOURS=[[23,'자시','밤 11~1시'],[1,'축시','새벽 1~3시'],[3,'인시','새벽 3~5시'],[5,'묘시','아침 5~7시'],[7,'진시','아침 7~9시'],[9,'사시','오전 9~11시'],[11,'오시','낮 11~1시'],[13,'미시','낮 1~3시'],[15,'신시','오후 3~5시'],[17,'유시','저녁 5~7시'],[19,'술시','저녁 7~9시'],[21,'해시','밤 9~11시']];
@@ -868,8 +952,25 @@ const PRICE_DISP={
 };
 function priceMain(){return (PRICE_DISP[LANG]||PRICE_DISP.ko).main;}
 function priceRef(){return (PRICE_DISP[LANG]||PRICE_DISP.ko).ref;}
-// 결제창 띄우고 성공하면 PAID_ID 세팅. 이미 냈으면 통과. 페이월 꺼져있으면 그냥 통과.
-// ── Lemonsqueezy 오버레이 결제 ──
+/* ===== 결제(PG) — 언어별 분기: 한국어=PortOne(국내) / 그 외=Lemon Squeezy(글로벌) =====
+   · 서버 헬스체크(/api/reading)가 paywall 여부와 PortOne 키를 PAY로 내려줌
+   · 국내: PortOne 카드결제(PortOne.requestPayment) / 글로벌: Lemon Squeezy 오버레이(LS_CHECKOUT)
+   · 실제 키·Live 전환은 각 PG 콘솔에서 하고, 여기서는 provider만 갈아끼우면 된다.
+   · FREE_LAUNCH(무료 공개) 또는 이미 결제(PAID_ID)면 어느 provider도 열지 않음. */
+const PG={
+  portone:{id:'portone',ready:()=>!!(PAY.on&&PAY.storeId&&PAY.channelKey&&window.PortOne),pay:()=>openPortone()},
+  lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!LS_CHECKOUT&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
+};
+function payProviderId(){return LANG==='ko'?'portone':'lemonsqueezy';} // 국내 계정=PortOne, 해외 계정=Lemon Squeezy
+function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
+function payFallback(){const p=PG[payProviderId()==='portone'?'lemonsqueezy':'portone'];return (p&&p.ready())?p:null;}
+const PAY_L={
+  preparing:{ko:'결제 준비 중이에요. 잠시 후 다시 시도해주세요.',en:'Payment is warming up — please try again in a moment.',ja:'決済の準備中です。しばらくして再度お試しください。',zh:'支付正在准备中，请稍后再试。'},
+  canceled:{ko:'결제가 취소됐거나 실패했어요.',en:'Payment was canceled or failed.',ja:'決済がキャンセルされたか失敗しました。',zh:'支付被取消或失败。'},
+  failed:{ko:'결제 처리 중 문제가 생겼어요. 다시 시도해주세요.',en:'Something went wrong during payment. Please try again.',ja:'決済処理中に問題が発生しました。もう一度お試しください。',zh:'支付处理出现问题，请重试。'}
+};
+function pl(k){const m=PAY_L[k]||{};return m[LANG]||m.ko;}
+// ── Lemon Squeezy 오버레이(글로벌) ──
 let _lsReady=false,_lsResolve=null;
 function lsInit(){
   if(_lsReady)return true;
@@ -884,16 +985,15 @@ function lsInit(){
   }});
   _lsReady=true;return true;
 }
-async function ensurePaid(){
-  if(FREE_LAUNCH)return true; // 무료 공개 기간: 결제창 절대 안 띄움
-  if(PAID_ID)return true;
-  if(LS_CHECKOUT){ // Lemonsqueezy 오버레이 우선
-    if(!lsInit()){alert('결제 준비 중이에요. 잠시 후 다시 시도해주세요.');return false;}
-    return await new Promise((resolve)=>{ _lsResolve=resolve;
-      try{window.LemonSqueezy.Url.Open(LS_CHECKOUT+(LS_CHECKOUT.includes('?')?'&':'?')+'embed=1');}catch(e){resolve(false);} });
-  }
-  if(!PAY.on||PAID_ID)return true;
-  if(!window.PortOne||!PAY.storeId||!PAY.channelKey){alert('결제 준비 중이에요. 잠시 후 다시 시도해주세요.');return false;}
+function openLemonsqueezy(){
+  if(!lsInit()){alert(pl('preparing'));return Promise.resolve(false);}
+  return new Promise((resolve)=>{ _lsResolve=resolve;
+    try{window.LemonSqueezy.Url.Open(LS_CHECKOUT+(LS_CHECKOUT.includes('?')?'&':'?')+'embed=1');}
+    catch(e){resolve(false);} });
+}
+// ── PortOne 카드결제(국내) ──
+async function openPortone(){
+  if(!window.PortOne||!PAY.storeId||!PAY.channelKey){alert(pl('preparing'));return false;}
   try{
     const pid='wheny-'+Date.now()+'-'+Math.random().toString(36).slice(2,9);
     const r=await PortOne.requestPayment({
@@ -901,10 +1001,18 @@ async function ensurePaid(){
       orderName:'Wheny 정밀 사주 리포트', totalAmount:PAY.price, currency:'CURRENCY_KRW', payMethod:'CARD',
       redirectUrl: location.origin+location.pathname,
     });
-    if(r&&r.code){alert('결제가 취소됐거나 실패했어요.\n'+(r.message||''));return false;}
+    if(r&&r.code){alert(pl('canceled')+'\n'+(r.message||''));return false;}
     PAID_ID=(r&&r.paymentId)||pid;
     return true;
-  }catch(e){alert('결제 처리 중 문제가 생겼어요. 다시 시도해주세요.');return false;}
+  }catch(e){alert(pl('failed'));return false;}
+}
+// 결제창 띄우고 성공하면 PAID_ID 세팅. 이미 냈으면 통과. 페이월 꺼져있으면 그냥 통과.
+async function ensurePaid(){
+  if(FREE_LAUNCH)return true; // 무료 공개 기간: 결제창 절대 안 띄움
+  if(PAID_ID)return true;
+  const p=payProvider()||payFallback(); // 언어별 provider → 미설정이면 다른 PG로 폴백
+  if(!p){alert(pl('preparing'));return false;}
+  return await p.pay();
 }
 // ── 미래 잠금(blur) 메커니즘: 결제 켜졌고(아직 안 냈으면) 미래 '연도'를 가림 → 결제 유도. 페이월 꺼짐=항상 다 보임.
 function isLocked(){return !FREE_LAUNCH&&!PAID_ID;}
@@ -949,10 +1057,10 @@ function shareUnlockCard(){
 }
 /* ===== 결과 상단: 핵심 3줄 요약카드 + 결과 내 목차 (계산 불변, 표시만) ===== */
 const SUMMARY_L={
- ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',toc:{love:'연애·결혼',money:'재물·일',when:'언제 ★',chart:'명식'}},
- en:{core:'3-line summary',timing:'Key timing',action:'Do now',toc:{love:'Love',money:'Wealth',when:'WHEN ★',chart:'Chart'}},
- ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',toc:{love:'恋愛',money:'金運',when:'いつ ★',chart:'命式'}},
- zh:{core:'核心3行',timing:'关键时机',action:'现在该做',toc:{love:'爱情',money:'财运',when:'何时 ★',chart:'命盘'}}
+ ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',toc:{love:'연애·결혼',money:'재물·일',name:'한국 이름',when:'언제 ★',chart:'명식'}},
+ en:{core:'3-line summary',timing:'Key timing',action:'Do now',toc:{love:'Love',money:'Wealth',name:'Korean name',when:'WHEN ★',chart:'Chart'}},
+ ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ ★',chart:'命式'}},
+ zh:{core:'核心3行',timing:'关键时机',action:'现在该做',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时 ★',chart:'命盘'}}
 };
 function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.split(/(?<=[.!?。！？…])\s/);return (m[0]||t).slice(0,90);}
 function coreSummary(r){
@@ -960,7 +1068,7 @@ function coreSummary(r){
     const L=SUMMARY_L[LANG]||SUMMARY_L.ko;
     const ans={love:r.loveTime,money:r.money,job:r.money,biz:r.money,rel:r.P.me,all:r.P.when}[concern]||r.P.when;
     const l1=_firstSent(ans), l2=_firstSent(r.P.when), l3=_firstSent(r.advice||r.P.when);
-    const toc=`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
+    const toc=`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['name',L.toc.name],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
     return `<div class="summary-card" id="summaryCard"><div class="sc-label">${L.core}</div>`+
       `<p class="sc-line"><span class="sc-n">1</span><span>${l1}</span></p>`+
       `<p class="sc-line sc-when ${gated()?'lockblur':''}"><span class="sc-n">2</span><span><b>${L.timing}</b> · ${l2}</span></p>`+
@@ -986,11 +1094,16 @@ const CONCERN_L={
 };
 let concern='all';
 const CONCERN_ORDER=['all','love','money','job','biz','rel'];
+/* ?topic=overall|love|wealth|career|business|relationships → 고민 칩 키로 매핑(모르는 값은 무시) */
+const TOPIC_MAP={overall:'all',all:'all',love:'love',wealth:'money',money:'money',career:'job',job:'job',business:'biz',biz:'biz',relationships:'rel',rel:'rel'};
+const TOPIC_FROM_URL=TOPIC_MAP[(QS.get('topic')||'').trim().toLowerCase()]||'';
+if(TOPIC_FROM_URL)concern=TOPIC_FROM_URL; // 진입 시 해당 주제 버튼 자동 선택
 const CONCERN_MAP={love:'love',money:'work',job:'work',biz:'work',rel:'rel'}; // 주제→결과 블록 data-concern
 function renderConcern(){
   const box=document.getElementById('concernChips');if(!box)return;
   const L=CONCERN_L[LANG]||CONCERN_L.ko;
   const tEl=document.getElementById('concernT');if(tEl)tEl.textContent=L.t;
+  const grp=document.getElementById('concernGroup');if(grp)grp.setAttribute('aria-label',L.t); // 외국어 모드 aria-label 정리
   box.innerHTML=CONCERN_ORDER.map(c=>`<button type="button" class="concern-chip${c===concern?' on':''}" aria-pressed="${c===concern}" data-c="${c}" onclick="selectConcern('${c}')">${L[c]}</button>`).join('');
 }
 function selectConcern(c){concern=c;renderConcern();if(typeof trackEvent==='function')trackEvent('concern_select',{concern:c});reorderByConcern();}
@@ -999,7 +1112,9 @@ function reorderByConcern(){
   const key=CONCERN_MAP[concern];if(!key)return; // 전체=정렬 안 함
   const blocks=[...res.querySelectorAll('.block[data-concern="'+key+'"]')];if(!blocks.length)return;
   const sc=document.getElementById('summaryCard'),hero=res.querySelector('.hero-r');
-  const anchor=sc?sc.nextSibling:(hero?hero.nextSibling:res.firstChild); // 요약카드 뒤에 정렬
+  const nm=document.getElementById('sec-name'); // 한국 이름 카드는 항상 맨 위에 남긴다(바이럴)
+  const base=nm||sc;
+  const anchor=base?base.nextSibling:(hero?hero.nextSibling:res.firstChild); // 요약카드·이름카드 뒤에 정렬
   blocks.reverse().forEach(b=>res.insertBefore(b,anchor));
 }
 function setCal(c){cal=c;
@@ -1546,7 +1661,7 @@ function koreanName(d,chart,해석){
     const seed=((d.dStem||0)+((d.P&&d.P.day&&d.P.day.b)||0)+Math.floor(age/9))||3; // 나이대 반영
     const pool=(el)=>{const a=KNAME_HANJA[el];const w=isF?['f','n']:['m','n'];const f=a.filter(z=>w.includes(z.g));return f.length?f:a;};
     const pick=(el,off)=>{const a=pool(el);return a[(seed+off)%a.length];};
-    const c1=pick(e1,0); let c2=pick(e2, e2===e1?2:0); if(c2.h===c1.h) c2=pick(e2,3);
+    let c1=pick(e1,0); let c2=pick(e2, e2===e1?2:0); if(c2.h===c1.h) c2=pick(e2,3);
     // 한국어 이용자는 성(姓)을 바꾸지 않음 — 입력한 이름의 성을 그대로 두고 이름 두 글자만 새로 지음
     let sur=null;
     const _inNm=String((chart&&chart.이름)||'').trim().replace(/\s+/g,'');
@@ -1556,22 +1671,30 @@ function koreanName(d,chart,해석){
       if(s){const hit=KNAME_SUR.find(z=>z.k===s||z.h===s); sur=hit||{h:s,k:s,r:'',el:''};}
     }
     if(!sur){const surP=KNAME_SUR.filter(z=>z.el===e1); const surList=surP.length?surP:KNAME_SUR; sur=surList[seed%surList.length];} // 성 미입력·외국어면 부족 오행에 맞춰 추천
+    // 성과 같은 한자(예: 河河…)는 피한다 — 이름 글자가 성과 겹치면 어색하다
+    if(sur){
+      if(c1.h===sur.h){const a1=pool(e1).filter(z=>z.h!==sur.h);if(a1.length)c1=a1[(seed+1)%a1.length];}
+      if(c2.h===sur.h||c2.h===c1.h){const a2=pool(e2).filter(z=>z.h!==sur.h&&z.h!==c1.h);if(a2.length)c2=a2[(seed+2)%a2.length];}
+    }
     const gh=c1.h+c2.h, gk=c1.k+c2.k;
     const roman=[sur.r,`${c1.r}${c2.r.toLowerCase()}`].filter(Boolean).join(' ');
     const src=chart&&chart.이름?`<span class="knm-from">${chart.이름} →</span>`:'';
     const els=[...new Set([e1,e2])].map(L.elword).join(ko?'·':' & ');
     window._KN={sur,c1,c2,gh,gk,roman,els,ko};
-    const shareL={ko:'이 이름 이미지로 저장·공유',en:'Save & share this name',ja:'この名前を画像で保存',zh:'保存并分享此名字'}[LANG]||'Save & share';
+    const shareL={ko:'9:16 스토리카드로 저장',en:'Save 9:16 story card',ja:'9:16ストーリーで保存',zh:'保存9:16故事卡'}[LANG]||'Save 9:16 story card';
+    const kickL={ko:'K-FORTUNE · 이름 카드',en:'K-FORTUNE · NAME CARD',ja:'K-FORTUNE · 名前カード',zh:'K-FORTUNE · 名字卡'}[LANG]||'K-FORTUNE · NAME CARD';
+    const noteL={ko:'틱톡·인스타 스토리에 바로 올리는 1080×1920',en:'1080×1920 — ready for TikTok & Instagram Story',ja:'TikTok・インスタのストーリーにそのまま 1080×1920',zh:'1080×1920，直接发 TikTok / IG 快拍'}[LANG]||'';
     const charHtml=[c1,c2].map(c=>{
       const el=Object.keys(KNAME_HANJA).find(k=>KNAME_HANJA[k].some(x=>x.h===c.h));
       return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${c.r}</span><em>${ko?c.m:c.e}</em><i>${L.elword(el)}</i></div></div>`;
     }).join('');
-    return `<div class="block knm" style="--tc:var(--gold)"><h3>${L.title}</h3>
+    return `<div class="block knm knm-top" id="sec-name" style="--tc:var(--gold)"><div class="knm-kick">${kickL}</div><h3>${L.title}</h3>
       <p class="knm-sub">${src}${L.sub}</p>
       <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${roman}</div></div>
       <div class="knm-chars">${charHtml}</div>
       <p class="knm-why"><b>${L.why}</b> ${L.fillA} <b style="color:var(--gold2)">${els}</b> ${L.fillB}</p>
-      <button class="share" style="margin-top:16px" onclick="shareKoreanName()">${IC.cam}${shareL}</button>
+      <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
+      <div class="knm-story-note">${noteL}</div>
       <div class="knm-sns"><button onclick="snsShare('kakao')">${ko?'카톡':'Kakao'}</button><button onclick="snsShare('x')">X</button><button onclick="snsShare('fb')">Facebook</button><button onclick="snsShare('copy')">${ko?'링크복사':'Copy link'}</button></div></div>`;
   }catch(_){return '';}
 }
@@ -1640,7 +1763,7 @@ function run(){
   chart.명리=myeongni(d,noTime); // 신살·십이운성·공망·격국·용신(억부)
   chart.해석=interpret(d,w,age,gender); // 2층: 규칙엔진이 뽑은 '언제·무엇·등급' 타이밍 신호
   try{if(typeof MY2!=='undefined')MY2.enrich(chart);}catch(e){} // 심화 v2: 지장간·합충·신강약점수·조후 (실패해도 기존 흐름 유지)
-  CTX={r,tname:TT(picked).nm,chart,persona:picked,chat:[]};
+  CTX={r,tname:TT(picked).nm,chart,persona:picked,chat:[],dm:{h:d.dm[0],k:d.dm[1],el:d.dm[2],yy:d.dm[3]}};
   if(LANG!=='ko'){renderForeign(t,d,w,noTime,conv);return;} // 외국어: AI가 그 언어로 생성(A안)
   let nowIdx=0;d.dw.forEach((x,i)=>{if(age>=x.age)nowIdx=i;});
   const dwRows=d.dw.map((x,i)=>`<div class="dw ${i===nowIdx?'now':''}"><span class="hz">${x.h} ${x.k}${i===nowIdx?` · 지금(${NOW})`:''} <span style="font-size:11px;color:var(--dim);font-weight:400">${x.ss?'· '+YEAR_THEME[x.ss]:''}</span></span><span class="age">${Math.round(x.age)}~${Math.round(x.age)+9}세 · ${x.startYear}~${x.startYear+9}</span></div>`).join("");
@@ -1651,13 +1774,13 @@ function run(){
       <div class="oneline">${r.P.head}</div>
     </div>
     ${coreSummary(r)}
+    ${koreanName(d,chart,chart.해석)}<!-- 바이럴 핵심: 결과 상단(요약 바로 아래)에서 반드시 보이게 -->
     <div class="block" data-concern="rel" style="--tc:var(${t.cv})"><h3>당신이라는 사람</h3><p>${r.P.me}</p>
       <div class="chips"><span class="chip">일간 <b>${d.dm[0]}${d.dm[1]}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${missing.length?`<span class="chip warn">없는 오행 <b>${missing.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
       ${ohaengRadar(d.el)}
       <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
     ${chart.이름?`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}이름 풀이</h3><p>입력하신 이름 <b>${chart.이름}</b> — 이 이름이 사주의 ${missing.length?`부족한 <b style="color:#e0655a">${missing.join('·')}</b> 기운을 보완하는지`:'오행 균형에 어떻게 작용하는지'}, <b>${t.nm}</b>이 <b>획수·오행·뜻</b>으로 풀어드려요.</p><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">정밀 해석·대화에서 이름까지 깊게 봐드려요.</p></div>`:''}
-    ${koreanName(d,chart,chart.해석)}
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
     <div class="block" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
     ${shareUnlockCard()}
@@ -1697,6 +1820,7 @@ function run(){
       <div class="chat-in"><input id="chatText" placeholder="예) 올해 이직해도 될까요?" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">보내기</button></div></div>
     ${summaryCard(d,r,w,t,chart,age)}
     <div class="actions">
+      ${storyBlock()}
       <button class="aibtn" style="animation:none" onclick="downloadPdf()">${IC.file||''}📄 ${pdfP(LANG).save} (50p+)</button>
       <button class="share" onclick="shareCard()">${IC.cam}이 소름 이미지로 저장·공유</button>
       <button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">↑ 다른 선생님으로 다시 보기</button>
@@ -1709,15 +1833,16 @@ function run(){
 }
 // 외국어 결과(A안): 시각요소는 그대로 + 본문은 AI가 그 언어로 스트리밍 생성
 const FI18N={
-  en:{reads:'reads your chart',aiReading:'Your Reading',ohaeng:'Five Elements Balance',lifegraph:'Life Graph · Luck Cycles',myeongsik:'Your Four Pillars',ask:'Ask more',askDesc:'Type any question — answered in your language.',ph:'Ask anything…',send:'Send',note:'Chart, luck cycles & signs are real calculations. Your reading is written by AI.',compat:'Compatibility',me:'Me',partner:'Partner',readingCompat:'is reading your compatibility',askCompat:'Ask more about this match',askCompatDesc:'Ask about reunion, marriage, their true feelings — <b style="color:var(--gold)">tap or type</b>. Both charts read together.',phCompat:'Ask about this match…',shareCompat:'Share match',redo:'View again',chatCue:'<b style="color:var(--paper)">Ask anything you want.</b> Your reader remembers the conversation and keeps going — <b style="color:var(--gold)">free</b>.',phEx:'e.g. Should I change jobs this year?'},
-  ja:{reads:'があなたを占います',aiReading:'あなたの鑑定',ohaeng:'五行バランス',lifegraph:'人生グラフ · 大運の流れ',myeongsik:'あなたの四柱',ask:'もっと聞く',askDesc:'何でも質問してください — あなたの言語で答えます。',ph:'質問を入力…',send:'送信',note:'命式・大運・星座は実際の計算値。鑑定はAIが作成します。',compat:'相性',me:'あなた',partner:'お相手',readingCompat:'が二人の相性を占っています',askCompat:'相性についてもっと聞く',askCompatDesc:'復縁・結婚・本音まで <b style="color:var(--gold)">タップor直接</b> 質問を — 二人の命式を一緒に見ます。',phCompat:'相性について質問…',shareCompat:'相性をシェア',redo:'もう一度見る',chatCue:'<b style="color:var(--paper)">何でも直接聞いてOK。</b>前の会話を覚えて続けて答えます — <b style="color:var(--gold)">無料</b>。',phEx:'例) 今年転職してもいい？'},
-  zh:{reads:'为你解读',aiReading:'你的解读',ohaeng:'五行平衡',lifegraph:'人生曲线 · 大运走势',myeongsik:'你的四柱',ask:'继续提问',askDesc:'输入任何问题 — 用你的语言回答。',ph:'输入问题…',send:'发送',note:'命盘·大运·星座为真实推算。解读由AI生成。',compat:'合婚',me:'我',partner:'对方',readingCompat:'正在为两人合婚',askCompat:'继续询问合婚',askCompatDesc:'复合·结婚·对方心意都可 <b style="color:var(--gold)">点击或直接</b> 提问 — 一起看两人命盘。',phCompat:'询问合婚…',shareCompat:'分享合婚',redo:'重新查看',chatCue:'<b style="color:var(--paper)">什么都可以直接问。</b>老师会记住对话继续回答 — <b style="color:var(--gold)">免费</b>。',phEx:'例) 我今年适合跳槽吗？'}
+  en:{reads:'reads your chart',kfHero:'K-FORTUNE · YOUR KOREAN NAME &amp; TIMING',aiReading:'Your Reading',ohaeng:'Five Elements Balance',lifegraph:'Life Graph · Luck Cycles',myeongsik:'Your Four Pillars',ask:'Ask more',askDesc:'Type any question — answered in your language.',ph:'Ask anything…',send:'Send',note:'Chart, luck cycles & signs are real calculations. Your reading is written by AI.',compat:'Compatibility',me:'Me',partner:'Partner',readingCompat:'is reading your compatibility',askCompat:'Ask more about this match',askCompatDesc:'Ask about reunion, marriage, their true feelings — <b style="color:var(--gold)">tap or type</b>. Both charts read together.',phCompat:'Ask about this match…',shareCompat:'Share match',redo:'View again',chatCue:'<b style="color:var(--paper)">Ask anything you want.</b> Your reader remembers the conversation and keeps going — <b style="color:var(--gold)">free</b>.',phEx:'e.g. Should I change jobs this year?'},
+  ja:{reads:'があなたを占います',kfHero:'K-FORTUNE · 韓国名とタイミング',aiReading:'あなたの鑑定',ohaeng:'五行バランス',lifegraph:'人生グラフ · 大運の流れ',myeongsik:'あなたの四柱',ask:'もっと聞く',askDesc:'何でも質問してください — あなたの言語で答えます。',ph:'質問を入力…',send:'送信',note:'命式・大運・星座は実際の計算値。鑑定はAIが作成します。',compat:'相性',me:'あなた',partner:'お相手',readingCompat:'が二人の相性を占っています',askCompat:'相性についてもっと聞く',askCompatDesc:'復縁・結婚・本音まで <b style="color:var(--gold)">タップor直接</b> 質問を — 二人の命式を一緒に見ます。',phCompat:'相性について質問…',shareCompat:'相性をシェア',redo:'もう一度見る',chatCue:'<b style="color:var(--paper)">何でも直接聞いてOK。</b>前の会話を覚えて続けて答えます — <b style="color:var(--gold)">無料</b>。',phEx:'例) 今年転職してもいい？'},
+  zh:{reads:'为你解读',kfHero:'K-FORTUNE · 韩国名与时机',aiReading:'你的解读',ohaeng:'五行平衡',lifegraph:'人生曲线 · 大运走势',myeongsik:'你的四柱',ask:'继续提问',askDesc:'输入任何问题 — 用你的语言回答。',ph:'输入问题…',send:'发送',note:'命盘·大运·星座为真实推算。解读由AI生成。',compat:'合婚',me:'我',partner:'对方',readingCompat:'正在为两人合婚',askCompat:'继续询问合婚',askCompatDesc:'复合·结婚·对方心意都可 <b style="color:var(--gold)">点击或直接</b> 提问 — 一起看两人命盘。',phCompat:'询问合婚…',shareCompat:'分享合婚',redo:'重新查看',chatCue:'<b style="color:var(--paper)">什么都可以直接问。</b>老师会记住对话继续回答 — <b style="color:var(--gold)">免费</b>。',phEx:'例) 我今年适合跳槽吗？'}
 };
 function renderForeign(t,d,w,noTime,conv){
   const F=FI18N[LANG]||FI18N.en;
   document.getElementById("result").innerHTML=`
     ${conv?`<div class="conv">${conv}</div>`:""}
-    <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div></div>
+    <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div><div class="kf-hero">${F.kfHero||'K-FORTUNE'}</div></div>
+    ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport">${isLocked()?lockCTA():`<div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div>`}</div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
@@ -1727,14 +1852,13 @@ function renderForeign(t,d,w,noTime,conv){
       <table style="text-align:center"><tr><th>時</th><th>日</th><th>月</th><th>年</th></tr>
       <tr><td class="hanja">${noTime?'—':d.P.hour.h}</td><td class="hanja">${d.P.day.h}</td><td class="hanja">${d.P.month.h}</td><td class="hanja">${d.P.year.h}</td></tr></table>
       <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${d.dm[0]} · ${w.sun[0]} ☉ · ${w.moon[0]} ☾</p></div>
-    ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${TT(picked).nm} · ${F.ask}</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${F.askDesc}</p>
       <div class="followups" id="topics"></div>
       <div class="chat-cue">${IC.chat}<span>${F.chatCue}</span></div>
       <div id="more" class="chat-thread"></div>
       <div class="chat-in"><input id="chatText" placeholder="${F.phEx}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${F.send}</button></div></div>
-    <div class="actions"><button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button></div>
+    <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button></div>
     <div class="note">${F.note}</div>`;
   saveSession();
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
@@ -2044,33 +2168,233 @@ function snsShare(p){
   else if(p==='kakao'){ if(window.Kakao&&window.Kakao.Share){try{window.Kakao.Share.sendDefault({objectType:'text',text:txt+'\n'+url,link:{webUrl:url,mobileWebUrl:url}});return;}catch(e){}} try{navigator.clipboard.writeText(txt+' '+url);}catch(e){} alert(ko?'링크 복사됨 — 카카오톡에 붙여넣어 공유하세요':'Link copied — paste into KakaoTalk'); }
   else { try{navigator.clipboard.writeText(url);}catch(e){} alert(ko?'링크 복사됨':'Link copied'); }
 }
-function shareKoreanName(){
-  const k=window._KN; if(!k)return;
-  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  x.fillStyle='#0c0d12';x.fillRect(0,0,W,H);
-  const hl=x.createLinearGradient(120,0,960,0);hl.addColorStop(0,'rgba(201,169,97,0)');hl.addColorStop(.5,'#c9a961');hl.addColorStop(1,'rgba(201,169,97,0)');
-  x.fillStyle=hl;x.fillRect(120,84,840,2);
-  x.textAlign='center';
-  x.fillStyle='#c9a961';x.font='600 32px sans-serif';x.fillText(k.ko?'당신의 한국 이름':'YOUR KOREAN NAME',540,178);
-  const gg=x.createLinearGradient(0,250,0,470);gg.addColorStop(0,'#e7d3a1');gg.addColorStop(1,'#c1a253');
-  x.fillStyle=gg;x.font='700 190px "Noto Serif KR",serif';x.fillText(k.sur.h+k.gh,540,470);
-  x.fillStyle='#ece4d3';x.font='500 76px "Noto Serif KR",serif';x.fillText(k.sur.k+k.gk,540,578);
-  x.fillStyle='#c9a961';x.font='500 48px Georgia,serif';x.fillText(k.roman,540,650);
-  x.fillStyle='rgba(201,169,97,.25)';x.fillRect(270,712,540,1);
-  let cy=808;
-  [k.c1,k.c2].forEach(ch=>{
-    const el=Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===ch.h));
-    x.fillStyle='#e7d3a1';x.font='700 60px "Noto Serif KR",serif';x.fillText(`${ch.h}    ${ch.k} · ${ch.r}`,540,cy);
-    x.fillStyle='#b7ad97';x.font='400 36px sans-serif';x.fillText(`${k.ko?ch.m:ch.e}  ·  ${KNAME_EL[el][k.ko?'ko':'en']}`,540,cy+52);
-    cy+=155;
+/* ===== 9:16 스토리 카드(1080×1920) — 틱톡·인스타 스토리에 바로 올리는 바이럴 이미지 2종 =====
+   ① Korean Name Card  ② Timing Snapshot Card
+   · 다크+골드 톤 유지, navigator.share(파일) 지원 시 공유 / 미지원 시 다운로드 */
+const STORY_L={
+  ko:{save:'9:16 스토리 카드로 저장',note:'틱톡·인스타 스토리에 꼭 맞는 1080×1920',name:'한국 이름 카드',nameSub:'한자·로마자·오행',timing:'타이밍 카드',timingSub:'올해의 핵심 달',
+      kick:'K-FORTUNE · 한국 이름',sub:'부족한 오행을 채워 지은 한자 이름',fills:e=>`사주에 부족한 ${e} 기운을 채운 이름`,dm:'일간 · DAY MASTER',
+      tkick:'올해의 핵심 타이밍',tbest:'가장 강한 달',tbestS:'최고',tgood:'좋은 달',tcau:'조심할 달',tlist:'올해의 달별 흐름',tag:'언제인지까지 말해주는 사주',
+      shareName:'내 한국 이름 · Wheny',shareTiming:'내 타이밍 · Wheny',none:'사주를 먼저 봐주세요 — 카드가 아직 없어요.'},
+  en:{save:'Save 9:16 Story Card',note:'1080×1920 — made for TikTok & IG Story',name:'Korean Name',nameSub:'hanja · roman · element',timing:'Timing Snapshot',timingSub:'your best months',
+      kick:'K-FORTUNE · YOUR KOREAN NAME',sub:'A hanja name chosen to fill what your chart lacks',fills:e=>`Fills the ${e} your chart lacks`,dm:'DAY MASTER',
+      tkick:'YOUR TIMING · THIS YEAR',tbest:'Strongest month',tbestS:'Best',tgood:'Good month',tcau:'Careful month',tlist:'MONTH BY MONTH',tag:'The saju that tells you when',
+      shareName:'My Korean name · Wheny',shareTiming:'My timing · Wheny',none:'Take a reading first — no card yet.'},
+  ja:{save:'9:16ストーリーカードを保存',note:'TikTok・インスタのストーリーに最適な1080×1920',name:'韓国名カード',nameSub:'漢字・ローマ字・五行',timing:'タイミングカード',timingSub:'今年の最重要月',
+      kick:'K-FORTUNE · 韓国名',sub:'四柱に足りない気を補う漢字の名前',fills:e=>`四柱に足りない ${e} の気を補う名前`,dm:'日干 · DAY MASTER',
+      tkick:'今年の最重要タイミング',tbest:'最も強い月',tbestS:'最高',tgood:'良い月',tcau:'注意の月',tlist:'今年の月別の流れ',tag:'「いつ」まで教える四柱推命',
+      shareName:'私の韓国名 · Wheny',shareTiming:'私のタイミング · Wheny',none:'先に鑑定を見てください — カードがまだありません。'},
+  zh:{save:'保存9:16故事卡',note:'贴合 TikTok / IG 快拍的 1080×1920',name:'韩文名卡',nameSub:'汉字·罗马字·五行',timing:'时机卡',timingSub:'今年关键月份',
+      kick:'K-FORTUNE · 韩国名',sub:'补足命盘所缺之气的汉字名',fills:e=>`补足命盘所缺 ${e} 之气`,dm:'日干 · DAY MASTER',
+      tkick:'今年关键时机',tbest:'最强之月',tbestS:'最佳',tgood:'好月',tcau:'注意之月',tlist:'今年月运走势',tag:'连「何时」都告诉你的八字',
+      shareName:'我的韩文名 · Wheny',shareTiming:'我的时机 · Wheny',none:'请先查看解读 — 暂无卡片。'}
+};
+function _sl(){return STORY_L[LANG]||STORY_L.en;}
+const STORY_MFULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function _storyMonth(M){return LANG==='en'?STORY_MFULL[M-1]:(LANG==='ko'?M+'월':M+'月');}
+function _storyMonthShort(M){return LANG==='en'?STORY_MFULL[M-1].slice(0,3):(LANG==='ko'?M+'월':M+'月');}
+function _fSerif(sz,w){return `${w||700} ${sz}px "Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Apple SD Gothic Neo",serif`;}
+function _fSans(sz,w){return `${w||400} ${sz}px "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR",sans-serif`;}
+function _fDisp(sz,w){return `${w||600} ${sz}px "Cormorant Garamond","Noto Serif KR",Georgia,serif`;}
+function _rr(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+/* 한자 잉크 폭·중심 측정 — 폰트 폴백이 달라도 글자가 서로 겹치지/몰리지 않게(픽셀 기준) */
+function _storyBase(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;
+  const x=c.getContext('2d');
+  x.fillStyle='#08080b';x.fillRect(0,0,1080,1920);
+  let g=x.createRadialGradient(540,-160,80,540,280,1000);
+  g.addColorStop(0,'rgba(201,169,97,.26)');g.addColorStop(.45,'rgba(201,169,97,.06)');g.addColorStop(1,'rgba(201,169,97,0)');
+  x.fillStyle=g;x.fillRect(0,0,1080,1020);
+  g=x.createRadialGradient(540,2000,60,540,1740,900);
+  g.addColorStop(0,'rgba(127,149,207,.13)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g;x.fillRect(0,1120,1080,800);
+  x.strokeStyle='rgba(201,169,97,.26)';x.lineWidth=2;x.strokeRect(44,44,992,1832);
+  x.strokeStyle='rgba(201,169,97,.62)';x.lineWidth=3;
+  [[64,64,1,1],[1016,64,-1,1],[64,1856,1,-1],[1016,1856,-1,-1]].forEach(([px,py,sx,sy])=>{
+    x.beginPath();x.moveTo(px+sx*62,py);x.lineTo(px,py);x.lineTo(px,py+sy*62);x.stroke();
   });
-  x.fillStyle='#9a927e';x.font='400 34px sans-serif';
-  x.fillText(k.ko?`사주에 부족한 ${k.els} 기운을 채운 이름`:`Fills the ${k.els} energy your chart lacks`,540,cy+12);
-  x.fillStyle='#e7d3a1';x.font='700 62px "Noto Serif KR",serif';x.fillText('Wheny',540,1255);
-  x.fillStyle='#867f6e';x.font='400 28px sans-serif';x.fillText(k.ko?'언제인지까지 말해주는 사주 · wheny.vercel.app':'The saju that tells you when · wheny.vercel.app',540,1300);
-  c.toBlob(async(blob)=>{const file=new File([blob],'wheny_korean_name.png',{type:'image/png'});
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:k.ko?'내 한국 이름 · Wheny':'My Korean Name · Wheny'});return;}}catch(e){}
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wheny_korean_name.png';a.click();},'image/png');}
+  const hl=x.createLinearGradient(180,0,900,0);
+  hl.addColorStop(0,'rgba(201,169,97,0)');hl.addColorStop(.5,'#c9a961');hl.addColorStop(1,'rgba(201,169,97,0)');
+  x.fillStyle=hl;x.fillRect(180,130,720,2);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  return {c,x};
+}
+function _storyFooter(x){
+  const S=_sl();
+  x.textAlign='center';
+  x.fillStyle='#e7d3a1';x.font=_fDisp(80,600);x.fillText('Wheny',540,1600);
+  x.fillStyle='#9a927e';x.font=_fSans(30,400);x.fillText(S.tag,540,1656);
+  const url='wheny.vercel.app';
+  x.font=_fSans(40,700);
+  const w=Math.max(340,x.measureText(url).width+76);
+  x.fillStyle='rgba(201,169,97,.13)';_rr(x,540-w/2,1696,w,78,39);x.fill();
+  x.strokeStyle='rgba(201,169,97,.45)';x.lineWidth=2;_rr(x,540-w/2,1696,w,78,39);x.stroke();
+  x.fillStyle='#e7d3a1';x.fillText(url,540,1749);
+  x.fillStyle='rgba(201,169,97,.22)';x.fillRect(420,1802,240,1);
+  x.fillStyle='#6f6a5d';x.font=_fSans(23,600);
+  x.fillText(LANG==='ko'?'사주 만세력 × 서양 점성술 교차검증':'SAJU × WESTERN ASTROLOGY',540,1842);
+}
+/* ── ① Korean Name Card ── */
+function buildNameStory(){
+  const k=window._KN;if(!k)return null;
+  const S=_sl(),ko=k.ko,dm=(CTX&&CTX.dm)||null;
+  const {c,x}=_storyBase();
+  x.fillStyle='#c9a961';x.font=_fSans(30,700);x.fillText(S.kick,540,214);
+  x.fillStyle='#b7ad97';x.font=_fSans(28,400);x.fillText(S.sub,540,264);
+  // 한자 이름 — 큰 금박 (글자별 배치: 폰트 폭이 달라도 절대 겹치지 않게)
+  const han=k.sur.h+k.gh, hc=[...han];
+  const fs=hc.length>=4?172:(hc.length===3?206:236);
+  x.font=_fSerif(fs,700);
+  const gg=x.createLinearGradient(0,380,0,620);
+  gg.addColorStop(0,'#f2e2b6');gg.addColorStop(.55,'#e7d3a1');gg.addColorStop(1,'#bf9f52');
+  x.fillStyle=gg;
+  x.textAlign='left'; // 중앙정렬 대신 직접 가운데로 — CJK 폴백에서 글자가 몰리는 현상 방지
+  const ws=hc.map(ch=>x.measureText(ch).width), g=fs*0.14;
+  const tot=ws.reduce((a,b)=>a+b,0)+g*(hc.length-1);
+  let hx=540-tot/2;
+  hc.forEach((ch,i)=>{x.fillText(ch,hx,600);hx+=ws[i]+g;});
+  x.textAlign='center';
+  x.fillStyle='#ece4d3';x.font=_fSerif(94,500);x.fillText(k.sur.k+k.gk,540,724);
+  x.fillStyle='#c9a961';x.font=_fDisp(58,500);x.fillText(k.roman,540,806);
+  x.fillStyle='rgba(201,169,97,.28)';x.fillRect(300,864,480,1);
+  // 글자별 풀이
+  let cy=964;
+  [k.c1,k.c2].forEach(ch=>{
+    const el=Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===ch.h))||'';
+    x.textAlign='left';
+    x.fillStyle='#e7d3a1';x.font=_fSerif(92,700);x.fillText(ch.h,200,cy+24);
+    x.fillStyle='#ece4d3';x.font=_fSans(44,700);x.fillText(ch.k+' · '+ch.r,330,cy-6);
+    x.fillStyle='#b7ad97';x.font=_fSans(29,400);
+    x.fillText((ko?ch.m:ch.e)+'  ·  '+(((KNAME_EL[el]||{})[ko?'ko':'en'])||''),330,cy+44);
+    x.textAlign='center';
+    cy+=172;
+  });
+  // 부족 오행 채움 pill
+  x.fillStyle='rgba(201,169,97,.10)';_rr(x,110,1216,860,92,20);x.fill();
+  x.strokeStyle='rgba(201,169,97,.32)';x.lineWidth=2;_rr(x,110,1216,860,92,20);x.stroke();
+  x.fillStyle='#e7d3a1';x.font=_fSans(33,700);x.fillText(S.fills(k.els),540,1276);
+  // 일간
+  if(dm){
+    x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.dm,540,1366);
+    x.fillStyle='#ece4d3';x.font=_fSerif(54,700);x.fillText(dm.h+'  '+dm.k,540,1428);
+    x.fillStyle='#9a927e';x.font=_fSans(27,400);
+    x.fillText(((KNAME_EL[dm.el]||{})[ko?'ko':'en'])||dm.el,540,1466);
+  }
+  _storyFooter(x);
+  return c;
+}
+/* ── ② Timing Snapshot Card ── */
+function _timingSnap(){
+  const ms=((typeof MONTHS!=='undefined'&&MONTHS)||[]).filter(m=>m&&m.k); // let MONTHS는 window 프로퍼티가 아님
+  if(!ms.length)return null;
+  const best=[...ms].sort((a,b)=>b.sc-a.sc||a.M-b.M)[0];
+  const good=ms.filter(m=>m.sc>=1).sort((a,b)=>b.sc-a.sc||a.M-b.M);
+  const bad=ms.filter(m=>m.sc<=-.8).sort((a,b)=>a.sc-b.sc||a.M-b.M);
+  const list=[];
+  const push=(m,tag)=>{if(m&&!list.some(z=>z.M===m.M))list.push({M:m.M,h:m.h,k:m.k,ss:m.ss,st:m.st,tag:tag});};
+  push(good[0]||best,'best');push(good[1],'good');push(bad[0],'caution');
+  return {best:{M:best.M,h:best.h,k:best.k,ss:best.ss,st:best.st},list};
+}
+function buildTimingStory(){
+  const snap=_timingSnap();if(!snap)return null;
+  const S=_sl(),kn=LANG==='ko',b=snap.best,dm=(CTX&&CTX.dm)||null;
+  const {c,x}=_storyBase();
+  x.fillStyle='#c9a961';x.font=_fSans(30,700);x.fillText(S.tkick,540,214);
+  x.fillStyle='#b7ad97';x.font=_fSans(28,400);
+  x.fillText(NOW+(dm?('  ·  '+dm.h+' '+dm.k):''),540,264);
+  // 큰 월
+  const big=_storyMonth(b.M);
+  const bfs=big.length>7?150:(big.length>5?176:206);
+  // 큰 달 — 한국어·일본어·중국어는 [숫자] + [월/月] 크기를 달리해 한 글자처럼
+  const gg=x.createLinearGradient(0,400,0,700);
+  gg.addColorStop(0,'#f2e2b6');gg.addColorStop(.55,'#e7d3a1');gg.addColorStop(1,'#bf9f52');
+  x.fillStyle=gg;
+  if(LANG!=='en'){
+    const num=String(b.M), suf=(LANG==='ko'?'월':'月');
+    x.textAlign='left';
+    x.font=_fSerif(Math.round(bfs*1.0),700);const wN=x.measureText(num).width;
+    x.font=_fSerif(Math.round(bfs*.55),600);const wS=x.measureText(suf).width;
+    const gp=bfs*.03,tot=wN+gp+wS,sx=540-tot/2;
+    x.font=_fSerif(Math.round(bfs*1.0),700);x.fillText(num,sx,650);
+    x.font=_fSerif(Math.round(bfs*.55),600);x.fillText(suf,sx+wN+gp,650);
+    x.textAlign='center';
+  }else{
+    x.font=_fDisp(bfs,600);x.fillText(big,540,650);
+  }
+  x.fillStyle='#ece4d3';x.font=_fSerif(62,600);x.fillText(b.h+' '+b.k,540,782);
+  x.fillStyle='#b7ad97';x.font=_fSans(38,500);x.fillText(yearTheme(b.ss)||'',540,848);
+  // 가장 강한 달 pill
+  x.font=_fSans(30,700);
+  const tw=x.measureText(S.tbest).width+70;
+  x.fillStyle='rgba(201,169,97,.16)';_rr(x,540-tw/2,890,tw,64,32);x.fill();
+  x.strokeStyle='rgba(201,169,97,.5)';x.lineWidth=2;_rr(x,540-tw/2,890,tw,64,32);x.stroke();
+  x.fillStyle='#e7d3a1';x.fillText(S.tbest,540,933);
+  // 월별 리스트
+  x.fillStyle='rgba(201,169,97,.26)';x.fillRect(150,1006,780,1);
+  x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.tlist,540,1060);
+  let ry=1146;
+  snap.list.forEach(it=>{
+    const col=it.tag==='caution'?'#e0655a':'#8fbf86';
+    const lbl=it.tag==='caution'?S.tcau:(it.tag==='best'?S.tbestS:S.tgood);
+    x.textAlign='left';
+    x.fillStyle='#ece4d3';x.font=_fSans(42,700);x.fillText(_storyMonthShort(it.M),150,ry);
+    x.fillStyle='#9a927e';x.font=_fSans(28,400);x.fillText(it.h+' '+it.k,404,ry);
+    x.textAlign='right';
+    x.fillStyle=col;x.font=_fSans(27,700);x.fillText(lbl,930,ry);
+    x.textAlign='center';
+    x.fillStyle='rgba(201,169,97,.12)';x.fillRect(150,ry+28,780,1);
+    ry+=100;
+  });
+  if(dm){
+    x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.dm,540,1420);
+    x.fillStyle='#ece4d3';x.font=_fSerif(46,700);x.fillText(dm.h+'  '+dm.k,540,1480);
+  }
+  _storyFooter(x);
+  return c;
+}
+/* ── 저장/공유 ── */
+function _storyFile(cv,name){
+  const url=cv.toDataURL('image/png');           // 동기 변환: iOS에서도 사용자 제스처 유지
+  const bin=atob(url.slice(url.indexOf(',')+1));
+  const u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  return new File([u8],name,{type:'image/png'});
+}
+function _storyDownload(cv,name){
+  try{cv.toBlob(b=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  },'image/png');}
+  catch(e){try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=name;a.click();}catch(_){}}
+}
+function _deliverStory(cv,name,title){
+  try{
+    const file=_storyFile(cv,name);
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      return navigator.share({files:[file],title:title}).catch(()=>_storyDownload(cv,name));
+    }
+  }catch(e){}
+  _storyDownload(cv,name);
+}
+function storyShare(kind){
+  if(!CTX)return;
+  const S=_sl();
+  const cv=kind==='timing'?buildTimingStory():buildNameStory();
+  if(!cv){alert(S.none);return;}
+  const fname=kind==='timing'?'wheny_9x16_timing.png':'wheny_9x16_korean_name.png';
+  _deliverStory(cv,fname,kind==='timing'?S.shareTiming:S.shareName);
+}
+function shareKoreanName(){storyShare('name');} // 기존 호출부 호환
+function storyBlock(){
+  const S=_sl();
+  return `<div class="story9">
+    <div class="s9-h"><b>${S.save}</b><span>${S.note}</span></div>
+    <div class="s9-grid">
+      <button type="button" onclick="storyShare('name')"><b>${S.name}</b><i>${S.nameSub}</i></button>
+      <button type="button" onclick="storyShare('timing')"><b>${S.timing}</b><i>${S.timingSub}</i></button>
+    </div></div>`;
+}
 function mdToHtml(md){return (md||"").split("\n").map(raw=>{
   let l=raw.trim();if(!l)return "";
   l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
@@ -2116,6 +2440,8 @@ function fillDob(yId,mId,dId,hiddenId){
   // ⚠ 생년월일 기본값 금지: 미리 채워두면 사용자가 안 고른 날짜로 그럴듯한 리포트가 나와 치명적(띠·명식 전부 틀림).
   // 반드시 '미선택'으로 시작하고, 셋 다 고를 때만 히든값을 채운다(run()의 needDob 가드가 작동).
   const PH=({ko:['생년','월','일'],en:['Year','Month','Day'],ja:['生年','月','日'],zh:['出生年','月','日']})[LANG]||['Year','Month','Day'];
+  const ALB=({ko:['연도','월','일'],en:['Year','Month','Day'],ja:['年','月','日'],zh:['年','月','日']})[LANG]||['Year','Month','Day'];
+  yS.setAttribute('aria-label',ALB[0]);mS.setAttribute('aria-label',ALB[1]);dS.setAttribute('aria-label',ALB[2]); // 언어별 aria-label
   const _p=String(hid.value||'').split('-').map(Number);
   const has=_p.length===3&&_p.every(n=>Number.isFinite(n)&&n>0);
   const dy=has?_p[0]:0, dm=has?_p[1]:0, dd=has?_p[2]:0;
@@ -2158,10 +2484,10 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'당신을 봐줄 선생님을 고르세요',go:'내 소름 리포트 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'을 선택하세요",tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
-  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"If you don't know the time, choose Unknown",tagline:'The saju that tells you <b>when</b>',tagsub:'Saju × Western astrology, cross-checked'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選んでください',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」を選択',tagline:'<b>いつ</b>かまで教える四柱推命',tagsub:'四柱推命 × 西洋占星術 クロス検証'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择为你解读的老师',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选"不知道"',tagline:'连<b>何时</b>都告诉你的八字',tagsub:'八字 × 西洋占星 交叉验证'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'당신을 봐줄 선생님을 고르세요',go:'내 소름 리포트 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'을 선택하세요",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
+  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',go:'Get my Korean name & reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"If you don't know the time, choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選んでください',go:'韓国名と鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」を選択',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择为你解读的老师',go:'领取我的韩国名与解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选"不知道"',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -2176,9 +2502,9 @@ const STATIC_I18N={
       badge:'Launch price',hook:'<b>When</b> you marry, switch jobs, come into money — down to the year and month',g1:'The <b>year & month</b> your love & marriage luck peaks',g2:'When wealth flows in — and where it leaks',g3:'Best <b>timing</b> for career, job change, business',g4:'Name reading + compatibility (both charts)',g5:'<b>Unlimited follow-up questions</b> (remembers you)',anchor:'Offline reading $25–40 · phone reading $25',guarantee:'100% refund if canceled before the reading is generated',cta:'Unlock my timing now',
       pay:'Payment: credit/debit card, etc. (PG: PortOne)',deliver:'Delivery: shown online immediately after payment',refundLbl:'Refund',refundLink:'Refund & withdrawal policy',refundTail:' applies (full refund if canceled before the reading is generated).',
       fTerms:'Terms',fPrivacy:'Privacy Policy',fRefund:'Refund & Withdrawal',lBiz:'Company',lRep:'CEO',lReg:'Business Reg. No.',lMail:'E-commerce Reg. No.',lAddr:'Address',lTel:'Support',lEmail:'Email',lHost:'Hosting',disc:'Readings are for reference/entertainment and do not replace professional advice.',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
-      obEyebrow:'NEW TO SAJU?',obTitle:'Your zodiac says <b>who</b> you are.<br>This tells you <b style="color:#e7d3a1">when</b>.',
-      ob1t:'An Eastern birth chart',ob1d:'Saju (Four Pillars) has been read across Korea and East Asia for over 1,000 years — from the exact year, month, day and hour you were born.',
-      ob2t:'Why it can say "when"',ob2d:'Western astrology reads 12 signs. Saju computes 60-cycle pillars plus 10-year luck cycles — a timeline of your life, not just a personality type.',
+      obEyebrow:'K-FORTUNE · NEW TO SAJU?',obTitle:'Koreans read the eight characters of your birth.<br>They become your <b style="color:#e7d3a1">Korean name</b> — and your <b style="color:#e7d3a1">when</b>.',
+      ob1t:'Your Korean name is real',ob1d:'In Korea a hanja name is chosen from the chart to fill the element it lacks. You get the name, the hanja, and the reason it fits — not a translation of your name.',
+      ob2t:'A timeline, not a personality',ob2d:'Saju computes 60-cycle pillars plus 10-year luck cycles, so love, money and career moves land on a year and a month — not a vague vibe.',
       ob3t:'Calculated, then read for you',ob3d:'Your chart is computed to the minute on a KASI ephemeris data, cross-checked with your Sun & Moon signs — then your chosen reader interprets it.',
       wTitle:'Why Wheny',w1t:'We pin your "when" to the year and month',w1d:'Not feel-good fortunes. Your chart is computed on an ephemeris <b style="color:#c7bfa9">verified against KASI</b> (Korea Astronomy & Space Science Institute) down to the minute — so marriage, career moves and money are pinned to <b style="color:#e7d3a1">a year and month</b>, with reasons.',w2t:'Verify the past before you pay',w2d:'The free reading first calls out <b style="color:#c7bfa9">the turning points of your past</b>. If it nails where your life bent, you can trust where it points next. Cancel before generation for a <b style="color:#8fbf86">100% refund</b>.'},
   ja:{n1:'命式・大運・星座は実際の<b>万年暦・天文計算値</b>です。',n2:'旧暦は近似変換（閏月の境界年は公式の節気データで補正）。',n3:'<b>占い師の詳しい鑑定</b>は決済後に提供されます。',n3free:'<b style="color:#8fbf86">今は無料公開期間</b> — 決済なしで詳しい鑑定・質問・相性まですべてご利用いただけます。',freeNote:'今は<b style="color:#8fbf86">無料公開期間</b> — 決済なしですべて利用できます',
@@ -2186,13 +2512,13 @@ const STATIC_I18N={
       badge:'ローンチ特価',hook:'結婚・転職・お金が<b>「いつ」</b>か — 年と月まで的確に',g1:'恋愛・結婚運が弾ける<b>年・月</b>',g2:'お金が入る時期と漏れる穴',g3:'仕事・転職・事業の最適<b>タイミング</b>',g4:'姓名判断＋相性（お相手の命式も）',g5:'占い師への<b>無制限の追加質問</b>（会話を記憶）',anchor:'対面鑑定3〜5万ウォン・電話相談3万ウォン',guarantee:'鑑定生成前のキャンセルは100%返金',cta:'今すぐ私のタイミングを見る',
       pay:'決済手段: クレジット・デビットカード等（決済代行 PortOne）',deliver:'提供方法: 決済完了後すぐ画面でオンライン提供',refundLbl:'返金',refundLink:'返金・キャンセル方針',refundTail:'に従います（コンテンツ生成前のキャンセルは全額返金）。',
       fTerms:'利用規約',fPrivacy:'プライバシーポリシー',fRefund:'返金・キャンセル',lBiz:'商号',lRep:'代表者',lReg:'事業者登録番号',lMail:'通信販売業申告番号',lAddr:'住所',lTel:'カスタマーセンター',lEmail:'メール',lHost:'ホスティング提供',disc:'本サービスの鑑定は参考・娯楽用であり、専門的な助言に代わるものではありません。',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
-      wTitle:'なぜWhenyなのか',w1t:'「いつ」を年・月まで特定します',w1d:'耳ざわりの良い占いではありません。<b style="color:#c7bfa9">韓国天文研究院(KASI)暦データ基準の万年暦</b>で節気を分単位まで計算し、結婚・転職・お金が<b style="color:#e7d3a1">何年何月</b>かを根拠とともに示します。',w2t:'まず過去が当たるか確かめてから',w2d:'無料鑑定がまず<b style="color:#c7bfa9">あなたの過去の転機</b>(流れが変わった年齢)を当てるか確認してください。過去が当たってこそ未来も信じられます。生成前のキャンセルは<b style="color:#8fbf86">100%返金</b>。'},
+      wTitle:'なぜWhenyなのか',w1t:'「いつ」を年・月まで特定します',w1d:'耳ざわりの良い占いではありません。<b style="color:#c7bfa9">韓国天文研究院(KASI)暦データ基準の万年暦</b>で節気を分単位まで計算し、結婚・転職・お金が<b style="color:#e7d3a1">何年何月</b>かを根拠とともに示します。',w2t:'まず過去が当たるか確かめてから',w2d:'無料鑑定がまず<b style="color:#c7bfa9">あなたの過去の転機</b>(流れが変わった年齢)を当てるか確認してください。過去が当たってこそ未来も信じられます。生成前のキャンセルは<b style="color:#8fbf86">100%返金</b>。',obEyebrow:'K-FORTUNE · 四柱推命とは？',obTitle:'生まれた八文字が、<b style="color:#e7d3a1">韓国名</b>と<b style="color:#e7d3a1">「いつ」</b>になる。',ob1t:'本物の韓国名',ob1d:'韓国では命式に足りない気を漢字の名前で補います。名前・漢字・その理由まで一度に受け取れます。',ob2t:'性格ではなく年表',ob2d:'四柱推命は六十干支と10年単位の大運で、恋愛・お金・仕事の転機を年と月で示します。',ob3t:'計算してから、人として読む',ob3d:'命式は分単位で計算し、太陽・月の星座と照らし合わせたうえで、選んだ占い師が読みます。'},
   zh:{n1:'命盘·大运·星座为真实的<b>万年历·天文推算值</b>。',n2:'农历为近似换算（闰月边界年以官方节气数据校正）。',n3:'<b>老师的精细解读</b>在付款后提供。',n3free:'<b style="color:#8fbf86">现为免费公开期</b> — 无需付款即可使用精细解读·提问·合婚全部功能。',freeNote:'现为<b style="color:#8fbf86">免费公开期</b> — 无需付款即可全部使用',
       pTag:'付费商品说明',pName:'Wheny 精密八字解读',pDesc:'老师直接研读命盘（八字）与西洋占星，详细解读<b style="color:#c7bfa9">恋爱·婚姻·财运·事业·健康·时机</b>。含追问与合婚，付款后即时在线提供的数字内容。',cur:'韩元',trustKasi:'基于KASI节气·农历数据',trustRefund:'100%退款保证',trustSecure:'安全支付',
       badge:'上线特价',hook:'结婚·跳槽·财运<b>「何时」</b>——精确到年和月',g1:'恋爱·婚姻运爆发的<b>年·月</b>',g2:'财运进账的时机与漏财之处',g3:'事业·跳槽·创业的最佳<b>时机</b>',g4:'姓名学＋合婚（含对方命盘）',g5:'向老师<b>无限追问</b>（记住对话）',anchor:'线下算命3~5万韩元·电话咨询3万韩元',guarantee:'内容生成前取消可100%退款',cta:'立即查看我的时机',
       pay:'支付方式: 信用卡·借记卡等（支付代行 PortOne）',deliver:'提供方式: 付款完成后即时在页面在线提供',refundLbl:'退款',refundLink:'退款·撤销政策',refundTail:'（内容生成前取消可全额退款）。',
       fTerms:'服务条款',fPrivacy:'隐私政策',fRefund:'退款·撤销',lBiz:'商号',lRep:'代表',lReg:'营业执照号',lMail:'通信销售申告号',lAddr:'地址',lTel:'客服',lEmail:'邮箱',lHost:'主机托管',disc:'本服务的解读仅供参考·娱乐，不能替代专业咨询。',vBiz:'Lorenchu Company, Inc.',vRep:'Choo Se-eun',vAddr:'3F #303, 78 Centum-jungang-ro, Haeundae-gu, Busan, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
-      wTitle:'为什么选 Wheny',w1t:'把「何时」精确到年和月',w1d:'不是只说好话的运势。以<b style="color:#c7bfa9">韩国天文研究院(KASI)节气·农历数据的万年历</b>将节气计算到分钟级，结婚·跳槽·财运<b style="color:#e7d3a1">在哪年哪月</b>，连同依据一并点破。',w2t:'先验证过去，再决定付费',w2d:'先看免费解读能否说中<b style="color:#c7bfa9">你过去的转折点</b>(人生转向的年龄)。过去说得准，未来才值得信。内容生成前取消<b style="color:#8fbf86">100%退款</b>。'},
+      wTitle:'为什么选 Wheny',w1t:'把「何时」精确到年和月',w1d:'不是只说好话的运势。以<b style="color:#c7bfa9">韩国天文研究院(KASI)节气·农历数据的万年历</b>将节气计算到分钟级，结婚·跳槽·财运<b style="color:#e7d3a1">在哪年哪月</b>，连同依据一并点破。',w2t:'先验证过去，再决定付费',w2d:'先看免费解读能否说中<b style="color:#c7bfa9">你过去的转折点</b>(人生转向的年龄)。过去说得准，未来才值得信。内容生成前取消<b style="color:#8fbf86">100%退款</b>。',obEyebrow:'K-FORTUNE · 初识八字？',obTitle:'你出生的八个字，会成为你的<b style="color:#e7d3a1">韩国名字</b>与<b style="color:#e7d3a1">「何时」</b>。',ob1t:'真正的韩国名字',ob1d:'在韩国，人们用汉字名补足命盘所缺之气。名字、汉字与其中的理由，一次给你。',ob2t:'不是性格，而是时间表',ob2d:'八字以六十甲子与十年大运，把爱情、金钱、事业的转折落到具体年份与月份。',ob3t:'先计算，再由人解读',ob3d:'命盘精确到分钟推算，并与太阳·月亮星座交叉验证，再由老师解读。'},
 };
 function renderStatic(){
   const s=STATIC_I18N[LANG]||STATIC_I18N.ko;
@@ -2235,9 +2561,9 @@ function renderStatic(){
 }
 const SEO_L={
   ko:{t:'Wheny · 언제인지까지 말해주는 사주',d:'사주 만세력과 서양 점성술을 교차해 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.',loc:'ko_KR'},
-  en:{t:'Wheny · Korean Saju that tells you WHEN',d:'Korean Saju (Four Pillars) crossed with Western astrology — the exact years and months for love, marriage, money and career.',loc:'en_US'},
-  ja:{t:'Wheny · 「いつ」まで教える四柱推命',d:'四柱推命と西洋占星術を掛け合わせ、恋愛・結婚・金運・転職の重要な時期を年と月で教えるパーソナル占い。',loc:'ja_JP'},
-  zh:{t:'Wheny · 连「何时」都告诉你的四柱运势',d:'结合四柱八字与西方星座，用年份和月份告诉你爱情、婚姻、财运、跳槽的关键时机的运势服务。',loc:'zh_CN'}
+  en:{t:'Wheny · Your Real Korean Name & Timing',d:'K-Fortune: Korean saju (Four Pillars) crossed with Western astrology — get the hanja Korean name your chart calls for, and the exact years and months for love, marriage, money and career.',loc:'en_US'},
+  ja:{t:'Wheny · 本物の韓国名と「いつ」',d:'K-FORTUNE：四柱推命×西洋占星術。命式が導く本物の韓国名（漢字）と、恋愛・結婚・金運・転職の「いつ」を年と月で。',loc:'ja_JP'},
+  zh:{t:'Wheny · 你真正的韩国名字与「何时」',d:'K-FORTUNE：八字命理×西洋占星。得到命盘对应的真正韩文名（汉字），并知道爱情·婚姻·财运·事业的「何时」。',loc:'zh_CN'}
 };
 function updateSEO(l){
   const s=SEO_L[l]||SEO_L.ko;
@@ -2247,6 +2573,22 @@ function updateSEO(l){
   set('meta[property="og:title"]',s.t); set('meta[property="og:description"]',s.d); set('meta[property="og:locale"]',s.loc);
   set('meta[name="twitter:title"]',s.t); set('meta[name="twitter:description"]',s.d);
 }
+/* ===== 틱톡(@wheny.owl) → 부엉이 가이드 Astra 세계관 연결 배지 =====
+   ?ref=tiktok 이거나 글로벌(비한국어) 모드일 때만 노출. 다크+골드 톤 유지. */
+const ASTRA_OWL=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.4c4.6 0 8 3.6 8 8.4 0 5-3.4 8.8-8 8.8s-8-3.8-8-8.8c0-4.8 3.4-8.4 8-8.4z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="1.3"/><path d="M4.8 4l3.3 2.4M19.2 4l-3.3 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10.6" r="2.6" fill="currentColor"/><circle cx="15" cy="10.6" r="2.6" fill="currentColor"/><circle cx="9" cy="10.6" r=".95" fill="#14141a"/><circle cx="15" cy="10.6" r=".95" fill="#14141a"/><path d="M12 13.7l1.35 2.1h-2.7z" fill="currentColor"/></svg>`;
+const ASTRA_L={
+  ko:{hd:'TikTok · @wheny.owl',tx:'부엉이 가이드 <b>Astra</b>가 보내줬네요 — 이제 당신 사주가 <b>‘언제’</b>인지 연도와 달로 말해줄게요.'},
+  en:{hd:'from @wheny.owl',tx:'Sent by <b>Astra</b>, the owl guide? Now your own birth chart answers <b>when</b> — down to the year and month.'},
+  ja:{hd:'@wheny.owl より',tx:'ふくろう案内役<b>Astra</b>から来ましたね。あなたの命式が<b>「いつ」</b>かを年と月で教えます。'},
+  zh:{hd:'来自 @wheny.owl',tx:'由猫头鹰向导<b>Astra</b>介绍而来吧？你的命盘会告诉你<b>「何时」</b>，精确到年和月。'}
+};
+function renderAstraBadge(){
+  const el=document.getElementById('astraBadge');if(!el)return;
+  if(!FROM_TIKTOK&&LANG==='ko'){el.innerHTML='';el.hidden=true;return;} // 한국어 자연 유입은 기존 화면 그대로
+  const a=ASTRA_L[LANG]||ASTRA_L.en;
+  el.hidden=false;
+  el.innerHTML=`<div class="astra"><span class="ow">${ASTRA_OWL}</span><div class="ax">${a.tx} <span class="hd">${a.hd}</span></div></div>`;
+}
 function applyLang(l){const T=I18N[l]||I18N.ko;
   updateSEO(l);
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(T[k]!=null)e.textContent=T[k];});
@@ -2254,12 +2596,15 @@ function applyLang(l){const T=I18N[l]||I18N.ko;
   const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth+(l==='ko'?` (${cal==='lun'?'음력':'양력'})`:'');
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const ts=document.querySelector('.tagsub');if(ts)ts.textContent=T.tagsub;
+  const kf=document.getElementById('kfKick'); // 글로벌 모드에만 K-FORTUNE 컨셉 락업
+  if(kf)kf.innerHTML=l==='ko'?'':`<span class="kf-kick">${T.kf||'K-FORTUNE'} <i>· ${T.kfKr||''}</i></span>`;
   fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');
   fillTime('time');fillTime('ptime');fillTz();
   const _g=document.querySelector('.go');if(_g&&typeof mode!=='undefined'&&mode==='compat'&&T.goCompat)_g.textContent=T.goCompat; // 궁합모드면 궁합버튼 텍스트 유지
   if(typeof renderTeachers==='function')renderTeachers();
   if(typeof renderConcern==='function')renderConcern();
   renderStatic();
+  renderAstraBadge();
   if(typeof loadReviews==='function')loadReviews();
 }
 // ── 후기(리뷰) ──
@@ -2316,7 +2661,8 @@ function submitReview(){
     .catch(()=>{ alert(L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;} });
 }
 function markLang(v){const sel=document.getElementById('lang');if(sel)sel.value=v;document.querySelectorAll('#flagRow .flagbtn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-l')===v));}
-function setLang(v){const changed=v!==LANG;LANG=v;applyLang(v);markLang(v);
+function setLang(v){const changed=v!==LANG;LANG=v;try{localStorage.setItem('wheny_lang',v);}catch(e){} // 사용자가 고른 언어는 기억(다음 방문에도 유지)
+applyLang(v);markLang(v);
   // 이미 결과가 떠 있으면 새 언어로 자동 재생성(한글리포트+영어UI 뒤섞임 방지)
   if(changed&&CTX&&document.getElementById('result')&&document.getElementById('result').innerHTML.trim()){run();}
 }
