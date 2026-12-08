@@ -67,6 +67,15 @@ async function verifyPayment(paymentId, lang) {
   }
 }
 
+// --- 채팅 질문 최대 5회 (서버·프론트 공통 기준). 프론트 CHAT_LIMIT 과 값을 맞출 것.
+const CHAT_QUESTION_LIMIT = 5;
+const CHAT_LIMIT_MSG = {
+  ko: `질문은 최대 ${CHAT_QUESTION_LIMIT}회까지 가능해요. '새 사주 보기'로 다시 시작하면 이어서 물어볼 수 있어요.`,
+  en: `You can ask up to ${CHAT_QUESTION_LIMIT} questions per reading. Start a new reading to keep asking.`,
+  ja: `質問は1回の鑑定につき最大${CHAT_QUESTION_LIMIT}回までです。新しく鑑定を始めると続けて聞けます。`,
+  zh: `每次解读最多可提问 ${CHAT_QUESTION_LIMIT} 次。重新开始一次新的解读即可继续提问。`,
+};
+
 // 선생님 4명 = 같은 팩트, 다른 말투(페르소나 톤 레이어)
 // ※ 원본 스펙: 20_사주엔진/PERSONA_SPEC.md (이 문자열들은 스펙 §3~4의 압축 구현체 — 스펙 갱신 후 코드 반영 순서 엄수)
 const PERSONA = {
@@ -338,6 +347,23 @@ export default async function handler(req, res) {
     if (typeof body === "string") { try { body = JSON.parse(body); } catch {} }
     const { chart, chartB, mode, persona = "dokseol", lang = "ko", question, paymentId, messages, stream } = body || {};
     if (!chart) return res.status(400).json({ error: "chart(계산된 명식) 필요" });
+
+    // --- 채팅 질문 5회 제한 (서버 강제) ---
+    //   프론트(index.html)는 UX용으로 먼저 막지만, localStorage 조작·직접 fetch 호출로는 우회되지 않도록
+    //   서버도 messages 안의 role==='user' 개수로 판정해 5회 초과를 여기서 차단한다.
+    //   (개수 판정은 프론트와 동일한 기준: CTX.chat / messages 의 role==='user' 항목 수)
+    if (mode === "chat") {
+      const asked = Array.isArray(messages) ? messages.filter((m) => m && m.role === "user").length : 0;
+      if (asked > CHAT_QUESTION_LIMIT) {
+        return res.status(429).json({
+          error: (CHAT_LIMIT_MSG[lang] || CHAT_LIMIT_MSG.ko),
+          code: "CHAT_LIMIT",
+          limit: CHAT_QUESTION_LIMIT,
+          asked,
+        });
+      }
+    }
+
     if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "서버에 ANTHROPIC_API_KEY 미설정" });
 
     // 결제 검증: 페이월 켜져 있으면 유효한 포트원 결제건이 있어야 AI 생성. (프론트 우회 방지)
