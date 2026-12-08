@@ -1041,7 +1041,7 @@ const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개�
    · 잠금 해제: Gumroad 라이선스 키를 /api/gumroad-verify 로 검증 → localStorage에 영속(새로고침해도 유지)
    · Lemon Squeezy 승인 후에는 서버 env LEMON_CHECKOUT_URL 만 넣으면 그쪽 결제로 자동 전환(코드 수정 불필요) */
 const GUMROAD_URL='https://choopermarket.gumroad.com/l/wheny';
-const GUMROAD_PRODUCT_ID='cbbokz';
+const GUMROAD_PRODUCT_ID='cv20_dCvKpv37pBeh0GDWQ=='; // Gumroad 상품 id(URL 슬러그 cbbokz 아님)
 const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링크: https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7)
 let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
 (async function initPay(){

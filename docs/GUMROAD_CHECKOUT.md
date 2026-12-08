@@ -26,7 +26,7 @@
 
 | 변수 | 필수 | 설명 |
 | --- | --- | --- |
-| `GUMROAD_PRODUCT_ID` | 선택 | 기본값 `cbbokz` (다르면 지정) |
+| `GUMROAD_PRODUCT_ID` | 선택 | 기본값 `cv20_dCvKpv37pBeh0GDWQ==` (Gumroad 상품 id — URL 슬러그 `cbbokz`와 다름) |
 | `GUMROAD_CHECKOUT_URL` | 선택 | 기본값 `https://choopermarket.gumroad.com/l/wheny` |
 | `LEMON_CHECKOUT_URL` | 선택 | Lemon Squeezy 승인 후 넣으면 해외 결제가 **자동으로 Lemon으로 전환** (코드 수정 불필요) — ⚠ 단, 아래 5번 주의 참고 |
 | `GUMROAD_FREE` | 선택 | `1`이면 해외도 라이선스 없이 무료(긴급 개방용) |
