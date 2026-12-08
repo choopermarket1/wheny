@@ -7,6 +7,11 @@
 <meta name="description" content="사주 만세력과 서양 점성술을 교차해 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://wheny.vercel.app/" />
+<link rel="alternate" hreflang="ko" href="https://wheny.vercel.app/?lang=ko" />
+<link rel="alternate" hreflang="en" href="https://wheny.vercel.app/?lang=en" />
+<link rel="alternate" hreflang="ja" href="https://wheny.vercel.app/?lang=ja" />
+<link rel="alternate" hreflang="zh" href="https://wheny.vercel.app/?lang=zh" />
+<link rel="alternate" hreflang="x-default" href="https://wheny.vercel.app/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0d'/%3E%3Cpath d='M21 6a10 10 0 1 0 0 20 8 8 0 0 1 0-20z' fill='%23c9a961'/%3E%3Ccircle cx='11' cy='9' r='1.1' fill='%23e7d3a1'/%3E%3Ccircle cx='9' cy='15' r='.8' fill='%23e7d3a1'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="/img/dokseol-ko.jpg" />
 <meta property="og:type" content="website" />
@@ -47,20 +52,20 @@
   .wrap{max-width:600px;margin:0 auto;padding:0 20px 96px}
 
   /* ── 히어로 ── */
-  header{text-align:center;padding:54px 0 26px;position:relative}
-  .mun{width:58px;height:58px;margin:0 auto 18px;display:block;opacity:.98}
+  header{text-align:center;padding:34px 0 16px;position:relative}
+  .mun{width:46px;height:46px;margin:0 auto 14px;display:block;opacity:.98}
   .brand{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:600;
-    font-size:60px;letter-spacing:.05em;line-height:1;display:inline-block;position:relative;
+    font-size:54px;letter-spacing:.05em;line-height:1;display:inline-block;position:relative;
     background:linear-gradient(176deg,var(--gold2) 8%,var(--gold) 52%,var(--goldDeep));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     text-shadow:0 2px 26px rgba(201,169,97,.16)}
   .brand .y{font-style:italic}
-  .brand::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-12px;
-    width:58%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .tagline{font-family:"Noto Serif KR","Noto Serif KR",serif;color:var(--paper);font-size:20px;
-    margin:26px 0 5px;font-weight:600;letter-spacing:.01em}
+  .brand::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;
+    width:52%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .tagline{font-family:"Noto Serif KR","Noto Serif KR",serif;color:var(--paper);font-size:18px;
+    margin:22px 0 4px;font-weight:600;letter-spacing:.01em}
   .tagline b{color:var(--gold);font-weight:700}
-  .tagsub{color:var(--dim);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+  .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 
   /* ── 카드 ── */
   .card{background:linear-gradient(180deg,var(--card),var(--ink2));
@@ -77,19 +82,16 @@
   input:focus,select:focus{outline:2px solid var(--hwang);outline-offset:1px;border-color:var(--hwang)}
   .row{display:flex;gap:11px}.row>div{flex:1}
   .drow{display:flex;gap:8px}.drow select{flex:1;min-width:0}
-  .langbar{display:flex;justify-content:flex-end;margin-bottom:12px}
-  .langbar select{width:auto;padding:8px 12px;font-size:13px;background:var(--ink2)}
-  .langbar-top{justify-content:center;margin:16px 0 -4px}
-  .langpick{display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 13px;border:1.6px solid var(--gold);border-radius:999px;
-    background:color-mix(in srgb,var(--gold) 12%,var(--card));box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 45%,transparent);animation:langpulse 2.6s ease-out 3}
-  .langpick .globe{color:var(--gold2);flex:none}
-  .langpick2 .flagbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1.6px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:999px;background:var(--card);color:var(--gold2);font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
-  .langpick2 .flagbtn svg{border-radius:2px;flex:none}
-  .langpick2 .flagbtn:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
-  .langpick2 .flagbtn.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
-  .langpick select{width:auto;border:0;background:transparent;color:var(--gold2);font-weight:800;font-size:14px;padding:7px 6px;cursor:pointer}
-  @keyframes langpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 50%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
-  @media(prefers-reduced-motion:reduce){.langpick{animation:none}}
+  .langbar{display:flex;justify-content:flex-end;margin:14px 0 -6px;position:relative}
+  .langwrap{position:relative}
+  .langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;background:var(--ink2);color:var(--gold2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.06em}
+  .langbtn:hover,.langbtn[aria-expanded="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--ink2))}
+  .langbtn .globe{opacity:.85}.langbtn .chev{opacity:.7;margin-left:1px}
+  .langmenu{position:absolute;top:calc(100% + 6px);right:0;left:auto;transform:none;z-index:30;min-width:152px;padding:6px;border:1px solid var(--goldLine);border-radius:13px;background:var(--card);box-shadow:0 22px 48px -26px rgba(0,0,0,.9)}
+  .langmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 11px;min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--paperdim);font-family:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+  .langmenu button:hover{background:color-mix(in srgb,var(--gold) 10%,var(--card));color:var(--gold2)}
+  .langmenu button.on{color:var(--gold);font-weight:800}
+  .langmenu .fl{font-size:15px;line-height:1;flex:none}
   .restore-banner{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid var(--goldLine);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:13.5px;color:var(--paperdim)}
   .restore-banner span{flex:1;min-width:0}
   .restore-banner .rb-go{flex:none;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:9px;padding:8px 13px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
@@ -98,9 +100,28 @@
   .lk .ic svg{width:15px;height:15px}
   .lockblur{filter:blur(6px);opacity:.7;user-select:none;pointer-events:none}
   .lockcard{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card));border:1px solid var(--gold);border-radius:18px;padding:22px 20px;margin:18px 0 0;text-align:center;box-shadow:0 24px 60px -30px rgba(201,169,97,.5)}
-  .lockcard-h{font-size:16.5px;font-weight:800;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
+  .lockcard-h{font-size:16.5px;font-weight:800;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;line-height:1.45}
   .lockcard-h .ic svg{width:19px;height:19px}
   .lockcard p{margin:0 0 16px;font-size:14px;line-height:1.65;color:var(--paperdim)}
+  .lc-price{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .lc-was{color:var(--dim);font-size:12.5px;text-decoration:line-through}
+  .lc-now{font-size:30px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1}
+  .lc-badge{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;font-weight:800;font-size:10.5px;letter-spacing:.03em;border-radius:999px;padding:3px 9px}
+  .lc-desc{margin:0 0 12px!important;font-size:13px!important;line-height:1.62!important;color:var(--paperdim)}
+  .lc-desc b{color:var(--gold2)}
+  .lc-listcap{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:800;text-transform:uppercase;margin-bottom:6px}
+  .lc-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;text-align:left}
+  .lc-list li{position:relative;padding-left:19px;font-size:13px;line-height:1.5;color:var(--paper)}
+  .lc-list li::before{content:"✓";position:absolute;left:0;top:0;color:#8fbf86;font-weight:800;font-size:12px}
+  .lockcard-disc{margin:12px 0 0!important;font-size:10.5px!important;line-height:1.55!important;color:#6b6555!important}
+  .mh-cell.locked{background:color-mix(in srgb,var(--gold) 6%,var(--ink));border-color:var(--line);color:var(--dim);cursor:pointer}
+  .mh-cell.locked .mh-lk{color:var(--gold);opacity:.75;display:inline-flex}
+  .mh-cell.locked .mh-lk .ic svg{width:13px;height:13px}
+  .mh-free{margin:9px 0 0;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.5}
+  .mh-detail.locked p,.mh-detail.locked .lockcard-btn{text-align:center}
+  .tm-row.tm-locked{opacity:.75}
+  .golden.locked{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 8%,var(--card)),var(--card))}
+  .golden.locked .gt-year{color:var(--gold);opacity:.85}
   .lockcard-btn{width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer}
   .lockcard-g{margin-top:11px;font-size:12px;color:var(--green,#8fbf86)}
   .lockcard-teaser{position:relative;text-align:left;margin:2px 0 16px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 6%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:12px;overflow:hidden}
@@ -114,11 +135,38 @@
   .leap{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--paperdim)}
   .leap input{width:auto}
   .lbl-t{font-family:"Noto Serif KR",serif;font-size:15px;color:var(--paper);margin:22px 0 10px;font-weight:700}
-  .teachers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .concern{margin:0 0 15px}
-  .concern-t{font-size:13px;color:var(--paperdim);font-weight:700;margin:0 0 9px;text-align:center}
-  .concern-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-  .concern-chip{padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;border:1.4px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:999px;background:var(--card);color:var(--paperdim);font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;transition:.15s}
+  /* 선생님 선택 — 한 줄 가로 스크롤(초상 6장 유지, 세로 3줄 → 1줄) */
+  .pickline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px}
+  .pick-h{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .teachers{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .teachers::-webkit-scrollbar{display:none}
+  .t{flex:0 0 96px;scroll-snap-align:start;background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;transition:.15s;position:relative;overflow:hidden}
+  .t .em{width:100%;aspect-ratio:7/5;flex:none;overflow:hidden;position:relative;display:block} /* 이미지 비율과 동일 → 얼굴 안 잘림 */
+  .t .em::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(10,10,13,.55));pointer-events:none}
+  .t .em svg,.who .em svg{width:100%;height:100%;display:block}
+  .avimg{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  .t .tn{padding:6px 5px 7px;font-size:11.5px;font-weight:700;color:var(--paperdim);text-align:center;line-height:1.25;word-break:keep-all}
+  .t[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--ink))}
+  .t[aria-pressed="true"] .tn{color:var(--gold2);font-weight:800}
+  .t:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+  /* 런칭가 한 줄 */
+  .priceline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-size:12.5px;color:var(--paperdim)}
+  .priceline .pl-was{color:var(--dim);text-decoration:line-through}
+  .priceline .pl-now{color:var(--gold2);font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
+  .priceline .pl-badge{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;font-weight:800;font-size:10.5px;letter-spacing:.03em;border-radius:999px;padding:3px 9px}
+  /* 고급 설정(접힘) */
+  .adv{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+  .adv>summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--dim);display:flex;align-items:center;gap:6px;min-height:34px}
+  .adv>summary::-webkit-details-marker{display:none}
+  .adv>summary::before{content:"⚙";font-size:12px;opacity:.75}
+  .adv>summary::after{content:"⌄";margin-left:auto;font-size:13px;opacity:.8}
+  .adv[open]>summary{color:var(--gold2);margin-bottom:2px}
+  .concern{margin:20px 0 0}
+  .concern-t{font-size:11px;color:var(--dim);font-weight:700;margin:0 0 7px;letter-spacing:.04em}
+  .concern-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px} /* 모바일 2×3 */
+  @media(min-width:520px){.concern-chips{grid-template-columns:repeat(3,1fr)}} /* 데스크톱 3×2 */
+  .concern-chip{padding:7px 8px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1.2px solid color-mix(in srgb,var(--gold) 24%,transparent);border-radius:9px;background:var(--card);color:var(--paperdim);font-weight:600;font-size:11.8px;font-family:inherit;cursor:pointer;transition:.15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .concern-chip:hover{border-color:var(--gold);color:var(--gold2)}
   .concern-chip.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--card));color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 26%,transparent)}
   .concern-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -142,24 +190,9 @@
   .sc-toc{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
   .sc-toc button{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);color:var(--gold2);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;min-height:40px}
   .sc-toc button:hover,.sc-toc button:focus-visible{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
-  .teachers .t:nth-child(odd):last-child{grid-column:1/-1} /* 5번째(도사) 홀수 카드는 와이드 */
-  .t{background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:0;cursor:pointer;
-    display:flex;flex-direction:column;transition:.15s;position:relative;overflow:hidden}
-  .t::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--tc);opacity:.6;z-index:2}
-  .t .em{width:100%;aspect-ratio:7/5;flex:none;overflow:hidden;position:relative} /* 이미지 비율과 동일 → 얼굴 안 잘림 */
-  .t .em::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(10,10,13,.6));pointer-events:none}
-  .t .em svg,.who .em svg{width:100%;height:100%;display:block}
-  .avimg{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
-  .t-info{padding:11px 13px 13px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .t .nm,.t .ds{display:inline}
-  .t .nm{font-weight:800;font-size:14.5px}
-  .t .ds{font-size:11px;color:var(--dim);margin-top:1px}
-  .t[aria-pressed="true"]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,var(--ink))}
-  .t[aria-pressed="true"]::before{opacity:1;width:5px}
-  .t:hover{border-color:color-mix(in srgb,var(--tc) 42%,var(--line));transform:translateY(-1px)}
-  button.go{width:100%;margin-top:26px;padding:18px;
+  button.go{width:100%;margin-top:20px;padding:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--goldDeep));color:#1a1408;border:0;
-    border-radius:14px;font-size:16.5px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.06em;
+    border-radius:14px;font-size:clamp(14px,4.1vw,16.5px);font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.04em;
     box-shadow:0 16px 38px -16px rgba(201,169,97,.65);transition:transform .12s,box-shadow .2s}
   button.go:hover{box-shadow:0 20px 46px -16px rgba(201,169,97,.8)}
   button.go:active{transform:translateY(1px)}
@@ -433,7 +466,10 @@
   .knm-from{color:var(--gold2);font-weight:600;margin-right:4px}
   .knm-name{text-align:center;padding:16px 0 18px;border-top:1px solid var(--goldLine);border-bottom:1px solid var(--goldLine)}
   .knm-hanja{font-family:"Noto Serif KR",serif;font-size:44px;font-weight:700;letter-spacing:6px;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;line-height:1.15}
+    color:#c9a961; /* 인쇄·배경그래픽 OFF 환경 fallback — 아래에서 그라데이션 텍스트로 덮어씀 */
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15}
+  @media print{.knm-hanja{background:none;-webkit-text-fill-color:#8a6d2f;color:#8a6d2f!important}}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.knm-hanja{-webkit-text-fill-color:#c9a961;color:#c9a961}}
   .knm-hangul{margin-top:4px;font-family:"Noto Serif KR",serif;font-size:21px;color:var(--paper);letter-spacing:2px}
   .knm-roman{margin-top:5px;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:1.5px;color:var(--gold)}
   .knm-chars{display:flex;flex-direction:column;gap:11px;margin:16px 0 4px}
@@ -484,6 +520,16 @@
   .kf-kick i{font-style:normal;letter-spacing:.4px;font-size:10.5px;color:var(--gold);opacity:.9}
   .kf-hero{margin:0 0 12px;font-size:10.5px;letter-spacing:2.2px;font-weight:800;color:var(--gold);text-align:center}
   @media(max-width:400px){.kf-kick{font-size:9.5px;letter-spacing:2px;padding:5px 11px}}
+  /* ── 사주 입문 안내(접힘 1줄) ── */
+  .obx{margin:0 0 14px;border:1px solid rgba(201,169,97,.22);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,#14141b),#101015);overflow:hidden}
+  .obx>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:12px 15px;font-size:12.5px;color:var(--paperdim);min-height:46px}
+  .obx>summary::-webkit-details-marker{display:none}
+  .obx>summary::before{content:"ⓘ";color:var(--gold);font-size:13px;flex:none}
+  .obx>summary::after{content:"⌄";margin-left:auto;color:var(--gold);opacity:.85;font-size:13px}
+  .obx[open]>summary{color:var(--gold2);border-bottom:1px solid rgba(201,169,97,.16)}
+  .obx-q{display:none}
+  .obx-t{font-weight:700;word-break:keep-all}
+  .obx-body{padding:14px 15px 16px;display:grid;gap:12px}
   /* ── 틱톡(Astra) 유입 배지 ── */
   .astra{display:flex;align-items:flex-start;gap:11px;margin:0 0 14px;padding:13px 15px;border-radius:14px;
     border:1px solid var(--goldLine);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,var(--card)),var(--card));
@@ -537,18 +583,17 @@
 if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choopermarket1-8270s-projects.vercel.app/");</script>
 <div class="saekdong"></div>
 <div class="wrap">
-  <div class="langbar langbar-top"><div class="langpick2" style="display:flex;flex-direction:column;align-items:center;gap:7px;width:100%">
-    <div style="display:flex;align-items:center;gap:7px;color:var(--gold2);font-size:12px;letter-spacing:3px;font-weight:700">
-      <svg class="globe" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.9 2 1.9 10.6 0 12.6M8 1.7c-1.9 2-1.9 10.6 0 12.6"/></svg>
-      <span>LANGUAGE · 언어 · 言語 · 语言</span></div>
-    <div id="flagRow" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-      <button type="button" class="flagbtn" data-l="ko" onclick="setLang('ko');markLang('ko')"><svg width="22" height="15" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 1 10 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 0-5 0z" fill="#0047a0"/></svg><span>한국어</span></button>
-      <button type="button" class="flagbtn" data-l="ja" onclick="setLang('ja');markLang('ja')"><svg width="22" height="15" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#bc002d"/></svg><span>日本語</span></button>
-      <button type="button" class="flagbtn" data-l="en" onclick="setLang('en');markLang('en')"><svg width="22" height="15" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="2.85"/><rect y="5.7" width="30" height="2.85"/><rect y="11.4" width="30" height="2.85"/><rect y="17.1" width="30" height="2.85"/></g><rect width="13" height="11.4" fill="#3c3b6e"/></svg><span>English</span></button>
-      <button type="button" class="flagbtn" data-l="zh" onclick="setLang('zh');markLang('zh')"><svg width="22" height="15" viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><path d="M6 4 L7.2 7.4 L10.8 7.4 L7.9 9.6 L9 13 L6 10.9 L3 13 L4.1 9.6 L1.2 7.4 L4.8 7.4 Z" fill="#ffde00"/></svg><span>中文</span></button>
+  <div class="langbar langbar-top">
+    <div class="langwrap" id="langWrap">
+      <button type="button" class="langbtn" id="langBtn" onclick="toggleLangMenu()" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+        <svg class="globe" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.9 2 1.9 10.6 0 12.6M8 1.7c-1.9 2-1.9 10.6 0 12.6"/></svg>
+        <span id="langNow">KO</span>
+        <svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="langmenu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
+      <select id="lang" onchange="setLang(this.value)" style="display:none" aria-hidden="true" tabindex="-1"></select>
     </div>
-    <select id="lang" onchange="setLang(this.value)" style="display:none"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option></select>
-  </div></div>
+  </div>
   <header>
     <svg class="mun" viewBox="0 0 100 100" aria-hidden="true">
       <defs>
@@ -569,32 +614,21 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <div class="tagsub">사주 만세력 × 서양 점성술 교차검증</div>
   </header>
 
-  <!-- 틱톡(@wheny.owl)·글로벌 유입 배지 — Astra 세계관 연결 한 줄 (applyLang에서 언어별 렌더) -->
+  <!-- 틱톡(@wheny.owl) 유입 배지 — ?ref=tiktok 일 때만 한 줄 -->
   <div id="astraBadge"></div>
 
-  <!-- 영어권 온보딩(사주가 뭔지 모르는 유저용 다리) — 해당 언어에만 렌더 -->
+  <!-- 사주가 처음인 해외 유저용 안내 — 접힌 상태 1줄(필요할 때만 펼침) -->
   <div id="onboard"></div>
 
   <div class="card" id="form">
-    <div class="concern" id="concernGroup" role="group" aria-label="Most curious topic">
-      <div class="concern-t" id="concernT">가장 궁금한 주제는?</div>
-      <div class="concern-chips" id="concernChips"></div>
-    </div>
-    <div class="seg" role="tablist" style="margin-bottom:14px">
+    <div class="seg" role="tablist" style="margin-bottom:12px">
       <button role="tab" aria-pressed="true" id="m-solo" data-t="solo" onclick="setMode('solo')">내 사주</button>
       <button role="tab" aria-pressed="false" id="m-compat" data-t="compat" onclick="setMode('compat')">궁합</button>
-    </div>
-    <div class="seg" role="tablist">
-      <button role="tab" aria-pressed="true" id="seg-sol" data-t="solar" onclick="setCal('sol')">양력</button>
-      <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
     </div>
     <label id="dateLbl">생년월일 (양력)</label>
     <div class="drow"><select id="dY" aria-label="Year"></select><select id="dM" aria-label="Month"></select><select id="dD" aria-label="Day"></select></div>
     <input type="hidden" id="date" value="" /><!-- ⚠ 기본 생년월일 금지: 값이 있으면 사용자가 안 고른 날짜로 리포트가 나감 -->
-    <div class="leap" id="leapWrap" style="display:none">
-      <input type="checkbox" id="leap" /><label for="leap" data-t="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
-    </div>
-    <div class="row">
+    <div class="row" style="margin-top:2px">
       <div><label data-t="btime">태어난 시</label><select id="time">
         <option value="none" data-t="unknown" selected>🕐 시간 모름</option>
         <option value="23">자시 (밤 11~1시)</option>
@@ -612,8 +646,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </select></div>
       <div><label data-t="gender">성별</label><select id="gender"><option value="" selected data-t="pickGender">성별 선택</option><option value="female" data-t="female">여자</option><option value="male" data-t="male">남자</option></select><!-- ⚠ 기본값 금지: 성별로 대운 순행/역행이 바뀌어 타이밍이 전부 달라짐 --></div>
     </div>
-    <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
-    <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
+    <div id="nameField">
+      <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
+      <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
+    </div>
     <div id="partnerBox" style="display:none">
       <div class="lbl-t" style="color:var(--hong)" data-t="pTitle">💞 상대방 (양력 기준)</div>
       <label data-t="pBirth">상대 생년월일</label>
@@ -632,20 +668,37 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <div><label data-t="gender">성별</label><select id="pgender"><option value="" selected data-t="pickGender">성별 선택</option><option value="male" data-t="male">남자</option><option value="female" data-t="female">여자</option></select></div>
       </div>
     </div>
-    <label data-t="tz">기준 시간대</label>
-    <select id="tz">
-      <option value="9" selected>한국·일본 (UTC+9)</option>
-      <option value="8">중국·대만 (UTC+8)</option>
-      <option value="-5">미국 동부 (UTC-5)</option>
-      <option value="-8">미국 서부 (UTC-8)</option>
-      <option value="0">영국 (UTC+0)</option>
-    </select>
 
-    <div class="lbl-t" data-t="pickTeacher">당신을 봐줄 선생님을 고르세요</div>
-    <div class="teachers" id="teachers"></div>
+    <div class="concern" id="concernGroup" role="group" aria-label="Most curious topic">
+      <div class="concern-t" id="concernT">가장 궁금한 주제는?</div>
+      <div class="concern-chips" id="concernChips"></div>
+    </div>
+    <div class="pickline"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
+    <div class="teachers" id="teachers" role="radiogroup" aria-label="Reader"></div>
 
     <button class="go" data-t="go" onclick="run()">내 소름 리포트 보기</button>
-    <div class="form-note" data-t="note">태어난 시각을 모르면 '시간 모름'을 선택하세요 (시주 제외 분석)</div>
+    <div class="priceline" id="priceLine"></div>
+    <div class="form-note" data-t="note">태어난 시각을 모르면 '시간 모름'을 선택하세요</div>
+
+    <!-- 고급 설정: 한국어 이용자 외에는 기본값(양력·UTC+9)이 맞아 접어둔다 -->
+    <details class="adv" id="advBox">
+      <summary><span data-t="adv">음력·시간대 설정</span></summary>
+      <div class="seg" role="tablist" style="margin:12px 0 0">
+        <button role="tab" aria-pressed="true" id="seg-sol" data-t="solar" onclick="setCal('sol')">양력</button>
+        <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
+      </div>
+      <div class="leap" id="leapWrap" style="display:none">
+        <input type="checkbox" id="leap" /><label for="leap" data-t="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
+      </div>
+      <label data-t="tz">기준 시간대</label>
+      <select id="tz">
+        <option value="9" selected>한국·일본 (UTC+9)</option>
+        <option value="8">중국·대만 (UTC+8)</option>
+        <option value="-5">미국 동부 (UTC-5)</option>
+        <option value="-8">미국 서부 (UTC-8)</option>
+        <option value="0">영국 (UTC+0)</option>
+      </select>
+    </details>
   </div>
 
   <div id="result"></div>
@@ -692,14 +745,14 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     주소: 부산광역시 해운대구 센텀중앙로 78, 3층 303호 (우동, 센텀그린타워)<br>
     고객센터: 070-8845-2848 &nbsp;|&nbsp; 이메일: choopermarket1@gmail.com<br>
     호스팅 제공: Vercel Inc.<br>
-    <span style="display:block;margin-top:10px;color:#5c5749">© 2026 주식회사 로렌츄컴퍼니 · Wheny. 본 서비스의 해석은 참고·오락용이며 전문 자문을 대체하지 않습니다.</span>
+    <div style="margin-top:10px;color:#6b6555;font-size:11.5px;line-height:1.7">본 서비스의 해석은 오락·문화 탐색·자기 이해를 위한 참고 자료이며, 의료·법률·재무 자문이 아닙니다.<br>For entertainment, cultural exploration &amp; self-reflection purposes only. Not medical, legal, or financial advice.</div>
+    <span style="display:block;margin-top:8px;color:#5c5749">© 2026 주식회사 로렌츄컴퍼니 · Wheny.</span>
   </footer>
 </div>
 
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script><!-- Lemonsqueezy 오버레이 결제 -->
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
-<script src="myeongni2.js"></script><!-- 명리 심화 v2: 지장간·합충형파해·신강약 점수·조후 (chart 보강) -->
 <script>
 /* ===== 공통 천문 ===== */
 const RAD=Math.PI/180,sind=d=>Math.sin(d*RAD),cosd=d=>Math.cos(d*RAD),n360=d=>((d%360)+360)%360;
@@ -803,6 +856,8 @@ const TEACHERS={
   wiro:{nm:"금자 할머니",em:"🌷",ds:"다정·위로",cv:"--cheong"},
   dosa:{nm:"백운도사",em:"⛰",ds:"묵직·직언",cv:"--san"},
   doryeong:{nm:"서하 도령",em:"🌸",ds:"설렘·응원",cv:"--rok"},
+  coach:{nm:"마담 로사",em:"🥂",ds:"시크·전략",cv:"--nam"},
+  shin:{nm:"무월",em:"🌙",ds:"신끼·영험",cv:"--hwang"},
 };
 // 선생님 캐릭터 = 할머니 점쟁이 4인 초상 (자체 SVG, 외부 이미지 0장). 실사 이미지로 교체 예정.
 const AV={
@@ -845,9 +900,9 @@ const AV_CO={
 const DORYEONG_SVG=`<svg viewBox="0 0 300 300" class="av" aria-hidden="true"><rect width="300" height="300" fill="#3f7d5e"/><g fill="#5c9678" opacity=".55"><circle cx="58" cy="80" r="4"/><circle cx="244" cy="64" r="5"/><circle cx="262" cy="130" r="3"/><path d="M46 130q10-14 22-8M256 190q12-10 20 0" stroke="#5c9678" stroke-width="4" fill="none"/></g><path d="M150 62c-46 0-70 24-70 58 0 7 2 13 6 18h128c4-5 6-11 6-18 0-34-24-58-70-58z" fill="#241d18"/><path d="M150 52c-8 0-13 5-13 12h26c0-7-5-12-13-12z" fill="#241d18"/><rect x="146" y="40" width="8" height="16" rx="4" fill="#1a1410"/><path d="M108 128q-6 34 4 58M192 128q6 34-4 58" stroke="#241d18" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="162" rx="54" ry="60" fill="#eec9a4"/><path d="M122 152q10-7 20-2M158 150q10-5 20 2" fill="none" stroke="#241d18" stroke-width="5" stroke-linecap="round"/><path d="M136 200q14 10 28 0" fill="none" stroke="#b06a52" stroke-width="6" stroke-linecap="round"/><circle cx="116" cy="184" r="8" fill="#e08a72" opacity=".35"/><circle cx="184" cy="184" r="8" fill="#e08a72" opacity=".35"/><path d="M86 250c14 16 36 26 64 26s50-10 64-26v50H86z" fill="#7fae7a"/><path d="M150 250v50M126 258l16-8M174 258l-16-8" stroke="#f2efe6" stroke-width="5" fill="none"/><path d="M118 276q32 14 64 0" stroke="#5c8a58" stroke-width="4" fill="none"/></svg>`;
 function avatarSVG(k){if(k==='dosa')return dosaSVG(LANG); // 남성 도사는 나라별 전용 초상(상투/두건/백발/도관)
   if(k==='doryeong')return DORYEONG_SVG; // 남성 청년 도령도 전용 초상
-  const co=AV_CO[LANG]||AV_CO.ko;return `<svg viewBox="0 0 300 300" class="av" aria-hidden="true"><rect width="300" height="300" fill="${AV_BG[k]||'#888'}"/>${co.back}<ellipse cx="150" cy="166" rx="60" ry="68" fill="#e9bd97"/>${co.front}${AV_FACE[k]||''}</svg>`;}
+  const co=AV_CO[LANG]||AV_CO.en||AV_CO.ko;return `<svg viewBox="0 0 300 300" class="av" aria-hidden="true"><rect width="300" height="300" fill="${AV_BG[k]||'#888'}"/>${co.back}<ellipse cx="150" cy="166" rx="60" ry="68" fill="#e9bd97"/>${co.front}${AV_FACE[k]||''}</svg>`;}
 // 실사 초상(나라별) 우선, 없으면 SVG 폴백. 파일: img/{persona}-{lang}.jpg
-function avatar(k){return `<img class="avimg" src="img/${k}-${LANG}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.outerHTML=avatarSVG('${k}')">`;}
+function avatar(k){return `<img class="avimg" src="img/${k}-${LANG}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='img/${k}-ko.jpg'}else{this.onerror=null;this.outerHTML=avatarSVG('${k}')}">`;} // 새 언어(es 등) 이미지가 없으면 ko 초상 → SVG 순서로 폴백
 // 모던 모노라인 아이콘 세트 (이모지 대신) — currentColor 상속
 const IC={
   penta:`<span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 2l6 4.6-2.3 7.4H4.3L2 6.6z"/></svg></span>`,
@@ -903,7 +958,21 @@ let picked="dokseol",cal="sol",CTX=null,mode="solo";
    ?ref=tiktok              → Astra(부엉이) 유입 배지 + 글로벌 기본 언어
    ※ 한국어 사용자(navigator ko)는 기존과 똑같이 한국어로 열린다. */
 const QS=new URLSearchParams(location.search);
-const LANGS=['ko','en','ja','zh'];
+/* ===== 언어 레지스트리 =====
+   새 언어(예: 스페인어) 추가 절차 — 코드에 'ko|en|ja|zh'를 직접 박지 않는다:
+   1) 아래 LANG_META에 {c:'es',label:'Español'} 한 줄 추가 (언어 버튼·메뉴·URL ?lang=es 자동 반영)
+   2) 사전 객체에 es 항목 추가: I18N / TEACH_I18N / STATIC_I18N / UI18N / STORY_L / FI18N / PDF_I18N /
+      PRICE_DISP / SEO_L / LANG_FMT / LOADING_I18N / CONCERN_L / SUMMARY_L / PAY_L …
+      (항목이 없으면 lv()가 자동으로 en → ko로 폴백하므로 화면이 비지 않는다)
+   3) api/reading.js: LANGNAME / PERSONA_I18N / SECS / CSECS / TERMRULE 에 es 추가
+   4) index.html <head>의 hreflang·og:locale 및 sitemap.xml에 es URL 추가 */
+const LANG_META=[
+  {c:'ko',label:'한국어',short:'KO',flag:'🇰🇷'},
+  {c:'en',label:'English',short:'EN',flag:'🇺🇸'},
+  {c:'ja',label:'日本語',short:'JA',flag:'🇯🇵'},
+  {c:'zh',label:'中文',short:'ZH',flag:'🇨🇳'}
+];
+const LANGS=LANG_META.map(x=>x.c);
 const PARAM_LANG=(QS.get('lang')||'').trim().toLowerCase().slice(0,2);
 const SAVED_LANG=(()=>{try{
   const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');
@@ -922,6 +991,10 @@ const REF=(QS.get('ref')||'').trim().toLowerCase();
 const FROM_TIKTOK=REF==='tiktok';
 const LANG_SRC=LANGS.indexOf(PARAM_LANG)>=0?'url':(SAVED_LANG?'saved':(BROWSER_LANG?'browser':'default'));
 let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'ko'));
+/* 사전 조회 헬퍼: 현재 언어 → 영어 → 한국어 순 폴백 (새 언어 추가 시 미번역 구간이 영어로 보임) */
+function lv(o){if(!o)return '';if(o[LANG]!=null)return o[LANG];if(o.en!=null)return o.en;return o.ko!=null?o.ko:'';}
+const _LFM={ko:{age:a=>`${a}세`,month:m=>`${m}월`,intl:'ko-KR'},en:{age:a=>`age ${a}`,month:m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],intl:'en-US'},ja:{age:a=>`${a}歳`,month:m=>`${m}月`,intl:'ja-JP'},zh:{age:a=>`${a}岁`,month:m=>`${m}月`,intl:'zh-CN'}};
+function FMT(){return _LFM[LANG]||_LFM.en;}
 if(LANG_SRC==='url'){try{localStorage.setItem('wheny_lang',LANG);}catch(e){}} // 링크로 들어온 언어는 기억
 // 드롭다운 다국어 데이터
 const DATE_SUF={ko:['년','월','일'],ja:['年','月','日'],zh:['年','月','日'],en:['','','']};
@@ -934,24 +1007,39 @@ const TZLABEL=[[9,{ko:'한국·일본 (UTC+9)',ja:'韓国·日本 (UTC+9)',en:'K
 const FREE_LAUNCH=!new URLSearchParams(location.search).has('pay'); // 기본 무료. URL에 ?pay 붙이면 결제 켜짐(테스트/오픈용)
 const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개인화·긴급성) — 미러링26 인사이트
 const LS_CHECKOUT='https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7'; // Lemonsqueezy 정밀리포트 결제(오버레이). 비우면 PortOne 폴백.
-let PAY={on:false,price:3900,storeId:"",channelKey:""},PAID_ID=null;
+let PAY={on:false,price:5900,storeId:"",channelKey:""},PAID_ID=null;
 (async function initPay(){
   try{const r=await fetch('/api/reading');if(!r.ok)return;const h=await r.json();
-    PAY={on:!!h.paywall,price:h.price||3900,storeId:h.storeId||"",channelKey:h.channelKey||""};
+    PAY={on:!!h.paywall,price:h.price||5900,storeId:h.storeId||"",channelKey:h.channelKey||""};
   }catch(e){}
 })();
 function won(n){return n.toLocaleString('ko-KR')+'원';}
-// ── 가격 표시(현지화). 실제 청구는 KRW(PortOne). 글로벌 결제(PayPal/Paddle) 붙이기 전엔 '표시'만 현지화.
-//    ★ 금액 바꾸려면 여기 PRICE_KRW 한 곳만 고치면 됨. (서버 h.price도 같은 값으로 맞춰야 청구=표시)
-const PRICE_KRW=3900;
+/* ===== 런칭 프로모션 가격 — 단일 소스 =====
+   국내: 정가 39,800원 → 1달 한정 5,900원(85% OFF) / 글로벌: 정가 $29.00 → $4.90(83% OFF)
+   금액을 바꿀 때는 이 블록만 고친다(히어로·가격카드·잠금카드·PDF 안내가 함께 바뀜).
+   ⚠ 서버 청구액(api/reading.js WHENY_PRICE)과 PG 대시보드 상품가를 같은 값으로 유지할 것. */
+const PRICE_KRW=5900;               // 국내 청구액(원)
+const PRICE_LIST_KRW=39800;         // 국내 정가
+const PRICE_USD=4.9;                // 글로벌 청구액(USD)
+const PRICE_LIST_USD=29;            // 글로벌 정가
+const OFF_KRW=Math.round((1-PRICE_KRW/PRICE_LIST_KRW)*100); // 85
+const OFF_USD=Math.round((1-PRICE_USD/PRICE_LIST_USD)*100); // 83
 const PRICE_DISP={
-  ko:{main:PRICE_KRW.toLocaleString('ko-KR')+'원', ref:''},
-  en:{main:'$2.99', ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US')},
-  ja:{main:'¥490',  ref:'≈ ₩'+PRICE_KRW.toLocaleString('ja-JP')},
-  zh:{main:'¥19.9', ref:'≈ ₩'+PRICE_KRW.toLocaleString('zh-CN')}
+  ko:{main:won(PRICE_KRW), was:won(PRICE_LIST_KRW), ref:'', badge:`1달 한정 런칭 특가 · ${OFF_KRW}% OFF`},
+  en:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`Launch Special · ${OFF_USD}% OFF`},
+  ja:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`ローンチ特価 · ${OFF_USD}% OFF`},
+  zh:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`上线特价 · ${OFF_USD}% OFF`}
 };
-function priceMain(){return (PRICE_DISP[LANG]||PRICE_DISP.ko).main;}
-function priceRef(){return (PRICE_DISP[LANG]||PRICE_DISP.ko).ref;}
+function priceMain(){return lv(PRICE_DISP).main;}
+function priceWas(){return lv(PRICE_DISP).was;}
+function priceRef(){return lv(PRICE_DISP).ref;}
+function priceBadge(){return lv(PRICE_DISP).badge;}
+/* ===== 면책 문구(푸터·결제카드 공통) — 해외 PG 심사 대응 ===== */
+const DISCLAIM={ko:'본 서비스의 해석은 오락·문화 탐색·자기 이해를 위한 참고 자료이며, 의료·법률·재무 자문이 아닙니다.',
+  en:'For entertainment, cultural exploration & self-reflection purposes only. Not medical, legal, or financial advice.',
+  ja:'本サービスは娯楽・文化探究・自己理解のための参考情報であり、医療・法律・財務の助言ではありません。',
+  zh:'本服务仅供娱乐、文化探索与自我了解参考，不构成医疗、法律或财务建议。'};
+function disclaimerTxt(){return lv(DISCLAIM);}
 /* ===== 결제(PG) — 언어별 분기: 한국어=PortOne(국내) / 그 외=Lemon Squeezy(글로벌) =====
    · 서버 헬스체크(/api/reading)가 paywall 여부와 PortOne 키를 PAY로 내려줌
    · 국내: PortOne 카드결제(PortOne.requestPayment) / 글로벌: Lemon Squeezy 오버레이(LS_CHECKOUT)
@@ -978,7 +1066,8 @@ function lsInit(){
   window.createLemonSqueezy();
   window.LemonSqueezy.Setup({eventHandler:(e)=>{
     if(e&&e.event&&/Checkout\.Success/i.test(e.event)){
-      PAID_ID='ls-'+(e.data&&e.data.order&&e.data.order.data&&e.data.order.data.id||Date.now()); // ⚠️ 실매출 전 서버 웹훅 검증 필요(클라 이벤트는 우회 가능)
+      PAID_ID='ls-'+(e.data&&e.data.order&&e.data.order.data&&e.data.order.data.id||Date.now());
+      markPaid(PAID_ID); // ⚠️ 실매출 전 서버 웹훅 검증 필요(클라 이벤트는 우회 가능)
       if(_lsResolve){_lsResolve(true);_lsResolve=null;}
       try{window.LemonSqueezy.Url.Close();}catch(_){}
     }
@@ -1014,19 +1103,48 @@ async function ensurePaid(){
   if(!p){alert(pl('preparing'));return false;}
   return await p.pay();
 }
-// ── 미래 잠금(blur) 메커니즘: 결제 켜졌고(아직 안 냈으면) 미래 '연도'를 가림 → 결제 유도. 페이월 꺼짐=항상 다 보임.
+// ── 미래 잠금(blur) 메커니즘: 결제 켜졌고(아직 안 냈으면) 미래 '연도/월'을 가림 → 결제 유도. 페이월 꺼짐=항상 다 보임.
 function isLocked(){return !FREE_LAUNCH&&!PAID_ID;}
 function lockYr(y){return isLocked()?`<span class="lk">${IC.lock}</span>`:y;} // 미래 연도 마스킹(과거·현재는 그대로)
 async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();else run();}} // 결제 성공 시 그 언어로 재생성(연도 공개)
-function lockCTA(){if(!isLocked())return'';return `<div class="lockcard">
-  <div class="lockcard-teaser"><div class="lk-real">${U('lockTeaser')}</div>
-    <div class="lk-blur"><div class="lk-line" style="width:94%"></div><div class="lk-line" style="width:82%"></div><div class="lk-line" style="width:88%"></div><div class="lk-line" style="width:68%"></div></div>
-    <div class="lk-fade">${IC.lock}</div></div>
-  <div class="lockcard-h">${IC.lock}<span>${U('lockTitle')}</span></div>
-  <p>${U('lockDesc')}</p>
-  <button class="lockcard-btn" onclick="unlock()">${U('lockBtn')} · ${priceMain()} →</button>
-  <div class="lockcard-trust"><span>✓ ${U('trustKasi')}</span><span>✓ ${U('lockGuar')}</span></div>
-</div>`;}
+/* ===== 잠금 카드 문구 — "39,800원 정밀 사주를 1달 한정 5,900원($4.90)에 즉시 잠금 해제" 톤 ===== */
+const LOCK_L={
+  ko:{title:'미래의 ‘언제’와 50p 정밀서가 잠겨 있어요',
+    desc:`정가 <b>${won(PRICE_LIST_KRW)}</b>짜리 정밀 사주를 <b>1달 한정 ${won(PRICE_KRW)}</b>에 지금 바로 엽니다. 과거·한국 이름·올해 맛보기는 이미 무료로 보셨어요.`,
+    items:['미래 골든타임 — 몇 년 몇 월인지','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','AI에 무제한으로 더 묻기','50p+ 정밀 명리서 PDF'],
+    btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
+    kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
+  en:{title:'Your future “when” and the 50-page report are locked',
+    desc:'A <b>$29.00</b> precision reading for <b>$4.90</b> in this launch month. You’ve already seen the past, your Korean name and this year for free.',
+    items:['Your future golden windows — the exact year & month','All 12 months of this year + the next 3 years','Deep compatibility (both charts)','Unlimited follow-up questions','50p+ printable PDF report'],
+    btn:'Unlock now',listCap:'What unlocks',was:'List price',
+    kasi:'Based on KASI ephemeris data',refund:'100% refund before generation'},
+  ja:{title:'未来の「いつ」と50ページ鑑定書はロック中',
+    desc:'定価<b>$29.00</b>の精密鑑定を、ローンチ月限定<b>$4.90</b>で。過去・韓国名・今年のさわりはすでに無料でご覧いただけます。',
+    items:['未来のゴールデンタイム — 何年何月か','今年12か月の運勢すべて＋今後3年','相性の深掘り(お相手の命式も)','AIへの質問は無制限','50p+ 精密鑑定書PDF'],
+    btn:'今すぐ開く',listCap:'解放される内容',was:'定価',
+    kasi:'KASI暦データに基づく',refund:'生成前のキャンセルは100%返金'},
+  zh:{title:'未来的「何时」与50页精读仍锁定中',
+    desc:'原价<b>$29.00</b>的精准解读，上线当月<b>$4.90</b> 即可解锁。过去·韩国名·今年概览已免费看过。',
+    items:['未来黄金时机 — 哪年哪月','今年12个月运势全部＋未来3年','合婚深读(含对方命盘)','向 AI 无限提问','50p+ 精读 PDF'],
+    btn:'立即解锁',listCap:'解锁内容',was:'原价',
+    kasi:'基于KASI节气·农历数据',refund:'内容生成前取消可100%退款'}
+};
+function lockCTA(){
+  if(!isLocked())return '';
+  const L=lv(LOCK_L);
+  return `<div class="lockcard" id="lockCard">
+  <div class="lockcard-h">${IC.lock}<span>${L.title}</span></div>
+  <div class="lc-price"><span class="lc-was">${L.was} ${priceWas()}</span><span class="lc-now">${priceMain()}</span><span class="lc-badge">${priceBadge()}</span></div>
+  <p class="lc-desc">${L.desc}</p>
+  <div class="lc-listcap">${L.listCap}</div>
+  <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <button class="lockcard-btn" onclick="unlock()">${L.btn} →</button>
+  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span></div>
+  <p class="lockcard-disc">${disclaimerTxt()}</p>
+</div>`;
+}
+function unlockOrForm(){const r=document.getElementById('result');if(isLocked()&&r&&r.innerHTML.trim()){unlock();return;}const f=document.getElementById('form');if(f)f.scrollIntoView({behavior:'smooth'});}
 /* ===== Share-to-unlock (결제 없이 공유로 '언제' 잠금해제 — 바이럴 게이트) ===== */
 const SHARE_UNLOCK_L={
  ko:{title:"'언제'가 잠겨 있어요",desc:'친구에게 공유하면 연애·재물·타이밍의 정확한 <b>연·월</b>이 바로 열려요.',btn:'공유하고 전부 열기 🔓',share:'내 인생의 전환점은 언제일까? Wheny 사주로 봤어 🌙',copy:'링크 복사',done:'열렸어요! ✨'},
@@ -1035,25 +1153,21 @@ const SHARE_UNLOCK_L={
  zh:{title:"你的「何时」已锁定",desc:'分享给朋友，立即解锁爱情·财运·时机的准确<b>年月</b>。',btn:'分享并全部解锁 🔓',share:'我人生的转折点在何时？我在Wheny测了 🌙',copy:'复制链接',done:'已解锁！ ✨'}
 };
 let _unlocked=(()=>{try{return localStorage.getItem('wheny_unlocked')==='1'}catch(e){return false}})();
-function gated(){return isLocked()||!_unlocked;} // 결제잠금 or 아직 공유 안 함
+function gated(){return isLocked();} // 바이럴 게이트(공유) 폐지 — 잠금은 결제 상태(isLocked) 하나로만 판단
 function _doUnlock(){_unlocked=true;try{localStorage.setItem('wheny_unlocked','1')}catch(e){}
   document.querySelectorAll('#result .lockblur').forEach(e=>e.classList.remove('lockblur'));
   document.querySelectorAll('#result .share-unlock').forEach(e=>e.remove());
-  if(typeof toast==='function')toast((SHARE_UNLOCK_L[LANG]||SHARE_UNLOCK_L.ko).done);
+  if(typeof toast==='function')toast((SHARE_UNLOCK_L[LANG]||SHARE_UNLOCK_L.en||SHARE_UNLOCK_L.ko).done);
   if(typeof trackEvent==='function')trackEvent('share_complete',{via:'unlock'});}
 function shareUnlock(via){
-  const s=SHARE_UNLOCK_L[LANG]||SHARE_UNLOCK_L.ko, url='https://wheny.vercel.app/';
+  const s=SHARE_UNLOCK_L[LANG]||SHARE_UNLOCK_L.en||SHARE_UNLOCK_L.ko, url='https://wheny.vercel.app/';
   if(typeof trackEvent==='function')trackEvent('share_start',{via:via||'native'});
   if((via==='kakao'||via==='x')&&typeof snsShare==='function'){snsShare(via);_doUnlock();return;}
   if(navigator.share){navigator.share({title:'Wheny',text:s.share,url}).then(_doUnlock).catch(_doUnlock);}
   else{try{navigator.clipboard.writeText(s.share+' '+url)}catch(e){}_doUnlock();}
 }
 function shareUnlockCard(){
-  if(!gated()||isLocked())return''; // 결제잠금이면 기존 lockCTA가 담당
-  const s=SHARE_UNLOCK_L[LANG]||SHARE_UNLOCK_L.ko;
-  return `<div class="share-unlock"><div class="su-h">🔒 ${s.title}</div><p class="su-d">${s.desc}</p>`+
-    `<button class="su-btn" onclick="shareUnlock()">${s.btn}</button>`+
-    `<div class="su-alt"><button onclick="shareUnlock('kakao')">Kakao</button><button onclick="shareUnlock('x')">X</button><button onclick="shareUnlock('copy')">${s.copy}</button></div></div>`;
+  return ''; // 공유 게이트 제거(결제 잠금만 남김) — 공유는 9:16 스토리 카드 버튼이 담당
 }
 /* ===== 결과 상단: 핵심 3줄 요약카드 + 결과 내 목차 (계산 불변, 표시만) ===== */
 const SUMMARY_L={
@@ -1065,7 +1179,7 @@ const SUMMARY_L={
 function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.split(/(?<=[.!?。！？…])\s/);return (m[0]||t).slice(0,90);}
 function coreSummary(r){
   try{
-    const L=SUMMARY_L[LANG]||SUMMARY_L.ko;
+    const L=SUMMARY_L[LANG]||SUMMARY_L.en||SUMMARY_L.ko;
     const ans={love:r.loveTime,money:r.money,job:r.money,biz:r.money,rel:r.P.me,all:r.P.when}[concern]||r.P.when;
     const l1=_firstSent(ans), l2=_firstSent(r.P.when), l3=_firstSent(r.advice||r.P.when);
     const toc=`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['name',L.toc.name],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
@@ -1081,16 +1195,17 @@ function setMode(m){mode=m;
   document.getElementById("m-compat").setAttribute("aria-pressed",m==="compat");
   document.getElementById("partnerBox").style.display=m==="compat"?"block":"none";
   const _T=I18N[LANG]||I18N.ko;document.querySelector(".go").textContent=m==="compat"?_T.goCompat:_T.go;}
-function renderTeachers(){document.getElementById("teachers").innerHTML=Object.entries(TEACHERS).map(([k,t])=>
-  `<div class="t" role="button" tabindex="0" aria-pressed="${k===picked}" style="--tc:var(${t.cv})" onclick="pick('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){pick('${k}');event.preventDefault()}">
-    <span class="em">${avatar(k)}</span><div class="t-info"><span class="nm">${TT(k).nm}</span><span class="ds">${TT(k).ds}</span></div></div>`).join("");}
+function renderTeachers(){const box=document.getElementById("teachers");if(!box)return;
+  box.innerHTML=Object.entries(TEACHERS).map(([k,t])=>{const T=TT(k);
+    return `<button type="button" class="t" role="radio" aria-checked="${k===picked}" aria-pressed="${k===picked}" style="--tc:var(${t.cv})" title="${T.ds}" onclick="pick('${k}')">`+
+      `<span class="em">${avatar(k)}</span><span class="tn">${T.nm}</span></button>`;}).join("");}
 function pick(k){picked=k;renderTeachers();if(typeof trackEvent==='function')trackEvent('teacher_select',{teacher:k});}
 /* ===== 고민 주제 선택(결과 표시 순서에만 반영, 계산 불변) ===== */
 const CONCERN_L={
- ko:{t:'가장 궁금한 주제는?',all:'전체 운세',love:'연애·결혼',money:'재물',job:'직장·이직',biz:'사업',rel:'인간관계'},
- en:{t:'What matters most to you?',all:'Overall',love:'Love·Marriage',money:'Wealth',job:'Career·Job',biz:'Business',rel:'Relationships'},
- ja:{t:'一番気になるテーマは？',all:'全体運',love:'恋愛·結婚',money:'金運',job:'仕事·転職',biz:'ビジネス',rel:'人間関係'},
- zh:{t:'你最想了解什么？',all:'整体运势',love:'爱情·婚姻',money:'财运',job:'事业·跳槽',biz:'创业',rel:'人际关系'}
+ ko:{t:'관심 주제 (선택)',all:'전체 운세',love:'연애·결혼',money:'재물',job:'직장·이직',biz:'사업',rel:'인간관계'},
+ en:{t:'Topic (optional)',all:'Overall',love:'Love·Marriage',money:'Wealth',job:'Career·Job',biz:'Business',rel:'Relationships'},
+ ja:{t:'気になるテーマ（任意）',all:'全体運',love:'恋愛·結婚',money:'金運',job:'仕事·転職',biz:'ビジネス',rel:'人間関係'},
+ zh:{t:'关注主题（可选）',all:'整体运势',love:'爱情·婚姻',money:'财运',job:'事业·跳槽',biz:'创业',rel:'人际关系'}
 };
 let concern='all';
 const CONCERN_ORDER=['all','love','money','job','biz','rel'];
@@ -1101,7 +1216,7 @@ if(TOPIC_FROM_URL)concern=TOPIC_FROM_URL; // 진입 시 해당 주제 버튼 자
 const CONCERN_MAP={love:'love',money:'work',job:'work',biz:'work',rel:'rel'}; // 주제→결과 블록 data-concern
 function renderConcern(){
   const box=document.getElementById('concernChips');if(!box)return;
-  const L=CONCERN_L[LANG]||CONCERN_L.ko;
+  const L=CONCERN_L[LANG]||CONCERN_L.en||CONCERN_L.ko;
   const tEl=document.getElementById('concernT');if(tEl)tEl.textContent=L.t;
   const grp=document.getElementById('concernGroup');if(grp)grp.setAttribute('aria-label',L.t); // 외국어 모드 aria-label 정리
   box.innerHTML=CONCERN_ORDER.map(c=>`<button type="button" class="concern-chip${c===concern?' on':''}" aria-pressed="${c===concern}" data-c="${c}" onclick="selectConcern('${c}')">${L[c]}</button>`).join('');
@@ -1334,21 +1449,35 @@ function lifeGraph(d){
   if(NOW>pts[curIdx].year){const span=(pts[curIdx+1]?pts[curIdx+1].year-pts[curIdx].year:10)||10;
     curX=xs(Math.min(n-1,curIdx+Math.min(1,(NOW-pts[curIdx].year)/span)));}
   const dots=pts.map((p,i)=>{const cls=p.score>=1?'op':p.score<=-.8?'ca':'nu',cur=i===curIdx;
-    return `<circle cx="${xs(i)}" cy="${ys(p.score)}" r="${cur?5.5:4}" class="lg-dot ${cls}${cur?' cur':''}"/>`;}).join("");
+    return `<circle data-y="${p.year}" cx="${xs(i)}" cy="${ys(p.score)}" r="${cur?5.5:4}" class="lg-dot ${cls}${cur?' cur':''}"/>`;}).join("");
+  /* 잠금 시: 미래 구간은 곡선·면적·점까지 통째로 블러 → 스포일러 차단(현재 위치 기준 분할) */
+  const futLocked=isLocked()&&pts.some(p=>p.year>NOW);
+  const dotsPast=pts.map((p,i)=>{if(p.year>NOW)return '';const cls=p.score>=1?'op':p.score<=-.8?'ca':'nu',cur=i===curIdx;return `<circle cx="${xs(i)}" cy="${ys(p.score)}" r="${cur?5.5:4}" class="lg-dot ${cls}${cur?' cur':''}"/>`;}).join("");
+  const dotsFut=pts.map((p,i)=>{if(p.year<=NOW)return '';const cls=p.score>=1?'op':p.score<=-.8?'ca':'nu';return `<circle cx="${xs(i)}" cy="${ys(p.score)}" r="4" class="lg-dot ${cls}"/>`;}).join("");
+  const gfx=futLocked
+    ? `<g clip-path="url(#lgpast)"><path d="${area}" fill="url(#lgfill)"/><path d="${path}" class="lg-line"/>${dotsPast}</g>`+
+      `<g clip-path="url(#lgfut)" filter="url(#lgblur)" opacity=".5"><path d="${area}" fill="url(#lgfill)"/><path d="${path}" class="lg-line"/>${dotsFut}</g>`
+    : `<path d="${area}" fill="url(#lgfill)"/><path d="${path}" class="lg-line"/>${dots}`;
   // x축 = 나이(단위 표기). 연도 축약('32)은 나이와 헷갈려서 ageFmt로 단위를 붙임. 정확한 연도는 아래 기회/주의 목록에 표시.
   const labels=pts.map((p,i)=>`<text x="${xs(i)}" y="${H-11}" class="lg-x${i===curIdx?' cur':''}">${isLocked()&&p.year>NOW?'··':ageFmt(p.age)}</text>`).join("");
   const fut=pts.filter(p=>p.year+10>NOW); // 현재+미래 대운만 (지나간 시기는 하이라이트 제외)
   const opp=[...fut].filter(p=>p.score>=1).sort((a,b)=>b.score-a.score).slice(0,2);
   const cau=[...fut].filter(p=>p.score<=-.8).sort((a,b)=>a.score-b.score).slice(0,2);
-  const li=arr=>arr.map(p=>`<li>${isLocked()?`<b class="lk">${IC.lock}</b>`:`<b>${p.year}~</b> ${ageFmt(p.age)}`} · ${yearTheme(p.ss)}</li>`).join("");
+  const li=arr=>arr.map(p=>`<li>${(isLocked()&&p.year>NOW)?`<b class="lk">${IC.lock}</b>`:`<b>${p.year}~</b> ${ageFmt(p.age)}`} · ${yearTheme(p.ss)}</li>`).join("");
   return `<div class="lg">
     <svg viewBox="0 0 ${W} ${H}" class="lg-svg">
-      <defs><linearGradient id="lgfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a961" stop-opacity=".26"/><stop offset="1" stop-color="#c9a961" stop-opacity="0"/></linearGradient></defs>
+      <defs>
+        <linearGradient id="lgfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a961" stop-opacity=".26"/><stop offset="1" stop-color="#c9a961" stop-opacity="0"/></linearGradient>
+        <filter id="lgblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        <clipPath id="lgpast"><rect x="0" y="0" width="${curX}" height="${H}"/></clipPath>
+        <clipPath id="lgfut"><rect x="${curX}" y="0" width="${W-curX}" height="${H}"/></clipPath>
+      </defs>
       <line x1="${padX}" y1="${zeroY}" x2="${W-padX}" y2="${zeroY}" class="lg-zero"/>
       <line x1="${curX}" y1="${padTop-8}" x2="${curX}" y2="${H-padBot}" class="lg-curl"/>
-      <path d="${area}" fill="url(#lgfill)"/><path d="${path}" class="lg-line"/>
-      ${dots}${labels}<text x="${curX}" y="${padTop-2}" class="lg-now">${U('now')}</text>
+      ${gfx}
+      ${labels}<text x="${curX}" y="${padTop-2}" class="lg-now">${U('now')}</text>
     </svg>
+    ${futLocked?`<p style="margin:6px 0 0;text-align:center;font-size:11.5px;color:var(--dim)">${({ko:'미래 구간은 잠겨 있어요 — 잠금 해제하면 연도가 그대로 펼쳐집니다.',en:'The future stretch is locked — unlock to reveal the years.',ja:'未来の区間はロック中。解放すると年がそのまま表示されます。',zh:'未来区段锁定中 — 解锁后直接显示年份。'})[LANG]||''}</p>`:''}
     <div class="lg-leg"><span><span class="dot g"></span>${U('opp')}</span><span><span class="dot r"></span>${U('caution')}</span><span><span class="dot d"></span>${U('now')}</span></div>
     <div class="lg-cols">
       <div class="lg-col op"><div class="lg-h"><span class="dot g"></span>${U('oppTime')}</div><ul>${opp.length?li(opp):`<li>${U('steady')}</li>`}</ul></div>
@@ -1384,19 +1513,27 @@ function loveTimeline(dStem,gender){
 // 🗓 올해 월별 히트맵 — 12달 좋음/보통/주의 색으로
 // 월별 히트맵 — 절기(節氣) 기준 정확 계산. 각 달 15일의 월주를 computeSaju로 구함(절기·연간 자동 처리).
 let MONTHS=[];
+/* 무료 맛보기 2개월: 이번 달 + 다음 달(잠금 상태에서도 열림) */
+function freeMonths(){const c=new Date().getMonth()+1;return c===12?[c]:[c,c+1];} // 이번 달 + 다음 달(12월이면 이번 달만)
 function monthHeatmap(dStem){
   MONTHS=[];
+  const FREE=freeMonths(),LOCKED=isLocked();
   for(let M=1;M<=12;M++){
     let mp=null;try{mp=computeSaju({year:NOW,month:M,day:15,hour:12,minute:0,tz:9}).P.month;}catch(e){}
     const ss=mp?sipsin(dStem,mp.s):'',sc=SS_SCORE[ss]??0;
     const st=sc>=1?U('mGood'):sc<=-.8?U('mCaution'):U('mNormal');
-    MONTHS.push({M,k:mp?mp.k:'',h:mp?mp.h:'',ss,sc,st});
+    MONTHS.push({M,k:mp?mp.k:'',h:mp?mp.h:'',ss,sc,st,free:!LOCKED||FREE.includes(M)});
   }
-  const cells=MONTHS.map(m=>`<div class="mh-cell ${m.sc>=1?'good':m.sc<=-.8?'bad':'mid'}" role="button" tabindex="0" onclick="showMonthDetail(${m.M})" onkeydown="if(event.key==='Enter')showMonthDetail(${m.M})"><i class="mh-arrow">＋</i><b>${monthLabel(m.M)}</b><span>${m.st}</span></div>`).join("");
-  return `<div class="mh">${cells}</div><div id="mhDetail"></div>`;
+  const cells=MONTHS.map(m=>{
+    if(!m.free)return `<div class="mh-cell locked" role="button" tabindex="0" onclick="showMonthDetail(${m.M})" onkeydown="if(event.key==='Enter')showMonthDetail(${m.M})"><b>${monthLabel(m.M)}</b><span class="mh-lk">${IC.lock}</span></div>`;
+    return `<div class="mh-cell ${m.sc>=1?'good':m.sc<=-.8?'bad':'mid'}" role="button" tabindex="0" onclick="showMonthDetail(${m.M})" onkeydown="if(event.key==='Enter')showMonthDetail(${m.M})"><i class="mh-arrow">＋</i><b>${monthLabel(m.M)}</b><span>${m.st}</span></div>`;}).join("");
+  const note=LOCKED?`<p class="mh-free">${({ko:FREE.length>1?'이번 달·다음 달은 무료 맛보기 — 나머지 달은 잠금 해제 후 펼쳐집니다.':'이번 달은 무료 맛보기 — 다른 달은 잠금 해제 후 펼쳐집니다.',en:FREE.length>1?'This month and next are free samples — unlock for the rest.':'This month is a free sample — unlock for the rest.',ja:FREE.length>1?'今月と来月は無料のお試し。残りは解放後に見られます。':'今月は無料のお試し。他は解放後に見られます。',zh:FREE.length>1?'本月与下月为免费试看 — 其余解锁后观看。':'本月为免费试看 — 其余解锁后观看。'})[LANG]||''}</p>`:'';
+  return `<div class="mh">${cells}</div>${note}<div id="mhDetail"></div>`;
 }
 function showMonthDetail(M){
   const m=MONTHS.find(x=>x.M===M),box=document.getElementById('mhDetail');if(!m||!box)return;
+  if(!m.free){ box.innerHTML=`<div class="mh-detail locked"><div class="mh-dh"><b>${monthLabel(M)}</b><span class="mh-tag">${IC.lock}</span></div><p>${({ko:`${monthLabel(M)}의 운세는 잠금 해제 후 볼 수 있어요. 이번 달·다음 달 맛보기로 결이 맞는지 먼저 확인해보세요.`,en:`${monthLabel(M)} is locked. Check this month and next as a free sample first.`,ja:`${monthLabel(M)}の運勢は解放後に見られます。今月と来月のお試しで先に相性を確かめてください。`,zh:`${monthLabel(M)}的运势解锁后可看。先用本月与下月试看是否对味。`})[LANG]||''}</p><button class="lockcard-btn" style="margin-top:10px" onclick="unlock()">${priceMain()} · ${({ko:'잠금 해제',en:'Unlock',ja:'解放する',zh:'解锁'})[LANG]||'Unlock'} →</button></div>`;
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});return; }
   const theme=yearTheme(m.ss)||U('mSmooth');
   const advice=m.sc>=1?U('mAdvGood'):m.sc<=-.8?U('mAdvBad'):U('mAdvMid');
   const cls=m.sc>=1?'good':m.sc<=-.8?'bad':'mid';
@@ -1506,7 +1643,7 @@ function chartOf(Y,M,D,h,mi,tz,gender,noTime){
     명식:{시주:noTime?"미상(시간 모름)":d.P.hour.h,일주:d.P.day.h,월주:d.P.month.h,년주:d.P.year.h},
     일간:`${d.dm[0]}${d.dm[1]}(${d.dm[2]})`,띠:d.zodiac,오행분포:el,
     없는오행:Object.keys(el).filter(k=>el[k]===0),태양별자리:w.sun[1],달별자리:w.moon[1],
-    대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss})),현재대운:curDaewoon(d,age).k,
+    대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss,평가:((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)>=1?'기회':((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)<=-.8?'주의':'무난'))})),현재대운:curDaewoon(d,age).k,
     명리:myeongni(d,noTime),
     _i:{ds:d.P.day.s,db:d.P.day.b,yb:d.P.year.b,mb:d.P.month.b,dmEl:d.dm[2]}};
   try{if(typeof MY2!=='undefined')MY2.enrich(c);}catch(e){} // 심화 v2 (궁합 명식에도 지장간·합충 제공)
@@ -1523,7 +1660,6 @@ async function runCompat(){
   const A=chartOf(aY,aM,aD,ah,0,tz,gv("gender"),aNo),B=chartOf(bY,bM,bD,bh,0,tz,gv("pgender"),bNo);
   const CE=compatEngine(A,B); // 결정적 상성(점수·근거) — AI에 앵커로 전달
   const anm=(document.getElementById('hanja')?.value||'').trim();if(anm)A.이름=anm;
-  if(!await ensurePaid())return;
   const box=document.getElementById("result");
   // 궁합 UI 다국어 라벨(한국어면 기존 문구, 외국어면 FI18N)
   const isK=LANG==='ko',F=FI18N[LANG]||FI18N.en,tname=isK?t.nm:TT(picked).nm;
@@ -1540,6 +1676,23 @@ async function runCompat(){
     share:isK?'궁합 캡처 공유':F.shareCompat,
     redo:isK?'↑ 다시 보기':`↑ ${F.redo}`,
   };
+  /* 잠금 상태: 궁합 점수·근거(결정론 계산)까지는 무료 맛보기로 보여주고, 심층 해석은 잠금 */
+  if(isLocked()){
+    const cscore=(CE&&CE.score!=null)?CE.score:null;
+    const freeNote={ko:'점수와 근거는 두 사람 명식으로 직접 계산했어요. 아래 심층 해석(성격 케미·연애·현실·언제)은 잠금 해제 후 이어집니다.',en:'This score and basis are computed from both charts. The deep reading (chemistry, romance, real life, timing) unlocks next.',ja:'スコアと根拠は二人の命式から直接計算しました。深い鑑定（相性・恋愛・現実・いつ）は解放後に続きます。',zh:'分数与依据由两人命盘直接算出。深度解读（性格默契·恋爱·现实·何时）解锁后继续。'}[LANG]||'';
+    box.innerHTML=`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.gauge}${L.title(A,B)}</h3>
+      ${L.chips(A,B)}
+      ${cscore!=null?compatDial(cscore):''}
+      ${compatEvidence(CE)}
+      <p style="margin:14px 0 0;font-size:13px;color:var(--paperdim)">${freeNote}</p></div>
+      ${lockCTA()}
+      <div class="actions"><button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">${L.redo}</button></div>`;
+    try{breakResult();}catch(_){}
+    saveSession();
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  if(!await ensurePaid())return;
   box.innerHTML=`<div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${L.loading}</b><span class="typing" style="display:inline-flex;margin-left:5px"><i></i><i></i><i></i></span></div></div>`;
   box.scrollIntoView({behavior:"smooth",block:"start"});
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),60000);let acc='';
@@ -1571,7 +1724,7 @@ async function runCompat(){
       <div class="actions"><button class="aibtn" style="animation:none" onclick="downloadPdf()">🖨 ${({ko:'궁합 명리서 PDF 저장',en:'Save compatibility PDF',ja:'相性の鑑定書をPDF保存',zh:'保存合婚命书PDF'})[LANG]||'Save compatibility PDF'}</button>
         <button class="share" onclick="alert('${isK?'궁합 결과를 캡처해서 상대에게 보내보세요':'Screenshot your match and share it'}')">${IC.cam}${L.share}</button>
         <button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">${L.redo}</button></div>`;
-    breakResult();renderCompatTopics(t.cv);
+    breakResult();renderCompatTopics(t.cv);saveSession(); // 궁합 결과도 저장(탭 이동·새로고침 후 복원)
   }catch(e){
     box.innerHTML=`<div class="block"><p style="color:var(--hong)">${errMsg(e)}</p><button class="ttsbtn" style="margin-top:12px" onclick="run()">${IC.spark}${U('retry')}</button></div>`;
   }
@@ -1582,12 +1735,21 @@ function goldenTime(d,age,nm){
   try{
     const nxt=(typeof nextDaewoon==='function')?nextDaewoon(d,age):null;
     if(!nxt||!nxt.startYear)return '';
-    const gy=nxt.startYear;
+    const gy= nxt.startYear;
     const i=d.dw.findIndex(x=>x.startYear===gy);
     const after=(i>=0&&d.dw[i+1])?d.dw[i+1]:null;
     const gy2=after?after.startYear:gy+10;
     const gap=gy2-gy;
     const who=nm?`${nm}님`:'당신';
+    const numL=({ko:'년',en:'',ja:'年',zh:'年'})[LANG]||'';
+    const unlockL={ko:'잠금 해제',en:'Unlock',ja:'解放する',zh:'解锁'};
+    if(isLocked())return `<div class="golden locked">
+      <div class="gt-kick">다음 인생 전환점</div>
+      <div class="gt-year"><span class="lk" style="width:auto;font-size:32px;line-height:1">${IC.lock}</span><span class="u">${numL}</span></div>
+      <div class="gt-sub">${who} · ${nxt.k} 대운</div>
+      <p class="gt-body">몇 년도에 판이 바뀌는지, 그 전에 무엇을 정리해야 하는지가 잠겨 있어요.</p>
+      <button class="lockcard-btn" style="margin-top:12px" onclick="unlock()">${priceMain()} · ${unlockL[LANG]||unlockL.en} →</button>
+    </div>`;
     return `<div class="golden">
       <div class="gt-kick">다음 인생 전환점</div>
       <div class="gt-year"><span class="n">${gy}</span><span class="u">년</span></div>
@@ -1650,7 +1812,7 @@ const KNAME_L={
 function koreanName(d,chart,해석){
   try{
     if(!d||!d.el) return '';
-    const L=KNAME_L[LANG]||KNAME_L.ko, ko=LANG==='ko';
+    const L=KNAME_L[LANG]||KNAME_L.en||KNAME_L.ko, ko=LANG==='ko';
     const missing=Object.keys(d.el).filter(k=>d.el[k]===0);
     const yong=(해석&&해석.용신)||[];
     let need=missing.length?missing.slice():yong.slice();
@@ -1716,14 +1878,19 @@ function timingMap(해석){
     }
     rows.sort((a,b)=>a.year-b.year);
     const body=rows.map(r=>{
+      const miss=isLocked()&&r.year>NOW; // 미래 연도만 잠금(과거 변곡점은 무료 공개)
       const cls=r.star?'tm-star':(r.grade<0?'tm-cau':'tm-good');
+      if(miss)return `<div class="tm-row tm-locked"><span class="tm-dot"></span>`+
+        `<div class="tm-yr"><span class="lk">${IC.lock}</span><i>· ${r.age}세</i></div>`+
+        `<div class="tm-mid"><span class="tm-badge">${r.label}</span><span class="tm-note">—</span></div></div>`;
       return `<div class="tm-row ${cls}"><span class="tm-dot"></span>`+
         `<div class="tm-yr">${r.year}<i>· ${r.age}세</i></div>`+
         `<div class="tm-mid"><span class="tm-badge">${r.label}</span>${r.note?`<span class="tm-note">${r.note}</span>`:''}</div></div>`;
     }).join('');
+    const lockNote=isLocked()?`<p style="margin:12px 0 0;font-size:12px;color:var(--dim)">${({ko:'흐린 연도는 미래 타이밍입니다 — 잠금 해제하면 몇 년 몇 월인지 나옵니다.',en:'Dimmed years are your future timing — unlock to see the exact year & month.',ja:'薄い年は未来のタイミングです。解放すると年・月まで表示されます。',zh:'灰显年份为未来时机 — 解锁后显示到年月。'})[LANG]||''}</p>`:'';
     return `<div class="block tmap" style="--tc:var(--gold)"><h3>내 인생 타이밍 지도 ★</h3>
       <p class="tm-lead"><b>${NOW}~${NOW+14}년</b>, 사주가 가리키는 <b>핵심 타이밍</b>이에요. <span class="tm-lg"><i class="d-g"></i>기회</span> <span class="tm-lg"><i class="d-c"></i>조심</span> <span class="tm-lg"><i class="d-s"></i>전환점</span></p>
-      <div class="tm-list"><div class="tm-now">지금 · ${NOW}</div>${body}</div></div>`;
+      <div class="tm-list"><div class="tm-now">지금 · ${NOW}</div>${body}</div>${lockNote}</div>`;
   }catch(_){return '';}
 }
 function run(){
@@ -1753,7 +1920,7 @@ function run(){
     명식:{시주:noTime?"미상(시간 모름)":d.P.hour.h,일주:d.P.day.h,월주:d.P.month.h,년주:d.P.year.h},
     일간:`${d.dm[0]}${d.dm[1]}(${d.dm[2]}·${d.dm[3]})`,띠:d.zodiac,오행분포:d.el,없는오행:missing,
     태양별자리:w.sun[1],달별자리:w.moon[1],
-    대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss})),
+    대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss,평가:((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)>=1?'기회':((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)<=-.8?'주의':'무난'))})),
     현재대운:r.cur.k,올해:NOW,
     "세운(연도별)":seun,"월운(월별)":worun,
     시각정보:noTime?"출생시각 미상 — 시주(時柱)는 신뢰도 낮으니 참고만, 년·월·일주와 대운 위주로 해석":"확정"};
@@ -1780,7 +1947,7 @@ function run(){
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
       ${ohaengRadar(d.el)}
       <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
-    ${chart.이름?`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}이름 풀이</h3><p>입력하신 이름 <b>${chart.이름}</b> — 이 이름이 사주의 ${missing.length?`부족한 <b style="color:#e0655a">${missing.join('·')}</b> 기운을 보완하는지`:'오행 균형에 어떻게 작용하는지'}, <b>${t.nm}</b>이 <b>획수·오행·뜻</b>으로 풀어드려요.</p><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">정밀 해석·대화에서 이름까지 깊게 봐드려요.</p></div>`:''}
+    ${chart.이름?`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}이름 풀이</h3><p>입력하신 이름 <b>${chart.이름}</b> — 이 이름이 사주의 ${missing.length?`부족한 <b style="color:#e0655a">${missing.join('·')}</b> 기운을 보완하는지`:'오행 균형에 어떻게 작용하는지'}, <b>${t.nm}</b>${josa(t.nm,"이/가")} <b>획수·오행·뜻</b>으로 풀어드려요.</p><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">정밀 해석·대화에서 이름까지 깊게 봐드려요.</p></div>`:''}
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
     <div class="block" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
     ${shareUnlockCard()}
@@ -1809,13 +1976,13 @@ function run(){
     ${goldenTime(d,age,chart.이름)}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${t.nm} 선생님의 정밀 해석</h3>
       <p style="margin-bottom:12px">위는 <b>1차 요약</b>이에요. 이제 <b>2차 — ${chart.이름?`${chart.이름}님`:'당신'}의 사주를 실제로 계산한 맞춤 해석</b>이에요. 누구에게나 하는 말이 아니라 <b>${chart.이름?`${chart.이름}님`:'당신'}만의 명식</b>을 <b>${t.nm}</b>의 말투로 해석해 연애·결혼·재물·직업·건강의 <b>'언제'</b>까지 짚어드려요.</p>
-      <button class="aibtn" onclick="askAI()">${PAY.on&&!FREE_LAUNCH?`${t.nm} 정밀 해석 받기 · ${priceMain()}`:`${IC.spark}${t.nm} 정밀 해석 받기`}</button>
-      ${PAY.on&&!FREE_LAUNCH?`<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">한 번 결제하면 <b style="color:var(--paperdim)">정밀 리포트 + 아래 질문 + 궁합</b>까지 이 화면에서 다 열려요.</p>`:''}
+      <button class="aibtn" onclick="askAI()">${isLocked()?`${t.nm} 정밀 해석 열기 · ${priceMain()}`:`${IC.spark}${t.nm} 정밀 해석 받기`}</button>
+      ${isLocked()?`<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">${({ko:'한 번 결제하면 <b style="color:var(--paperdim)">정밀 리포트 + 무제한 질문 + 궁합</b>까지 이 화면에서 다 열립니다.',en:'One unlock opens the <b style="color:var(--paperdim)">full reading, unlimited questions and compatibility</b> on this screen.',ja:'一度の決済で<b style="color:var(--paperdim)">精密鑑定＋無制限の質問＋相性</b>までこの画面で全部開きます。',zh:'一次解锁即可在本页打开<b style="color:var(--paperdim)">精读＋无限提问＋合婚</b>。'})[LANG]||''}</p>`:''}
       <div id="ai-box"></div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${t.nm}에게 더 물어보기</h3>
-      <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">아래 주제를 <b style="color:var(--gold)">눌러보세요</b> — <b>${t.nm}</b>이 그 주제만 콕 짚어 바로 답해드려요.</p>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">아래 주제를 <b style="color:var(--gold)">눌러보세요</b> — <b>${t.nm}</b>${josa(t.nm,"이/가")} 그 주제만 콕 짚어 바로 답해드려요.</p>
       <div class="followups" id="topics"></div>
-      <div class="chat-cue">${IC.chat}<span><b style="color:var(--paper)">무엇이든 직접 물어봐도 돼요.</b> 앞 대화를 기억하고 이어서 답해드려요 — <b style="color:var(--gold)">무료</b></span></div>
+      <div class="chat-cue">${IC.chat}<span>${isLocked()?({ko:`<b style="color:var(--paper)">AI에게 직접 묻기</b>는 잠금 해제 후 이어집니다 — 무제한 질문 포함 <b style="color:var(--gold)">${priceMain()}</b>`,en:`<b style="color:var(--paper)">Asking the AI</b> continues after unlocking — unlimited questions included, <b style="color:var(--gold)">${priceMain()}</b>`,ja:`<b style="color:var(--paper)">AIへの質問</b>は解放後に続きます — 無制限の質問込み <b style="color:var(--gold)">${priceMain()}</b>`,zh:`<b style="color:var(--paper)">向 AI 提问</b>解锁后继续 — 含无限提问 <b style="color:var(--gold)">${priceMain()}</b>`})[LANG]:`<b style="color:var(--paper)">무엇이든 직접 물어봐도 돼요.</b> 앞 대화를 기억하고 이어서 답해드려요 — <b style="color:var(--gold)">무료</b>`}</span></div>
       <div id="more" class="chat-thread"></div>
       <div class="chat-in"><input id="chatText" placeholder="예) 올해 이직해도 될까요?" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">보내기</button></div></div>
     ${summaryCard(d,r,w,t,chart,age)}
@@ -1843,7 +2010,8 @@ function renderForeign(t,d,w,noTime,conv){
     ${conv?`<div class="conv">${conv}</div>`:""}
     <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div><div class="kf-hero">${F.kfHero||'K-FORTUNE'}</div></div>
     ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
-    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport">${isLocked()?lockCTA():`<div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div>`}</div></div>
+    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
+    ${isLocked()?lockCTA():''}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
@@ -1855,29 +2023,30 @@ function renderForeign(t,d,w,noTime,conv){
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${TT(picked).nm} · ${F.ask}</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${F.askDesc}</p>
       <div class="followups" id="topics"></div>
-      <div class="chat-cue">${IC.chat}<span>${F.chatCue}</span></div>
+      <div class="chat-cue">${IC.chat}<span>${isLocked()?({ko:`<b style="color:var(--paper)">AI에게 직접 묻기</b>는 잠금 해제 후 이어집니다 — 무제한 질문 포함 <b style="color:var(--gold)">${priceMain()}</b>`,en:`<b style="color:var(--paper)">Ask the AI</b> after unlocking — unlimited questions included, <b style="color:var(--gold)">${priceMain()}</b>`,ja:`<b style="color:var(--paper)">AIへの質問</b>は解放後 — 無制限の質問込み <b style="color:var(--gold)">${priceMain()}</b>`,zh:`<b style="color:var(--paper)">向 AI 提问</b>解锁后 — 含无限提问 <b style="color:var(--gold)">${priceMain()}</b>`})[LANG]:F.chatCue}</span></div>
       <div id="more" class="chat-thread"></div>
       <div class="chat-in"><input id="chatText" placeholder="${F.phEx}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${F.send}</button></div></div>
     <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button></div>
     <div class="note">${F.note}</div>`;
   saveSession();
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
-  if(!isLocked())autoForeignReport(); // 잠겼으면 AI 대신 잠금CTA(위에서 렌더)
+  autoForeignReport(); // 잠금 상태면 서버 'teaser'(무료 맛보기)로 짧게 생성하고 잠금카드는 위에서 렌더
   (document.getElementById("summaryCard")||document.getElementById("result")).scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function autoForeignReport(attempt){
   attempt=attempt||1;
   const box=document.getElementById('foreignReport');if(!box||!CTX)return;
+  const locked=isLocked();
   if(attempt>1)box.innerHTML=`<div class="typing"><span class="lmsg">${U('retrying')}</span><i></i><i></i><i></i></div>`;
   let _i=0;const _t=setInterval(()=>{const el=box.querySelector('.lmsg');if(!el){clearInterval(_t);return;}_i=(_i+1)%loadingMsgs().length;el.textContent=loadingMsgs()[_i];},1700);
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),80000);let acc='';
   try{
-    const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({stream:true,chart:CTX.chart,persona:CTX.persona,lang:LANG,paymentId:PAID_ID})});
+    const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({stream:true,mode:locked?'teaser':undefined,chart:CTX.chart,persona:CTX.persona,lang:LANG,paymentId:PAID_ID})});
     if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
     clearInterval(_t);
     if(res.body&&res.body.getReader){box.innerHTML='<span class="cur">▍</span>';const reader=res.body.getReader(),dec=new TextDecoder();while(true){const {done,value}=await reader.read();if(done)break;acc+=dec.decode(value,{stream:true});box.innerHTML=mdToHtml(acc)+'<span class="cur">▍</span>';}}
     else{const data=await res.json();acc=data.reading||'';}
-    box.innerHTML=whenTimeline(acc)+mdToHtml(acc)+ttsBtn();breakResult();clearTimeout(to);
+    box.innerHTML=whenTimeline(acc)+mdToHtml(acc)+ttsBtn();breakResult();saveSession();clearTimeout(to);
   }catch(e){
     clearInterval(_t);clearTimeout(to);
     if(!acc.trim()&&attempt<2){setTimeout(()=>autoForeignReport(2),1500);return;} // 콜드스타트·순간끊김 → 자동 1회 재시도
@@ -1885,37 +2054,71 @@ async function autoForeignReport(attempt){
   }
 }
 // 로그인 없이 이 기기에 저장/복원 (localStorage). 진짜 계정(다기기)은 Supabase 단계에서.
-function saveSession(){try{if(!CTX||CTX.chartB)return;localStorage.setItem('wheny_sess',JSON.stringify({
-  date:document.getElementById('date').value,time:document.getElementById('time').value,gender:document.getElementById('gender').value,
-  hanja:document.getElementById('hanja').value,tz:document.getElementById('tz').value,cal:cal,leap:document.getElementById('leap').checked,
-  persona:picked,lang:LANG,chat:CTX.chat,ts:Date.now()}));}catch(e){}}
-function restoreSession(){try{
-  const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');if(!s)return;
-  document.getElementById('date').value=s.date;fillDob('dY','dM','dD','date');
-  document.getElementById('time').value=s.time;document.getElementById('gender').value=s.gender;
-  document.getElementById('hanja').value=s.hanja||'';document.getElementById('tz').value=s.tz;
-  if(document.getElementById('lang')){document.getElementById('lang').value=s.lang;setLang(s.lang);}
-  setCal(s.cal||'sol');document.getElementById('leap').checked=!!s.leap;
-  setMode('solo');pick(TEACHERS[s.persona]?s.persona:'dokseol'); // 삭제된 선생님이 저장돼 있으면 기본값으로
-  run();
-  if(s.chat&&s.chat.length){CTX.chat=s.chat;renderChat();}
-  const b=document.querySelector('.restore-banner');if(b)b.remove();
-}catch(e){}}
+/* ===== 세션 영속화 (v2) — 입력값만 저장하고 AI를 재생성하던 방식 폐기 =====
+   저장: 폼 입력 + 선생님/모드/주제 + 결제 상태 + CTX(명식·대화) + 렌더된 결과 HTML
+   복원: HTML을 그대로 되살려 새로고침·탭 이동에도 AI 재호출 없이 기존 리딩 유지 */
+const SESS_KEY='wheny_sess';
+function sessionForm(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:''};
+  const chk=id=>{const e=document.getElementById(id);return !!(e&&e.checked)};
+  return {date:v('date'),time:v('time'),gender:v('gender'),hanja:v('hanja'),tz:v('tz'),cal:cal,leap:chk('leap'),
+    pdate:v('pdate'),ptime:v('ptime'),pgender:v('pgender')};
+}
+function saveSession(){
+  try{
+    if(!CTX)return;
+    const res=document.getElementById('result');
+    const data={v:2,ts:Date.now(),lang:LANG,persona:picked,mode:mode,concern:concern,form:sessionForm(),
+      paid:PAID_ID||null,chat:(CTX&&CTX.chat)||[],ctx:CTX,months:MONTHS,kn:window._KN||null,html:res?res.innerHTML:''};
+    let s=JSON.stringify(data);
+    if(s.length>4000000){data.html='';s=JSON.stringify(data);} // 쿼터 방어: HTML만 버리고 데이터는 유지
+    localStorage.setItem(SESS_KEY,s);
+  }catch(e){}
+}
+function restoreSession(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s)return;
+    if(s.lang&&s.lang!==LANG){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
+    const f=s.form||{};
+    ['date','time','gender','hanja','tz'].forEach(k=>{const e=document.getElementById(k);if(e&&f[k]!=null)e.value=f[k];});
+    fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');fillTime('time');fillTime('ptime');fillTz();
+    if(document.getElementById('leap'))document.getElementById('leap').checked=!!f.leap;
+    if(f.pdate!=null&&document.getElementById('pdate'))document.getElementById('pdate').value=f.pdate;
+    if(f.ptime!=null&&document.getElementById('ptime'))document.getElementById('ptime').value=f.ptime;
+    if(f.pgender!=null&&document.getElementById('pgender'))document.getElementById('pgender').value=f.pgender;
+    setCal(f.cal||'sol');
+    setMode(s.mode||'solo');
+    pick(TEACHERS[s.persona]?s.persona:'dokseol');
+    if(s.concern&&typeof selectConcern==='function')selectConcern(s.concern);
+    if(s.paid){PAID_ID=s.paid;}
+    if(s.ctx){CTX=s.ctx;CTX.chat=s.ctx.chat||s.chat||[];}
+    if(Array.isArray(s.months)&&s.months.length)MONTHS=s.months;
+    if(s.kn)window._KN=s.kn;
+    const r=document.getElementById('result');
+    if(s.html&&r){r.innerHTML=s.html;} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
+    else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; }
+    try{breakResult();}catch(e){}
+    try{if(CTX&&CTX.chat&&CTX.chat.length>0)renderChat();}catch(e){}
+    const b=document.querySelector('.restore-banner');if(b)b.remove();
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+    if(typeof trackEvent==='function')trackEvent('session_restore',{paid:!!PAID_ID});
+  }catch(e){}
+}
 function showRestoreBanner(){try{
-  const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');if(!s||!s.date)return;
+  const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s||(!s.date&&!s.html))return;
   const wrap=document.querySelector('.wrap'),card=document.getElementById('form');if(!wrap||!card)return;
   const b=document.createElement('div');b.className='restore-banner';
   const nq=(s.chat||[]).filter(m=>m.role==='user').length;
-  const cnt=(s.chat&&s.chat.length)
-    ?({ko:`지난 상담(${nq}개 질문)이 저장돼 있어요`,en:`Your last session (${nq} questions) is saved`,ja:`前回の相談(${nq}件の質問)が保存されています`,zh:`上次的咨询(${nq}个问题)已保存`}[LANG]||`지난 상담(${nq}개 질문)이 저장돼 있어요`)
+  const cnt=(s.html)
+    ?({ko:`지난 리포트가 저장돼 있어요 — 그대로 복원됩니다${nq?` (질문 ${nq}개)`:""}`,en:`Your last reading is saved — restore it as it was${nq?` (${nq} questions)`:''}`,ja:`前回の鑑定が保存されています — そのまま復元できます${nq?` (質問${nq}件)`:''}`,zh:`上次的解读已保存 — 可原样恢复${nq?` (提问${nq}个)`:''}`}[LANG])
     :U('restoreSaved');
-  b.innerHTML=`<span>${cnt}</span><button class="rb-go" onclick="restoreSession()">${U('resume')} →</button><button class="rb-x" onclick="localStorage.removeItem('wheny_sess');this.parentElement.remove()" aria-label="${U('clearAria')}">✕</button>`;
+  b.innerHTML=`<span>${cnt}</span><button class="rb-go" onclick="restoreSession()">${U('resume')} →</button><button class="rb-x" onclick="localStorage.removeItem('${SESS_KEY}');this.parentElement.remove()" aria-label="${U('clearAria')}">✕</button>`;
   wrap.insertBefore(b,card);
 }catch(e){}}
 // 줄글 → 문장별 줄바꿈 (한글 종결어 뒤에서 끊고, 2032. 같은 숫자 마침표는 제외)
 function brk(html){return String(html||"")
-  .replace(/([가-힣”"’\)】])([.!?])\s+/g,'$1$2<br>')   // 문장 끝에서 줄바꿈
-  .replace(/([가-힣”"’\)】]),\s+/g,'$1,<br>');}         // 쉼표 뒤에서도 줄바꿈(숫자 3,900은 공백없어 안전)
+  .replace(/([가-힣”"’\)】])([.!?])\s+/g,'$1$2<br>')   // 문장 끝에서만 줄바꿈 — 쉼표마다 끊으면 모바일 가독성 저해
+  .replace(/([.!?][”"’\)】]?)\s+(?=[가-힣A-Z가-힣])/g,'$1<br>');}
 function breakResult(){document.querySelectorAll('#result .block p, #result .ai-p, #result .ansitem>p').forEach(el=>{if(el.dataset.brk)return;el.dataset.brk='1';el.innerHTML=brk(el.innerHTML);});}
 // 에러 표시: 서버가 준 메시지(429 등)를 그대로 보여주고, 진짜 네트워크 오류만 일반 문구로.
 function errMsg(e){const m=(e&&e.message)||"";return (m&&!/fetch|network|failed|load/i.test(m))?m:U('err');}
@@ -2075,11 +2278,14 @@ const UI18N={
   steady:{ko:'큰 급등 없이 꾸준한 흐름',en:'Steady flow, no big spikes',ja:'大きな急上昇なく安定した流れ',zh:'无大起伏，平稳流势'},
   noDrop:{ko:'급락 구간은 뚜렷하지 않아요',en:'No sharp dips stand out',ja:'急落する時期は目立ちません',zh:'没有明显的骤降时期'},
 };
-function U(k){const m=UI18N[k]||{};return m[LANG]!=null?m[LANG]:m.ko;}
-function ageFmt(a){return LANG==='en'?`age ${a}`:LANG==='ja'?`${a}歳`:LANG==='zh'?`${a}岁`:`${a}세`;}
-function monthLabel(M){return LANG==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][M-1]:LANG==='ko'?`${M}월`:`${M}月`;}
+function U(k){return lv(UI18N[k]);}
+function ageFmt(a){return FMT().age(a);}
+function monthLabel(M){return FMT().month(M);}
 function setChatBusy(b){const s=document.querySelector('.chat-send');if(s){s.disabled=b;s.textContent=b?'…':sendLabel();}document.querySelectorAll('#topics .ask, #ctopics .ask').forEach(x=>{x.disabled=b;});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* 한국어 조사 자동 선택 — 받침 있으면 앞, 없으면 뒤. 예: josa('불여사','이/가')→'가', josa('금자 할머니','이/가')→'가', josa('마담 로사','이/가')→'가', josa('백운도사','이/가')→'가', josa('무월','이/가')→'이' */
+function hasJong(w){const t=String(w||'').trim();if(!t)return false;const c=t.charCodeAt(t.length-1);if(c<0xAC00||c>0xD7A3)return false;return (c-0xAC00)%28!==0;}
+function josa(w,pair){const a=(pair||'이/가').split('/');return hasJong(w)?a[0]:a[1]||a[0];}
 let CHAT_BUSY=false,CHAT_TIMER=null;
 const LOADING_I18N={
   ko:['돋보기를 꺼내는 중','명식을 펼치는 중','대운을 짚어보는 중','별자리랑 맞춰보는 중','오행을 세어보는 중','안경을 고쳐 쓰는 중','차 한 모금 하고 오는 중','한참 들여다보는 중','손가락으로 짚어보는 중'],
@@ -2087,7 +2293,7 @@ const LOADING_I18N={
   ja:['虫眼鏡を取り出し中','命式を広げ中','大運をたどり中','星と照らし合わせ中','五行を数え中','眼鏡をかけ直し中','お茶を一口飲み中','じっくり覗き込み中','指で一つずつ確認中'],
   zh:['拿出放大镜中','铺开命盘中','推算大运中','对照星象中','数五行中','扶正眼镜中','喝口茶中','仔细端详中','逐一点算中'],
 };
-function loadingMsgs(){return LOADING_I18N[LANG]||LOADING_I18N.ko;}
+function loadingMsgs(){return LOADING_I18N[LANG]||LOADING_I18N.en||LOADING_I18N.ko;}
 const LOADING_MSGS=LOADING_I18N.ko; // 하위호환(직접참조 대비)
 async function sendChat(text){
   if(!CTX||CHAT_BUSY)return;
@@ -2382,7 +2588,7 @@ function storyShare(kind){
   const S=_sl();
   const cv=kind==='timing'?buildTimingStory():buildNameStory();
   if(!cv){alert(S.none);return;}
-  const fname=kind==='timing'?'wheny_9x16_timing.png':'wheny_9x16_korean_name.png';
+  const fname=kind==='timing'?`wheny_9x16_timing_${LANG}.png`:`wheny_9x16_korean_name_${LANG}.png`;
   _deliverStory(cv,fname,kind==='timing'?S.shareTiming:S.shareName);
 }
 function shareKoreanName(){storyShare('name');} // 기존 호출부 호환
@@ -2398,6 +2604,7 @@ function storyBlock(){
 function mdToHtml(md){return (md||"").split("\n").map(raw=>{
   let l=raw.trim();if(!l)return "";
   l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  l=l.replace(/(^|[^*])\*([^*\n]{1,80})\*(?!\*)/g,"$1<em>$2</em>"); // EN 마크다운 *italic* → <em>
   l=l.replace(/(20\d\d년?|\b\d{1,3}세)/g,'<span class="yr">$1</span>');
   const h=l.match(/^#{1,4}\s*(.+)$/);if(h)return `<div class="ai-h">${noEmoji(h[1])}</div>`;
   const n=l.match(/^(\d+)[.)]\s*(.+)$/);if(n)return `<div class="ai-li"><span class="ai-n">${n[1]}</span><span>${n[2]}</span></div>`;
@@ -2421,7 +2628,7 @@ async function askAI(){
       while(true){const {done,value}=await reader.read();if(done)break;acc+=dec.decode(value,{stream:true});const el=document.getElementById('reportStream');if(el)el.innerHTML=mdToHtml(acc)+'<span class="cur">▍</span>';}
     }else{const data=await res.json();acc=data.reading||'';}
     box.innerHTML=`<div class="ai-out">${aiHeader()}${whenTimeline(acc)}${mdToHtml(acc)}${ttsBtn()}</div>`;
-    breakResult();
+    breakResult();saveSession(); // AI 정밀 해석도 저장 → 새로고침해도 다시 생성하지 않음
   }catch(e){
     clearInterval(_t);
     box.innerHTML=acc.trim()
@@ -2436,7 +2643,7 @@ async function askAI(){
 function fillDob(yId,mId,dId,hiddenId){
   const yS=document.getElementById(yId),mS=document.getElementById(mId),dS=document.getElementById(dId),hid=document.getElementById(hiddenId);
   if(!yS||!hid)return;
-  const suf=DATE_SUF[LANG]||DATE_SUF.ko;
+  const suf=DATE_SUF[LANG]||DATE_SUF.en||DATE_SUF.ko;
   // ⚠ 생년월일 기본값 금지: 미리 채워두면 사용자가 안 고른 날짜로 그럴듯한 리포트가 나와 치명적(띠·명식 전부 틀림).
   // 반드시 '미선택'으로 시작하고, 셋 다 고를 때만 히든값을 채운다(run()의 needDob 가드가 작동).
   const PH=({ko:['생년','월','일'],en:['Year','Month','Day'],ja:['生年','月','日'],zh:['出生年','月','日']})[LANG]||['Year','Month','Day'];
@@ -2466,7 +2673,7 @@ function fillDob(yId,mId,dId,hiddenId){
   yS.onchange=()=>{days(true);set();};mS.onchange=()=>{days(true);set();};dS.onchange=set;
 }
 // 태어난 시 드롭다운: 한국어는 시진(자시…), 외국어는 24시 표기
-function fillTime(id){const s=document.getElementById(id);if(!s)return;const cur=s.value||'none';const T=I18N[LANG]||I18N.ko;
+function fillTime(id){const s=document.getElementById(id);if(!s)return;const cur=s.value||'none';const T=I18N[LANG]||I18N.en||I18N.ko;
   let o=`<option value="none">${T.unknown}</option>`;
   HOURS.forEach(([v,nm,ko])=>{o+=`<option value="${v}">${LANG==='ko'?`${nm} (${ko})`:HCLOCK[v]}</option>`;});
   s.innerHTML=o;s.value=cur;}
@@ -2482,12 +2689,12 @@ const TEACH_I18N={
   ja:{dokseol:{nm:'Akira',ds:'クール・毒舌'},wiro:{nm:'Ren',ds:'優しい癒し'},coach:{nm:'Sion',ds:'冷静・頭脳'},shin:{nm:'Luca',ds:'神秘・夢幻'},dosa:{nm:'Kai',ds:'寡黙・深み'},doryeong:{nm:'Haru',ds:'ときめき'}},
   zh:{dokseol:{nm:'Ryan',ds:'帅气·毒舌'},wiro:{nm:'Leo',ds:'温暖·治愈'},coach:{nm:'Noah',ds:'冷静·头脑'},shin:{nm:'Ian',ds:'神秘·梦幻'},dosa:{nm:'Jin',ds:'沉稳·深邃'},doryeong:{nm:'Yul',ds:'暖心·心动'}}
 };
-function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
+function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'당신을 봐줄 선생님을 고르세요',go:'내 소름 리포트 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'을 선택하세요",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
-  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',go:'Get my Korean name & reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"If you don't know the time, choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選んでください',go:'韓国名と鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」を選択',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择为你解读的老师',go:'领取我的韩国名与解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选"不知道"',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'음력·시간대 설정',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
+  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',adv:'农历·时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -2521,33 +2728,40 @@ const STATIC_I18N={
       wTitle:'为什么选 Wheny',w1t:'把「何时」精确到年和月',w1d:'不是只说好话的运势。以<b style="color:#c7bfa9">韩国天文研究院(KASI)节气·农历数据的万年历</b>将节气计算到分钟级，结婚·跳槽·财运<b style="color:#e7d3a1">在哪年哪月</b>，连同依据一并点破。',w2t:'先验证过去，再决定付费',w2d:'先看免费解读能否说中<b style="color:#c7bfa9">你过去的转折点</b>(人生转向的年龄)。过去说得准，未来才值得信。内容生成前取消<b style="color:#8fbf86">100%退款</b>。',obEyebrow:'K-FORTUNE · 初识八字？',obTitle:'你出生的八个字，会成为你的<b style="color:#e7d3a1">韩国名字</b>与<b style="color:#e7d3a1">「何时」</b>。',ob1t:'真正的韩国名字',ob1d:'在韩国，人们用汉字名补足命盘所缺之气。名字、汉字与其中的理由，一次给你。',ob2t:'不是性格，而是时间表',ob2d:'八字以六十甲子与十年大运，把爱情、金钱、事业的转折落到具体年份与月份。',ob3t:'先计算，再由人解读',ob3d:'命盘精确到分钟推算，并与太阳·月亮星座交叉验证，再由老师解读。'},
 };
 function renderStatic(){
-  const s=STATIC_I18N[LANG]||STATIC_I18N.ko;
+  const s=STATIC_I18N[LANG]||STATIC_I18N.en||STATIC_I18N.ko;
   const nt=document.getElementById('disclaimer');if(nt)nt.innerHTML=`${s.n1}<br>${s.n2}<br>${FREE_LAUNCH?s.n3free:s.n3}`;
   const chk='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8fbf86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M3 8.5l3.5 3.5 6.5-8"/></svg>';
+  /* 런칭가 한 줄(폼 CTA 아래) */
+  const pl=document.getElementById('priceLine');
+  if(pl)pl.innerHTML=`<span class="pl-was">${priceWas()}</span><span class="pl-now">${priceMain()}</span><span class="pl-badge">${priceBadge()}</span>`;
   const ob=document.getElementById('onboard');
-  if(ob)ob.innerHTML=s.obTitle?`<div style="background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 7%,#14141b),#101015);border:1px solid rgba(201,169,97,.24);border-radius:20px;padding:24px 22px;margin:0 0 16px">
-    <div style="color:#c9a961;font-weight:700;letter-spacing:2.5px;font-size:11px;margin-bottom:9px">${s.obEyebrow}</div>
-    <div style="font-family:'Noto Serif KR',serif;font-size:21px;font-weight:700;line-height:1.45;margin-bottom:16px">${s.obTitle}</div>
-    <div style="display:grid;gap:12px">
+  const obSum={ko:'사주가 처음이세요? 30초 요약',en:'New to saju? A 30-second intro',ja:'四柱推命が初めての方へ・30秒',zh:'第一次接触八字？30秒简介'}[LANG]||'New to saju? A 30-second intro';
+  if(ob)ob.innerHTML=s.obTitle?`<details class="obx"><summary><span class="obx-q">${s.obEyebrow}</span><span class="obx-t">${obSum}</span></summary>
+    <div class="obx-body">
     ${[[IC.penta,s.ob1t,s.ob1d],[IC.clock,s.ob2t,s.ob2d],[IC.spark,s.ob3t,s.ob3d]].map(([ic,t2,d2])=>`<div style="display:flex;gap:11px;align-items:flex-start">
-      <span style="flex:none;width:30px;height:30px;border:1px solid rgba(201,169,97,.35);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#c9a961;margin-top:1px">${ic}</span>
-      <div style="min-width:0"><div style="font-weight:800;font-size:13.5px;color:#e7d3a1">${t2}</div><div style="color:#9a9280;font-size:12.5px;line-height:1.65;margin-top:2px">${d2}</div></div></div>`).join('')}
-    </div></div>`:'';
+      <span style="flex:none;width:28px;height:28px;border:1px solid rgba(201,169,97,.35);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#c9a961;margin-top:1px">${ic}</span>
+      <div style="min-width:0"><div style="font-weight:800;font-size:13.5px;color:#e7d3a1">${t2}</div><div style="color:#9a9280;font-size:12.5px;line-height:1.6;margin-top:2px">${d2}</div></div></div>`).join('')}
+    </div></details>`:'';
   const ww=document.getElementById('whyw');if(ww&&s.wTitle)ww.innerHTML=`<div style="color:#c9a961;font-weight:700;letter-spacing:1px;font-size:13px;margin-bottom:12px;text-align:center">${s.wTitle}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
     ${[[s.w1t,s.w1d,IC.clock],[s.w2t,s.w2d,IC.spark]].map(([t2,d2,ic])=>`<div style="background:linear-gradient(180deg,#16161d,#101015);border:1px solid rgba(201,169,97,.20);border-radius:18px;padding:20px 19px">
       <div style="display:flex;align-items:center;gap:8px;color:#e7d3a1;font-weight:800;font-size:15px;margin-bottom:9px">${ic}${t2}</div>
       <div style="color:#9a9280;font-size:13.5px;line-height:1.7">${d2}</div></div>`).join('')}</div>`;
-  const pc=document.getElementById('pricing');if(pc)pc.innerHTML=`<div style="display:inline-block;background:rgba(201,169,97,.16);color:#e7d3a1;font-size:11.5px;font-weight:700;letter-spacing:.5px;padding:5px 11px;border-radius:999px;margin-bottom:14px">${s.badge}</div>
-    <div style="font-size:19px;font-weight:800;line-height:1.5;margin-bottom:18px">${s.hook}</div>
-    <div style="display:grid;gap:11px;margin-bottom:20px">${[s.g1,s.g2,s.g3,s.g4,s.g5].map(g=>`<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#d8d2c4">${chk}<span>${g}</span></div>`).join('')}</div>
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #2b2f3a;padding-top:16px">
-      <div style="min-width:0"><div style="color:#7d7768;font-size:12px;text-decoration:line-through;margin-bottom:3px">${s.anchor}</div><div style="font-size:13px;color:#c9a961;font-weight:700">${s.pName}</div></div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:34px;font-weight:800;color:#e7d3a1;font-variant-numeric:tabular-nums">${priceMain()}</span>${priceRef()?`<div style="color:#7d7768;font-size:11.5px;margin-top:3px">${priceRef()}</div>`:''}</div></div>
-    <div style="display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center;margin-top:16px;color:#9aa892;font-size:12px;font-weight:600">${[s.trustKasi,s.trustRefund,s.trustSecure].map(x=>`<span style="display:inline-flex;align-items:center;gap:5px">${chk}${x}</span>`).join('')}</div>
-    <button onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">${s.cta} →</button>
+  const pc=document.getElementById('pricing');if(pc)pc.innerHTML=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <span style="display:inline-block;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px">${priceBadge()}</span>
+      <span style="color:#7d7768;font-size:12px">${s.pName}</span></div>
+    <div style="font-size:19px;font-weight:800;line-height:1.5;margin-bottom:14px">${s.hook}</div>
+    <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
+      <span style="color:#7d7768;font-size:15px;text-decoration:line-through">${priceWas()}</span>
+      <span style="font-size:34px;font-weight:800;color:#e7d3a1;font-variant-numeric:tabular-nums;letter-spacing:-.01em">${priceMain()}</span>
+      ${priceRef()?`<span style="color:#7d7768;font-size:12px">${priceRef()}</span>`:''}</div>
+    <div style="color:#7d7768;font-size:12px;margin-top:6px">${s.anchor}</div>
+    <div style="display:grid;gap:10px;margin:18px 0 20px;border-top:1px solid #2b2f3a;padding-top:16px">${[s.g1,s.g2,s.g3,s.g4,s.g5].map(g=>`<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#d8d2c4">${chk}<span>${g}</span></div>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center;color:#9aa892;font-size:12px;font-weight:600">${[s.trustKasi,s.trustRefund,s.trustSecure].map(x=>`<span style="display:inline-flex;align-items:center;gap:5px">${chk}${x}</span>`).join('')}</div>
+    <button onclick="unlockOrForm()" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">${s.cta} · ${priceMain()} →</button>
     ${FREE_LAUNCH?`<div style="text-align:center;margin-top:13px;background:rgba(143,191,134,.10);border:1px solid rgba(143,191,134,.35);border-radius:11px;padding:10px 12px;color:#c7d9c2;font-size:13px">${s.freeNote}</div>`:`<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:13px;color:#8fbf86;font-size:12.5px">${chk}<span>${s.guarantee}</span></div>`}
-    <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${s.pay}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>`;
+    <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${s.pay}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
+    <p style="margin:12px 0 0;color:#5c5749;font-size:11px;line-height:1.65">${disclaimerTxt()}</p>`;
   const ft=document.getElementById('bizfooter');if(ft)ft.innerHTML=`<div style="margin-bottom:10px">
       <a href="./policy.html#terms" style="color:#c7bfa9;text-decoration:none">${s.fTerms}</a> &nbsp;·&nbsp;
       <a href="./policy.html#privacy" style="color:#c7bfa9;text-decoration:none;font-weight:700">${s.fPrivacy}</a> &nbsp;·&nbsp;
@@ -2557,7 +2771,8 @@ function renderStatic(){
     ${s.lAddr}: ${s.vAddr}<br>
     ${s.lTel}: 070-8845-2848 &nbsp;|&nbsp; ${s.lEmail}: choopermarket1@gmail.com<br>
     ${s.lHost}: Vercel Inc.<br>
-    <span style="display:block;margin-top:10px;color:#5c5749">© 2026 ${s.vBiz} · Wheny. ${s.disc}</span>`;
+    <div style="margin-top:10px;color:#6b6555;font-size:11.5px;line-height:1.7">${disclaimerTxt()}${LANG!=='en'?`<br>For entertainment, cultural exploration &amp; self-reflection purposes only. Not medical, legal, or financial advice.`:''}</div>
+    <span style="display:block;margin-top:8px;color:#5c5749">© 2026 ${s.vBiz} · Wheny.</span>`;
 }
 const SEO_L={
   ko:{t:'Wheny · 언제인지까지 말해주는 사주',d:'사주 만세력과 서양 점성술을 교차해 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.',loc:'ko_KR'},
@@ -2566,7 +2781,7 @@ const SEO_L={
   zh:{t:'Wheny · 你真正的韩国名字与「何时」',d:'K-FORTUNE：八字命理×西洋占星。得到命盘对应的真正韩文名（汉字），并知道爱情·婚姻·财运·事业的「何时」。',loc:'zh_CN'}
 };
 function updateSEO(l){
-  const s=SEO_L[l]||SEO_L.ko;
+  const s=SEO_L[l]||SEO_L.en||SEO_L.ko;
   document.title=s.t; document.documentElement.lang=l;
   const set=(sel,val)=>{const e=document.querySelector(sel);if(e)e.setAttribute('content',val);};
   set('meta[name="description"]',s.d);
@@ -2584,18 +2799,19 @@ const ASTRA_L={
 };
 function renderAstraBadge(){
   const el=document.getElementById('astraBadge');if(!el)return;
-  if(!FROM_TIKTOK&&LANG==='ko'){el.innerHTML='';el.hidden=true;return;} // 한국어 자연 유입은 기존 화면 그대로
+  if(!FROM_TIKTOK){el.innerHTML='';el.hidden=true;return;} // 틱톡 유입에만 노출(그 외는 입문 안내 1줄로 대체)
   const a=ASTRA_L[LANG]||ASTRA_L.en;
   el.hidden=false;
   el.innerHTML=`<div class="astra"><span class="ow">${ASTRA_OWL}</span><div class="ax">${a.tx} <span class="hd">${a.hd}</span></div></div>`;
 }
-function applyLang(l){const T=I18N[l]||I18N.ko;
+function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   updateSEO(l);
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(T[k]!=null)e.textContent=T[k];});
   document.querySelectorAll('[data-tp]').forEach(e=>{const k=e.getAttribute('data-tp');if(T[k]!=null)e.setAttribute('placeholder',T[k]);});
   const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth+(l==='ko'?` (${cal==='lun'?'음력':'양력'})`:'');
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
-  const ts=document.querySelector('.tagsub');if(ts)ts.textContent=T.tagsub;
+  const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
+  const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
   const kf=document.getElementById('kfKick'); // 글로벌 모드에만 K-FORTUNE 컨셉 락업
   if(kf)kf.innerHTML=l==='ko'?'':`<span class="kf-kick">${T.kf||'K-FORTUNE'} <i>· ${T.kfKr||''}</i></span>`;
   fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');
@@ -2623,14 +2839,14 @@ const SAT={
 };
 // 후기 0개일 때: "실제 후기" 섹션 대신 만족도 평가 UI (TODO: 저장은 /api/review + UPSTASH 키 필요)
 function satisfyCard(){
-  const s=SAT[LANG]||SAT.ko;
+  const s=SAT[LANG]||SAT.en||SAT.ko;
   return `<div class="rvcard rv-sat"><div class="rv-sat-q">${s.q}</div><div class="rv-sat-sub">${s.sub}</div>`+
     `<div class="rv-sat-stars" role="group" aria-label="${s.q}">${[1,2,3,4,5].map(n=>`<button type="button" class="rv-sat-star" aria-label="${n}" onclick="openReview(${n})">★</button>`).join('')}</div>`+
     `<div id="rvform"></div></div>`;
 }
 function loadReviews(){
   const box=document.getElementById('reviews'); if(!box) return;
-  const L=REVIEW_L[LANG]||REVIEW_L.ko;
+  const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko;
   const shell=(inner,extra)=>`<div class="rvcard"><div class="rv-head"><div><span class="rv-t">${L.title}</span>${extra||''}</div><button class="rv-write" onclick="openReview()">${L.write}</button></div><div class="rv-list">${inner}</div><div id="rvform"></div></div>`;
   fetch('/api/review').then(r=>r.json()).then(d=>{
     const revs=(d&&d.reviews)||[], avg=(d&&d.avg)||0, cnt=(d&&d.count)||0;
@@ -2642,7 +2858,7 @@ function loadReviews(){
 }
 function starPick(n){_rvStar=n;document.querySelectorAll('#rvform .rv-star').forEach((s,i)=>s.classList.toggle('on',i<n));}
 function openReview(preset){
-  const L=REVIEW_L[LANG]||REVIEW_L.ko, s=SAT[LANG]||SAT.ko, f=document.getElementById('rvform'); if(!f)return; _rvStar=(preset>=1&&preset<=5)?preset:5;
+  const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko, f=document.getElementById('rvform'); if(!f)return; _rvStar=(preset>=1&&preset<=5)?preset:5;
   f.innerHTML=`<div class="rv-formbox"><div class="rv-starrow">${[1,2,3,4,5].map(i=>`<span class="rv-star${i<=_rvStar?' on':''}" onclick="starPick(${i})">★</span>`).join('')}</div>`+
     `<input id="rvName" maxlength="20" placeholder="${L.nameph}"><textarea id="rvText" maxlength="300" placeholder="${L.ph}"></textarea>`+
     `<label class="rv-consent"><input type="checkbox" id="rvConsent"><span>${s.c}</span></label>`+
@@ -2650,7 +2866,7 @@ function openReview(preset){
   f.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function submitReview(){
-  const L=REVIEW_L[LANG]||REVIEW_L.ko, s=SAT[LANG]||SAT.ko;
+  const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko;
   const consent=document.getElementById('rvConsent');
   if(consent&&!consent.checked){alert(s.nc);return;} // 공개 동의 필수(개인정보 자유입력 보호)
   const name=(document.getElementById('rvName')||{}).value||'', text=(document.getElementById('rvText')||{}).value||'';
@@ -2660,12 +2876,26 @@ function submitReview(){
     .then(r=>r.json()).then(d=>{ if(d&&d.ok){alert(L.thanks);loadReviews();} else {alert(d&&d.needSetup?L.setup:L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;}} })
     .catch(()=>{ alert(L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;} });
 }
-function markLang(v){const sel=document.getElementById('lang');if(sel)sel.value=v;document.querySelectorAll('#flagRow .flagbtn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-l')===v));}
+/* 언어 선택기: LANG_META 하나로 버튼·메뉴·URL이 함께 늘어난다(새 언어는 LANG_META에 한 줄 추가) */
+function langMenuHTML(){return LANG_META.map(m=>`<button type="button" role="option" data-l="${m.c}" aria-selected="${m.c===LANG}" onclick="setLang('${m.c}');markLang('${m.c}');closeLangMenu()"><span class="fl">${m.flag||''}</span><span>${m.label}</span><span style="margin-left:auto;color:var(--dim);font-size:11px;font-weight:800;letter-spacing:.06em">${m.short}</span></button>`).join('');}
+function renderLangMenu(){const m=document.getElementById('langMenu');if(m)m.innerHTML=langMenuHTML();}
+function toggleLangMenu(){const m=document.getElementById('langMenu'),b=document.getElementById('langBtn');if(!m||!b)return;const open=m.hidden;if(open)renderLangMenu();m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');}
+function closeLangMenu(){const m=document.getElementById('langMenu'),b=document.getElementById('langBtn');if(m)m.hidden=true;if(b)b.setAttribute('aria-expanded','false');}
+document.addEventListener('click',e=>{const w=document.getElementById('langWrap');if(w&&!w.contains(e.target))closeLangMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLangMenu();});
+function markLang(v){const sel=document.getElementById('lang');if(sel)sel.value=v;
+  const meta=LANG_META.find(x=>x.c===v)||LANG_META[0];
+  const now=document.getElementById('langNow');if(now)now.textContent=meta.short;
+  const btn=document.getElementById('langBtn');if(btn)btn.setAttribute('aria-label','Language: '+meta.label);
+  document.querySelectorAll('#langMenu button').forEach(b=>{const on=b.getAttribute('data-l')===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  document.querySelectorAll('#flagRow .flagbtn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-l')===v));
+}
 function setLang(v){const changed=v!==LANG;LANG=v;try{localStorage.setItem('wheny_lang',v);}catch(e){} // 사용자가 고른 언어는 기억(다음 방문에도 유지)
 applyLang(v);markLang(v);
   // 이미 결과가 떠 있으면 새 언어로 자동 재생성(한글리포트+영어UI 뒤섞임 방지)
   if(changed&&CTX&&document.getElementById('result')&&document.getElementById('result').innerHTML.trim()){run();}
 }
+(()=>{const sel=document.getElementById('lang');if(sel)sel.innerHTML=LANG_META.map(m=>`<option value="${m.c}">${m.label}</option>`).join('');})();
 applyLang(LANG);markLang(LANG);
 </script>
 <style>
@@ -3050,7 +3280,7 @@ const OHLIFE={
  ja:{木:{c:'緑・青緑',d:'東',f:'酸味・野菜・新芽・ナッツ',a:'朝の散歩、新しい計画、植物を育てる',h:'毎朝、今日新しく始めることを一つ決める'},火:{c:'赤・ピンク',d:'南',f:'苦味・温かいお茶・赤い食べ物',a:'日光15分、感情の表現(会話・文)、有酸素運動',h:'一日一度大きく笑い、気持ちを一行書く'},土:{c:'黄・ベージュ',d:'中央',f:'甘味・穀物・根菜',a:'規則正しい食事、部屋・机の整理、短い瞑想',h:'毎日同じ時間に食・眠、寝る前5分片づけ'},金:{c:'白・金属色',d:'西',f:'辛味・白い食べ物',a:'やりかけを仕上げる、筋トレ、決断の練習',h:'毎日「ここまで」を一つ終えてチェック'},水:{c:'黒・紺',d:'北',f:'塩味・水・海産物・豆',a:'十分な水分と休息、読書、新しい人・情報に会う',h:'水をこまめに飲み、寝る前3分頭を空にする'}},
  zh:{木:{c:'绿·青绿',d:'东方',f:'酸味·蔬菜·嫩芽·坚果',a:'晨间散步、制定新计划、养植物',h:'每天早晨定一件今天要新开始的事'},火:{c:'红·粉',d:'南方',f:'苦味·热茶·红色食物',a:'晒太阳15分钟、表达情绪(交谈·书写)、有氧运动',h:'每天大笑一次，写一行心情'},土:{c:'黄·米色',d:'中央',f:'甜味·谷物·根茎菜',a:'规律饮食、整理房间·书桌、短暂冥想',h:'每天定时吃睡，睡前整理5分钟'},金:{c:'白·金属色',d:'西方',f:'辛味·白色食物',a:'收尾未竟之事、力量训练、练习决断',h:'每天完成一件「到此为止」并打勾'},水:{c:'黑·藏青',d:'北方',f:'咸味·水·海产·豆类',a:'充足补水与休息、阅读、结识新人新知',h:'常喝水，睡前清空思绪3分钟'}}
 };
-function pdfP(L){return PDF_I18N[L]||PDF_I18N.ko;}
+function pdfP(L){return PDF_I18N[L]||PDF_I18N.en||PDF_I18N.ko;}
 function pg(inner){return `<section class="pg" style="padding:2mm 2mm 4mm;font-family:'Noto Serif KR',serif;color:#1a1a1a">${inner}</section>`;}
 let _pdfCh=0;
 const EMO_MAP=[['명식','🗂️'],['일간','🧭'],['오행','🌿'],['십신','🎭'],['격국','🏛️'],['용신','🔑'],['신살','⭐'],['운성','🌗'],['공망','🕳️'],['대운','🍃'],['세운','📅'],['월운','🗓️'],['연애','❤️'],['인연','❤️'],['결혼','💍'],['배우자','💍'],['재물','💰'],['재정','💰'],['직업','💼'],['진로','💼'],['건강','🩺'],['대인','🤝'],['귀인','🤝'],['사업','📈'],['경영','📈'],['이사','🧭'],['택일','🧭'],['이름','✍️'],['물어','💬'],['상담','💬'],['AI','🔮'],['타이밍','⏰'],['목차','📖'],['Contents','📖'],['Love','❤️'],['Marriage','💍'],['Wealth','💰'],['Career','💼'],['Health','🩺'],['People','🤝'],['Business','📈'],['Relocation','🧭'],['Five','🌿'],['Ten','🎭'],['Structure','🏛️'],['Useful','🔑'],['Spirits','⭐'],['Twelve','🌗'],['Void','🕳️'],['Luck','🍃'],['Yearly','📅'],['Monthly','🗓️'],['Name','✍️'],['Ask','💬'],['Consultation','💬'],['Reader','🔮'],['timing','⏰'],['Closing','🌙'],
@@ -3515,7 +3745,7 @@ function buildPdfDoc(){
   {const boostEl=(m.용신&&m.용신.용신후보&&(m.용신.용신후보.find(x=>'木火土金水'.includes(x))))||miss[0]||dmEl||'木';
    const drainEl=order.find(e=>(el[e]||0)>=3);
    const careY=seun.filter(s=>['겁재','상관','편관'].includes(s.십신)).slice(0,4).map(s=>s.연도);
-   const LF=(OHLIFE[LANG]||OHLIFE.ko)[boostEl]||{}, LD=drainEl?(OHLIFE[LANG]||OHLIFE.ko)[drainEl]:null;
+   const LF=(OHLIFE[LANG]||OHLIFE.en||OHLIFE.ko)[boostEl]||{}, LD=drainEl?(OHLIFE[LANG]||OHLIFE.en||OHLIFE.ko)[drainEl]:null;
    const chk=[P4(`<b>${LF.c}</b> 색을 옷·소품·배경에 자주`,`Wear/place <b>${LF.c}</b> often`,`<b>${LF.c}</b>の色を服・小物・背景に`,`常用<b>${LF.c}</b>色于衣物·小物·背景`),
      P4(`중요한 일·잠자리 머리는 <b>${LF.d}</b> 방향으로`,`Face key work / your pillow <b>${LF.d}</b>`,`大事や枕元は<b>${LF.d}</b>向きに`,`重要之事·床头朝<b>${LF.d}</b>`),
      P4(`<b>${LF.f}</b> 챙겨 먹기`,`Eat more <b>${LF.f}</b>`,`<b>${LF.f}</b>を取る`,`多吃<b>${LF.f}</b>`),
@@ -3803,6 +4033,12 @@ function pdfToolbarI18N(){return ({
       file:'文件名',close:'关闭',tip:'未弹出请按 <b>Ctrl+P</b>(Mac 为 <b>⌘+P</b>)'}
 })[LANG]||({btn:'🖨 Save as PDF / Print',folder:'Hit Save and you can pick any folder',steps:'Destination “Save as PDF” → Background graphics ON → Headers and footers OFF → Save',file:'File name',close:'Close',tip:'No dialog? Press Ctrl+P'});}
 function downloadPdf(){
+  if(isLocked()){ // 50p+ 정밀서는 유료 혜택 — 잠금 카드로 안내
+    const lc=document.getElementById('lockCard');
+    if(lc)lc.scrollIntoView({behavior:'smooth',block:'center'});
+    else{const box=document.getElementById('result');if(box)box.insertAdjacentHTML('beforeend',lockCTA());}
+    return;
+  }
   if(!CTX||!CTX.chart){alert(({ko:'먼저 사주 리포트를 만든 뒤 PDF로 저장할 수 있어요.',en:'Please generate your reading first, then save it as PDF.',ja:'先に鑑定を生成してからPDF保存できます。',zh:'请先生成命理报告，再保存为PDF。'})[LANG]||'Please generate your reading first.');return;}
   let html;
   try{html=CTX.chartB?buildCompatPdfDoc():buildPdfDoc();}
