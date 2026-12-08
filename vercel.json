@@ -1,16 +1,1 @@
-{
-  "headers": [
-    {
-      "source": "/",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0" }
-      ]
-    },
-    {
-      "source": "/index.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0" }
-      ]
-    }
-  ]
-}
+{"headers":[{"source":"/","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]},{"source":"/index.html","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}],"rewrites":[{"source":"/:l(ja|en|zh)","destination":"/api/page?l=:l"}],"functions":{"api/page.js":{"includeFiles":"index.html"}}}
