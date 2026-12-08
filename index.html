@@ -296,6 +296,14 @@
   .chat-in input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
   .chat-send{flex:none;padding:0 18px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:11px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
   .chat-send:disabled{opacity:.45;cursor:default}
+  /* 채팅 질문 3회 제한 — 남은 횟수 배지 + 소진 안내 */
+  .chat-quota{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+  .cq-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;background:color-mix(in srgb,var(--gold) 12%,var(--card2));border:1px solid var(--goldLine);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+  .cq-badge svg{width:100%;height:100%}
+  .cq-badge .ic{width:13px;height:13px;margin-right:0;vertical-align:0}
+  .cq-badge.done{background:var(--card2);border-color:var(--line);color:var(--dim)}
+  .cq-note{font-size:12.5px;line-height:1.5;color:var(--paperdim)}
+  .chat-in input:disabled{opacity:.5;cursor:default}
   .typing{display:flex;align-items:center;gap:4px;color:var(--paperdim);font-size:14px;font-weight:600}
   .typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:blink 1.3s infinite}
   .typing i:nth-child(1){margin-left:4px}
@@ -1948,6 +1956,7 @@ async function runCompat(){
         <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${L.askDesc}</p>
         <div class="followups" id="ctopics"></div>
         <div id="more" class="chat-thread"></div>
+        <div class="chat-quota" data-chat-quota></div>
         <div class="chat-in"><input id="chatText" placeholder="${L.ph}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${L.send}</button></div></div>
       <div class="actions"><button class="aibtn" style="animation:none" onclick="downloadPdf()">🖨 ${({ko:'궁합 명리서 PDF 저장',en:'Save compatibility PDF',ja:'相性の鑑定書をPDF保存',zh:'保存合婚命书PDF'})[LANG]||'Save compatibility PDF'}</button>
         <button class="share" onclick="alert('${isK?'궁합 결과를 캡처해서 상대에게 보내보세요':'Screenshot your match and share it'}')">${IC.cam}${L.share}</button>
@@ -2212,6 +2221,7 @@ function run(){
       <div class="followups" id="topics"></div>
       <div class="chat-cue">${IC.chat}<span>${isLocked()?({ko:`<b style="color:var(--paper)">AI에게 직접 묻기</b>는 잠금 해제 후 이어집니다 — 무제한 질문 포함 <b style="color:var(--gold)">${priceMain()}</b>`,en:`<b style="color:var(--paper)">Asking the AI</b> continues after unlocking — unlimited questions included, <b style="color:var(--gold)">${priceMain()}</b>`,ja:`<b style="color:var(--paper)">AIへの質問</b>は解放後に続きます — 無制限の質問込み <b style="color:var(--gold)">${priceMain()}</b>`,zh:`<b style="color:var(--paper)">向 AI 提问</b>解锁后继续 — 含无限提问 <b style="color:var(--gold)">${priceMain()}</b>`})[LANG]:`<b style="color:var(--paper)">무엇이든 직접 물어봐도 돼요.</b> 앞 대화를 기억하고 이어서 답해드려요 — <b style="color:var(--gold)">무료</b>`}</span></div>
       <div id="more" class="chat-thread"></div>
+      <div class="chat-quota" data-chat-quota></div>
       <div class="chat-in"><input id="chatText" placeholder="예) 올해 이직해도 될까요?" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">보내기</button></div></div>
     ${summaryCard(d,r,w,t,chart,age)}
     <div class="actions">
@@ -2255,6 +2265,7 @@ function renderForeign(t,d,w,noTime,conv){
       <div class="followups" id="topics"></div>
       <div class="chat-cue">${IC.chat}<span>${isLocked()?({ko:`<b style="color:var(--paper)">AI에게 직접 묻기</b>는 잠금 해제 후 이어집니다 — 무제한 질문 포함 <b style="color:var(--gold)">${priceMain()}</b>`,en:`<b style="color:var(--paper)">Ask the AI</b> after unlocking — unlimited questions included, <b style="color:var(--gold)">${priceMain()}</b>`,ja:`<b style="color:var(--paper)">AIへの質問</b>は解放後 — 無制限の質問込み <b style="color:var(--gold)">${priceMain()}</b>`,zh:`<b style="color:var(--paper)">向 AI 提问</b>解锁后 — 含无限提问 <b style="color:var(--gold)">${priceMain()}</b>`})[LANG]:F.chatCue}</span></div>
       <div id="more" class="chat-thread"></div>
+      <div class="chat-quota" data-chat-quota></div>
       <div class="chat-in"><input id="chatText" placeholder="${F.phEx}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${F.send}</button></div></div>
     <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save} (50p+)</button>
       <button class="saveh" onclick="saveReportHtml()">${lv(SAVE_L).btn}</button>
@@ -2331,6 +2342,7 @@ function restoreSession(){
     else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; }
     try{breakResult();}catch(e){}
     try{if(CTX&&CTX.chat&&CTX.chat.length>0)renderChat();}catch(e){}
+    try{renderChatQuota();}catch(e){} // 저장된 CTX.chat 횟수를 그대로 이어받아 배지·입력 상태까지 복원
     const b=document.querySelector('.restore-banner');if(b)b.remove();
     r.scrollIntoView({behavior:'smooth',block:'start'});
     if(typeof trackEvent==='function')trackEvent('session_restore',{paid:!!PAID_ID});
@@ -2419,6 +2431,7 @@ function topicsList(){return TOPICS_I18N[LANG]||TOPICS_I18N.ko;}
 function renderTopics(cv){
   const box=document.getElementById('topics');if(!box)return;
   box.innerHTML=topicsList().map((tp,i)=>`<button class="ask" style="--tc:var(${cv})" onclick="askTopic(${i},this)"><span>${noEmoji(tp[0])}</span><i class="ask-ch">›</i></button>`).join('');
+  renderChatQuota();
 }
 // 주제 버튼 = 대화 시작. 자유 입력도 같은 대화로 이어짐(선생님이 앞 대화 기억)
 function askTopic(i){if(!CTX)return;sendChat(topicsList()[i][1]);}
@@ -2458,7 +2471,7 @@ const COMPAT_TOPICS_I18N={
   ],
 };
 function ctopics(){return COMPAT_TOPICS_I18N[LANG]||COMPAT_TOPICS_I18N.ko;}
-function renderCompatTopics(cv){const box=document.getElementById('ctopics');if(!box)return;box.innerHTML=ctopics().map((tp,i)=>`<button class="ask" style="--tc:var(${cv})" onclick="askCompat(${i})"><span>${tp[0]}</span><i class="ask-ch">›</i></button>`).join('');}
+function renderCompatTopics(cv){const box=document.getElementById('ctopics');if(!box)return;box.innerHTML=ctopics().map((tp,i)=>`<button class="ask" style="--tc:var(${cv})" onclick="askCompat(${i})"><span>${tp[0]}</span><i class="ask-ch">›</i></button>`).join('');renderChatQuota();}
 function askCompat(i){if(!CTX)return;sendChat(ctopics()[i][1]);}
 function sendText(){const el=document.getElementById('chatText');if(!el)return;const t=el.value.trim();if(!t)return;sendChat(t);}
 function sendLabel(){return LANG==='ko'?'보내기':(FI18N[LANG]||FI18N.en).send;}
@@ -2513,7 +2526,7 @@ const UI18N={
 function U(k){return lv(UI18N[k]);}
 function ageFmt(a){return FMT().age(a);}
 function monthLabel(M){return FMT().month(M);}
-function setChatBusy(b){const s=document.querySelector('.chat-send');if(s){s.disabled=b;s.textContent=b?'…':sendLabel();}document.querySelectorAll('#topics .ask, #ctopics .ask').forEach(x=>{x.disabled=b;});}
+function setChatBusy(b){const s=document.querySelector('.chat-send');if(s){s.disabled=b;s.textContent=b?'…':sendLabel();}document.querySelectorAll('#topics .ask, #ctopics .ask').forEach(x=>{x.disabled=b;});renderChatQuota();}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 /* 한국어 조사 자동 선택 — 받침 있으면 앞, 없으면 뒤. 예: josa('불여사','이/가')→'가', josa('금자 할머니','이/가')→'가', josa('마담 로사','이/가')→'가', josa('백운도사','이/가')→'가', josa('무월','이/가')→'이' */
 function hasJong(w){const t=String(w||'').trim();if(!t)return false;const c=t.charCodeAt(t.length-1);if(c<0xAC00||c>0xD7A3)return false;return (c-0xAC00)%28!==0;}
@@ -2527,8 +2540,40 @@ const LOADING_I18N={
 };
 function loadingMsgs(){return LOADING_I18N[LANG]||LOADING_I18N.en||LOADING_I18N.ko;}
 const LOADING_MSGS=LOADING_I18N.ko; // 하위호환(직접참조 대비)
+/* ===== 채팅 질문 3회 제한 (프론트) =====
+   기준: CTX.chat 안의 role==='user' 개수 — 서버(api/reading.js)의 CHAT_QUESTION_LIMIT 과 같은 기준·같은 값.
+   · 질문할 때마다 배지가 3/3 → 2/3 → 1/3 → 0/3 으로 바로 차감
+   · 0/3 이면 입력창·전송 버튼·추천 질문 칩을 모두 끄고 안내 문구 표시
+   · restoreSession 이 CTX.chat 을 그대로 되살리므로 새로고침·탭 이동으로 3회를 우회할 수 없다 */
+const CHAT_LIMIT=3;
+const CHAT_QUOTA_I18N={
+  left:{ko:'남은 질문 {N}/3회',en:'{N}/3 questions left',ja:'残り{N}/3回',zh:'剩余 {N}/3 次'},
+  used:{ko:'남은 질문 0/3회',en:'0/3 questions left',ja:'残り0/3回',zh:'剩余 0/3 次'},
+  restart:{ko:'3회 질문을 모두 사용했어요. 새 사주 보기로 다시 시작할 수 있어요.',en:"You've used all 3 questions. Start a new reading to keep asking.",ja:'質問を3回すべて使いました。新しい鑑定で最初からやり直せます。',zh:'3 次提问已全部用完。重新开始一次新的解读即可继续。'},
+};
+function chatUsedCount(){if(!CTX||!Array.isArray(CTX.chat))return 0;return CTX.chat.filter(m=>m&&m.role==='user').length;}
+function chatLeftCount(){return Math.max(0,CHAT_LIMIT-chatUsedCount());}
+function renderChatQuota(){
+  const left=chatLeftCount(),out=left<=0;
+  const badge=out?lv(CHAT_QUOTA_I18N.used):lv(CHAT_QUOTA_I18N.left).replace('{N}',String(left));
+  document.querySelectorAll('.chat-in').forEach(row=>{
+    if(!row.parentElement)return;
+    let q=row.previousElementSibling;
+    if(!q||!q.classList||!q.classList.contains('chat-quota')){ // 예전에 저장된 세션 HTML에는 배지가 없을 수 있음 → 그 자리에서 만듬
+      q=document.createElement('div');q.className='chat-quota';q.setAttribute('data-chat-quota','');
+      row.parentElement.insertBefore(q,row);
+    }
+    q.innerHTML=`<span class="cq-badge${out?' done':''}">${IC.chat||''}${escapeHtml(badge)}</span>`+(out?`<span class="cq-note">${escapeHtml(lv(CHAT_QUOTA_I18N.restart))}</span>`:'');
+    const inp=row.querySelector('input');
+    if(inp){inp.disabled=out||CHAT_BUSY;if(out)inp.value='';}
+    const btn=row.querySelector('.chat-send');
+    if(btn){btn.disabled=out||CHAT_BUSY;if(!CHAT_BUSY)btn.textContent=sendLabel();}
+  });
+  document.querySelectorAll('#topics .ask, #ctopics .ask').forEach(x=>{x.disabled=out||CHAT_BUSY;});
+}
 async function sendChat(text){
   if(!CTX||CHAT_BUSY)return;
+  if(chatLeftCount()<=0){renderChatQuota();return;} // 3회 소진 — 칩/입력이 막혀 있어도 다른 경로로 들어오면 여기서 차단
   if(!await ensurePaid())return;
   CHAT_BUSY=true;setChatBusy(true);
   const _inp=document.getElementById('chatText');if(_inp)_inp.value='';
@@ -2575,7 +2620,7 @@ function renderChat(loading){
     : `<div class="cm ai"><span class="cm-av">${avatar(CTX.persona)}</span><div class="cm-body">${String(m.content).startsWith('__ERR__')?`<p style="margin:0;color:var(--hong)">${escapeHtml(m.content.slice(7))}</p>`:whenTimeline(m.content)+mdToHtml(m.content)+ttsBtn()}</div></div>`
   ).join('');
   if(loading)html+=`<div class="cm ai"><span class="cm-av">${avatar(CTX.persona)}</span><div class="cm-body"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div><div style="font-size:11px;color:var(--dim);margin-top:6px">${U('wait')}</div></div></div>`;
-  more.innerHTML=html;breakResult();
+  more.innerHTML=html;breakResult();renderChatQuota();
   if(loading){let i=0;CHAT_TIMER=setInterval(()=>{const el=document.querySelector('#more .lmsg');if(!el){clearInterval(CHAT_TIMER);return;}i=(i+1)%loadingMsgs().length;el.textContent=loadingMsgs()[i];},1700);}
   const last=more.lastElementChild;if(last)last.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
