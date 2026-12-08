@@ -4335,7 +4335,7 @@ function saveReportHtml(){
   let inner='';
   try{
     const clone=src.cloneNode(true);
-    clone.querySelectorAll('button,input,textarea,select,.chat-in,.followups,.lockcard,.story9,.actions,#rvform,.rv-write,.rv-stars,.saved-hd,.typing,.cur').forEach(e=>e.remove());
+    clone.querySelectorAll('button,input,textarea,select,.chat-in,.chat-quota,.followups,.lockcard,.story9,.actions,#rvform,.rv-write,.rv-stars,.saved-hd,.typing,.cur').forEach(e=>e.remove());
     // 이미지 경로 절대화(저장한 파일을 다른 앱에서 열어도 초상 등이 보이게)
     clone.querySelectorAll('img').forEach(im=>{
       ['src','onerror'].forEach(a=>{const v=im.getAttribute(a)||'';if(v)im.setAttribute(a,v.replace(/(^|['"(])(img\/)/g,(m,p1)=>p1+location.origin+'/'));});
