@@ -10,11 +10,14 @@
 //   발급되지 않아 이 검증이 항상 실패한다. Gumroad 상품 편집 → Settings → "Generate a unique
 //   license key per sale" 체크가 필요하다(켜기 전에는 결제 후 잠금해제 불가).
 //
-// 환경변수(선택): GUMROAD_PRODUCT_ID(기본 cbbokz) / GUMROAD_PERMALINK(기본 wheny)
+// 환경변수(선택): GUMROAD_PRODUCT_ID(기본 cv20_dCvKpv37pBeh0GDWQ==) / GUMROAD_PERMALINK(기본 cbbokz)
 
 const VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
-export const GUMROAD_PRODUCT_ID = process.env.GUMROAD_PRODUCT_ID || "cbbokz";
-export const GUMROAD_PERMALINK = process.env.GUMROAD_PERMALINK || "wheny";
+// ⚠ Verify License API의 product_id는 상품 URL 슬러그(cbbokz)가 아니라 Gumroad가 발급한 상품 id다.
+//   2023-01-09 이후 생성 상품은 product_permalink를 받지 않으므로 반드시 이 값을 써야 한다.
+//   (Gumroad 상품 편집 → Content → Insert → License key 블록에 표시되는 값)
+export const GUMROAD_PRODUCT_ID = process.env.GUMROAD_PRODUCT_ID || "cv20_dCvKpv37pBeh0GDWQ==";
+export const GUMROAD_PERMALINK = process.env.GUMROAD_PERMALINK || "cbbokz";
 
 const TTL_OK = 10 * 60 * 1000; // 유효 키는 10분 캐시(같은 키로 매 요청 Gumroad를 때리지 않게)
 const TTL_NG = 60 * 1000;      // 실패는 1분만 캐시(키 오타 수정 후 바로 재시도 가능)
