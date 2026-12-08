@@ -8,6 +8,7 @@
 // 프론트(Wheny 데모)에서:  fetch("/api/reading", {method:"POST", body: JSON.stringify({chart, persona})})
 
 import Anthropic from "@anthropic-ai/sdk";
+import { verifyGumroadKey, GUMROAD_PRODUCT_ID } from "./_gumroad.js";
 
 // Hobby 플랜 기본 10초 → Claude 생성이 더 걸리므로 60초로
 export const config = { maxDuration: 60 };
@@ -24,12 +25,30 @@ function rateLimited(ip) {
   return arr.length > MAX;
 }
 
-// --- 결제 검증 (포트원 V2). PORTONE_API_SECRET 없으면 = 페이월 OFF(무료).
+// --- 결제 검증. 국내(ko)=포트원 V2 / 해외(en·ja·zh)=Gumroad 라이선스 키($4.90).
+//   ⚠ 국내 무료 공개(PORTONE_API_SECRET 미설정)는 '국내'에만 적용된다 — 해외 잠금과는 별개.
 const PRICE = Number(process.env.WHENY_PRICE || 5900); // 런칭 특가 5,900원(정가 39,800원·1달 한정). WHENY_PRICE env로 즉시 변경 가능
-const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 글로벌 표시가($29 → $4.90). ⚠ 실청구는 Lemon Squeezy 상품가와 같게 유지할 것
-async function verifyPayment(paymentId) {
+const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 글로벌 표시가($29 → $4.90). 실청구는 Gumroad 상품가(wheny = $4.90)와 같게 유지할 것
+const GUMROAD_FREE = process.env.GUMROAD_FREE === "1"; // 긴급 개방 스위치: 1이면 해외도 라이선스 없이 무료
+async function verifyPayment(paymentId, lang) {
+  // 1) 해외: 프론트가 넘긴 'gumroad:<라이선스 키>'를 Gumroad에 실제 검증 (클라 우회 불가)
+  const g = /^gumroad:(.+)$/.exec(String(paymentId || "").trim());
+  if (g) {
+    const ko = !lang || lang === "ko";
+    const v = await verifyGumroadKey(g[1]);
+    if (v.valid) return { ok: true, via: "gumroad" };
+    if (v.reason === "unavailable")
+      return { ok: false, code: 503, msg: ko ? "결제 확인이 잠시 안 돼요. 잠시 후 다시 시도해주세요." : "Payment check is temporarily unavailable. Please try again in a minute." };
+    if (v.reason === "refunded" || v.reason === "chargebacked" || v.reason === "cancelled")
+      return { ok: false, code: 402, msg: ko ? "환불·취소된 결제예요. 다시 결제해주세요." : "This purchase was refunded or cancelled — please purchase again." };
+    return { ok: false, code: 402, msg: ko ? "라이선스 키가 유효하지 않아요. 영수증의 키를 확인해주세요." : "That license key is not valid. Please check the key on your Gumroad receipt." };
+  }
+  // 2) 해외인데 라이선스 키가 없음 → $4.90 잠금
+  if (lang && lang !== "ko" && !GUMROAD_FREE)
+    return { ok: false, code: 402, msg: "A $4.90 unlock is required for the full reading." };
+  // 3) 국내: 포트원 V2 검증 (PORTONE_API_SECRET 없으면 무료 — 신규 MID 심사 전 무료 공개 유지)
   const secret = process.env.PORTONE_API_SECRET;
-  if (!secret) return { ok: true, free: true };            // 키 미설정 → 무료(현행 유지)
+  if (!secret) return { ok: true, free: true };
   if (!paymentId) return { ok: false, code: 402, msg: "결제가 필요해요." };
   try {
     const r = await fetch("https://api.portone.io/payments/" + encodeURIComponent(paymentId), {
@@ -94,10 +113,29 @@ function personaVoice(persona, lang){const d=PERSONA_I18N[lang]||PERSONA_I18N.ko
 const LANGNAME = { ko: "자연스러운 한국어", ja: "자연스러운 일본어(四柱推命 톤)", en: "natural, native English", zh: "自然流畅的简体中文" };
 const langName = (l) => LANGNAME[l] || LANGNAME.ko;
 // 외국어일 때 언어를 최우선으로 강제(페르소나가 한국어 말투라 한국어로 새는 것 방지)
+// + 명리 용어를 직역 라벨로만 던지지 않고 '일상어'로 먼저 풀어 쓰게 강제(해외 사용자 이해도)
 const TERMRULE = {
-  en: `명리 용어를 한글로 쓰지 마라. 십신·간지·오행은 로마자 표기 + 괄호에 영어 뜻으로: 편재→Pyeonjae (Indirect Wealth), 정관→Jeonggwan (Direct Officer), 갑신→Gapsin, 경술→Gyeongsul, 병오→Byeong-o, 오행 木火土金水→Wood/Fire/Earth/Metal/Water. 한글(한자·한글 문자) 자체는 출력하지 마라.`,
-  ja: `命理用語はハングルで書かず日本語で。十神・干支・五行はその意味の日本語＋必要なら漢字（例: 偏財、正官、甲申、庚戌、木火土金水）。ハングル文字は一切出力しない。`,
-  zh: `命理术语不要用韩文。十神·干支·五行用中文汉字（例: 偏财、正官、甲申、庚戌、木火土金水）。绝不输出任何韩文(谚文)字符。`
+  en: `【Plain words first】 Never drop bare jargon labels like 'Output Star', 'Direct Officer', 'Indirect Wealth' or 'Wood/Fire' — nobody understands them. Always say what actually happens in the person's life in everyday words first, and add the original term in parentheses at most once.
+  · Ten Gods → everyday meaning: 정재 = steady income you can count on; 편재 = big-flow money & business chances; 정관 = a steady job with responsibility; 편관 = pressure that pushes you to level up; 식신 = creative output & easy enjoyment; 상관 = bold self-expression & talent that shakes things up; 정인 = support, study & helpful mentors; 편인 = unconventional insight & credentials; 비견 = your own independent drive; 겁재 = shared drive — teamwork, but also spending.
+  · Five elements → everyday meaning: 木 = growth energy (starting, planning); 火 = passion & visibility; 土 = stability & trust; 金 = decisive drive & boundaries; 水 = flow, intuition & adaptability.
+  · Spirits → everyday meaning: 천을귀인 = a helper who appears in a crisis; 도화 = magnetic charm; 역마 = movement & travel; 화개 = artistic, contemplative depth; 양인 = sharp, forceful drive; 문창 = good with words, study & exams.
+  · Chart structure → everyday meaning: 격국 = the role your chart is built around (your natural position in life); 용신 = the kind of energy that works in your favour; 대운 = the 10-year chapter you're in; 세운 = this year's weather.
+  · Good: "This year brings steady income (Jeongjae) — the kind you can count on." Bad: "This year is a Jeongjae year."
+  · Never print Hangul or Chinese characters. Never repeat a term as a bare translation — from the second mention, use the plain words only.`,
+  ja: `【日常語優先】'Output Star'・'Direct Officer'・'Wood/Fire' のような直訳ラベルだけを投げない。まず「その人の生活で実際に何が起きるか」を日常語で言い、原語は必要なら一度だけ括弧で添える。
+  · 十神 → 日常語: 正財=安定して入る収入; 偏財=大きなお金・副業やビジネスの機会; 正官=責任ある安定した仕事; 偏官=背中を押すプレッシャー(挑戦); 食神=表現力・楽しむ力; 傷官=はっきり出す才能・現状を変える力; 正印=学び・支え・頼れる人; 偏印=ひらめき・資格・転換; 比肩=自分の独立心; 劫財=分かち合う力(協力、でも出費も)。
+  · 五行 → 日常語: 木=成長のエネルギー(始める・計画する); 火=情熱と存在感; 土=安定と信頼; 金=決断力と線引き; 水=流れ・直感・柔軟さ。
+  · 神殺 → 日常語: 天乙貴人=ピンチに現れる助けてくれる人; 桃花=人を惹きつける魅力; 駅馬=移動と旅; 華蓋=芸術的で深く考える資質; 羊刃=鋭く強い押し; 文昌=言葉・勉強・試験に強い。
+  · 命式の骨組み → 日常語: 格局=この命式が持って生まれた役割(自然に収まる立場); 用神=あなたにとって味方になる気; 大運=いま歩いている10年の章; 歳運=今年の天気。
+  · 例: 「今年は安定した収入(正財)が入る年です。」○ / 「今年は正財の年です。」✗
+  · ハングルは一切出力しない。同じ用語を直訳で繰り返さず、2回目からは日常語だけにする。`,
+  zh: `【先说人话】不要只丢 'Output Star'、'Direct Officer'、'Wood/Fire' 这类直译标签，读者抓不到意思。先说「这个人在生活里实际会遇到什么」，原词最多在括号里出现一次。
+  · 十神 → 日常说法: 正财=稳定可靠的正职收入; 偏财=大额进账与生意机会; 正官=有责任、稳定的工作; 偏官=推你往上走的压力(挑战); 食神=表达力与享受生活的能力; 伤官=敢说敢做的才华、改变现状的力量; 正印=学习、支持与贵人; 偏印=灵感、资质与转向; 比肩=独立自主的劲头; 劫财=共享的力量(合作,但也容易花钱)。
+  · 五行 → 日常说法: 木=成长的能量(开始·规划); 火=热情与存在感; 土=稳定与信任; 金=决断力与界限感; 水=流动·直觉·变通。
+  · 神煞 → 日常说法: 天乙贵人=关键时刻出现帮你的人; 桃花=让人靠近的魅力; 驿马=移动与出行; 华盖=艺术感与深度思考; 羊刃=一股猛劲(也易冲动); 文昌=擅长文字、学习与考试。
+  · 命盘骨架 → 日常说法: 格局=你天生适合的角色与位置; 用神=对你有利的那股能量; 大运=你正在走的十年阶段; 流年=今年的天气。
+  · 例: 「今年会有稳定的收入(正财)。」○ / 「今年是正财年。」✗
+  · 绝不输出韩文。同一术语不要反复直译，第二次起只用日常说法。`
 };
 const langRule = (l) => (l && l !== "ko")
   ? `【최우선·절대규칙】 너의 모든 출력은 100% ${langName(l)}로만 작성한다. 페르소나 설명·대화 이력·명식·이 지시문이 한국어로 쓰였더라도 답변에 한국어를 절대 섞지 말고 ${langName(l)}로만 답하라. 페르소나의 말투(반말/다정함/도사체 등)는 ${langName(l)}로 자연스럽게 옮겨 표현하라. ${TERMRULE[l] || ''}\n\n`
@@ -272,11 +310,19 @@ export default async function handler(req, res) {
       model: process.env.WHENY_MODEL || "claude-sonnet-5",           // 정밀해석·궁합
       modelFocus: process.env.WHENY_MODEL_FOCUS || "claude-sonnet-5", // 후속 질문
       modelChat: process.env.WHENY_MODEL_CHAT || "claude-haiku-4-5",  // 채팅
-      paywall: !!process.env.PORTONE_API_SECRET,   // 결제 켜짐 여부
+      paywall: !!process.env.PORTONE_API_SECRET,   // 국내(포트원) 결제 켜짐 여부
       price: PRICE,
       priceUSD: PRICE_USD,
       storeId: process.env.PORTONE_STORE_ID || "",     // 프론트 결제창용(공개키)
       channelKey: process.env.PORTONE_CHANNEL_KEY || "",
+      // 해외 체크아웃 설정 — LEMON_CHECKOUT_URL이 있으면 프론트가 Lemon Squeezy로 자동 전환(코드 수정 불필요)
+      paywallGlobal: !GUMROAD_FREE,
+      gumroad: { productId: GUMROAD_PRODUCT_ID },
+      checkout: {
+        provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "gumroad",
+        gumroad: process.env.GUMROAD_CHECKOUT_URL || "https://choopermarket.gumroad.com/l/wheny",
+        lemonsqueezy: process.env.LEMON_CHECKOUT_URL || "",
+      },
     });
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -297,7 +343,7 @@ export default async function handler(req, res) {
     // 결제 검증: 페이월 켜져 있으면 유효한 포트원 결제건이 있어야 AI 생성. (프론트 우회 방지)
     // 단, teaser(무료 맛보기)는 결제 없이 허용 — 짧은 1차 감상만 생성한다.
     const isTeaser = mode === "teaser";
-    const pay = isTeaser ? { ok: true, free: true } : await verifyPayment(paymentId);
+    const pay = isTeaser ? { ok: true, free: true } : await verifyPayment(paymentId, lang);
     if (!pay.ok) return res.status(pay.code || 402).json({ error: pay.msg, needPay: true });
 
     const compat = mode === "compat" && chartB;             // 궁합 모드
