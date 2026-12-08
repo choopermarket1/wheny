@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | `GUMROAD_PRODUCT_ID` | 선택 | 기본값 `cbbokz` (다르면 지정) |
 | `GUMROAD_CHECKOUT_URL` | 선택 | 기본값 `https://choopermarket.gumroad.com/l/wheny` |
-| `LEMON_CHECKOUT_URL` | 선택 | Lemon Squeezy 승인 후 넣으면 해외 결제가 **자동으로 Lemon으로 전환** (코드 수정 불필요) |
+| `LEMON_CHECKOUT_URL` | 선택 | Lemon Squeezy 승인 후 넣으면 해외 결제가 **자동으로 Lemon으로 전환** (코드 수정 불필요) — ⚠ 단, 아래 5번 주의 참고 |
 | `GUMROAD_FREE` | 선택 | `1`이면 해외도 라이선스 없이 무료(긴급 개방용) |
 
 > `/api/reading` 헬스체크(GET)가 위 설정을 프론트에 내려주므로, env만 바꾸면 배포 없이도 다음 방문부터 적용됩니다.
@@ -62,5 +62,6 @@ curl -s -X POST https://<도메인>/api/gumroad-verify \
 
 - 라이선스 키는 **Gumroad 계정 이메일과 함께** 영수증에 표시됩니다. 키를 잃어버린 구매자는
   `choopermarket1@gmail.com` 으로 문의하면 판매자가 Gumroad 판매 내역에서 확인해 줄 수 있습니다.
-- Lemon Squeezy로 전환할 때는 서버측 검증(라이선스 API 또는 웹훅)을 함께 붙여야 합니다.
-  현재 `/api/reading` 은 `gumroad:<키>` 형식만 실제 검증합니다.
+- Lemon Squeezy로 전환할 때는 **서버측 검증(라이선스 API 또는 웹훅)을 먼저 붙여야 합니다.**
+  현재 `/api/reading` 은 `gumroad:<라이선스 키>` 형식만 실제 검증하므로, `LEMON_CHECKOUT_URL` 만 켜고
+  서버 검증을 붙이지 않으면 해외 사용자가 결제해도 유료 리포트가 402로 막힙니다.
