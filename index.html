@@ -158,6 +158,7 @@
   /* 선생님 선택 — 한 줄 가로 스크롤(초상 6장 유지, 세로 3줄 → 1줄) */
   .pickline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px}
   .pick-h{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .pick-sub{color:var(--dim);font-size:11.5px;line-height:1.55;margin:0 2px 8px;word-break:keep-all}
   .teachers{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .teachers::-webkit-scrollbar{display:none}
   .t{flex:0 0 96px;scroll-snap-align:start;background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0;cursor:pointer;font-family:inherit;
@@ -732,7 +733,8 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <div class="concern-chips" id="concernChips"></div>
     </div>
     <div class="pickline"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
-    <div class="teachers" id="teachers" role="radiogroup" aria-label="Reader"></div>
+    <div class="pick-sub" id="pickSub" hidden></div>
+    <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
 
     <button class="go" data-t="go" onclick="run()">내 소름 리포트 보기</button>
     <div class="priceline" id="priceLine"></div>
@@ -2985,15 +2987,15 @@ showRestoreBanner();
 // 폼 다국어 (입력 흐름) — 외국인도 입력 가능하게. 리포트 본문 전체 번역은 정식 다국어 단계.
 const TEACH_I18N={
   ko:{dokseol:{nm:'불여사',ds:'욕쟁이·팩폭'},wiro:{nm:'금자 할머니',ds:'다정·위로'},coach:{nm:'마담 로사',ds:'시크·전략'},shin:{nm:'무월',ds:'신끼·영험'},dosa:{nm:'백운도사',ds:'묵직·직언'},doryeong:{nm:'서하 도령',ds:'설렘·응원'}},
-  en:{dokseol:{nm:'Ace',ds:'cool & blunt'},wiro:{nm:'Noel',ds:'warm & healing'},coach:{nm:'Blake',ds:'smart & composed'},shin:{nm:'Lune',ds:'mysterious'},dosa:{nm:'Jude',ds:'quiet & deep'},doryeong:{nm:'Eden',ds:'sweet & charming'}},
-  ja:{dokseol:{nm:'Akira',ds:'クール・毒舌'},wiro:{nm:'Ren',ds:'優しい癒し'},coach:{nm:'Sion',ds:'冷静・頭脳'},shin:{nm:'Luca',ds:'神秘・夢幻'},dosa:{nm:'Kai',ds:'寡黙・深み'},doryeong:{nm:'Haru',ds:'ときめき'}},
+  en:{dokseol:{nm:'Grandma Eunhee',ds:'spicy & blunt K-grandma'},wiro:{nm:'Grandma Geumja',ds:'warm & wise K-grandma'},coach:{nm:'Madam Rosa',ds:'chic & strategic K-madam'},shin:{nm:'Muwol',ds:'mystic & spirited K-shaman'},dosa:{nm:'Master Baegun',ds:'quiet & deep K-taoist master'},doryeong:{nm:'Seoha',ds:'sweet & charming K-scholar'}},
+  ja:{dokseol:{nm:'ウンヒおばあちゃん',ds:'毒舌・直球の韓国おばあちゃん'},wiro:{nm:'クムジャおばあちゃん',ds:'温かく賢い韓国おばあちゃん'},coach:{nm:'マダム・ロサ',ds:'クール・戦略'},shin:{nm:'ムウォル',ds:'神秘・霊感'},dosa:{nm:'ペグン道士',ds:'重厚・直言'},doryeong:{nm:'ソハ',ds:'ときめき・応援'}},
   zh:{dokseol:{nm:'Ryan',ds:'帅气·毒舌'},wiro:{nm:'Leo',ds:'温暖·治愈'},coach:{nm:'Noah',ds:'冷静·头脑'},shin:{nm:'Ian',ds:'神秘·梦幻'},dosa:{nm:'Jin',ds:'沉稳·深邃'},doryeong:{nm:'Yul',ds:'暖心·心动'}}
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
   ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'음력·시간대 설정',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
-  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
+  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
   zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',adv:'农历·时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
@@ -3112,6 +3114,8 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
+  const psub=document.getElementById('pickSub');if(psub){const _s=T.pickSub||'';psub.textContent=_s;psub.hidden=!_s;}
+  const rg=document.getElementById('teachers');if(rg&&T.pickTeacher)rg.setAttribute('aria-label',T.pickTeacher); // 스크린리더도 해당 언어로 // 리더 섹션 부제(한국어는 생략 — '할머니' 캐릭터가 이미 드러남)
   const kf=document.getElementById('kfKick'); // 글로벌 모드에만 K-FORTUNE 컨셉 락업
   if(kf)kf.innerHTML=l==='ko'?'':`<span class="kf-kick">${T.kf||'K-FORTUNE'} <i>· ${T.kfKr||''}</i></span>`;
   fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');
@@ -3284,6 +3288,8 @@ function penNote(t,rot){return `<div style="font-family:'Nanum Pen Script','Gaeg
 // 선생님 손글씨 조언 박스 (별표 + 형광 밑줄 느낌)
 function pdfPen(title,text){return `<div style="margin:14px 0 2px;padding:12px 15px 13px;background:#fffdf4;border:1.5px dashed #e3c27e;border-radius:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-family:'Nanum Pen Script','Gaegu',cursive;font-size:17px;color:#c0392b">${star('#d64545')} ${title}</div><div style="font-family:'Nanum Pen Script','Gaegu',cursive;font-size:20.5px;line-height:1.5;color:#2a2118;margin-top:1px">${text}</div></div>`;}
 // 빨강 도장(낙관) 느낌
+function sealName(n){const s=String(n||'').trim();if(!s)return ''; // 도장(3자)용 짧은 이름 — 영문 'Grandma Eunhee'는 'Gra'가 되지 않게 이름 부분을 쓴다
+  return /^[\x00-\x7F]/.test(s)?(s.split(/\s+/).pop()||s).slice(0,3):s.slice(0,3);}
 function seal(name){return `<div style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:76px;border:3px solid #c0392b;border-radius:12px;color:#c0392b;transform:rotate(-8deg);font-family:'Noto Serif KR',serif;font-weight:800;font-size:15px;line-height:1.1;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact">${name}<div style="font-size:19px">鑑</div></div>`;}
 function _svgUri(inner,w,h){const s=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${inner}</svg>`;return 'data:image/svg+xml,'+s.replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E').replace(/"/g,"'").replace(/ /g,'%20');}
 // 물결(꼬불) 손그림 밑줄
@@ -4077,7 +4083,7 @@ function buildPdfDoc(){
   pages.push(pg(pdfHead(P.timing,nm)+`<div style="margin:6mm 0"><div style="font-size:15px;color:#3a7a3a;font-weight:700;margin-bottom:8px">${TM.op}</div><div style="font-size:21px;color:#2a2118;letter-spacing:2px;margin-top:6px">${goodY.length?circleAround(hl(goodY.join('  '),'#b7efc5'),'#2e8b57'):'—'}</div>${goodY.length?penNote(star('#2e8b57')+' '+TM.opN,-2):''}</div>
     <div style="margin:8mm 0"><div style="font-size:15px;color:#b04a3a;font-weight:700;margin-bottom:8px">${TM.gd}</div><div style="font-size:21px;color:#2a2118;letter-spacing:2px">${careY.length?hl(careY.join('  '),'#ffd0dc'):'—'}</div>${careY.length?penNote(star('#c0392b')+' '+TM.gdN,-2):''}</div>
     <p style="font-size:13px;color:#7a6f5c;margin-top:14px">${P.disc}</p>
-    <div style="text-align:right;margin-top:14mm">${penNote(TM.close+' '+star('#d64545'),-3)}<div style="display:flex;justify-content:flex-end;margin-top:4px">${seal((CTX.tname||(KO?'선생님':LANG==='ja'?'占い師':LANG==='zh'?'老师':'reader')).slice(0,3))}</div></div>
+    <div style="text-align:right;margin-top:14mm">${penNote(TM.close+' '+star('#d64545'),-3)}<div style="display:flex;justify-content:flex-end;margin-top:4px">${seal(sealName(CTX.tname||(KO?'선생님':LANG==='ja'?'占い師':LANG==='zh'?'老师':'reader')))}</div></div>
     <div style="text-align:center;margin-top:12mm;font-family:'Cormorant Garamond',serif;font-size:34px;color:#b08d57">✦ Wheny ✦</div>
     <div style="text-align:center;font-size:12px;color:#a99">${P.sub}</div>`));
   return pages.join('');
