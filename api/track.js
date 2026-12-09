@@ -1,6 +1,7 @@
 // 결제 흐름 클릭 카운터 — 방문→결과→결제벽→결제창→결제완료. 개인정보 없이 '날짜·이벤트·언어·유입경로' 집계만 저장.
 // 저장소: Upstash Redis REST (UPSTASH_REDIS_REST_* 또는 Vercel 연동 KV_REST_API_*). 키 없으면 needSetup으로 안전 폴백.
-const EVENTS = ["visit", "result_view", "paywall_view", "checkout_open", "paid_unlock", "share_start", "share_complete"];
+const EVENTS = ["visit", "form_start", "form_done", "teaser_view", "result_view", "paywall_view", "checkout_open", "paid_unlock", "share_start", "share_complete",
+  "scroll_50", "leave", "exit_why", "result_fit"]; // leave=이탈 단계_머문시간, exit_why=설문 선택, result_fit=맞았나요
 const clean = (v, n) => String(v || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, n) || "-";
 
 export default async function handler(req, res) {
@@ -20,7 +21,8 @@ export default async function handler(req, res) {
       if (!EVENTS.includes(e)) return res.status(204).end();
       const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜 기준
       const country = clean(req.headers["x-vercel-ip-country"], 2);
-      const field = [e, clean(b.l, 2), clean(b.s, 20), country].join("|");
+      const x = clean(b.x, 24); // 추가값: 머문시간 버킷 / 이탈단계_시간 / 설문 선택값 (없으면 "-")
+      const field = [e, clean(b.l, 2), clean(b.s, 20), country, x].join("|");
       await cmd(["HINCRBY", "wheny:ev:" + day, field, "1"]);
       await cmd(["EXPIRE", "wheny:ev:" + day, String(180 * 86400)]);
       return res.status(204).end();
@@ -38,7 +40,7 @@ export default async function handler(req, res) {
       for (let j = 0; j < arr.length; j += 2) m[arr[j]] = parseInt(arr[j + 1], 10) || 0;
       out[d] = m;
     }
-    return res.status(200).json({ ok: true, fields: "event|lang|source|country", days: out });
+    return res.status(200).json({ ok: true, fields: "event|lang|source|country|extra", days: out });
   } catch (err) {
     return res.status(200).json({ ok: false, error: String(err).slice(0, 100) });
   }
