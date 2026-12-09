@@ -630,28 +630,69 @@
     .story9{padding:20px}.story9 .s9-grid button{min-height:68px}
     .story9 .s9-grid button b{font-size:14px}
   }
-</style>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  .wt-sv{margin:14px 0;padding:12px 14px;border:1px solid rgba(201,169,97,.35);border-radius:12px;background:rgba(255,255,255,.03);font-size:13px}
+  .wt-q{margin-bottom:8px;color:#d9d2c2}
+  .wt-a{display:flex;flex-wrap:wrap;gap:6px}
+  .wt-a button{background:#1e1d24;color:#ece4d3;border:1px solid #3a3744;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+  .wt-a button:hover{border-color:#c9a961}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>/* 결제 흐름 카운터: 이벤트별 하루 1회(브라우저 기준)만 /api/track 으로 전송. 개인정보 없음 */
+<script>/* 결제 흐름 카운터 + 이탈 지점·머문 시간 + 한 문항 설문. 개인정보 없음(이벤트·언어·유입경로·국가·선택값만) */
 (function(){
-  var D=new Date(Date.now()+324e5).toISOString().slice(0,10),S;
+  var D=new Date(Date.now()+324e5).toISOString().slice(0,10),S,T0=Date.now(),STAGE='visit',LEFT=false;
   try{S=sessionStorage.getItem('wt_src');}catch(e){}
   if(!S){var q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('utm_source')||'').toLowerCase(),h='';
     if(!r){try{h=new URL(document.referrer).hostname;}catch(e){}
       r=!h||h===location.hostname?'direct':/tiktok/.test(h)?'tiktok':/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/threads/.test(h)?'threads':/t\.co$|twitter|x\.com/.test(h)?'x':/youtu/.test(h)?'youtube':/google|bing|yahoo|naver|duckduckgo/.test(h)?'search':'other';}
     S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
+  var STG={form_start:'form',form_done:'form_done',teaser_view:'teaser',result_view:'result',paywall_view:'paywall',checkout_open:'checkout',paid_unlock:'paid'};
+  function bucket(){var s=(Date.now()-T0)/1e3;return s<5?'0-5s':s<15?'5-15s':s<30?'15-30s':s<60?'30-60s':s<180?'1-3m':'3m+';}
+  function lang(){return String((typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'').slice(0,2);}
   window.trackEvent=function(ev,meta){try{
-    var k='wt:'+D+':'+ev;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
-    var l=(typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'';
-    var b=JSON.stringify({e:ev,l:String(l).slice(0,2),s:S,v:(meta&&meta.via)||''});
+    meta=meta||{};var x=String(meta.x||'').replace(/[^a-z0-9_.+-]/gi,'').slice(0,24);
+    if(STG[ev])STAGE=STG[ev];
+    if(!meta.every){var k='wt:'+D+':'+ev+(x?':'+x:'');if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}
+    var b=JSON.stringify({e:ev,l:lang(),s:S,v:(meta&&meta.via)||'',x:x});
     if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));
     else fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});
   }catch(e){}};
+  /* 이탈: 마지막 도달 단계 + 머문 시간 (탭 숨김·닫힘 시 1회, 다시 돌아오면 재무장) */
+  function leave(){if(LEFT)return;LEFT=true;trackEvent('leave',{every:true,x:STAGE+'_'+bucket()});}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave();else LEFT=false;});
+  window.addEventListener('pagehide',leave);
+  /* 한 문항 설문 (버튼 1개 클릭이면 끝) */
+  var SV={ko:{q1:'뭐가 걸렸어요? 하나만 눌러주세요',a1:['생일 넣기 싫어요','뭔지 모르겠어요','가격이요','그냥 구경 중'],q2:'안 사신 이유, 하나만요',a2:['비싸요','미리보기로 충분','못 믿겠어요','나중에요'],q3:'결과, 맞았나요?',a3:['맞아요','애매해요','틀려요'],thx:'고마워요 🙏'},
+          en:{q1:'What held you back? Tap one',a1:["Don't want to enter birthday","Not sure what this is",'Price','Just browsing'],q2:'Why not today? Tap one',a2:['Too expensive','Preview was enough',"Don't trust it",'Maybe later'],q3:'Was it accurate?',a3:['Yes','Kind of','No'],thx:'Thanks 🙏'},
+          ja:{q1:'何が引っかかりましたか？1つ押してください',a1:['生年月日を入れたくない','何のサービスか分からない','価格','見ているだけ'],q2:'購入しなかった理由は？',a2:['高い','無料部分で十分','信じられない','あとで'],q3:'当たっていましたか？',a3:['当たってた','微妙','違う'],thx:'ありがとう 🙏'},
+          zh:{q1:'哪里让你犹豫了？点一个',a1:['不想输入生日','不清楚这是什么','价格','随便看看'],q2:'没有购买的原因？',a2:['太贵','免费部分够了','不太信','以后再说'],q3:'准吗？',a3:['准','一般','不准'],thx:'谢谢 🙏'}};
+  var V1=['no_birth','unclear','price','browsing'],V2=['expensive','enough','trust','later'],V3=['fit','soso','miss'];
+  function survey(id,qk,ak,vals,ev,host,append){try{
+    if(!host||document.getElementById(id))return;var k='wt:sv:'+D+':'+id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
+    var L=SV[lang()]||SV.en,d=document.createElement('div');d.id=id;d.className='wt-sv';
+    d.innerHTML='<div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;trackEvent(ev,{x:b.getAttribute('data-v')});d.innerHTML='<div class="wt-q">'+L.thx+'</div>';setTimeout(function(){d.remove();},1500);});
+    if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
+  }catch(e){}}
   window.addEventListener('load',function(){trackEvent('visit');
-    var n=0,t=setInterval(function(){var r=document.getElementById('result');
-      if(r&&r.children.length)trackEvent('result_view');
-      if(document.querySelector('.lockcard'))trackEvent('paywall_view');
+    /* 입력 단계 */
+    var FS=false,FD=false;['dY','dM','dD','gender'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+      el.addEventListener('change',function(){
+        if(!FS){FS=true;trackEvent('form_start',{x:bucket()});}
+        var ok=['dY','dM','dD','gender'].every(function(i){var e=document.getElementById(i);return e&&e.value;});
+        if(ok&&!FD){FD=true;trackEvent('form_done',{x:bucket()});}
+      });});
+    /* 스크롤 절반 */
+    var SC=false;window.addEventListener('scroll',function(){if(SC)return;var h=document.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>=.5){SC=true;trackEvent('scroll_50',{x:bucket()});}},{passive:true});
+    /* 결과·결제벽 감지 + 설문 타이밍 */
+    var n=0,seenR=0,seenP=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
+      if(r&&r.children.length){trackEvent('result_view');if(!seenR)seenR=Date.now();}
+      if(lc){trackEvent('paywall_view');if(!seenP)seenP=Date.now();}
+      /* 결과 본 지 10초: 맞았나요? */
+      if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
+      /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
+      if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false);
+      /* 30초 지나도 입력 시작 안 함: 뭐가 걸렸어요? */
+      if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false);
       if(++n>400)clearInterval(t);},1500);});
 })();</script>
 </head>
@@ -2354,6 +2395,7 @@ async function autoForeignReport(attempt){
   let _i=0;const _t=setInterval(()=>{const el=box.querySelector('.lmsg');if(!el){clearInterval(_t);return;}_i=(_i+1)%loadingMsgs().length;el.textContent=loadingMsgs()[_i];},1700);
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),80000);let acc='';
   try{
+    if(locked&&typeof trackEvent==='function')trackEvent('teaser_view');
     const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({stream:true,mode:locked?'teaser':undefined,chart:CTX.chart,persona:CTX.persona,lang:LANG,paymentId:PAID_ID})});
     if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearInterval(_t);clearPaid();box.innerHTML=lockCTA();return;} throw new Error(j.error||("연결 오류 "+res.status));}
     clearInterval(_t);
