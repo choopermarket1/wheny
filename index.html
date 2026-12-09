@@ -816,7 +816,8 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <div class="bf-top"><span class="bf-brand">Wheny</span><span class="bf-links">
       <a href="./policy.html#terms">이용약관</a>
       <a href="./policy.html#privacy" class="strong">개인정보처리방침</a>
-      <a href="./policy.html#refund">환불·청약철회</a></span></div>
+      <a href="./policy.html#refund">환불·청약철회</a>
+      <a href="#" onclick="wipeMyData();return false;" id="wipeLink">내 기록 삭제</a></span></div>
     <dl class="bf-grid">
       <dt>상호</dt><dd>주식회사 로렌츄컴퍼니 <span class="bf-en">Laurenchoo Company Inc.</span></dd>
       <dt>대표자</dt><dd>추세은</dd>
@@ -833,7 +834,16 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
 </div>
 
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
-<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script><!-- Lemonsqueezy 오버레이 결제 -->
+<!-- Lemon Squeezy 스크립트는 env LEMON_CHECKOUT_URL 이 켜졌을 때만 동적으로 로드(평소엔 외부 코드 안 불러옴) -->
+<script>
+function wipeMyData(){ // 이 기기에 남은 Wheny 기록(사주 결과·채팅·결제 증표·언어설정) 전부 삭제
+  const m={ko:'이 기기에 저장된 사주 결과·대화·잠금해제 기록을 모두 지울까요? (결제 내역은 결제사에 남아 있어요)',ja:'この端末に保存された鑑定結果・会話・解除記録をすべて削除しますか？（決済履歴は決済会社に残ります）',zh:'要删除此设备上保存的解读、对话和解锁记录吗？（付款记录保留在支付公司）',en:'Delete all Wheny data saved on this device (readings, chats, unlock)? Your payment record stays with the payment provider.'};
+  if(!confirm(m[(typeof LANG!=='undefined'&&LANG)]||m.en))return;
+  try{Object.keys(localStorage).filter(k=>/^wheny/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}
+  try{Object.keys(sessionStorage).filter(k=>/^wheny/.test(k)).forEach(k=>sessionStorage.removeItem(k));}catch(e){}
+  location.href=location.pathname;
+}
+</script>
 <script src="https://gumroad.com/js/gumroad.js" defer></script><!-- Gumroad 결제 오버레이(해외 $4.90) — 아래 숨김 링크를 programmatic 클릭해 연다 -->
 <a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
@@ -1103,6 +1113,7 @@ let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{pro
 (async function initPay(){
   try{const r=await fetch('/api/reading');if(!r.ok)return;const h=await r.json();
     if(typeof h.freeKR==='boolean')FREE_KR=h.freeKR;
+    if(h.checkout&&h.checkout.provider==='lemonsqueezy'&&!document.getElementById('lsjs')){const sc=document.createElement('script');sc.id='lsjs';sc.src='https://assets.lemonsqueezy.com/lemon.js';sc.defer=true;document.head.appendChild(sc);}
     PAY={on:!!h.paywall,price:h.price||5900,priceUSD:h.priceUSD||4.9,storeId:h.storeId||"",channelKey:h.channelKey||"",
       checkout:h.checkout||PAY.checkout};
   }catch(e){}
@@ -2377,9 +2388,12 @@ function saveSession(){
     localStorage.setItem(SESS_KEY,s);
   }catch(e){}
 }
+const SESS_TTL=30*86400e3; // 브라우저에 남는 사주 기록은 30일 지나면 자동 삭제(공용 PC 노출 방지)
+function sessExpired(s){return !s||!s.ts||(Date.now()-s.ts)>SESS_TTL;}
 function restoreSession(){
   try{
     const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s)return;
+    if(sessExpired(s)){localStorage.removeItem(SESS_KEY);return;}
     if(s.lang&&s.lang!==LANG&&LANG_SRC!=='url'&&s.lang!=='ko'){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
     const f=s.form||{};
     ['date','time','gender','hanja','tz'].forEach(k=>{const e=document.getElementById(k);if(e&&f[k]!=null)e.value=f[k];});
@@ -2409,6 +2423,7 @@ function restoreSession(){
 }
 function showRestoreBanner(){try{
   const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s||(!s.date&&!s.html))return;
+  if(sessExpired(s)){localStorage.removeItem(SESS_KEY);return;}
   const wrap=document.querySelector('.wrap'),card=document.getElementById('form');if(!wrap||!card)return;
   const b=document.createElement('div');b.className='restore-banner';
   const nq=(s.chat||[]).filter(m=>m.role==='user').length;
@@ -3199,7 +3214,8 @@ function loadReviews(){
     const revs=(d&&d.reviews)||[], avg=(d&&d.avg)||0, cnt=(d&&d.count)||0;
     if(cnt===0){ box.innerHTML=satisfyCard(); return; } // 후기 0개 → 만족도 평가 UI
     const extra=`<span class="rv-avg">★ ${avg} · ${L.count(cnt)}</span>`;
-    const list=revs.slice(0,15).map(v=>`<div class="rv-item"><div class="rv-s">${'★'.repeat(Math.max(1,Math.min(5,v.r||5)))}<span class="rv-n">${v.n||''}</span></div><div class="rv-x">${v.t||''}</div></div>`).join('');
+    const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); // 후기는 남이 쓴 글 → 무조건 텍스트로
+    const list=revs.slice(0,15).map(v=>`<div class="rv-item"><div class="rv-s">${'★'.repeat(Math.max(1,Math.min(5,Number(v.r)||5)))}<span class="rv-n">${esc(v.n)}</span></div><div class="rv-x">${esc(v.t)}</div></div>`).join('');
     box.innerHTML=shell(list,extra);
   }).catch(()=>{ box.innerHTML=satisfyCard(); });
 }
