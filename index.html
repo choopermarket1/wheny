@@ -3128,7 +3128,8 @@ function renderStatic(){
     <div class="bf-top"><span class="bf-brand">Wheny</span><span class="bf-links">
       <a href="./policy.html#terms">${s.fTerms}</a>
       <a href="./policy.html#privacy" class="strong">${s.fPrivacy}</a>
-      <a href="./policy.html#refund">${s.fRefund}</a></span></div>
+      <a href="./policy.html#refund">${s.fRefund}</a>
+      <a href="#" onclick="wipeMyData();return false;" id="wipeLink">${({ko:'내 기록 삭제',en:'Delete my data',ja:'記録を削除',zh:'删除我的记录'})[LANG]||'Delete my data'}</a></span></div>
     <dl class="bf-grid">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     <p class="bf-note">${disclaimerTxt()}${LANG!=='en'?`<br>${DISCLAIM.en}`:''}</p>
     <div class="bf-copy">© 2026 ${s.vBiz} · Wheny</div>`;
