@@ -438,6 +438,69 @@ function libOpen(i){
 }
 function libDel(i){const a=libList();a.splice(i,1);ls.set(LIB_KEY,a);const b=$('wxSheetBody');if(b)b.innerHTML=libHTML();renderBar();}
 
+
+/* ───────── 공유 버튼 수정(카톡·X·링크 복사) ─────────
+   기존 문제: ① 카카오 SDK가 페이지에 없어서 카톡 버튼이 늘 '복사'로만 동작
+   ② 링크 복사가 실패해도 '복사됨' 알림이 뜸(비동기 실패를 못 잡음, 인앱 브라우저에서 자주 실패)
+   ③ 인앱 브라우저(인스타·틱톡·카톡)에서 X 새 창이 막힘 */
+const SH={copied:{ko:'링크를 복사했어요',en:'Link copied',ja:'リンクをコピーしました',zh:'链接已复制'},
+ copiedKakao:{ko:'링크를 복사했어요 — 카카오톡 대화창에 붙여넣어 보내세요',en:'Link copied — paste it into KakaoTalk',ja:'リンクをコピーしました — カカオトークに貼り付けてください',zh:'链接已复制 — 粘贴到KakaoTalk发送'},
+ manual:{ko:'아래 내용을 길게 눌러 복사하세요',en:'Long-press to copy this',ja:'長押ししてコピーしてください',zh:'长按复制以下内容'}};
+function shareText(){
+  const g=c=>((document.querySelector(c)||{}).innerText||'').replace(/\s+/g,' ').trim();
+  const hg=g('.knm-hangul'),hz=g('.knm-hanja'),ro=g('.knm-roman');
+  const nm=LANG==='ko'?[hg,hz&&`(${hz})`].filter(Boolean).join(' '):[ro,hg,hz].filter(Boolean).join(' · ');
+  const t={ko:`내 사주로 지은 한국 이름 ✨ ${nm}\n너도 받아 봐 👇`,
+    en:`I got my Korean name from my birth chart ✨ ${nm}\nGet yours 👇`,
+    ja:`四柱推命で私の韓国名がわかった ✨ ${nm}\nあなたも 👇`,
+    zh:`用我的八字取的韩国名字 ✨ ${nm}\n你也来试试 👇`};
+  return L4(t);
+}
+function shareUrl(via){const base=location.origin.indexOf('vercel.app')>=0||location.origin.indexOf('wheny')>=0?location.origin:'https://wheny.vercel.app';
+  const l=LANG==='ko'?'/':'/'+LANG;return base+l+'?ref='+via;}
+function openOut(u){ // noopener를 쓰면 새 창이 열려도 null이 돌아와 오판 → 열고 나서 opener만 끊는다
+  let w=null;try{w=window.open(u,'_blank');}catch(_){}
+  if(w){try{w.opener=null;}catch(_){}}else location.href=u; // 인앱 브라우저처럼 새 창이 막히면 같은 창에서 연다
+}
+async function copyText(text){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}}catch(_){}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);const ok=document.execCommand('copy');ta.remove();if(ok)return true;}catch(_){}
+  return false;
+}
+function manualCopy(text){sheet(L4(SH.manual),`<textarea readonly style="width:100%;min-height:110px;background:var(--card);color:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:14px" onfocus="this.select()">${esc(text)}</textarea>`);}
+
+// 나라별 공유 버튼: 한국=카톡 / 일본=LINE / 영어권=WhatsApp / 중화권(대만·홍콩)=LINE·WhatsApp. 'more'=휴대폰 공유 시트(인스타·메신저 등)
+const SNS_SET={ko:['kakao','x','fb','copy'],ja:['line','x','more','copy'],en:['wa','x','more','copy'],zh:['line','wa','more','copy']};
+const SNS_LB={kakao:{ko:'카톡'},x:{ko:'X'},fb:{ko:'Facebook'},line:{ko:'LINE'},wa:{ko:'WhatsApp'},
+  more:{ko:'더보기',en:'More',ja:'その他',zh:'更多'},copy:{ko:'링크복사',en:'Copy link',ja:'リンクをコピー',zh:'复制链接'}};
+function snsButtons(){return (SNS_SET[LANG]||SNS_SET.en).map(k=>`<button type="button" onclick="snsShare('${k}')">${esc(L4(SNS_LB[k]))}</button>`).join('');}
+window.snsButtons=snsButtons;
+async function newSnsShare(p){
+  const txt=shareText(),url=shareUrl(p==='copy'?'link':p);
+  track('share_click',{via:p});
+  if(p==='x'){
+    const u='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url);
+    openOut(u); // 새 창이 막히면(인앱 브라우저) 같은 창에서 열기
+    return;
+  }
+  if(p==='line'){const u='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt);openOut(u);return;}
+  if(p==='wa'){const u='https://wa.me/?text='+encodeURIComponent(txt+'\n'+url);openOut(u);return;}
+  if(p==='more'){if(navigator.share){try{await navigator.share({title:'Wheny',text:txt,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    if(await copyText(txt+'\n'+url))flash(L4(SH.copied));else manualCopy(txt+'\n'+url);return;}
+  if(p==='fb'){const u='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);openOut(u);return;}
+  if(p==='kakao'){
+    // 카카오 SDK(JS 키)가 설정돼 있으면 카톡 공유창, 없으면 휴대폰 공유 시트(카톡 포함), 그것도 없으면 복사
+    if(window.Kakao&&window.Kakao.isInitialized&&window.Kakao.isInitialized()&&window.Kakao.Share){
+      try{window.Kakao.Share.sendDefault({objectType:'text',text:txt,link:{webUrl:url,mobileWebUrl:url},buttonTitle:LANG==='ko'?'내 한국 이름 보기':'Get my Korean name'});return;}catch(_){}
+    }
+    if(navigator.share){try{await navigator.share({title:'Wheny',text:txt,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    if(await copyText(txt+'\n'+url))flash(L4(SH.copiedKakao));else manualCopy(txt+'\n'+url);
+    return;
+  }
+  if(await copyText(txt+'\n'+url))flash(L4(SH.copied));else manualCopy(txt+'\n'+url);
+}
+
 /* ───────── 연결 ───────── */
 function home(){close();window.scrollTo({top:0,behavior:'smooth'});}
 window.WX={open,toForm,go,today,lib,libOpen,libDel,saveMe,resetMe,close,home};
@@ -454,6 +517,7 @@ function init(){
   if(typeof saveSession==='function'){const _ss=saveSession;window.saveSession=saveSession=function(){const r=_ss.apply(this,arguments);libSave();return r;};}
   // 풀이를 보면 생년월일(양력)을 오늘의 운세용으로 기억
   if(typeof run==='function'){const _run=run;window.run=run=function(){const r=_run.apply(this,arguments);try{const b=myBirth();if(b&&!ls.get('wx_me',null)&&$('result').innerHTML.trim())ls.set('wx_me',b);}catch(_){}return r;};}
+  window.snsShare=newSnsShare;try{snsShare=newSnsShare;}catch(_){}
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

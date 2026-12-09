@@ -2153,7 +2153,7 @@ function koreanName(d,chart,해석){
       <p class="knm-why"><b>${L.why}</b> ${L.fillA} <b style="color:var(--gold2)">${els}</b> ${L.fillB}</p>
       <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
       <div class="knm-story-note">${noteL}</div>
-      <div class="knm-sns"><button onclick="snsShare('kakao')">${ko?'카톡':'Kakao'}</button><button onclick="snsShare('x')">X</button><button onclick="snsShare('fb')">Facebook</button><button onclick="snsShare('copy')">${ko?'링크복사':'Copy link'}</button></div></div>`;
+      <div class="knm-sns">${typeof snsButtons==='function'?snsButtons():`<button onclick="snsShare('kakao')">${ko?'카톡':'Kakao'}</button><button onclick="snsShare('x')">X</button><button onclick="snsShare('fb')">Facebook</button><button onclick="snsShare('copy')">${ko?'링크복사':'Copy link'}</button>`}</div></div>`;
   }catch(_){return '';}
 }
 // ── 인생 타이밍 지도: 앞으로 ~13년 핵심 연도를 세로 로드맵으로 ──
