@@ -1090,7 +1090,7 @@ const TZLABEL=[[9,{ko:'한국·일본 (UTC+9)',ja:'韓国·日本 (UTC+9)',en:'K
 //   URL에 ?pay 를 붙이면 국내 결제 테스트 모드(기존과 동일). 해외는 무료 영역 너머가 항상 잠금(유료).
 const PAY_TEST=QS.has('pay');
 let FREE_KR=null; // 서버(/api/reading)가 접속 국가로 판정한 국내 무료 여부. 응답 전엔 언어로 임시 판단
-function isFreeLaunch(){if(PAY_TEST)return false;return FREE_KR===null?LANG==='ko':FREE_KR;} // 국내(한국 접속) 한정 무료 공개 — 정식 유료화 땐 이 함수만 false로
+function isFreeLaunch(){if(PAY_TEST)return false;return FREE_KR===true;} // 기본 잠금(한국어 포함). 서버 env WHENY_FREE_KR=1 일 때만 국내 무료 // 국내(한국 접속) 한정 무료 공개 — 정식 유료화 땐 이 함수만 false로
 const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개인화·긴급성) — 미러링26 인사이트
 /* ===== 해외 실결제 = Gumroad ($4.90) =====
    · 결제창: gumroad.js 오버레이(페이지 안 iframe)로 연다 — 외부 탭 이동 없음. 실패 시 '결제 창 열기' 링크로 폴백
@@ -1323,6 +1323,16 @@ async function initLicenseFromUrl(){
   if(v&&v.valid){markPaid('gumroad:'+k,{via:'gumroad',email:v.email||''});afterUnlock();}
   else{openLicenseBox(lv(LIC_L).invalid);}
 }
+// ── PortOne 모바일 리다이렉트 복귀: ?paymentId=...(&code=실패코드) 로 돌아오면 잠금해제 증표 저장 ──
+function initPortoneReturn(){
+  const pid=(QS.get('paymentId')||'').trim();if(!pid)return;
+  const code=(QS.get('code')||'').trim(),msg=QS.get('message')||'';
+  try{const u=new URL(location.href);['paymentId','code','message','pgCode','pgMessage','txId','transactionType'].forEach(p=>u.searchParams.delete(p));history.replaceState({},'',u.pathname+u.search+(u.hash||''));}catch(e){}
+  if(code){alert(pl('canceled')+(msg?'\n'+msg:''));return;}
+  markPaid(pid,{via:'portone'});
+  try{if(localStorage.getItem(SESS_KEY))restoreSession();}catch(e){}
+  afterUnlock();
+}
 // ── Lemon Squeezy 오버레이(해외 — 승인 후 env LEMON_CHECKOUT_URL 켜면 활성) ──
 let _lsReady=false,_lsResolve=null;
 function lsInit(){
@@ -1358,7 +1368,7 @@ async function openPortone(){
       redirectUrl: location.origin+location.pathname,
     });
     if(r&&r.code){alert(pl('canceled')+'\n'+(r.message||''));return false;}
-    PAID_ID=(r&&r.paymentId)||pid;
+    markPaid((r&&r.paymentId)||pid,{via:'portone'}); // localStorage 저장 → 새로고침해도 유지(서버가 매 요청 포트원에 재검증)
     return true;
   }catch(e){alert(pl('failed'));return false;}
 }
@@ -3236,6 +3246,7 @@ applyLang(v);markLang(v);
 applyLang(LANG);markLang(LANG);
 restoreAccess();      // 이 기기에서 이미 잠금해제한 기록(localStorage) 복원 — 첫 렌더 전에 적용
 initLicenseFromUrl(); // ?gumroad_key=... 로 돌아온 경우 자동 검증·잠금해제
+initPortoneReturn();  // PortOne 모바일 결제 후 ?paymentId=... 로 돌아온 경우 잠금해제 저장
 </script>
 <style>
   #pdfDoc{display:none}
