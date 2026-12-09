@@ -1,6 +1,9 @@
 // 후기(리뷰) 저장·조회 — Upstash Redis REST 사용. 키 없으면 needSetup으로 안전 폴백.
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  // CORS: 우리 사이트만 (예전 '*')
+  const o = String(req.headers.origin || "");
+  let okO = false; try { const h = new URL(o).hostname; okO = h === "wheny.vercel.app" || /^(www\.)?(kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost"; } catch (_) {}
+  if (okO) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
@@ -26,10 +29,12 @@ export default async function handler(req, res) {
       const lang = String(b.lang || "ko").slice(0, 2);
       if (text.length < 5) return res.status(400).json({ ok: false, error: "too_short" });
 
-      // 스팸 방지: IP당 10분 3회
+      if (o && !okO) return res.status(403).json({ ok: false, error: "forbidden" });
+      // 스팸 방지: IP당 10분 3회 — IP 원문은 저장하지 않고 해시만 10분 보관
       const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
-      const rl = await cmd(["INCR", "wheny:rl:rev:" + ip]);
-      if (rl.result === 1) await cmd(["EXPIRE", "wheny:rl:rev:" + ip, "600"]);
+      const ipk = (await import("crypto")).createHash("sha256").update("wheny:" + ip).digest("hex").slice(0, 16);
+      const rl = await cmd(["INCR", "wheny:rl:rev:" + ipk]);
+      if (rl.result === 1) await cmd(["EXPIRE", "wheny:rl:rev:" + ipk, "600"]);
       if ((rl.result || 0) > 3) return res.status(429).json({ ok: false, error: "too_many" });
 
       const item = JSON.stringify({ r: rating, n: name, t: text, l: lang, d: Date.now() });
