@@ -25,7 +25,9 @@ export default async function handler(req, res) {
       await cmd(["EXPIRE", "wheny:ev:" + day, String(180 * 86400)]);
       return res.status(204).end();
     }
-    // GET ?days=7 → 날짜별 집계
+    // GET ?days=7&key=… → 날짜별 집계 (Vercel env WHENY_STATS_KEY 와 같은 key 필요 — 아무나 통계 못 보게)
+    const SK = process.env.WHENY_STATS_KEY;
+    if (!SK || String((req.query && req.query.key) || "") !== SK) return res.status(403).json({ ok: false, error: "forbidden" });
     const days = Math.max(1, Math.min(60, parseInt((req.query && req.query.days) || "7", 10) || 7));
     const out = {};
     for (let i = 0; i < days; i++) {
