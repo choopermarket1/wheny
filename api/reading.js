@@ -30,7 +30,10 @@ function rateLimited(ip) {
 const PRICE = Number(process.env.WHENY_PRICE || 5900); // 런칭 특가 5,900원(정가 39,800원·1달 한정). WHENY_PRICE env로 즉시 변경 가능
 const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 글로벌 표시가($29 → $4.90). 실청구는 Gumroad 상품가(wheny = $4.90)와 같게 유지할 것
 const GUMROAD_FREE = process.env.GUMROAD_FREE === "1"; // 긴급 개방 스위치: 1이면 해외도 라이선스 없이 무료
-async function verifyPayment(paymentId, lang) {
+// 무료 판정은 '화면 언어'가 아니라 '접속 국가'(Vercel x-vercel-ip-country)로 한다 — 언어만 한국어로 바꿔 무료로 보는 구멍 차단.
+//   헤더가 없을 때(로컬 개발 등)만 예전처럼 언어로 판단.
+function isKR(country, lang) { return country ? country === "KR" : (!lang || lang === "ko"); }
+async function verifyPayment(paymentId, lang, country) {
   // 1) 해외: 프론트가 넘긴 'gumroad:<라이선스 키>'를 Gumroad에 실제 검증 (클라 우회 불가)
   const g = /^gumroad:(.+)$/.exec(String(paymentId || "").trim());
   if (g) {
@@ -43,9 +46,9 @@ async function verifyPayment(paymentId, lang) {
       return { ok: false, code: 402, msg: ko ? "환불·취소된 결제예요. 다시 결제해주세요." : "This purchase was refunded or cancelled — please purchase again." };
     return { ok: false, code: 402, msg: ko ? "라이선스 키가 유효하지 않아요. 영수증의 키를 확인해주세요." : "That license key is not valid. Please check the key on your Gumroad receipt." };
   }
-  // 2) 해외인데 라이선스 키가 없음 → $4.90 잠금
-  if (lang && lang !== "ko" && !GUMROAD_FREE)
-    return { ok: false, code: 402, msg: "A $4.90 unlock is required for the full reading." };
+  // 2) 해외 접속인데 라이선스 키가 없음 → $4.90 잠금 (언어 무관. 단 국내 포트원 결제가 켜져 있고 결제건이 오면 3)에서 검증)
+  if (!isKR(country, lang) && !GUMROAD_FREE && !(process.env.PORTONE_API_SECRET && paymentId))
+    return { ok: false, code: 402, msg: (!lang || lang === "ko") ? "해외 접속은 $4.90 결제 후 전체 리딩을 볼 수 있어요." : "A $4.90 unlock is required for the full reading." };
   // 3) 국내: 포트원 V2 검증 (PORTONE_API_SECRET 없으면 무료 — 신규 MID 심사 전 무료 공개 유지)
   const secret = process.env.PORTONE_API_SECRET;
   if (!secret) return { ok: true, free: true };
@@ -326,6 +329,8 @@ export default async function handler(req, res) {
       channelKey: process.env.PORTONE_CHANNEL_KEY || "",
       // 해외 체크아웃 설정 — LEMON_CHECKOUT_URL이 있으면 프론트가 Lemon Squeezy로 자동 전환(코드 수정 불필요)
       paywallGlobal: !GUMROAD_FREE,
+      // 국내 무료 공개 대상인지(접속 국가 KR + 포트원 미설정) — 프론트 잠금 표시용. 실제 차단은 verifyPayment가 한다.
+      freeKR: !process.env.PORTONE_API_SECRET && isKR(String(req.headers["x-vercel-ip-country"] || "").toUpperCase(), "ko"),
       gumroad: { productId: GUMROAD_PRODUCT_ID },
       checkout: {
         provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "gumroad",
@@ -369,7 +374,7 @@ export default async function handler(req, res) {
     // 결제 검증: 페이월 켜져 있으면 유효한 포트원 결제건이 있어야 AI 생성. (프론트 우회 방지)
     // 단, teaser(무료 맛보기)는 결제 없이 허용 — 짧은 1차 감상만 생성한다.
     const isTeaser = mode === "teaser";
-    const pay = isTeaser ? { ok: true, free: true } : await verifyPayment(paymentId, lang);
+    const pay = isTeaser ? { ok: true, free: true } : await verifyPayment(paymentId, lang, String(req.headers["x-vercel-ip-country"] || "").toUpperCase());
     if (!pay.ok) return res.status(pay.code || 402).json({ error: pay.msg, needPay: true });
 
     const compat = mode === "compat" && chartB;             // 궁합 모드
