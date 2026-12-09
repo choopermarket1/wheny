@@ -1037,7 +1037,7 @@ const HEART=`<span class="hm"><svg viewBox="0 0 20 20" fill="currentColor"><path
 function noEmoji(s){return String(s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}️⭐⭕]+\s*/u,'');}
 let picked="dokseol",cal="sol",CTX=null,mode="solo";
 /* ===== 언어·주제·유입경로 URL 부트스트랩 (틱톡 글로벌 유입) =====
-   ?lang=ko|en|ja|zh        > 저장된 선택값(localStorage) > navigator.language > ko
+   ?lang=ko|en|ja|zh (/ja·/en·/zh 경로 포함) > 저장된 선택값(한국어 제외) > 브라우저(ja·zh만, 나머지 en) > en
    ?topic=overall|love|wealth|career|business|relationships → 고민 주제 칩 자동 선택
    ?ref=tiktok              → Astra(부엉이) 유입 배지 + 글로벌 기본 언어
    ※ 한국어 사용자(navigator ko)는 기존과 똑같이 한국어로 열린다. */
@@ -1061,20 +1061,20 @@ const PARAM_LANG=(QS.get('lang')||'').trim().toLowerCase().slice(0,2);
 const SAVED_LANG=(()=>{try{
   const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');
   const v=(s&&s.lang)||localStorage.getItem('wheny_lang')||'';
-  return LANGS.indexOf(v)>=0?v:'';
+  return (LANGS.indexOf(v)>=0&&v!=='ko')?v:''; // 한국어는 저장값으로 자동 복귀 안 함(?lang=ko 또는 메뉴로만)
 }catch(e){return '';}})();
 const BROWSER_LANG=(()=>{
   const raw=(navigator.languages&&navigator.languages[0])||navigator.language||'';
   const p=String(raw).toLowerCase().slice(0,2);
-  if(p==='ko')return 'ko';
+  // 한국어 자동감지 제거(글로벌 서비스): 일본어 브라우저=일본어, 중국어=중국어, 그 외(한국어 포함) 전부 영어
   if(p==='ja')return 'ja';
   if(p==='zh')return 'zh';
-  return p?'en':''; // 한·일·중이 아니면 글로벌 기본은 영어
+  return 'en';
 })();
 const REF=(QS.get('ref')||'').trim().toLowerCase();
 const FROM_TIKTOK=REF==='tiktok';
 const LANG_SRC=LANGS.indexOf(PARAM_LANG)>=0?'url':(SAVED_LANG?'saved':(BROWSER_LANG?'browser':'default'));
-let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'ko'));
+let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'en'));
 /* 사전 조회 헬퍼: 현재 언어 → 영어 → 한국어 순 폴백 (새 언어 추가 시 미번역 구간이 영어로 보임) */
 function lv(o){if(!o)return '';if(o[LANG]!=null)return o[LANG];if(o.en!=null)return o.en;return o.ko!=null?o.ko:'';}
 const _LFM={ko:{age:a=>`${a}세`,month:m=>`${m}월`,intl:'ko-KR'},en:{age:a=>`age ${a}`,month:m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],intl:'en-US'},ja:{age:a=>`${a}歳`,month:m=>`${m}月`,intl:'ja-JP'},zh:{age:a=>`${a}岁`,month:m=>`${m}月`,intl:'zh-CN'}};
@@ -1089,7 +1089,8 @@ const TZLABEL=[[9,{ko:'한국·일본 (UTC+9)',ja:'韓国·日本 (UTC+9)',en:'K
 // ★ 국내 무료 공개(FREE_LAUNCH): 포트원/토스 신규 MID 심사 완료 전까지 한국어 사용자에게는 결제창을 띄우지 않고 전 기능 무료.
 //   URL에 ?pay 를 붙이면 국내 결제 테스트 모드(기존과 동일). 해외는 무료 영역 너머가 항상 잠금(유료).
 const PAY_TEST=QS.has('pay');
-function isFreeLaunch(){return LANG==='ko'&&!PAY_TEST;} // 국내 한정 무료 공개 — 정식 유료화 땐 이 함수만 false로
+let FREE_KR=null; // 서버(/api/reading)가 접속 국가로 판정한 국내 무료 여부. 응답 전엔 언어로 임시 판단
+function isFreeLaunch(){if(PAY_TEST)return false;return FREE_KR===null?LANG==='ko':FREE_KR;} // 국내(한국 접속) 한정 무료 공개 — 정식 유료화 땐 이 함수만 false로
 const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개인화·긴급성) — 미러링26 인사이트
 /* ===== 해외 실결제 = Gumroad ($4.90) =====
    · 결제창: gumroad.js 오버레이(페이지 안 iframe)로 연다 — 외부 탭 이동 없음. 실패 시 '결제 창 열기' 링크로 폴백
@@ -1101,6 +1102,7 @@ const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링�
 let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
 (async function initPay(){
   try{const r=await fetch('/api/reading');if(!r.ok)return;const h=await r.json();
+    if(typeof h.freeKR==='boolean')FREE_KR=h.freeKR;
     PAY={on:!!h.paywall,price:h.price||5900,priceUSD:h.priceUSD||4.9,storeId:h.storeId||"",channelKey:h.channelKey||"",
       checkout:h.checkout||PAY.checkout};
   }catch(e){}
@@ -1144,7 +1146,7 @@ const PG={
 };
 function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'gumroad';}
 function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(c.gumroad||GUMROAD_URL))||'').trim();}
-function payProviderId(){return LANG==='ko'?'portone':checkoutProvider();} // 국내=PortOne, 해외=Gumroad(또는 Lemon)
+function payProviderId(){return (LANG==='ko'&&PAY.on)?'portone':checkoutProvider();} // 국내(포트원 켜짐)=PortOne, 그 외(해외 접속 한국어 포함)=Gumroad(또는 Lemon)
 function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
 const PAY_L={
   preparing:{ko:'결제 준비 중이에요. 잠시 후 다시 시도해주세요.',en:'Payment is warming up — please try again in a moment.',ja:'決済の準備中です。しばらくして再度お試しください。',zh:'支付正在准备中，请稍后再试。'},
@@ -2368,7 +2370,7 @@ function saveSession(){
 function restoreSession(){
   try{
     const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s)return;
-    if(s.lang&&s.lang!==LANG){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
+    if(s.lang&&s.lang!==LANG&&LANG_SRC!=='url'&&s.lang!=='ko'){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
     const f=s.form||{};
     ['date','time','gender','hanja','tz'].forEach(k=>{const e=document.getElementById(k);if(e&&f[k]!=null)e.value=f[k];});
     fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');fillTime('time');fillTime('ptime');fillTz();
