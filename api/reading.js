@@ -32,6 +32,8 @@ const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 글로벌 표�
 const GUMROAD_FREE = process.env.GUMROAD_FREE === "1"; // 긴급 개방 스위치: 1이면 해외도 라이선스 없이 무료
 // 무료 판정은 '화면 언어'가 아니라 '접속 국가'(Vercel x-vercel-ip-country)로 한다 — 언어만 한국어로 바꿔 무료로 보는 구멍 차단.
 //   헤더가 없을 때(로컬 개발 등)만 예전처럼 언어로 판단.
+// 국내 무료 공개 스위치 — 기본 꺼짐(한국어도 해외처럼 잠금). 긴급 재개방은 Vercel env WHENY_FREE_KR=1
+const FREE_KR_ON = process.env.WHENY_FREE_KR === "1";
 function isKR(country, lang) { return country ? country === "KR" : (!lang || lang === "ko"); }
 async function verifyPayment(paymentId, lang, country) {
   // 1) 해외: 프론트가 넘긴 'gumroad:<라이선스 키>'를 Gumroad에 실제 검증 (클라 우회 불가)
@@ -51,7 +53,10 @@ async function verifyPayment(paymentId, lang, country) {
     return { ok: false, code: 402, msg: (!lang || lang === "ko") ? "해외 접속은 $4.90 결제 후 전체 리딩을 볼 수 있어요." : "A $4.90 unlock is required for the full reading." };
   // 3) 국내: 포트원 V2 검증 (PORTONE_API_SECRET 없으면 무료 — 신규 MID 심사 전 무료 공개 유지)
   const secret = process.env.PORTONE_API_SECRET;
-  if (!secret) return { ok: true, free: true };
+  if (!secret) {
+    if (FREE_KR_ON && isKR(country, lang)) return { ok: true, free: true };
+    return { ok: false, code: 402, msg: (!lang || lang === "ko") ? "전체 리딩은 잠금 해제 후 볼 수 있어요." : "An unlock is required for the full reading." };
+  }
   if (!paymentId) return { ok: false, code: 402, msg: "결제가 필요해요." };
   try {
     const r = await fetch("https://api.portone.io/payments/" + encodeURIComponent(paymentId), {
@@ -273,10 +278,15 @@ ${JSON.stringify(chart, null, 2)}`;
 
 // 무료 맛보기(외국어) — 결제 없이 보이는 1차 감상. 언어별 소제목
 const TEASER_SECS = {
+  ko: ['당신이라는 사람', '과거의 전환점', '올해'],
   en: ['Who You Are', 'Past Turning Points', 'This Year'],
   ja: ['あなたという人', '過去の転機', '今年'],
   zh: ['你这个人', '过去的转折点', '今年'],
 };
+// 맛보기에서 미래 연도 차단용 — 한국 시간 기준 올해
+function thisYear() { return Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul", year: "numeric" })); }
+// 2차 안전장치: 모델이 규칙을 어겨도 올해 이후 4자리 연도(20xx)는 🔒로 가린다
+function maskFutureYears(t) { const y = thisYear(); return String(t).replace(/(?<!\d)(20\d\d)(?!\d)/g, (m) => (Number(m) > y ? "🔒" : m)); }
 const TEASER = (persona, lang) => `${langRule(lang)}너는 동양 사주명리와 서양 점성술에 능한 운명 상담가다.
 ${personaVoice(persona, lang)}
 [목적] 유료 리포트 전에 보여줄 '무료 맛보기'를 쓴다. 결제 없이 이 부분만 보인다.
@@ -287,6 +297,7 @@ ${(TEASER_SECS[lang] || TEASER_SECS.en).map((s) => '  ## ' + s).join('\n')}
 - 첫 항목: 일간·오행·태양/달 별자리 근거로 이 사람의 성격을 구체적으로.
 - 둘째 항목: 대운 전환 나이/연도로 '과거에 흐름이 꺾인 시기'를 짚는다(맞히는지 보는 맛보기).
 - 셋째 항목: 올해의 큰 주제 하나만. 특정 월·골든타임·결혼/재물 시점은 쓰지 마라.
+- ⛔ 올해(${thisYear()}년)보다 뒤의 연도는 절대 쓰지 마라(예: ${thisYear() + 2}, ${thisYear() + 4} 금지). '몇 살에', '다음 대운' 처럼 미래 시점을 가리키는 나이·대운도 금지. 연도는 과거와 올해만.
 - 마지막 줄은 잠금 안내 한 문장: 잠금을 풀면 '몇 년 몇 월'인지 나온다는 뜻을 그 언어로.
 ${FACT_RULE}
 ${HAESEOK_RULE}
@@ -330,7 +341,7 @@ export default async function handler(req, res) {
       // 해외 체크아웃 설정 — LEMON_CHECKOUT_URL이 있으면 프론트가 Lemon Squeezy로 자동 전환(코드 수정 불필요)
       paywallGlobal: !GUMROAD_FREE,
       // 국내 무료 공개 대상인지(접속 국가 KR + 포트원 미설정) — 프론트 잠금 표시용. 실제 차단은 verifyPayment가 한다.
-      freeKR: !process.env.PORTONE_API_SECRET && isKR(String(req.headers["x-vercel-ip-country"] || "").toUpperCase(), "ko"),
+      freeKR: FREE_KR_ON && !process.env.PORTONE_API_SECRET && isKR(String(req.headers["x-vercel-ip-country"] || "").toUpperCase(), "ko"),
       gumroad: { productId: GUMROAD_PRODUCT_ID },
       checkout: {
         provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "gumroad",
@@ -450,6 +461,18 @@ export default async function handler(req, res) {
       const s = client.messages.stream({
         model: MODEL, max_tokens: maxTok, thinking: { type: "disabled" }, system, messages: msgs,
       });
+      if (isTeaser) {
+        // 숫자가 청크 경계에서 잘릴 수 있으니 끝의 숫자 꼬리는 잡아뒀다가 다음 청크와 합쳐 마스킹
+        let pend = "";
+        s.on("text", (t) => {
+          pend += t; const m = /\d+$/.exec(pend); const cut = m ? pend.length - m[0].length : pend.length;
+          const out = pend.slice(0, cut); pend = pend.slice(cut);
+          if (out) { try { res.write(maskFutureYears(out)); } catch (_) {} }
+        });
+        try { await s.finalMessage(); } catch (e) {}
+        if (pend) { try { res.write(maskFutureYears(pend)); } catch (_) {} }
+        return res.end();
+      }
       s.on("text", (t) => { try { res.write(t); } catch (_) {} });
       try { await s.finalMessage(); } catch (e) { /* 부분 전송 상태로 종료 */ }
       return res.end();
@@ -462,7 +485,8 @@ export default async function handler(req, res) {
       system,
       messages: msgs,
     });
-    const text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    if (isTeaser) text = maskFutureYears(text);
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
     return res.status(200).json({ reading: text });
   } catch (e) {
