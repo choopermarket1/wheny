@@ -371,6 +371,8 @@ export default async function handler(req, res) {
         provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "gumroad",
         gumroad: process.env.GUMROAD_CHECKOUT_URL || "https://choopermarket.gumroad.com/l/wheny",
         lemonsqueezy: process.env.LEMON_CHECKOUT_URL || "",
+        // 결제벽 설문 "비싸요" 반응용 할인코드 — Gumroad에서 코드 만든 뒤 env WHENY_DISCOUNT_CODE / WHENY_DISCOUNT_PCT(숫자) 넣으면 노출
+        discount: { code: process.env.WHENY_DISCOUNT_CODE || "", pct: String(process.env.WHENY_DISCOUNT_PCT || "").replace(/[^0-9]/g, "") },
       },
     });
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
