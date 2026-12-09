@@ -9,10 +9,33 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { verifyGumroadKey, GUMROAD_PRODUCT_ID } from "./_gumroad.js";
+import { createHash } from "crypto";
 
 // Hobby 플랜 기본 10초 → Claude 생성이 더 걸리므로 60초로
 export const config = { maxDuration: 60 };
 
+// 허용 출처(정확한 호스트 비교) — 우리 사이트·우리 Vercel 미리보기·로컬만
+function allowedOrigin(v) {
+  try {
+    const h = new URL(String(v)).hostname;
+    return h === "wheny.vercel.app" || /^(www\.)?(kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost" || h === "127.0.0.1";
+  } catch (_) { return false; }
+}
+// IP는 원문 저장 안 함 — 해시(앞 16자)만 10분 키로 사용
+function ipKey(ip) { return createHash("sha256").update("wheny:" + ip).digest("hex").slice(0, 16); }
+// 공용 호출 제한: Upstash에 'IP해시당 10분 N회' 카운트(모든 서버 인스턴스 공유). Upstash 없으면 아래 인스턴스별 제한으로 폴백.
+async function sharedLimited(ip, max) {
+  const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const T = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!U || !T) return null;
+  try {
+    const k = "wheny:rl:ai:" + ipKey(ip);
+    const r = await fetch(U + "/pipeline", { method: "POST", headers: { Authorization: "Bearer " + T, "Content-Type": "application/json" },
+      body: JSON.stringify([["INCR", k], ["EXPIRE", k, "600", "NX"]]) }).then((x) => x.json());
+    const n = Number(r && r[0] && r[0].result) || 0;
+    return n > max;
+  } catch (_) { return null; }
+}
 // --- 간이 호출 제한 (IP당 10분 12회). 서버리스라 인스턴스별 best-effort.
 // 진짜 보호는 Anthropic 콘솔의 월 지출 상한 + (선택)Upstash 레이트리밋.
 const HITS = new Map();
@@ -320,7 +343,8 @@ ${cSecList(lang).map(s => '  ## ' + s).join('\n')}
 
 export default async function handler(req, res) {
   // --- CORS (GitHub Pages 등 다른 도메인 프론트 허용) ---
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  // CORS: 우리 사이트에서만 (예전 '*' — 남의 사이트가 우리 AI를 불러 비용을 태울 수 있었음)
+  if (allowedOrigin(req.headers.origin)) { res.setHeader("Access-Control-Allow-Origin", req.headers.origin); res.setHeader("Vary", "Origin"); }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -354,9 +378,10 @@ export default async function handler(req, res) {
   // --- 호출 제한: 다른 사이트/봇 차단 + IP당 빈도 제한 ---
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   const ref = String(req.headers.origin || req.headers.referer || "");
-  if (ref && !/wheny[\w-]*\.vercel\.app|choopermarket1\.github\.io|localhost/.test(ref))
+  if (!ref || !allowedOrigin(ref)) // 출처 없는 직접 호출(봇·스크립트)과 남의 사이트 차단
     return res.status(403).json({ error: "허용되지 않은 접근" });
-  if (rateLimited(ip)) return res.status(429).json({ error: "요청이 너무 잦아요. 잠시 후 다시 시도해주세요." });
+  const shared = await sharedLimited(ip, 30); // IP당 10분 30회(채팅 포함 충분)
+  if (shared === true || (shared === null && rateLimited(ip))) return res.status(429).json({ error: "요청이 너무 잦아요. 잠시 후 다시 시도해주세요." });
 
   try {
     let body = req.body;
