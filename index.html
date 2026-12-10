@@ -636,6 +636,7 @@
   .wt-a{display:flex;flex-wrap:wrap;gap:6px}
   .wt-a button{background:#1e1d24;color:#ece4d3;border:1px solid #3a3744;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
   .wt-a button:hover{border-color:#c9a961}
+  .wt-r{margin-top:6px;color:#ece4d3;line-height:1.55}.wt-r b{color:#e7d3a1}.wt-r a{color:#c9a961}
 </style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>/* 결제 흐름 카운터 + 이탈 지점·머문 시간 + 한 문항 설문. 개인정보 없음(이벤트·언어·유입경로·국가·선택값만) */
@@ -667,11 +668,24 @@
           ja:{q1:'何が引っかかりましたか？1つ押してください',a1:['生年月日を入れたくない','何のサービスか分からない','価格','見ているだけ'],q2:'購入しなかった理由は？',a2:['高い','無料部分で十分','信じられない','あとで'],q3:'当たっていましたか？',a3:['当たってた','微妙','違う'],thx:'ありがとう 🙏'},
           zh:{q1:'哪里让你犹豫了？点一个',a1:['不想输入生日','不清楚这是什么','价格','随便看看'],q2:'没有购买的原因？',a2:['太贵','免费部分够了','不太信','以后再说'],q3:'准吗？',a3:['准','一般','不准'],thx:'谢谢 🙏'}};
   var V1=['no_birth','unclear','price','browsing'],V2=['expensive','enough','trust','later'],V3=['fit','soso','miss'];
-  function survey(id,qk,ak,vals,ev,host,append){try{
+  /* 결제벽 설문 답별 반응: 비싸요→할인코드(env에 있을 때만) / 못 믿겠어요→환불 보장 / 충분→잠긴 내용 안내 / 나중에→저장 안내 */
+  var RX={ko:{expensive_c:'지금 결제창에서 코드 <b>{c}</b> 입력하면 <b>{p}% 할인</b>이에요.',expensive_n:'무료 미리보기는 그대로 볼 수 있어요. 잠긴 건 미래 연·월과 50p PDF예요.',trust:'리포트가 안 나오면 <b>100% 환불</b>이에요. 명식 계산은 KASI 천문 데이터 기준이고, 생년월일은 서버에 저장하지 않아요.',enough:'잠긴 부분은 <b>미래 연도·월별 골든타임, 궁합 심층, AI 질문 5회, 50p PDF</b>예요. 미리보기엔 없는 "언제"가 거기 있어요.',later:'이 기기에 <b>30일간 저장</b>돼요. 아래 보관함(Saved)에서 언제든 다시 열 수 있어요.',pay:'할인 적용해서 결제하기',refundLink:'환불 정책 보기'},
+          en:{expensive_c:'Enter code <b>{c}</b> at checkout for <b>{p}% off</b>.',expensive_n:'The free preview stays free. What\'s locked: your future years & months and the 50-page PDF.',trust:'<b>100% refund</b> if your report isn\'t generated. Charts use KASI ephemeris data, and your birth date is never stored on our server.',enough:'Locked: <b>your future years, month-by-month timing, deep compatibility, 5 AI questions, 50-page PDF</b>. The "when" lives there.',later:'Saved on this device for <b>30 days</b>. Reopen anytime from Saved below.',pay:'Pay with discount',refundLink:'Refund policy'},
+          ja:{expensive_c:'決済画面でコード <b>{c}</b> を入力すると <b>{p}%OFF</b> です。',expensive_n:'無料の部分はそのまま見られます。ロックされているのは未来の年・月と50ページPDFです。',trust:'鑑定書が生成されなければ<b>全額返金</b>。命式はKASI天文データ基準で、生年月日はサーバーに保存しません。',enough:'ロック部分：<b>未来の年・月別タイミング、相性の詳細、AI質問5回、50ページPDF</b>。「いつ」はそこにあります。',later:'この端末に<b>30日間保存</b>されます。下の「保存」からいつでも開けます。',pay:'割引で決済する',refundLink:'返金ポリシー'},
+          zh:{expensive_c:'结算时输入代码 <b>{c}</b> 可享 <b>{p}% 折扣</b>。',expensive_n:'免费预览可以继续看。锁定的是未来年月和50页PDF。',trust:'报告未生成则<b>全额退款</b>。命盘基于KASI天文数据，生日不会存储在服务器。',enough:'锁定内容：<b>未来年份、逐月时机、深度合盘、5次AI提问、50页PDF</b>。「何时」就在那里。',later:'已在此设备<b>保存30天</b>。随时可从下方「已保存」打开。',pay:'使用折扣付款',refundLink:'退款政策'}};
+  function payReact(v){var R=RX[lang()]||RX.en,dc=(typeof PAY!=='undefined'&&PAY.checkout&&PAY.checkout.discount)||{};
+    if(v==='expensive'){if(dc.code&&dc.pct)return R.expensive_c.replace('{c}',dc.code).replace('{p}',dc.pct)+'<div class="wt-a" style="margin-top:8px"><button type="button" onclick="try{ensurePaid();}catch(e){}">'+R.pay+'</button></div>';return R.expensive_n;}
+    if(v==='trust')return R.trust+' <a href="./policy.html#refund" target="_blank" rel="noopener">'+R.refundLink+'</a>';
+    if(v==='enough')return R.enough;
+    if(v==='later')return R.later;
+    return '';}
+  function survey(id,qk,ak,vals,ev,host,append,react){try{
     if(!host||document.getElementById(id))return;var k='wt:sv:'+D+':'+id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
     var L=SV[lang()]||SV.en,d=document.createElement('div');d.id=id;d.className='wt-sv';
     d.innerHTML='<div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div>';
-    d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;trackEvent(ev,{x:b.getAttribute('data-v')});d.innerHTML='<div class="wt-q">'+L.thx+'</div>';setTimeout(function(){d.remove();},1500);});
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});
+      var r=react?react(v):'';if(r){d.innerHTML='<div class="wt-q">'+L.thx+'</div><div class="wt-r">'+r+'</div>';}
+      else{d.innerHTML='<div class="wt-q">'+L.thx+'</div>';setTimeout(function(){d.remove();},1500);}});
     if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
   }catch(e){}}
   window.addEventListener('load',function(){trackEvent('visit');
@@ -691,7 +705,7 @@
       /* 결과 본 지 10초: 맞았나요? */
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
       /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
-      if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false);
+      if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false,payReact);
       /* 30초 지나도 입력 시작 안 함: 뭐가 걸렸어요? */
       if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false);
       if(++n>400)clearInterval(t);},1500);});
