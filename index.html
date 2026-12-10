@@ -100,6 +100,7 @@
   input:focus,select:focus{outline:2px solid var(--hwang);outline-offset:1px;border-color:var(--hwang)}
   .row{display:flex;gap:11px}.row>div{flex:1}
   .drow{display:flex;gap:8px}.drow select{flex:1;min-width:0}
+  .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#9a9280;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
   .langbar{display:flex;justify-content:flex-end;margin:14px 0 -6px;position:relative}
   .langwrap{position:relative}
   .langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;background:var(--ink2);color:var(--gold2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.06em}
@@ -762,7 +763,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <option value="19">술시 (저녁 7~9시)</option>
         <option value="21">해시 (밤 9~11시)</option>
       </select></div>
-      <div><label data-t="gender">성별</label><select id="gender"><option value="" selected data-t="pickGender">성별 선택</option><option value="female" data-t="female">여자</option><option value="male" data-t="male">남자</option></select><!-- ⚠ 기본값 금지: 성별로 대운 순행/역행이 바뀌어 타이밍이 전부 달라짐 --></div>
+      <div><label data-t="gender">성별</label><select id="gender" style="display:none"><option value="" selected data-t="pickGender">성별 선택</option><option value="female" data-t="female">여자</option><option value="male" data-t="male">남자</option></select><div class="gbtn" id="gbtn" role="radiogroup"><button type="button" data-g="female" data-t="female" onclick="pickG(this)">여자</button><button type="button" data-g="male" data-t="male" onclick="pickG(this)">남자</button></div><div class="gmsg" id="gmsg" aria-live="polite"></div><!-- ⚠ 기본값 금지: 성별로 대운 순행/역행이 바뀌어 타이밍이 전부 달라짐 --></div>
     </div>
     <div id="nameField">
       <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
@@ -886,7 +887,7 @@ function wipeMyData(){ // 이 기기에 남은 Wheny 기록(사주 결과·채�
 }
 </script>
 <script src="https://gumroad.com/js/gumroad.js" defer></script><!-- Gumroad 결제 오버레이(해외 $4.90) — 아래 숨김 링크를 programmatic 클릭해 연다 -->
-<a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
+<a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny?wanted=true" data-gumroad-overlay-checkout="true" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
 <script>
 /* ===== 공통 천문 ===== */
@@ -1276,6 +1277,8 @@ function markPaid(id,info){
 }
 function clearPaid(){PAID_ID=null;try{localStorage.removeItem(ACCESS_KEY);}catch(e){}}
 function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)||'null');if(a&&a.id){PAID_ID=a.id;return a;}}catch(e){}return null;}
+function payNote(){if(LANG==='ko')return '';const t=({ja:'次は英語の決済画面です。メールとカードを入れるだけでOK',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card'})[LANG]||'Secure checkout by Gumroad — just your email and card';return `<div class="lc-pay-note">${t}</div>`;}
+function pickG(b){const s=document.getElementById('gender');if(!s)return;s.value=b.getAttribute('data-g');s.dispatchEvent(new Event('change',{bubbles:true}));const g=document.getElementById('gbtn');if(g){g.classList.remove('need');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});}const m=document.getElementById('gmsg');if(m)m.textContent='';}
 function gumroadCheckoutUrl(){const u=checkoutUrl('gumroad');if(!u)return '';return u+(u.includes('?')?'&':'?')+'wanted=true';}
 async function verifyLicenseKey(k){
   try{
@@ -1468,7 +1471,7 @@ function lockCTA(){
   <p class="lc-desc">${L.desc}</p>
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>
+  <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>${payNote()}
   ${licenseBoxHTML()}
   <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${LANG==='ko'?'':`<span>✓ ${lv(LIC_L).secure}</span>`}</div>
   <p class="lockcard-disc">${disclaimerTxt()}</p>
@@ -2246,7 +2249,7 @@ function run(){
   const tsel=document.getElementById("time").value,noTime=(tsel==="none");
   const dv=document.getElementById("date").value;
   if(!dv){alert(AL('needDob'));return;}
-  if(!document.getElementById("gender").value){alert(AL('needGender'));return;}
+  if(!document.getElementById("gender").value){const gb=document.getElementById('gbtn'),gm=document.getElementById('gmsg');if(gb){gb.classList.add('need');try{gb.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}if(gm)gm.textContent=AL('needGender');else alert(AL('needGender'));return;}
   let [Y,M,D]=dv.split("-").map(Number);const h=noTime?12:Number(tsel),mi=0;
   const tz=Number(document.getElementById("tz").value),gender=document.getElementById("gender").value;
   let conv="";
@@ -2444,6 +2447,7 @@ function restoreSession(){
     if(f.pdate!=null&&document.getElementById('pdate'))document.getElementById('pdate').value=f.pdate;
     if(f.ptime!=null&&document.getElementById('ptime'))document.getElementById('ptime').value=f.ptime;
     if(f.pgender!=null&&document.getElementById('pgender'))document.getElementById('pgender').value=f.pgender;
+    {const gv=(document.getElementById('gender')||{}).value;const gb=gv&&document.querySelector('#gbtn button[data-g="'+gv+'"]');if(gb)gb.classList.add('on');} // 저장된 성별 → 버튼 표시
     setCal(f.cal||'sol');
     setMode(s.mode||'solo');
     pick(TEACHERS[s.persona]?s.persona:'dokseol');
@@ -3045,8 +3049,8 @@ function fillDob(yId,mId,dId,hiddenId){
   const _p=String(hid.value||'').split('-').map(Number);
   const has=_p.length===3&&_p.every(n=>Number.isFinite(n)&&n>0);
   const dy=has?_p[0]:0, dm=has?_p[1]:0, dd=has?_p[2]:0;
-  let o=`<option value=""${has?'':' selected'}>${PH[0]}</option>`;
-  for(let y=2020;y>=1920;y--)o+=`<option value="${y}"${y===dy?' selected':''}>${y}${suf[0]}</option>`;yS.innerHTML=o;
+  let o=''; // 플레이스홀더를 1995 앞에 둬서 폰 피커가 1995 근처에서 열림(기본값은 여전히 빈 값)
+  for(let y=2020;y>=1920;y--){if(y===1995)o+=`<option value=""${has?'':' selected'}>${PH[0]}</option>`;o+=`<option value="${y}"${y===dy?' selected':''}>${y}${suf[0]}</option>`;}yS.innerHTML=o;
   o=`<option value=""${has?'':' selected'}>${PH[1]}</option>`;
   for(let m=1;m<=12;m++)o+=`<option value="${m}"${m===dm?' selected':''}>${m}${suf[1]}</option>`;mS.innerHTML=o;
   function set(){
@@ -3128,7 +3132,7 @@ function renderStatic(){
   const chk='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8fbf86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M3 8.5l3.5 3.5 6.5-8"/></svg>';
   /* 런칭가 한 줄(폼 CTA 아래) */
   const pl=document.getElementById('priceLine');
-  if(pl)pl.innerHTML=`<span class="pl-was">${priceWas()}</span><span class="pl-now">${priceMain()}</span><span class="pl-badge">${priceBadge()}</span>`;
+  if(pl)pl.innerHTML=`<span class="pl-free">${({ko:'무료로 먼저 확인 · 결제는 선택',en:'Free to see first · paying is optional',ja:'まずは無料で確認 · 支払いは任意',zh:'先免费查看 · 付费可选'})[LANG]||'Free to see first · paying is optional'}</span>`; // 무료 결과 전엔 가격 노출 안 함
   const ob=document.getElementById('onboard');
   const obSum={ko:'사주가 처음이세요? 30초 요약',en:'New to saju? A 30-second intro',ja:'四柱推命が初めての方へ・30秒',zh:'第一次接触八字？30秒简介'}[LANG]||'New to saju? A 30-second intro';
   if(ob)ob.innerHTML=s.obTitle?`<details class="obx"><summary><span class="obx-q">${s.obEyebrow}</span><span class="obx-t">${obSum}</span></summary>
