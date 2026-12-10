@@ -219,7 +219,7 @@ function coverHTML(p){
 function renderShelf(){
   let sh=$('wxShelf');
   const form=$('form');if(!form)return;
-  if(!sh){sh=document.createElement('section');sh.id='wxShelf';sh.className='wx-shelf';form.parentNode.insertBefore(sh,form);}
+  if(!sh){sh=document.createElement('section');sh.id='wxShelf';sh.className='wx-shelf';form.parentNode.insertBefore(sh,form.nextSibling);} // 입력폼을 첫 화면에, 상품 선반은 폼 아래
   sh.innerHTML=`<div class="wx-shk">${esc(T('shelfK'))}</div><div class="wx-sht">${esc(T('shelfT'))}</div>`+
    `<div class="wx-railw"><button type="button" class="wx-arr l" aria-label="Previous" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:-260,behavior:'smooth'})">‹</button><button type="button" class="wx-arr r" aria-label="Next" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:260,behavior:'smooth'})">›</button><div class="wx-rail" role="list">`+PRODUCTS.map(p=>
     `<button type="button" role="listitem" class="wx-card${cur===p.id?' on':''}" data-p="${p.id}" onclick="WX.open('${p.id}')" aria-label="${esc(L4(p.k))}: ${esc(L4(p.q).replace(/\n/g,' '))}">`+
