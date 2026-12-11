@@ -1128,7 +1128,9 @@ const LANG_META=[
   {c:'zh',label:'中文',short:'ZH',flag:'🇨🇳'}
 ];
 const LANGS=LANG_META.map(x=>x.c);
-const PARAM_LANG=(QS.get('lang')||'').trim().toLowerCase().slice(0,2);
+/* /en·/ja·/zh 경로도 URL 언어로 인정 — 서버(api/page) 주입이 실패해도 외국어 페이지는 외국어로만 열린다 */
+const PATH_LANG=(()=>{const m=String(location.pathname||'').match(/^\/(en|ja|zh)(?:\/|$)/i);return m?m[1].toLowerCase():'';})();
+const PARAM_LANG=(QS.get('lang')||PATH_LANG||'').trim().toLowerCase().slice(0,2);
 const SAVED_LANG=(()=>{try{
   const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');
   const v=(s&&s.lang)||localStorage.getItem('wheny_lang')||'';
@@ -2196,12 +2198,12 @@ const KNAME_SUR=[ // 성씨 자원오행별
   {h:'洪',k:'홍',r:'Hong',el:'水'},{h:'沈',k:'심',r:'Shim',el:'水'},{h:'河',k:'하',r:'Ha',el:'水'},
   {h:'南',k:'남',r:'Nam',el:'火'},{h:'丁',k:'정',r:'Jeong',el:'火'},
 ];
-const KNAME_EL={木:{ko:'목(木)',en:'Wood (木)'},火:{ko:'화(火)',en:'Fire (火)'},土:{ko:'토(土)',en:'Earth (土)'},金:{ko:'금(金)',en:'Metal (金)'},水:{ko:'수(水)',en:'Water (水)'}};
+const KNAME_EL={木:{ko:'목(木)',en:'Wood (木)',ja:'木',zh:'木'},火:{ko:'화(火)',en:'Fire (火)',ja:'火',zh:'火'},土:{ko:'토(土)',en:'Earth (土)',ja:'土',zh:'土'},金:{ko:'금(金)',en:'Metal (金)',ja:'金',zh:'金'},水:{ko:'수(水)',en:'Water (水)',ja:'水',zh:'水'}};
 const KNAME_L={
   ko:{title:'당신의 한국 이름',sub:'사주에 부족한 기운을 채워 지은 한자 이름',why:'왜 이 이름?',fillA:'사주에 부족한',fillB:'기운을 채워 균형을 맞춘 이름이에요.',elword:e=>KNAME_EL[e].ko},
   en:{title:'Your Korean Name',sub:'A hanja name chosen to balance your Four Pillars',why:'Why this name?',fillA:'It adds the',fillB:'energy your chart lacks, bringing it into balance.',elword:e=>KNAME_EL[e].en},
-  ja:{title:'あなたの韓国名',sub:'四柱に足りない気を補う漢字の名前',why:'この名前の理由',fillA:'四柱に足りない',fillB:'の気を補い、バランスを整えた名前です。',elword:e=>KNAME_EL[e].ko},
-  zh:{title:'你的韩国名字',sub:'补足命盘所缺之气的汉字名',why:'为何取此名',fillA:'补足命盘所缺的',fillB:'之气，令其归于平衡。',elword:e=>KNAME_EL[e].ko},
+  ja:{title:'あなたの韓国名',sub:'四柱に足りない気を補う漢字の名前',why:'この名前の理由',fillA:'四柱に足りない',fillB:'の気を補い、バランスを整えた名前です。',elword:e=>(KNAME_EL[e]||{}).ja||(KNAME_EL[e]||{}).en||''},
+  zh:{title:'你的韩国名字',sub:'补足命盘所缺之气的汉字名',why:'为何取此名',fillA:'补足命盘所缺的',fillB:'之气，令其归于平衡。',elword:e=>(KNAME_EL[e]||{}).zh||(KNAME_EL[e]||{}).en||''},
 };
 function koreanName(d,chart,해석){
   try{
@@ -2482,7 +2484,9 @@ function restoreSession(){
   try{
     const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s)return;
     if(sessExpired(s)){localStorage.removeItem(SESS_KEY);return;}
-    if(s.lang&&s.lang!==LANG&&LANG_SRC!=='url'&&s.lang!=='ko'){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
+    // 저장된 리포트가 지금 언어와 다르면: URL로 언어가 정해진 페이지(/en·/ja·/zh·?lang=)에서는 저장 언어를 따라가지 않는다
+    // (외국어 페이지에 한국어 리포트가 그대로 뜨는 원인) — 저장 언어 html은 버리고 현재 언어로 다시 만든다.
+    if(s.lang&&s.lang!==LANG&&(LANG_SRC!=='url'||!PATH_LANG)&&s.lang!=='ko'){try{localStorage.setItem('wheny_lang',s.lang);}catch(e){}LANG=s.lang;applyLang(LANG);markLang(LANG);}
     const f=s.form||{};
     ['date','time','gender','hanja','tz'].forEach(k=>{const e=document.getElementById(k);if(e&&f[k]!=null)e.value=f[k];});
     fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');fillTime('time');fillTime('ptime');fillTz();
@@ -2500,8 +2504,9 @@ function restoreSession(){
     if(Array.isArray(s.months)&&s.months.length)MONTHS=s.months;
     if(s.kn)window._KN=s.kn;
     const r=document.getElementById('result');
-    if(s.html&&r){r.innerHTML=s.html;} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
-    else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; }
+    const htmlLang=(typeof LANG!=='undefined')?LANG:'';
+    if(s.html&&r&&(!s.lang||s.lang===htmlLang)){r.innerHTML=s.html;} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
+    else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; } // 언어가 다르면 현재 언어로 새로 생성
     try{breakResult();}catch(e){}
     try{if(CTX&&CTX.chat&&CTX.chat.length>0)renderChat();}catch(e){}
     try{renderChatQuota();}catch(e){} // 저장된 CTX.chat 횟수를 그대로 이어받아 배지·입력 상태까지 복원
@@ -2516,10 +2521,13 @@ function showRestoreBanner(){try{
   const wrap=document.querySelector('.wrap'),card=document.getElementById('form');if(!wrap||!card)return;
   const b=document.createElement('div');b.className='restore-banner';
   const nq=(s.chat||[]).filter(m=>m.role==='user').length;
+  const otherLang=!!(s.lang&&s.lang!==LANG); // 다른 언어로 저장된 리포트면 복원 대신 '이 언어로 다시 만들기' 안내
   const cnt=(s.html)
-    ?({ko:`지난 리포트가 저장돼 있어요 — 그대로 복원됩니다${nq?` (질문 ${nq}개)`:""}`,en:`Your last reading is saved — restore it as it was${nq?` (${nq} questions)`:''}`,ja:`前回の鑑定が保存されています — そのまま復元できます${nq?` (質問${nq}件)`:''}`,zh:`上次的解读已保存 — 可原样恢复${nq?` (提问${nq}个)`:''}`}[LANG])
+    ?(otherLang
+      ?({ko:`지난 리포트는 다른 언어로 저장돼 있어요 — 지금 언어로 다시 만들어 드릴게요${nq?` (질문 ${nq}개)`:''}`,en:`Your last reading was saved in another language — I'll rebuild it in English${nq?` (${nq} questions)`:''}`,ja:`前回の鑑定は別の言語で保存されています — この言語で作り直します${nq?` (質問${nq}件)`:''}`,zh:`上次的解读以其他语言保存 — 将按当前语言重新生成${nq?` (提问${nq}个)`:''}`}[LANG]||'Rebuild in this language')
+      :({ko:`지난 리포트가 저장돼 있어요 — 그대로 복원됩니다${nq?` (질문 ${nq}개)`:""}`,en:`Your last reading is saved — restore it as it was${nq?` (${nq} questions)`:''}`,ja:`前回の鑑定が保存されています — そのまま復元できます${nq?` (質問${nq}件)`:''}`,zh:`上次的解读已保存 — 可原样恢复${nq?` (提问${nq}个)`:''}`}[LANG]))
     :U('restoreSaved');
-  b.innerHTML=`<span>${cnt}</span><button class="rb-go" onclick="restoreSession()">${U('resume')} →</button><button class="rb-x" onclick="localStorage.removeItem('${SESS_KEY}');this.parentElement.remove()" aria-label="${U('clearAria')}">✕</button>`;
+  b.innerHTML=`<span>${cnt}</span><button class="rb-go" onclick="restoreSession()">${otherLang?({ko:'다시 만들기',en:'Regenerate',ja:'作り直す',zh:'重新生成'}[LANG]||'Regenerate'):U('resume')} →</button><button class="rb-x" onclick="localStorage.removeItem('${SESS_KEY}');this.parentElement.remove()" aria-label="${U('clearAria')}">✕</button>`;
   wrap.insertBefore(b,card);
 }catch(e){}}
 // 줄글 → 문장별 줄바꿈 (한글 종결어 뒤에서 끊고, 2032. 같은 숫자 마침표는 제외)
@@ -3351,6 +3359,7 @@ function markLang(v){const sel=document.getElementById('lang');if(sel)sel.value=
   document.querySelectorAll('#flagRow .flagbtn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-l')===v));
 }
 function setLang(v){const changed=v!==LANG;LANG=v;try{localStorage.setItem('wheny_lang',v);}catch(e){} // 사용자가 고른 언어는 기억(다음 방문에도 유지)
+  try{const u=new URL(location.href);u.searchParams.set('lang',v);history.replaceState({},'',u.pathname+u.search+(u.hash||''));}catch(e){} // 고른 언어를 URL에도 남겨 새로고침·공유에도 유지(/en에서 한국어 고르면 ?lang=ko)
 applyLang(v);markLang(v);
   // 이미 결과가 떠 있으면 새 언어로 자동 재생성(한글리포트+영어UI 뒤섞임 방지)
   if(changed&&CTX&&document.getElementById('result')&&document.getElementById('result').innerHTML.trim()){run();}
