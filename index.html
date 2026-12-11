@@ -674,7 +674,12 @@
           ja:{expensive_c:'決済画面でコード <b>{c}</b> を入力すると <b>{p}%OFF</b> です。',expensive_n:'無料の部分はそのまま見られます。ロックされているのは未来の年・月と50ページPDFです。',trust:'鑑定書が生成されなければ<b>全額返金</b>。命式はKASI天文データ基準で、生年月日はサーバーに保存しません。',enough:'ロック部分：<b>未来の年・月別タイミング、相性の詳細、AI質問5回、50ページPDF</b>。「いつ」はそこにあります。',later:'この端末に<b>30日間保存</b>されます。下の「保存」からいつでも開けます。',pay:'割引で決済する',refundLink:'返金ポリシー'},
           zh:{expensive_c:'结算时输入代码 <b>{c}</b> 可享 <b>{p}% 折扣</b>。',expensive_n:'免费预览可以继续看。锁定的是未来年月和50页PDF。',trust:'报告未生成则<b>全额退款</b>。命盘基于KASI天文数据，生日不会存储在服务器。',enough:'锁定内容：<b>未来年份、逐月时机、深度合盘、5次AI提问、50页PDF</b>。「何时」就在那里。',later:'已在此设备<b>保存30天</b>。随时可从下方「已保存」打开。',pay:'使用折扣付款',refundLink:'退款政策'}};
   function payReact(v){var R=RX[lang()]||RX.en,dc=(typeof PAY!=='undefined'&&PAY.checkout&&PAY.checkout.discount)||{};
-    if(v==='expensive'){if(dc.code&&dc.pct)return R.expensive_c.replace('{c}',dc.code).replace('{p}',dc.pct)+'<div class="wt-a" style="margin-top:8px"><button type="button" onclick="try{ensurePaid();}catch(e){}">'+R.pay+'</button></div>';return R.expensive_n;}
+    if(v==='expensive'){
+      // 할인코드는 Gumroad/Lemon 할인 코드만 의미가 있다(포트원 결제창엔 입력칸이 없음) — 코드·할인율이 다 있을 때만 노출
+      var pct=parseInt(dc.pct,10)||0,gum=(typeof payProviderId==='function')&&payProviderId()!=='portone';
+      var code=String(dc.code||'').trim().replace(/[<>&"']/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c];});
+      if(code&&pct>0&&gum)return R.expensive_c.replace('{c}',code).replace('{p}',pct)+'<div class="wt-a" style="margin-top:8px"><button type="button" onclick="try{ensurePaid();}catch(e){}">'+R.pay+'</button></div>';
+      return R.expensive_n;}
     if(v==='trust')return R.trust+' <a href="./policy.html#refund" target="_blank" rel="noopener">'+R.refundLink+'</a>';
     if(v==='enough')return R.enough;
     if(v==='later')return R.later;
@@ -854,10 +859,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <div style="font-size:18px;font-weight:800">Wheny 정밀 사주 리포트</div>
         <div style="color:#9a9280;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
       </div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">3,900</span><span style="color:#c9a961;font-size:17px;font-weight:700;margin-left:3px">원</span></div>
+      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900</span><span style="color:#c9a961;font-size:17px;font-weight:700;margin-left:3px">원</span><div style="color:#9a9280;font-size:12px;margin-top:2px">해외 결제 $4.90</div></div>
     </div>
     <div style="color:#9a9280;font-size:12.5px;line-height:1.7">
-      · 결제수단: 신용·체크카드 등 (전자결제대행 PortOne)<br>
+      · 결제수단: 신용·체크카드 · PayPal (국내 PortOne · 해외 Gumroad $4.90)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
     </div>
@@ -1130,17 +1135,19 @@ const SAVED_LANG=(()=>{try{
   return (LANGS.indexOf(v)>=0&&v!=='ko')?v:''; // 한국어는 저장값으로 자동 복귀 안 함(?lang=ko 또는 메뉴로만)
 }catch(e){return '';}})();
 const BROWSER_LANG=(()=>{
-  const raw=(navigator.languages&&navigator.languages[0])||navigator.language||'';
-  const p=String(raw).toLowerCase().slice(0,2);
-  // 한국어 자동감지 제거(글로벌 서비스): 일본어 브라우저=일본어, 중국어=중국어, 그 외(한국어 포함) 전부 영어
-  if(p==='ja')return 'ja';
-  if(p==='zh')return 'zh';
+  // 브라우저 언어 목록을 순서대로 훑어 지원 언어(ko·ja·zh) 중 처음 나오는 것을 고른다 — 그 외는 영어(글로벌 기본)
+  // 한국어 사용자가 영문($4.90) 화면을 먼저 보던 문제(이탈) 때문에 한국어 자동감지를 되살렸다
+  const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(const raw of list){const p=String(raw||'').toLowerCase().slice(0,2);
+    if(p==='ko')return 'ko';
+    if(p==='ja')return 'ja';
+    if(p==='zh')return 'zh';}
   return 'en';
 })();
 const REF=(QS.get('ref')||'').trim().toLowerCase();
 const FROM_TIKTOK=REF==='tiktok';
 const LANG_SRC=LANGS.indexOf(PARAM_LANG)>=0?'url':(SAVED_LANG?'saved':(BROWSER_LANG?'browser':'default'));
-let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'en'));
+let LANG=LANG_SRC==='url'?PARAM_LANG:(LANG_SRC==='saved'?SAVED_LANG:(LANG_SRC==='browser'?BROWSER_LANG:'ko'));
 /* 사전 조회 헬퍼: 현재 언어 → 영어 → 한국어 순 폴백 (새 언어 추가 시 미번역 구간이 영어로 보임) */
 function lv(o){if(!o)return '';if(o[LANG]!=null)return o[LANG];if(o.en!=null)return o.en;return o.ko!=null?o.ko:'';}
 const _LFM={ko:{age:a=>`${a}세`,month:m=>`${m}월`,intl:'ko-KR'},en:{age:a=>`age ${a}`,month:m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],intl:'en-US'},ja:{age:a=>`${a}歳`,month:m=>`${m}月`,intl:'ja-JP'},zh:{age:a=>`${a}岁`,month:m=>`${m}月`,intl:'zh-CN'}};
@@ -1166,14 +1173,20 @@ const GUMROAD_URL='https://choopermarket.gumroad.com/l/wheny';
 const GUMROAD_PRODUCT_ID='cv20_dCvKpv37pBeh0GDWQ=='; // Gumroad 상품 id(URL 슬러그 cbbokz 아님)
 const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링크: https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7)
 let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
+let _UI_MODE=''; // 화면 가격·결제문구를 마지막으로 그린 결제 경로(portone/gumroad/lemonsqueezy)
 (async function initPay(){
-  try{const r=await fetch('/api/reading');if(!r.ok)return;const h=await r.json();
-    if(typeof h.freeKR==='boolean')FREE_KR=h.freeKR;
-    if(h.checkout&&h.checkout.provider==='lemonsqueezy'&&!document.getElementById('lsjs')){const sc=document.createElement('script');sc.id='lsjs';sc.src='https://assets.lemonsqueezy.com/lemon.js';sc.defer=true;document.head.appendChild(sc);}
-    PAY={on:!!h.paywall,price:h.price||5900,priceUSD:h.priceUSD||4.9,storeId:h.storeId||"",channelKey:h.channelKey||"",
-      checkout:h.checkout||PAY.checkout};
+  try{const r=await fetch('/api/reading');
+    if(r.ok){const h=await r.json();
+      if(typeof h.freeKR==='boolean')FREE_KR=h.freeKR;
+      if(h.checkout&&h.checkout.provider==='lemonsqueezy'&&!document.getElementById('lsjs')){const sc=document.createElement('script');sc.id='lsjs';sc.src='https://assets.lemonsqueezy.com/lemon.js';sc.defer=true;document.head.appendChild(sc);}
+      PAY={on:!!h.paywall,price:h.price||5900,priceUSD:h.priceUSD||4.9,storeId:h.storeId||"",channelKey:h.channelKey||"",
+        checkout:h.checkout||PAY.checkout};
+    }
   }catch(e){}
+  syncPayUI(); // 서버 설정(포트원 키 유무)이 늦게 도착해도 화면 가격·결제 문구를 실제 결제와 맞춘다
 })();
+/* 국내 원화(PortOne) 결제가 실제로 열리는 상태인가 — 비밀키·스토어ID·채널키가 다 있어야 결제창이 뜬다 */
+function payReadyKR(){return !!(PAY.on&&PAY.storeId&&PAY.channelKey);}
 function won(n){return n.toLocaleString('ko-KR')+'원';}
 /* ===== 런칭 프로모션 가격 — 단일 소스 =====
    국내: 정가 39,800원 → 1달 한정 5,900원(85% OFF) / 글로벌: 정가 $29.00 → $4.90(83% OFF)
@@ -1185,16 +1198,27 @@ const PRICE_USD=4.9;                // 글로벌 청구액(USD)
 const PRICE_LIST_USD=29;            // 글로벌 정가
 const OFF_KRW=Math.round((1-PRICE_KRW/PRICE_LIST_KRW)*100); // 85
 const OFF_USD=Math.round((1-PRICE_USD/PRICE_LIST_USD)*100); // 83
-const PRICE_DISP={
-  ko:{main:won(PRICE_KRW), was:won(PRICE_LIST_KRW), ref:'', badge:`1달 한정 런칭 특가 · ${OFF_KRW}% OFF`},
-  en:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`Launch Special · ${OFF_USD}% OFF`},
-  ja:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`ローンチ特価 · ${OFF_USD}% OFF`},
-  zh:{main:'$'+PRICE_USD.toFixed(2), was:'$'+PRICE_LIST_USD.toFixed(2), ref:'≈ ₩'+PRICE_KRW.toLocaleString('en-US'), badge:`上线特价 · ${OFF_USD}% OFF`}
-};
-function priceMain(){return lv(PRICE_DISP).main;}
-function priceWas(){return lv(PRICE_DISP).was;}
-function priceRef(){return lv(PRICE_DISP).ref;}
-function priceBadge(){return lv(PRICE_DISP).badge;}
+/* 표시가는 '실제로 결제되는 것'과 같아야 한다(결제창에서 금액이 달라 보이면 그대로 이탈).
+   한국어 + 포트원 준비됨 → 원화 5,900원(PortOne) / 그 외(포트원 키 미설정·해외) → $4.90(Gumroad·Lemon) */
+function priceDisp(l){
+  if(l==='ko'&&payReadyKR())return {main:won(PRICE_KRW),was:won(PRICE_LIST_KRW),ref:'',badge:`1달 한정 런칭 특가 · ${OFF_KRW}% OFF`};
+  const badge=({ko:`1달 한정 런칭 특가 · ${OFF_USD}% OFF`,en:`Launch Special · ${OFF_USD}% OFF`,ja:`ローンチ特価 · ${OFF_USD}% OFF`,zh:`上线特价 · ${OFF_USD}% OFF`})[l]||`Launch Special · ${OFF_USD}% OFF`;
+  const ref=l==='ko'?`≈ ${won(PRICE_KRW)}`:`≈ ₩${PRICE_KRW.toLocaleString('en-US')}`;
+  return {main:'$'+PRICE_USD.toFixed(2),was:'$'+PRICE_LIST_USD.toFixed(2),ref,badge};
+}
+function priceMain(){return priceDisp(LANG).main;}
+function priceWas(){return priceDisp(LANG).was;}
+function priceRef(){return priceDisp(LANG).ref;}
+function priceBadge(){return priceDisp(LANG).badge;}
+/* 서버 헬스체크 응답으로 결제 경로가 바뀌면 가격 카드·잠금 카드를 다시 그린다(원화↔$4.90 오표기 방지) */
+function syncPayUI(){
+  const k=payProviderId();
+  if(k===_UI_MODE)return;
+  _UI_MODE=k;
+  try{renderStatic();}catch(e){}
+  const lc=document.getElementById('lockCard');
+  if(lc&&isLocked()){try{lc.outerHTML=lockCTA();}catch(e){}}
+}
 /* ===== 면책 문구(푸터·결제카드 공통) — 해외 PG 심사 대응 ===== */
 const DISCLAIM={ko:'본 서비스의 해석은 오락·문화 탐색·자기 이해를 위한 참고 자료이며, 의료·법률·재무 자문이 아닙니다.',
   en:'For entertainment, cultural exploration & self-reflection purposes only. Not medical, legal, or financial advice.',
@@ -1213,7 +1237,7 @@ const PG={
 };
 function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'gumroad';}
 function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(c.gumroad||GUMROAD_URL))||'').trim();}
-function payProviderId(){return (LANG==='ko'&&PAY.on)?'portone':checkoutProvider();} // 국내(포트원 켜짐)=PortOne, 그 외(해외 접속 한국어 포함)=Gumroad(또는 Lemon)
+function payProviderId(){return (LANG==='ko'&&payReadyKR())?'portone':checkoutProvider();} // 국내 원화 준비됨=PortOne, 그 외(포트원 키 미설정·해외)=Gumroad(또는 Lemon)
 function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
 const PAY_L={
   preparing:{ko:'결제 준비 중이에요. 잠시 후 다시 시도해주세요.',en:'Payment is warming up — please try again in a moment.',ja:'決済の準備中です。しばらくして再度お試しください。',zh:'支付正在准备中，请稍后再试。'},
@@ -1291,7 +1315,11 @@ function markPaid(id,info){
 }
 function clearPaid(){PAID_ID=null;try{localStorage.removeItem(ACCESS_KEY);}catch(e){}}
 function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)||'null');if(a&&a.id){PAID_ID=a.id;return a;}}catch(e){}return null;}
-function payNote(){if(LANG==='ko')return '';const t=({ja:'次は英語の決済画面です。メールとカードを入れるだけでOK',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card'})[LANG]||'Secure checkout by Gumroad — just your email and card';return `<div class="lc-pay-note">${t}</div>`;}
+function payNote(){
+  if(payProviderId()==='portone')return ''; // 국내 원화(PortOne) — 결제창이 원화·한국어라 안내 불필요
+  const t=({ko:'다음 화면은 해외 결제(Gumroad)예요 — 카드나 PayPal로 $4.90을 결제하면 라이선스 키가 나옵니다. 아래에 키를 붙여넣으면 바로 열립니다.',ja:'次は英語の決済画面です。メールとカードを入れるだけでOK',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card'})[LANG]||'Secure checkout by Gumroad — just your email and card';
+  return `<div class="lc-pay-note">${t}</div>`;
+}
 function pickG(b){const s=document.getElementById('gender');if(!s)return;s.value=b.getAttribute('data-g');s.dispatchEvent(new Event('change',{bubbles:true}));const g=document.getElementById('gbtn');if(g){g.classList.remove('need');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});}const m=document.getElementById('gmsg');if(m)m.textContent='';}
 function gumroadCheckoutUrl(){const u=checkoutUrl('gumroad');if(!u)return '';return u+(u.includes('?')?'&':'?')+'wanted=true';}
 async function verifyLicenseKey(k){
@@ -1310,7 +1338,7 @@ async function pasteLicense(btn){
   input.focus();
 }
 function licenseBoxHTML(){
-  if(LANG==='ko')return ''; // 국내는 PortOne(테스트) 경로 — 라이선스 키 없음
+  if(payProviderId()==='portone')return ''; // 국내 원화(PortOne)만 라이선스 키가 없다 — Gumroad 결제(한국어 포함)엔 키 입력칸을 반드시 보여준다
   const T=lv(LIC_L);
   return `<div class="lc-key"><button type="button" class="lc-key-toggle" onclick="toggleLicenseBox(this)">${T.toggle}</button>
     <div class="lc-key-body" style="display:none">
@@ -1457,6 +1485,7 @@ async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();el
 const LOCK_L={
   ko:{title:'미래의 ‘언제’와 50p 정밀서가 잠겨 있어요',
     desc:`정가 <b>${won(PRICE_LIST_KRW)}</b>짜리 정밀 사주를 <b>1달 한정 ${won(PRICE_KRW)}</b>에 지금 바로 엽니다. 과거·한국 이름·올해 맛보기는 이미 무료로 보셨어요.`,
+    descG:'정가 <b>$29.00</b>짜리 정밀 사주를 <b>한시 특가 $4.90</b>에 지금 바로 엽니다(해외 결제 · 카드/PayPal). 과거·한국 이름·올해 맛보기는 이미 무료로 보셨어요.',
     items:['미래 골든타임 — 몇 년 몇 월인지','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','AI에게 1:1 질문 5회','50p+ 정밀 명리서 PDF'],
     btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
     kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
@@ -1482,12 +1511,12 @@ function lockCTA(){
   return `<div class="lockcard" id="lockCard">
   <div class="lockcard-h">${IC.lock}<span>${L.title}</span></div>
   <div class="lc-price"><span class="lc-was">${L.was} ${priceWas()}</span><span class="lc-now">${priceMain()}</span><span class="lc-badge">${priceBadge()}</span></div>
-  <p class="lc-desc">${L.desc}</p>
+  <p class="lc-desc">${LANG==='ko'&&payProviderId()!=='portone'?(L.descG||L.desc):L.desc}</p>
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
   <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>${payNote()}
   ${licenseBoxHTML()}
-  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${LANG==='ko'?'':`<span>✓ ${lv(LIC_L).secure}</span>`}</div>
+  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${payProviderId()==='portone'?'':`<span>✓ ${lv(LIC_L).secure}</span>`}</div>
   <p class="lockcard-disc">${disclaimerTxt()}</p>
 </div>`;
 }
@@ -3112,7 +3141,7 @@ const STATIC_I18N={
   ko:{n1:'명식·대운·별자리는 실제 <b>만세력·천문 계산값</b>입니다.',n2:'음력은 근사 변환(윤달 경계년은 공식 절기 데이터로 보정).',n3:'<b>선생님의 정밀 해석</b>은 결제 후 제공됩니다.',n3free:'<b style="color:#8fbf86">지금은 무료 공개 기간</b> — 결제 없이 정밀 해석·질문·궁합까지 전부 이용할 수 있어요.',freeNote:'지금은 <b style="color:#8fbf86">무료 공개 기간</b> — 결제 없이 전부 이용 가능해요',
       pTag:'유료 상품 안내',pName:'Wheny 정밀 사주 리포트',pDesc:'선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.',cur:'원',trustKasi:'KASI 절기·음력 데이터 기반',trustRefund:'100% 환불 보장',trustSecure:'안전 결제',
       badge:'런칭 특가',hook:'결혼·이직·돈이 <b>‘언제’</b>인지 — 연도와 달까지 콕 집어드려요',g1:'연애·결혼운 터지는 <b>연도·달</b>',g2:'재물이 들어오는 시기 & 새는 구멍',g3:'직업·이직·사업 최적 <b>타이밍</b>',g4:'이름 성명학 + 궁합(상대 명식까지)',g5:'선생님과 <b>후속 질문 5회</b>(대화 기억)',anchor:'오프라인 사주 3~5만원 · 전화상담 3만원',guarantee:'리포트 생성 전 취소 시 100% 환불',cta:'지금 내 타이밍 확인하기',
-      pay:'결제수단: 신용·체크카드 등 (전자결제대행 PortOne)',deliver:'제공방식: 결제 완료 즉시 화면에서 온라인 제공',refundLbl:'환불',refundLink:'환불·청약철회 정책',refundTail:'에 따름 (콘텐츠 생성 전 취소 시 전액 환불)',
+      pay:'결제수단: 신용·체크카드 · PayPal (해외 결제 Gumroad 안전 결제 · $4.90)',deliver:'제공방식: 결제 완료 즉시 화면에서 온라인 제공',refundLbl:'환불',refundLink:'환불·청약철회 정책',refundTail:'에 따름 (콘텐츠 생성 전 취소 시 전액 환불)',
       fTerms:'이용약관',fPrivacy:'개인정보처리방침',fRefund:'환불·청약철회',lBiz:'상호',lRep:'대표자',lReg:'사업자등록번호',lMail:'통신판매업신고번호',lAddr:'사업장 주소',lTel:'고객센터',lEmail:'이메일',lHost:'호스팅 제공',disc:'본 서비스의 해석은 참고·오락용이며 전문 자문을 대체하지 않습니다.',vBiz:'주식회사 로렌츄컴퍼니',vBizEn:'Laurenchoo Company Inc.',vRep:'추세은',vAddr:'부산광역시 해운대구 센텀중앙로 78, 센텀그린타워 303호',vMailNo:'제 2024-부산해운대-0897 호',
       wTitle:'왜 Wheny여야 하나요',w1t:'"언제"를 년·월로 콕 집습니다',w1d:'좋은 말만 하는 운세가 아니에요. <b style="color:#c7bfa9">한국천문연구원(KASI) 절기·음력 데이터 기반 만세력</b>으로 절기를 분 단위까지 계산하고, 결혼·이직·돈이 <b style="color:#e7d3a1">몇 년 몇 월</b>인지 근거와 함께 짚습니다.',w2t:'과거를 먼저 맞히는지 보고 결정하세요',w2d:'무료 리포트가 <b style="color:#c7bfa9">당신의 과거 변곡점</b>(흐름이 꺾인 나이)부터 맞히는지 먼저 확인하세요. 과거가 맞아야 미래도 믿을 수 있으니까요. 생성 전 취소는 <b style="color:#8fbf86">100% 환불</b>입니다.'},
   en:{n1:'Your chart, luck cycles & signs are <b>real astronomical calculations</b>.',n2:'Lunar dates use approximate conversion (leap-month edge years corrected with official solar-term data).',n3:'The <b>reader\'s full reading</b> is provided after payment.',n3free:'<b style="color:#8fbf86">Free launch period</b> — the full reading, questions and compatibility are all free right now, no payment needed.',freeNote:'<b style="color:#8fbf86">Free launch period</b> — everything is free right now, no payment',
@@ -3140,6 +3169,13 @@ const STATIC_I18N={
 };
 /* 사업자 정보 — 서류로 검증된 값(추측 금지). 국내 PG(토스·포트원·이니시스·나이스) 심사용 푸터 */
 const BIZ={regNo:'310-86-01763',eatNoKo:'제 2024-부산해운대-0897 호',eatNo:'2024-Busan Haeundae-0897',tel:'010-2164-2848',telHref:'+821021642848',email:'choopermarket1@gmail.com',host:'Vercel Inc.'};
+/* 결제수단 표기 — 실제 결제 경로와 일치하게(포트원 원화 / Gumroad·Lemon 해외 $4.90) */
+function payMethodText(s){
+  const p=payProviderId();
+  if(p==='portone')return ({ko:'결제수단: 신용·체크카드 등 (전자결제대행 PortOne · 5,900원)',en:'Payment: credit/debit card (PortOne secure checkout, ₩5,900)',ja:'決済手段: クレジットカード（PortOne 安全決済 · ₩5,900）',zh:'支付方式: 信用卡（PortOne 安全结算 · ₩5,900）'})[LANG]||'';
+  if(p==='lemonsqueezy')return ({ko:'결제수단: 신용·체크카드 · PayPal (Lemon Squeezy 안전 결제 · $4.90)',en:'Payment: card or PayPal via Lemon Squeezy ($4.90)',ja:'決済手段: クレジットカード・PayPal（Lemon Squeezy 安全決済 · $4.90）',zh:'支付方式: 信用卡·PayPal（Lemon Squeezy 安全结算 · $4.90）'})[LANG]||'';
+  return ({ko:'결제수단: 신용·체크카드 · PayPal (해외 결제 Gumroad 안전 결제 · $4.90)',en:s.pay,ja:s.pay,zh:s.pay})[LANG]||s.pay;
+}
 function renderStatic(){
   const s=STATIC_I18N[LANG]||STATIC_I18N.en||STATIC_I18N.ko;
   const nt=document.getElementById('disclaimer');if(nt)nt.innerHTML=`${s.n1}<br>${s.n2}<br>${isFreeLaunch()?s.n3free:s.n3}`;
@@ -3173,7 +3209,7 @@ function renderStatic(){
     <div style="display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center;color:#9aa892;font-size:12px;font-weight:600">${[s.trustKasi,s.trustRefund,s.trustSecure].map(x=>`<span style="display:inline-flex;align-items:center;gap:5px">${chk}${x}</span>`).join('')}</div>
     <button onclick="unlockOrForm()" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">${s.cta} · ${priceMain()} →</button>
     ${isFreeLaunch()?`<div style="text-align:center;margin-top:13px;background:rgba(143,191,134,.10);border:1px solid rgba(143,191,134,.35);border-radius:11px;padding:10px 12px;color:#c7d9c2;font-size:13px">${s.freeNote}</div>`:`<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:13px;color:#8fbf86;font-size:12.5px">${chk}<span>${s.guarantee}</span></div>`}
-    <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${s.pay}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
+    <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${payMethodText(s)}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
     <p style="margin:12px 0 0;color:#5c5749;font-size:11px;line-height:1.65">${disclaimerTxt()}</p>`;
   const ft=document.getElementById('bizfooter');
   if(ft){
@@ -3321,6 +3357,7 @@ applyLang(v);markLang(v);
 }
 (()=>{const sel=document.getElementById('lang');if(sel)sel.innerHTML=LANG_META.map(m=>`<option value="${m.c}">${m.label}</option>`).join('');})();
 applyLang(LANG);markLang(LANG);
+_UI_MODE=payProviderId(); // 첫 렌더에 쓰인 결제 경로 기록(포트원 키가 도착하면 syncPayUI가 다시 그린다)
 restoreAccess();      // 이 기기에서 이미 잠금해제한 기록(localStorage) 복원 — 첫 렌더 전에 적용
 initLicenseFromUrl(); // ?gumroad_key=... 로 돌아온 경우 자동 검증·잠금해제
 initPortoneReturn();  // PortOne 모바일 결제 후 ?paymentId=... 로 돌아온 경우 잠금해제 저장
