@@ -3164,26 +3164,32 @@ function mdToHtml(md){
   if(typeof LANG!=='undefined'&&LANG!=='ko')md=String(md||'').replace(/[\(（]\s*[가-힣]{1,6}(?:[·\s][가-힣]{1,6}){0,2}\s*[\)）]/g,'');
   // 중국어 오역·용어 오기 교정(모델이 가끔 황소자리를 '黄牛座'로 쓴다)
   if(typeof LANG!=='undefined'&&LANG==='zh')md=String(md||'').replace(/黄牛座/g,'金牛座').replace(/射手月/g,'射手座').replace(/道化/g,'桃花').replace(/比见运/g,'比肩运');
-  return (md||"").split("\n").map(raw=>{
-  let l=raw.trim();if(!l)return "";
+  // AI는 문장마다 줄바꿈을 넣는다 — 줄마다 문단으로 그리면 산문이 아니라 목록처럼 읽힌다(최대 AI티).
+  // 연속된 일반 문장 줄은 한 문단으로 묶고, 제목·불릿·번호 앞에서만 끊는다.
+  const out=[];let buf=[];
+  const flush=()=>{if(buf.length){out.push(`<div class="ai-p">${buf.join(' ')}</div>`);buf=[];}};
+  (md||"").split("\n").forEach(raw=>{
+  let l=raw.trim();if(!l){flush();return;}
   // 빈 항목 필터 — AI가 남긴 "--", "—", 따옴표만 있는 불릿은 빈 줄로 그리지 않는다
-  if(/^["'“”‘’\-–—•·*\s]+$/.test(l))return "";
+  if(/^["'“”‘’\-–—•·*\s]+$/.test(l))return;
   const _li=l.match(/^(?:[-*•]|\d+[.)])\s*(.*)$/);
-  if(_li&&/^["'“”‘’\-–—•·*\s]*$/.test(_li[1]))return "";
+  if(_li&&/^["'“”‘’\-–—•·*\s]*$/.test(_li[1]))return;
   // 외국어 안전망: 한글로만 된 제목·문장(예: "## 무료 맛보기", "무료 맛보기 3개 항목…")은 남기지 않는다
   if(typeof LANG!=='undefined'&&LANG!=='ko'&&/[가-힣]/.test(l)){
-    if(/^#{1,4}\s*/.test(l))return "";
+    if(/^#{1,4}\s*/.test(l))return;
     const stripped=l.replace(/[가-힣]/g,'').replace(/[\p{P}\p{S}\s\d]/gu,'');
-    if(stripped.length<=1)return "";
+    if(stripped.length<=1)return;
   }
   l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
   l=l.replace(/(^|[^*])\*([^*\n]{1,80})\*(?!\*)/g,"$1<em>$2</em>"); // EN 마크다운 *italic* → <em>
   l=l.replace(/(20\d\d년?|\b\d{1,3}세)/g,'<span class="yr">$1</span>');
-  const h=l.match(/^#{1,4}\s*(.+)$/);if(h)return `<div class="ai-h">${noEmoji(h[1])}</div>`;
-  const n=l.match(/^(\d+)[.)]\s*(.+)$/);if(n)return `<div class="ai-li"><span class="ai-n">${n[1]}</span><span>${n[2]}</span></div>`;
-  const b=l.match(/^[-*•]\s*(.+)$/);if(b)return `<div class="ai-li"><span class="ai-b">•</span><span>${b[1]}</span></div>`;
-  return `<div class="ai-p">${l}</div>`;
-}).join("");}
+  const h=l.match(/^#{1,4}\s*(.+)$/);if(h){flush();out.push(`<div class="ai-h">${noEmoji(h[1])}</div>`);return;}
+  const n=l.match(/^(\d+)[.)]\s*(.+)$/);if(n){flush();out.push(`<div class="ai-li"><span class="ai-n">${n[1]}</span><span>${n[2]}</span></div>`);return;}
+  const b=l.match(/^[-*•]\s*(.+)$/);if(b){flush();out.push(`<div class="ai-li"><span class="ai-b">•</span><span>${b[1]}</span></div>`);return;}
+  buf.push(l);
+  });
+  flush();
+  return out.join("");}
 async function askAI(){
   if(!CTX)return;
   if(!await ensurePaid())return;
