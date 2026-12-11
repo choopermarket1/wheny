@@ -1615,10 +1615,10 @@ function shareUnlockCard(){
 }
 /* ===== 결과 상단: 핵심 3줄 요약카드 + 결과 내 목차 (계산 불변, 표시만) ===== */
 const SUMMARY_L={
- ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',toc:{love:'연애·결혼',money:'재물·일',name:'한국 이름',when:'언제 ★',chart:'명식'}},
- en:{core:'3-line summary',timing:'Key timing',action:'Do now',toc:{love:'Love',money:'Wealth',name:'Korean name',when:'WHEN ★',chart:'Chart'}},
- ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ ★',chart:'命式'}},
- zh:{core:'核心3行',timing:'关键时机',action:'现在该做',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时 ★',chart:'命盘'}}
+ ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',locked:'잠금 해제하면 정확한 연·월이 보여요',toc:{love:'연애·결혼',money:'재물·일',name:'한국 이름',when:'언제 ★',chart:'명식'}},
+ en:{core:'3-line summary',timing:'Key timing',action:'Do now',locked:'Unlock to see the exact year & month',toc:{love:'Love',money:'Wealth',name:'Korean name',when:'WHEN ★',chart:'Chart'}},
+ ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',locked:'解放すると正確な年・月が見られます',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ ★',chart:'命式'}},
+ zh:{core:'核心3行',timing:'关键时机',action:'现在该做',locked:'解锁后可见具体年月',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时 ★',chart:'命盘'}}
 };
 function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.split(/(?<=[.!?。！？…])\s/);return (m[0]||t).slice(0,90);}
 function coreSummary(r){
@@ -1629,7 +1629,7 @@ function coreSummary(r){
     const toc=`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['name',L.toc.name],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
     return `<div class="summary-card" id="summaryCard"><div class="sc-label">${L.core}</div>`+
       `<p class="sc-line"><span class="sc-n">1</span><span>${l1}</span></p>`+
-      `<p class="sc-line sc-when ${gated()?'lockblur':''}"><span class="sc-n">2</span><span><b>${L.timing}</b> · ${l2}</span></p>`+
+      `<p class="sc-line sc-when"><span class="sc-n">2</span><span><b>${L.timing}</b> · ${gated()?`<span class="lk">${IC.lock}</span> ${L.locked}`:l2}</span></p>+
       `<p class="sc-line"><span class="sc-n">3</span><span><b>${L.action}</b> · ${l3}</span></p>${toc}</div>`;
   }catch(e){return '';}
 }
