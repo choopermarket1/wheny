@@ -2644,7 +2644,9 @@ function showRestoreBanner(){try{
 function brk(html){return String(html||"")
   .replace(/([가-힣”"’\)】])([.!?])\s+/g,'$1$2<br>')   // 문장 끝에서만 줄바꿈 — 쉼표마다 끊으면 모바일 가독성 저해
   .replace(/([.!?][”"’\)】]?)\s+(?=[가-힣A-Z가-힣])/g,'$1<br>');}
-function breakResult(){document.querySelectorAll('#result .block p, #result .ai-p, #result .ansitem>p').forEach(el=>{if(el.dataset.brk)return;el.dataset.brk='1';el.innerHTML=brk(el.innerHTML);});}
+// AI 본문(.ai-p)은 문단으로 흘려보낸다 — 문장마다 <br>를 넣으면 산문이 아니라 목록처럼 읽혀 'AI 리포트' 느낌이 난다.
+// 짧은 고정 문구 블록(.block p)은 모바일 가독성을 위해 기존처럼 문장 끝에서 줄을 바꾼다.
+function breakResult(){document.querySelectorAll('#result .block p, #result .ansitem>p').forEach(el=>{if(el.dataset.brk)return;el.dataset.brk='1';el.innerHTML=brk(el.innerHTML);});}
 // 에러 표시: 서버가 준 메시지(429 등)를 그대로 보여주고, 진짜 네트워크 오류만 일반 문구로.
 function errMsg(e){const m=(e&&e.message)||"";return (m&&!/fetch|network|failed|load/i.test(m))?m:U('err');}
 // 답변에 말한 할머니 얼굴 헤더
