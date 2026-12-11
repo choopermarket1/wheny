@@ -3049,7 +3049,10 @@ function storyBlock(){
       <button type="button" onclick="storyShare('timing')"><b>${S.timing}</b><i>${S.timingSub}</i></button>
     </div></div>`;
 }
-function mdToHtml(md){return (md||"").split("\n").map(raw=>{
+function mdToHtml(md){
+  // 외국어 화면 안전망: AI가 명리 용어를 한글로 괄호 병기한 경우(예: "(신강)", "(정재)") 제거 — 외국어 페이지에 한글이 남지 않게
+  if(typeof LANG!=='undefined'&&LANG!=='ko')md=String(md||'').replace(/[\(（]\s*[가-힣]{1,6}(?:[·\s][가-힣]{1,6}){0,2}\s*[\)）]/g,'');
+  return (md||"").split("\n").map(raw=>{
   let l=raw.trim();if(!l)return "";
   l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
   l=l.replace(/(^|[^*])\*([^*\n]{1,80})\*(?!\*)/g,"$1<em>$2</em>"); // EN 마크다운 *italic* → <em>
