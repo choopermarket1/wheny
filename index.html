@@ -95,6 +95,10 @@
     font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s}
   .seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;
     box-shadow:0 6px 16px -8px rgba(201,169,97,.7)}
+  .lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 6px}
+  .lblrow label{margin:0}
+  .seg-cal{margin:0;padding:3px;gap:3px;border-radius:9px;flex:0 0 auto}
+  .seg-cal button{flex:0 0 auto;padding:5px 11px;font-size:12px;border-radius:7px}
   label{display:block;font-size:12px;color:var(--dim);margin:16px 0 6px;font-weight:700;letter-spacing:.02em}
   input,select{width:100%;padding:13px 14px;background:var(--ink);border:1px solid var(--line);
     border-radius:11px;color:var(--paper);font-size:16px;font-family:inherit}
@@ -787,9 +791,16 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <button role="tab" aria-pressed="true" id="m-solo" data-t="solo" onclick="setMode('solo')">내 사주</button>
       <button role="tab" aria-pressed="false" id="m-compat" data-t="compat" onclick="setMode('compat')">궁합</button>
     </div>
-    <label id="dateLbl">생년월일 (양력)</label>
+    <div class="lblrow"><label id="dateLbl">생년월일 (양력)</label>
+      <div class="seg seg-cal" role="tablist" aria-label="Calendar">
+        <button role="tab" aria-pressed="true" id="seg-sol" data-t="solar" onclick="setCal('sol')">양력</button>
+        <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
+      </div></div>
     <div class="drow"><select id="dY" aria-label="Year"></select><select id="dM" aria-label="Month"></select><select id="dD" aria-label="Day"></select></div>
     <input type="hidden" id="date" value="" /><!-- ⚠ 기본 생년월일 금지: 값이 있으면 사용자가 안 고른 날짜로 리포트가 나감 -->
+    <div class="leap" id="leapWrap" style="display:none">
+      <input type="checkbox" id="leap" /><label for="leap" data-t="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
+    </div>
     <div class="row" style="margin-top:2px">
       <div><label data-t="btime">태어난 시</label><select id="time">
         <option value="none" data-t="unknown" selected>🕐 시간 모름</option>
@@ -846,14 +857,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <!-- 고급 설정: 한국어 이용자 외에는 기본값(양력·UTC+9)이 맞아 접어둔다 -->
     <details class="adv" id="advBox">
       <summary><span data-t="adv">음력·시간대 설정</span></summary>
-      <div class="seg" role="tablist" style="margin:12px 0 0">
-        <button role="tab" aria-pressed="true" id="seg-sol" data-t="solar" onclick="setCal('sol')">양력</button>
-        <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
-      </div>
-      <div class="leap" id="leapWrap" style="display:none">
-        <input type="checkbox" id="leap" /><label for="leap" data-t="leap" style="margin:0;color:var(--paperdim);font-weight:600">이 달은 윤달이에요</label>
-      </div>
-      <label data-t="tz">기준 시간대</label>
+      <label data-t="tz" style="margin-top:12px">기준 시간대</label>
       <select id="tz">
         <option value="9" selected>한국·일본 (UTC+9)</option>
         <option value="8">중국·대만 (UTC+8)</option>
@@ -3275,10 +3279,10 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'음력·시간대 설정',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
-  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'农历·时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
+  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -3409,7 +3413,7 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   updateSEO(l);
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(T[k]!=null)e.textContent=T[k];});
   document.querySelectorAll('[data-tp]').forEach(e=>{const k=e.getAttribute('data-tp');if(T[k]!=null)e.setAttribute('placeholder',T[k]);});
-  const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth+(l==='ko'?` (${cal==='lun'?'음력':'양력'})`:'');
+  const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
