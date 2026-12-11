@@ -3162,6 +3162,9 @@ function storyBlock(nameOnly){
     </div></div>`;
 }
 function mdToHtml(md){
+  // 영어 본문의 줄표(—)는 프롬프트로 막아도 모델이 계속 흘린다 — 화면에서 한 번 더 정리한다(문장 연결은 세미콜론으로).
+  // 점성술 잡지체의 대표 신호(em dash 반전)를 문장 단위에서 확실히 없앤다.
+  if(typeof LANG!=='undefined'&&LANG==='en')md=String(md||'').replace(/\s*—\s*/g,'; ').replace(/;\s*;/g,';');
   // 외국어 화면 안전망: AI가 명리 용어를 한글로 괄호 병기한 경우(예: "(신강)", "(정재)") 제거 — 외국어 페이지에 한글이 남지 않게
   if(typeof LANG!=='undefined'&&LANG!=='ko')md=String(md||'').replace(/[\(（]\s*[가-힣]{1,6}(?:[·\s][가-힣]{1,6}){0,2}\s*[\)）]/g,'');
   // 중국어 오역·용어 오기 교정(모델이 가끔 황소자리를 '黄牛座'로 쓴다)
