@@ -2,13 +2,13 @@ import { readFileSync } from "fs"; import { join } from "path";
 /* /ko·/ja·/en·/zh 경로도 같은 index.html을 서빙하되, 그 언어로 열리도록 head·og·기본 언어를 주입한다.
    /ko가 404이던 문제(외부 유입·직접 입력) 수정 — 이제 4개 언어 모두 정적 경로로 열린다. */
 const SEO = {
-  ko: { t: "Wheny · 언제인지까지 말해주는 사주", d: "사주 만세력과 서양 점성술을 교차해 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.", loc: "ko_KR" },
+  ko: { t: "Wheny · 언제인지까지 말해주는 사주", d: "사주와 별자리로 함께 읽어 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.", loc: "ko_KR" },
   en: { t: "Wheny · Your Real Korean Name & Timing", d: "K-Fortune: Korean saju (Four Pillars) crossed with Western astrology — get the hanja Korean name your chart calls for, and the exact years and months for love, marriage, money and career.", loc: "en_US" },
   ja: { t: "Wheny · 本物の韓国名と「いつ」", d: "K-FORTUNE：四柱推命×西洋占星術。命式が導く本物の韓国名（漢字）と、恋愛・結婚・金運・転職の「いつ」を年と月で。", loc: "ja_JP" },
   zh: { t: "Wheny · 你真正的韩国名字与「何时」", d: "K-FORTUNE：八字命理×西洋占星。得到命盘对应的真正韩文名（汉字），并知道爱情·婚姻·财运·事业的「何时」。", loc: "zh_CN" }
 };
 const KO_T = "Wheny · 언제인지까지 말해주는 사주";
-const KO_D = "사주 만세력과 서양 점성술을 교차해 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.";
+const KO_D = "사주와 별자리로 함께 읽어 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스.";
 let HTML = null;
 export default function handler(req, res) {
   const l = String((req.query && req.query.l) || "").slice(0, 2);
