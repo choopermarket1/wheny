@@ -3496,7 +3496,7 @@ initPortoneReturn();  // PortOne 모바일 결제 후 ?paymentId=... 로 돌아�
 </style>
 <div id="pdfDoc" aria-hidden="true"></div>
 <script>
-/* ===== 정밀 사주 명리서 PDF (인쇄용 뷰 → 브라우저 'PDF로 저장'. 50p+) ===== */
+/* ===== 정밀 사주 명리서 PDF (인쇄용 뷰 → 브라우저 'PDF로 저장') ===== */
 const PDF_I18N={
   ko:{save:'🖨 인쇄 · 전체 사주서 PDF 저장',title:'정밀 사주 명리서',sub:'사주와 별자리로 함께 읽는 정밀 풀이',toc:'목차',issued:'발행',forWhom:'의뢰인',birth:'생년월일',gender:'성별',age:'나이',myeongsik:'명식(命式) 四柱',hour:'時주',day:'日주',month:'月주',year:'年주',daymaster:'일간(日干) — 나라는 사람',ohaeng:'오행(五行) 분포와 균형',sipsin:'십신(十神) 십성 해설',gyeok:'격국(格局)',yong:'용신(用神)',sinsal:'신살(神殺)',unseong:'십이운성(十二運星)',gongmang:'공망(空亡)',daewoon:'대운(大運) 흐름',daewoonN:'대운',seun:'세운(歲運) 연도별',worun:'월운(月運) 월별',love:'연애·인연',marry:'결혼·배우자',money:'재물·재정',career:'직업·진로',health:'건강',people:'대인관계·귀인',name:'이름 풀이',ai:'선생님 정밀 해석',chatQA:'상담 문답 기록',timing:'나의 핵심 타이밍',outro:'맺음말',disc:'본 명리서의 해석은 참고·오락용이며, 만세력·천문 계산값(한국천문연구원 절기·음력 데이터)에 기반합니다. 전문 의료·법률·투자 자문을 대체하지 않습니다.',none:'없음',strong:'신강',weak:'신약',count:'개',ageU:'세',yr:'년',you:'당신',present:'뚜렷이 나타남',absent:'비어 있음'},
   en:{save:'🖨 Print · Save full reading as PDF',title:'Full Saju Reading',sub:'Your saju chart and star signs, read together',toc:'Contents',issued:'Issued',forWhom:'For',birth:'Date of birth',gender:'Gender',age:'Age',myeongsik:'Four Pillars (命式)',hour:'Hour',day:'Day',month:'Month',year:'Year',daymaster:'Day Master — Who You Are',ohaeng:'Five Elements — balance',sipsin:'Ten Gods (十神)',gyeok:'Structure (格局)',yong:'Useful God (用神)',sinsal:'Spirits (神殺)',unseong:'Twelve Stages (十二運星)',gongmang:'Void (空亡)',daewoon:'Luck Cycles (大運)',daewoonN:'Luck cycle',seun:'Yearly luck (歲運)',worun:'Monthly luck (月運)',love:'Love & connections',marry:'Marriage & partner',money:'Wealth',career:'Career',health:'Health',people:'People & benefactors',name:'Name reading',ai:'Reader — full interpretation',chatQA:'Consultation Q&A',timing:'Your key timing',outro:'Closing',disc:'This reading is for reference/entertainment, computed on a KASI ephemeris data. It does not replace professional medical, legal or financial advice.',none:'none',strong:'strong',weak:'weak',count:'',ageU:'',yr:'',you:'You',present:'clearly present',absent:'empty'},
@@ -4617,7 +4617,7 @@ function pdfToolbarI18N(){return ({
       file:'文件名',close:'关闭',tip:'未弹出请按 <b>Ctrl+P</b>(Mac 为 <b>⌘+P</b>)'}
 })[LANG]||({btn:'🖨 Save as PDF / Print',folder:'Hit Save and you can pick any folder',steps:'Destination “Save as PDF” → Background graphics ON → Headers and footers OFF → Save',file:'File name',close:'Close',tip:'No dialog? Press Ctrl+P'});}
 /* ===== 리포트 .html 한번에 저장 (모바일·틱톡 인앱 브라우저 대웅) =====
-   50p+ PDF는 인쇄창 기반이라 모바일에서 막히기 쉽다 → 현재 화면(명식·차트·AI 해석)을
+   PDF는 인쇄창 기반이라 모바일에서 막히기 쉽다 → 현재 화면(명식·차트·AI 해석)을
    스스로 완결되는 HTML 파일로 묶어 바로 내려받는다. 열어서 인쇄하면 그대로 PDF가 된다. */
 const SAVE_L={
   ko:{btn:'📥 리포트 저장 (.html)',hint:'모바일(틱톡 인앱 포함)에서 파일로 바로 소장 — 열어서 인쇄하면 PDF가 됩니다.',
@@ -4683,7 +4683,7 @@ function saveReportHtml(){
   }catch(e){alert(S.fail);}
 }
 function downloadPdf(){
-  if(isLocked()){ // 50p+ 정밀서는 유료 혜택 — 잠금 카드로 안내
+  if(isLocked()){ // 정밀서는 유료 혜택 — 잠금 카드로 안내
     const lc=document.getElementById('lockCard');
     if(lc)lc.scrollIntoView({behavior:'smooth',block:'center'});
     else{const box=document.getElementById('result');if(box)box.insertAdjacentHTML('beforeend',lockCTA());}
