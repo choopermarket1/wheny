@@ -1626,7 +1626,7 @@ function coreSummary(r){
     const L=SUMMARY_L[LANG]||SUMMARY_L.en||SUMMARY_L.ko;
     const locked=gated();
     const ans={love:r.loveTime,money:r.money,job:r.money,biz:r.money,rel:r.P.me,all:r.P.when}[concern]||r.P.when;
-    const l1=locked?_firstSent(r.P.me):_firstSent(ans), l2=_firstSent(r.P.when), l3=locked?(L.lockedTip||''):_firstSent(r.advice||r.P.when);
+    const l1=locked?_firstSent(r.charDetail||r.P.me):_firstSent(ans), l2=_firstSent(r.P.when), l3=locked?(L.lockedTip||''):_firstSent(r.advice||r.P.when);
     const toc=locked?'':`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['name',L.toc.name],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
     return `<div class="summary-card" id="summaryCard"><div class="sc-label">${L.core}</div>`+
       `<p class="sc-line"><span class="sc-n">1</span><span>${l1}</span></p>`+
