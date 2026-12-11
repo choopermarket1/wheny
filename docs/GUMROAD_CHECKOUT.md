@@ -1,7 +1,14 @@
 # 해외 결제(Gumroad $4.90) 연결 가이드
 
-`choopermarket.gumroad.com/l/wheny` 상품($4.90)으로 **해외(EN·JA·ZH) 유료 잠금**을 여는 구조입니다.
-국내(KO)는 포트원 신규 MID 심사 전까지 기존 **무료 공개**(`?pay` 붙이면 테스트 결제)를 유지합니다.
+`choopermarket.gumroad.com/l/wheny` 상품($4.90)으로 **포트원 키가 없는 동안의 모든 결제**(해외 EN·JA·ZH + 한국어)를 여는 구조입니다.
+포트원 키(`PORTONE_API_SECRET`·`PORTONE_STORE_ID`·`PORTONE_CHANNEL_KEY`)가 주입되면 한국어 화면은 자동으로 **원화 5,900원(PortOne)** 결제로 바뀝니다(코드 수정 불필요).
+
+## 가격·결제 문구 원칙 (2026-12-11 정리)
+
+- 화면 가격은 **실제로 결제되는 금액**과 같아야 합니다: 포트원 준비됨 → `5,900원`, 그 외 → `$4.90`(≈ 5,900원 병기).
+- 결제 경로는 언어가 아니라 **결제 수단** 기준입니다(`payProviderId()`): 포트원 준비됨이면 한국어=PortOne, 나머지는 Gumroad/Lemon.
+- 라이선스 키 입력칸(`licenseBoxHTML`)과 결제 안내(`payNote`)도 같은 기준이라, **한국어 + Gumroad 결제에서도 키 입력칸이 나옵니다**(예전엔 한국어에서 숨겨져 결제 후 잠금을 못 푸는 구멍이 있었음).
+- `/api/reading` 응답이 늦게 와도 `syncPayUI()`가 가격 카드·잠금 카드를 다시 그립니다.
 
 ## 흐름
 
@@ -19,7 +26,7 @@
 1. Gumroad → Products → **Wheny K-Saju Full Reading** 편집
 2. **Settings → "Generate a unique license key per sale"** 체크 후 저장
    - 이 옵션이 꺼져 있으면 구매자에게 라이선스 키가 발급되지 않아 **결제해도 잠금이 풀리지 않습니다.**
-   - 현재(2026-12 기준) 이 상품은 꺼져 있는 상태로 확인됨(`is_licensed: false`).
+   - 2026-12-11 공개 상품 페이지 확인 결과 `is_licensed: true` — 켜져 있는 상태(2026-12 초 문서의 `false`는 이미 해결됨).
 3. 가격이 **$4.90**인지 확인(프론트 표시가·PDF 안내와 같아야 함)
 
 ## 2. 환경변수 (Vercel → Settings → Environment Variables)
