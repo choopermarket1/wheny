@@ -1615,10 +1615,10 @@ function shareUnlockCard(){
 }
 /* ===== 결과 상단: 핵심 3줄 요약카드 + 결과 내 목차 (계산 불변, 표시만) ===== */
 const SUMMARY_L={
- ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',locked:'잠금 해제하면 정확한 연·월이 보여요',lockedTip:'풀면 연애·재물·이직이 <b>몇 년 몇 월</b>인지, 지금 뭐부터 하면 되는지까지 한 번에 나와요.',toc:{love:'연애·결혼',money:'재물·일',name:'한국 이름',when:'언제 ★',chart:'명식'}},
- en:{core:'3-line summary',timing:'Key timing',action:'Do now',locked:'Unlock to see the exact year & month',lockedTip:'It opens the exact <b>year and month</b> for love, money and career — and what to do first.',toc:{love:'Love',money:'Wealth',name:'Korean name',when:'WHEN ★',chart:'Chart'}},
- ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',locked:'解放すると正確な年・月が見られます',lockedTip:'解放すると恋愛・金運・転職の<b>何年何月</b>と、今まず何をするかまで一度に出ます。',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ ★',chart:'命式'}},
- zh:{core:'核心3行',timing:'关键时机',action:'现在该做',locked:'解锁后可见具体年月',lockedTip:'解锁后一次性告诉你恋爱·财运·跳槽的<b>哪年哪月</b>，以及现在该先做什么。',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时 ★',chart:'命盘'}}
+ ko:{core:'핵심 3줄 요약',timing:'가장 중요한 시기',action:'지금 할 것',locked:'잠금 해제하면 정확한 연·월이 보여요',lockedTip:'풀면 연애·재물·이직이 <b>몇 년 몇 월</b>인지, 지금 뭐부터 하면 되는지까지 한 번에 나와요.',toc:{love:'연애·결혼',money:'재물·일',name:'한국 이름',when:'언제',chart:'명식'}},
+ en:{core:'3-line summary',timing:'Key timing',action:'Do now',locked:'Unlock to see the exact year & month',lockedTip:'It opens the exact <b>year and month</b> for love, money and career — and what to do first.',toc:{love:'Love',money:'Wealth',name:'Korean name',when:'WHEN',chart:'Chart'}},
+ ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',locked:'解放すると正確な年・月が見られます',lockedTip:'解放すると恋愛・金運・転職の<b>何年何月</b>と、今まず何をするかまで一度に出ます。',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ',chart:'命式'}},
+ zh:{core:'核心3行',timing:'关键时机',action:'现在该做',locked:'解锁后可见具体年月',lockedTip:'解锁后一次性告诉你恋爱·财运·跳槽的<b>哪年哪月</b>，以及现在该先做什么。',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时',chart:'命盘'}}
 };
 function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.split(/(?<=[.!?。！？…])\s/);return (m[0]||t).slice(0,90);}
 function coreSummary(r){
@@ -1696,6 +1696,12 @@ function setCal(c){cal=c;
 /* ===== 소름 리포트(규칙형) ===== */
 const ELEM_TRAIT={木:"뻗어나가려는 기질",火:"드러내고 타오르는 기질",土:"버티고 품는 기질",金:"끊고 매듭짓는 기질",水:"흐르고 스며드는 기질"};
 const MISSING_JAB={金:"매듭·결단",水:"융통·눈치",木:"추진·시작",火:"표현·열정",土:"중심·인내"};
+/* 고정 템플릿이 '형용사 사전'을 그대로 읽어주던 문제 — 같은 문장이 모든 사람에게 찍히지 않도록
+   문장은 형용사가 아니라 '그 사람이 실제로 하는 행동·겪는 장면'으로 만든다. */
+const ELEM_ACT={木:"결정이 나면 일단 시작하고 보는",火:"감정이 얼굴에 먼저 올라오는",土:"한번 정한 걸 쉽게 안 바꾸는",金:"선을 긋고 정리하는 데 강한",水:"상황에 맞춰 태도를 바꾸는"};
+const ELEM_SCENE={木:"새로 시작하는 일",火:"사람들 앞에 서는 일",土:"끝까지 붙잡고 있는 일",金:"끊고 매듭짓는 일",水:"눈치로 흐름을 타는 일"};
+const MISSING_SCENE={金:"돈이 걸린 결정을 미루는",水:"분위기를 읽다가 말아버리는",木:"첫발을 떼는",火:"속마음을 표현하는",土:"버틸 때 중심을 잡는"};
+const GYEOK_SCENE={비견격:"혼자 판을 짜야 결과가 나오는 자리",겁재격:"사람과 부딪히면서 크는 자리",식신격:"만들고 표현할 때 힘이 붙는 자리",상관격:"기존 틀을 깨야 빛나는 자리",정재격:"꾸준히 쌓을 때 안정되는 자리",편재격:"큰 판이 열릴 때 움직이는 자리",정관격:"맡은 자리를 지킬 때 인정받는 자리",편관격:"밀어붙여야 풀리는 자리",정인격:"배우고 문서로 남길 때 커지는 자리",편인격:"방향을 틀 때 살아나는 자리"};
 function sipsin(di,oi){const GEN={木:"火",火:"土",土:"金",金:"水",水:"木"},CON={木:"土",土:"水",水:"火",火:"金",金:"木"};
   const me=STEMS[di],o=STEMS[oi],same=me[3]===o[3];
   if(me[2]===o[2])return same?"비견":"겁재";if(GEN[me[2]]===o[2])return same?"식신":"상관";
@@ -1814,7 +1820,8 @@ function report(persona,d,w,age,gender){
   const 주의Yr=(_H&&_H.도메인&&_H.도메인.주의해)||[];
   const 상대형={木:'차분히 키워주는 성장형',火:'밝게 이끌어주는 열정형',土:'듬직하게 품는 안정형',金:'분명하고 곧은 원칙형',水:'유연하고 지혜로운 소통형'};
   const 용신상대=용신L.length?용신L.map(e=>상대형[e]||e):[];
-  const charDetail=`${hasG?`<b>${격국}</b> — <b>${격설} 그릇</b>이에요. `:''}일간은 <b>${d.dm[1]}${dmEl}</b>(${ELEM_TRAIT[dmEl]})${신강약?`, 기운은 <b>${신강약}</b>`:''}이에요. ${용신Txt?`그래서 살리는 <b>용신은 ${용신Txt}</b> — 이 기운이 오는 해·환경·사람이 흐름을 열어줘요.${기신Txt?` 반대로 <b>${기신Txt}</b>가 강해지는 때는 과열·소모가 커지니 그때만 속도를 줄이면 돼요.`:''}`:`${strongEls.length?`<b>${strongEls.join('·')}</b> 기운이 강해 ${strongEls.map(e=>ELEM_FULL[e]).join(', ')} 재능이 도드라지고, `:'오행이 고루 퍼져 '}${missing.length?`<b>${missing.join('·')}</b>이 비어 ${missing.map(m=>MISSING_JAB[m]).join('·')}에서 약해지기 쉬워요.`:'큰 편중이 없어요.'}`} 겉모습(태양 <b>${w.sun[1]}</b>)과 속마음(달 <b>${w.moon[1]}</b>)이 달라 ${mt} 감정을 안에 품는 편이에요. ${cl[0]}`;
+  const _gapTxt=missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려요`:`큰 편중 없이 고른 편이에요`;
+  const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${missing.map(m=>MISSING_JAB[m]).join('·')}이 비어서 그래요. `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]}이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
   const love=`감정은 <b>달별자리</b>(<b>${w.moon[1]}</b>)가 말해줘요 — 생일로 정해지는 <b>태양별자리(${w.sun[1]})</b>가 겉으로 보이는 나라면, 달별자리는 <b>태어난 시각</b>으로 정해지는 속마음이에요. ${mt} 편이에요. ${도화기질?'타고난 <b>매력(도화)</b>이 있어 이성 눈에 잘 띄고, ':''}${gwan?"<b>인연 자리(관성)</b>를 갖춰 좋은 상대를 알아보는 눈이 있어요":"인연 자리(관성)가 뚜렷하진 않아 좋은 인연도 스쳐 지나가기 쉬우니, 재보기보다 표현이 답이에요"}. 밀당보다 <b>먼저 마음을 여는 쪽</b>이 훨씬 잘 풀려요. ${용신상대.length?`잘 맞는 상대는 너를 살리는 <b>${용신L.map(elName).join('·')}</b> 기운 — <b>${용신상대.join('·')}</b>이 곁에 있으면 흐름이 안정돼요. `:''}지금 <b>${cur.k} 대운</b>에선 ${gwan?'관계가 한 단계 진전되기 좋아, 미루던 관계면 지금이 매듭지을 때':'혼자 애태우기보다 움직여야 결과가 나는 시기'}예요. ${cl[1]}`;
   const money=`${jae?"재물 그릇(재성)을 갖춰 버는 힘 자체는 있어요":"큰 재성이 뚜렷하진 않아 한 방보다 꾸준히 쌓는 방식이 맞아요"}. ${warnYr?`다만 <b>${warnYr.연도}년(${warnYr.십신})</b>은 <b>${warnYr.조언||'지출·손실 조심'}</b> — 큰 지출·보증·동업은 이 해를 피하세요.`:missing.length?`다만 결정적 순간 돈이 새기 쉬우니 매듭짓는 힘을 사람·시스템으로 보완하세요.`:"오행이 고루 있어 큰 기복 없이 모으는 안정형이에요."} ${goodYr?`반대로 <b>${goodYr.연도}년(${goodYr.십신}${goodYr.특수&&goodYr.특수.length?'·'+goodYr.특수.join('·'):''})</b>엔 ${goodYr.조언||'버는 문이 크게 열려요'} — 투자·큰 결정은 이때로 몰아요.`:`투자·큰 지출은 <b>${cur.k} 대운</b>의 결을 보고 타이밍을 잡으세요.`} ${cl[2]}`;
   const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>예요. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
@@ -1827,22 +1834,22 @@ function report(persona,d,w,age,gender){
   const advice=`지금 <b>${cur.k} 대운</b>은 힘을 모으는 구간이에요. ${goodYr?`<b>${goodYr.연도}년(${goodYr.십신})을 노려요</b> — ${goodYr.조언||'흐름이 크게 열리는 해'}.`:''}${warnYr?` 단 <b>${warnYr.연도}년</b>은 지키고,`:' 큰 결정은'} ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년) 대운 전환</b> 전에 이직·계약·결혼 같은 큰 결정을 몰아서 하세요.`:'이 대운 안에서 결판을 보세요.'}`;
   const P={
     dokseol:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음 대운이 갈렸어. 관계든 일이든 판이 한 번 크게 바뀌는 시기였고, 너도 느꼈을 거야. 그 흐름이 지금까지 이어져.`,
-      me:`${d.dm[1]}${dmEl} 일간이야. ${ELEM_TRAIT[dmEl]}인데, ${missing.length?`사주에 <b>${missing[0]}(${missTxt})가 없어</b>. 그래서 늘 ${missTxt}에서 발목 잡히지. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어.`}`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려. ${missTxt}가 비어서 그래. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어. 어디서든 큰 흠 없이 굴러가.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이야.`,
       when:`지금 <b>${cur.k}</b> 대운이야. ${nxt?`판이 바뀌는 건 <b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터니까 그전에 정리할 건 정리해 두면 좋아.`:`이 흐름 안에서 결판나. 한눈팔지 말고 여기에 집중해.`}`},
     wiro:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵 삶의 결이 한 번 바뀌었어요. 크고 작은 변화가 많았을 텐데, 그게 지금의 당신을 만든 거예요. 잘 지나왔어요.`,
-      me:`당신은 ${d.dm[1]}${dmEl}, ${ELEM_TRAIT[dmEl]}을 가진 사람이에요. ${missing.length?`다만 <b>${missTxt}</b>이 좀 부족해서, 그게 스스로를 힘들게 했을 거예요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어 속이 단단한 편이에요.`}`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 마음이 자주 상했을 거예요. ${missTxt}가 조금 비어서요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어서 속이 단단한 편이에요.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운 안에 있어요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 결이 달라져요. 그때까지 너무 조급해하지 말아요.`:`이 시기 안에서 당신 자리를 찾게 돼요.`}`},
     coach:{head:`<b>${pastAge}살(${pastYear}년)</b>에 대운이 바뀌며 방향이 한 번 꺾였습니다. 지금 흐름의 출발점이 그 시기예요.`,
-      me:`일간은 ${d.dm[1]}${dmEl}(${ELEM_TRAIT[dmEl]}). ${missing.length?`약점은 <b>${missTxt}</b> — 여기가 비어 결정이 늦어집니다. 사람·시스템으로 보완하세요.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`}`,
+      me:`${missing.length?`약점은 하나입니다. ${MISSING_SCENE[missing[0]]} 자리 — ${missTxt}가 비어 결정이 늦어집니다. 사람과 시스템으로 메우세요.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편입니다.`,
       when:`현재 <b>${cur.k}</b> 대운. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>이 다음 분기점입니다. 큰 결정(이직·계약·이사)은 <b>그 전후로 타이밍</b>을 잡으세요.`:`이 대운 안에서 승부를 봐야 합니다.`}`},
     shin:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음, 큰 물이 한 번 바뀌었네. 인연도 일도 그때 결이 갈렸어.`,
-      me:`자네는 ${d.dm[1]}${dmEl}의 기운을 타고났네. ${ELEM_TRAIT[dmEl]}이야. ${missing.length?`허나 <b>${missTxt}</b>의 기운이 비었어. 그 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`}`,
+      me:`${missing.length?`${missTxt}의 기운이 비었네. ${MISSING_SCENE[missing[0]]} 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`} ${d.dm[1]}${dmEl}의 기운을 타고나 ${ELEM_ACT[dmEl]} 편일세.`,
       when:`지금은 <b>${cur.k}</b> 대운 자리. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 문이 하나 열려. 그 전엔 무리 말고 몸을 낮추게.`:`이 자리에서 매듭이 지어질 게야.`}`},
     dosa:{head:`<b>${pastAge}살(${pastYear}년)</b>. 거기서 한 번 꺾였다. 길게 말 안 하마 — 그때부터가 지금 흐름이다.`,
-      me:`${d.dm[1]}${dmEl} 일간. ${ELEM_TRAIT[dmEl]}이다. ${missing.length?`<b>${missTxt}</b>가 비었다. 거기서 새는 걸 본인도 알 거다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`}`,
+      me:`${missing.length?`${missTxt}가 비었다. ${MISSING_SCENE[missing[0]]} 자리에서 샌다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`} ${d.dm[1]}${dmEl} 일간. ${ELEM_ACT[dmEl]} 편이다.`,
       when:`지금은 <b>${cur.k}</b> 대운이다. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 판이 바뀐다. 그 전까지는 벌이지 말고 다져라. 그거면 된다.`:`이 안에서 결판난다. 한눈팔지 마라.`}`},
     doryeong:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵에 흐름이 한 번 크게 바뀌었죠. 그 시간 지나오느라 애썼어요 — 그게 지금의 당신을 만들었어요.`,
-      me:`${d.dm[1]}${dmEl} 일간이에요. ${ELEM_TRAIT[dmEl]}이죠. ${missing.length?`<b>${missTxt}</b> 기운이 조금 비어 있는데, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`}`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리가 조금 비어 있는데, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운이에요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 새 문이 열려요. 그때까지 준비해두면 그 해가 진짜 당신 해가 돼요. 좋은 날 곧 와요.`:`이 흐름 안에서 당신 자리가 만들어져요. 제가 응원할게요.`}`},
   }[persona];
   return{P,pct,cur,missing,charDetail,love,loveTime,money,year,future3,strength,health,advice};
@@ -2326,6 +2333,16 @@ function koreanName(d,chart,해석){
     const src=chart&&chart.이름?`<span class="knm-from">${chart.이름} →</span>`:'';
     const els=[...new Set([e1,e2])].map(L.elword).join(ko?'·':' & ');
     window._KN={sur,c1,c2,gh,gk,roman,els,ko};
+    // '왜 이 이름?' — 모든 사용자에게 같은 문장을 찍던 부분. 이제 두 한자의 뜻과 이 사주에 실제로 빠진 오행으로 문장을 만든다.
+    const _mean=c=>ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e);
+    const _lack=missing.length>0;
+    const whyTxt=(()=>{
+      const m1=_mean(c1),m2=_mean(c2);
+      if(ko) return `<b>${c1.h}</b>는 '${m1}', <b>${c2.h}</b>는 '${m2}'라는 뜻이에요. ${_lack?`사주에 <b>${els}</b> 기운이 한 칸도 없어요. 그래서 두 글자를 다 그 기운으로 골랐어요.`:`사주에서 <b>${els}</b> 기운이 가장 얇아요. 그래서 그 자리를 이름으로 받쳤어요.`}`;
+      if(LANG==='ja') return `<b>${c1.h}</b>は「${m1}」、<b>${c2.h}</b>は「${m2}」の意。${_lack?`四柱に<b>${els}</b>の気がまったくありません。だから二文字ともその気で選びました。`:`四柱で<b>${els}</b>の気が最も薄い。だからその気を名前で補いました。`}`;
+      if(LANG==='zh') return `<b>${c1.h}</b>意为「${m1}」，<b>${c2.h}</b>意为「${m2}」。${_lack?`命盘里<b>${els}</b>之气一点也没有，所以两个字都取了这个五行。`:`命盘里<b>${els}</b>之气最薄，所以用名字补上这一块。`}`;
+      return `<b>${c1.h}</b> means "${m1}" and <b>${c2.h}</b> means "${m2}". ${_lack?`Your chart has no <b>${els}</b> at all, so both characters were chosen for that element.`:`<b>${els}</b> is the thinnest element in your chart, so the name carries it.`}`;
+    })();
     const shareL={ko:'9:16 스토리카드로 저장',en:'Save 9:16 story card',ja:'9:16ストーリーで保存',zh:'保存9:16故事卡'}[LANG]||'Save 9:16 story card';
     const kickL={ko:'K-FORTUNE · 이름 카드',en:'K-FORTUNE · NAME CARD',ja:'K-FORTUNE · 名前カード',zh:'K-FORTUNE · 名字卡'}[LANG]||'K-FORTUNE · NAME CARD';
     const noteL={ko:'틱톡·인스타 스토리에 바로 올리는 1080×1920',en:'1080×1920 — ready for TikTok & Instagram Story',ja:'TikTok・インスタのストーリーにそのまま 1080×1920',zh:'1080×1920，直接发 TikTok / IG 快拍'}[LANG]||'';
@@ -2338,7 +2355,7 @@ function koreanName(d,chart,해석){
       <p class="knm-sub">${src}${L.sub}</p>
       <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${roman}</div></div>
       <div class="knm-chars">${charHtml}</div>
-      <p class="knm-why"><b>${L.why}</b> ${L.fillA} <b style="color:var(--gold2)">${els}</b> ${L.fillB}</p>
+      <p class="knm-why"><b>${L.why}</b> ${whyTxt}</p>
       <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
       <div class="knm-story-note">${noteL}</div>
       <div class="knm-sns">${typeof snsButtons==='function'?snsButtons():`<button onclick="snsShare('kakao')">${ko?'카톡':'Kakao'}</button><button onclick="snsShare('x')">X</button><button onclick="snsShare('fb')">Facebook</button><button onclick="snsShare('copy')">${ko?'링크복사':'Copy link'}</button>`}</div></div>`;
@@ -2372,7 +2389,7 @@ function timingMap(해석){
         `<div class="tm-mid"><span class="tm-badge">${r.label}</span>${r.note?`<span class="tm-note">${r.note}</span>`:''}</div></div>`;
     }).join('');
     const lockNote=isLocked()?`<p style="margin:12px 0 0;font-size:12px;color:var(--dim)">${({ko:'흐린 연도는 미래 타이밍입니다 — 잠금 해제하면 몇 년 몇 월인지 나옵니다.',en:'Dimmed years are your future timing — unlock to see the exact year & month.',ja:'薄い年は未来のタイミングです。解放すると年・月まで表示されます。',zh:'灰显年份为未来时机 — 解锁后显示到年月。'})[LANG]||''}</p>`:'';
-    return `<div class="block tmap" style="--tc:var(--gold)"><h3>내 인생 타이밍 지도 ★</h3>
+    return `<div class="block tmap" style="--tc:var(--gold)"><h3>내 인생 타이밍 지도</h3>
       <p class="tm-lead"><b>${NOW}~${NOW+14}년</b>, 사주가 가리키는 <b>핵심 타이밍</b>이에요. <span class="tm-lg"><i class="d-g"></i>기회</span> <span class="tm-lg"><i class="d-c"></i>조심</span> <span class="tm-lg"><i class="d-s"></i>전환점</span></p>
       <div class="tm-list"><div class="tm-now">지금 · ${NOW}</div>${body}</div>${lockNote}</div>`;
   }catch(_){return '';}
@@ -2437,7 +2454,7 @@ function run(){
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
     <div class="block" data-paid="1" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
     ${shareUnlockCard()}
-    <div class="block" data-paid="1" id="sec-love" data-concern="love" style="--tc:var(${t.cv})"><h3>${IC.heart}연애 · 결혼 타이밍 ★</h3>${loveTimeline(d.dStem,gender)}<p class="${gated()?'lockblur':''}">${r.loveTime}</p></div>
+    <div class="block" data-paid="1" id="sec-love" data-concern="love" style="--tc:var(${t.cv})"><h3>${IC.heart}연애 · 결혼 타이밍</h3>${loveTimeline(d.dStem,gender)}<p class="${gated()?'lockblur':''}">${r.loveTime}</p></div>
     <div class="block" data-paid="1" id="sec-money" data-concern="work" style="--tc:var(${t.cv})"><h3>재물 · 일</h3><p>${r.money}</p></div>
     <div class="block" data-paid="1" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} 올해 월별 흐름</h3><p>${r.year}</p>${monthHeatmap(d.dStem)}
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)"><b style="color:var(--gold)">월을 누르면</b> 자세히 봐요 · <span class="dot g"></span>좋음 <span class="dot r"></span>주의 — 사주 월운은 <b>절기 기준</b>(양력 그 달 대표)</p></div>
@@ -2449,7 +2466,7 @@ function run(){
       ${noTime?'<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">⚠ 시간 미상 — 년·월·일주 3기둥+대운 기준. 같은 날 태어난 분과 큰 틀은 비슷하고, <b style="color:var(--paperdim)">시간을 넣으면 훨씬 정확</b>해져요.</p>':''}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>별자리로 한 번 더</h3>
       <p>같은 사람을 사주로 한 번, 별자리로 한 번 읽으면 서로 다른 말로 같은 이야기를 해요. 태양 <b>${w.sun[1]}</b> · 달 <b>${w.moon[1]}</b> — 두 관점이 같은 결을 가리킬 때, 그게 당신의 진짜 결이에요.</p></div>
-    <div class="block" data-paid="1" id="sec-when" style="--tc:var(${t.cv})"><h3>언제 · 당신의 타이밍 ★</h3><p class="${gated()?'lockblur':''}">${r.P.when}</p><div class="dwrap ${gated()?'lockblur':''}">${dwRows}</div></div>
+    <div class="block" data-paid="1" id="sec-when" style="--tc:var(${t.cv})"><h3>언제 · 당신의 타이밍</h3><p class="${gated()?'lockblur':''}">${r.P.when}</p><div class="dwrap ${gated()?'lockblur':''}">${dwRows}</div></div>
     <div data-paid="1">${timingMap(chart.해석)}</div>
     ${lockCTA()}
     <div class="block" data-paid="1" style="--tc:var(${t.cv})"><h3>${IC.chart}인생 그래프 · 대운 흐름</h3>
@@ -3266,9 +3283,9 @@ const STATIC_I18N={
       fTerms:'Terms',fPrivacy:'Privacy Policy',fRefund:'Refund & Withdrawal',lBiz:'Company',lRep:'CEO',lReg:'Business Reg. No.',lMail:'E-Commerce Reg. No.',lAddr:'Address',lTel:'Support',lEmail:'Email',lHost:'Hosting',disc:'Readings are for reference/entertainment and do not replace professional advice.',vBiz:'Laurenchoo Company Inc.',vRep:'Choo Se-eun',vAddr:'78 Centum jungang-ro, Haeundae-gu, Busan 48059, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       obEyebrow:'K-FORTUNE · NEW TO SAJU?',obTitle:'Koreans read the eight characters of your birth.<br>They become your <b style="color:#e7d3a1">Korean name</b> — and your <b style="color:#e7d3a1">when</b>.',
       ob1t:'Your Korean name is real',ob1d:'In Korea a hanja name is chosen from the chart to fill the element it lacks. You get the name, the hanja, and the reason it fits — not a translation of your name.',
-      ob2t:'A timeline, not a personality',ob2d:'Saju computes 60-cycle pillars plus 10-year luck cycles, so love, money and career moves land on a year and a month — not a vague vibe.',
-      ob3t:'Calculated, then read for you',ob3d:'Your chart is computed to the minute on KASI ephemeris data, read together with your Sun and Moon signs — then your chosen reader interprets it.',
-      wTitle:'Why Wheny',w1t:'We pin your "when" to the year and month',w1d:'Not feel-good fortunes. Your chart is computed on an ephemeris <b style="color:#c7bfa9">verified against KASI</b> (Korea Astronomy & Space Science Institute) down to the minute — so marriage, career moves and money are pinned to <b style="color:#e7d3a1">a year and month</b>, with reasons.',w2t:'Verify the past before you pay',w2d:'The free reading first calls out <b style="color:#c7bfa9">the turning points of your past</b>. If it nails where your life bent, you can trust where it points next. Cancel before generation for a <b style="color:#8fbf86">100% refund</b>.'},
+      ob2t:'It gives you the year. Sometimes the month',ob2d:'Saju runs sixty-year cycles inside ten-year luck cycles, so love, money and career shifts land on a year and a month.',
+      ob3t:'Calculated to the minute, then read by a person',ob3d:'Your chart is computed on KASI ephemeris data down to the minute, together with your Sun and Moon signs. Then your chosen reader interprets it.',
+      wTitle:'Why Wheny',w1t:'We pin your "when" to the year and month',w1d:'Your chart is computed on an ephemeris <b style="color:#c7bfa9">verified against KASI</b> (Korea Astronomy & Space Science Institute) down to the minute, so marriage, career moves and money are pinned to <b style="color:#e7d3a1">a year and month</b>, with reasons.',w2t:'Verify the past before you pay',w2d:'The free reading first calls out <b style="color:#c7bfa9">the turning points of your past</b>. If it nails where your life bent, you can trust where it points next. Cancel before generation for a <b style="color:#8fbf86">100% refund</b>.'},
   ja:{n1:'命式・大運・星座は実際の<b>万年暦・天文計算値</b>です。',n2:'旧暦は近似変換（閏月の境界年は公式の節気データで補正）。',n3:'<b>占い師の詳しい鑑定</b>は決済後に提供されます。',n3free:'<b style="color:#8fbf86">今は無料公開期間</b> — 決済なしで詳しい鑑定・質問・相性まですべてご利用いただけます。',freeNote:'今は<b style="color:#8fbf86">無料公開期間</b> — 決済なしですべて利用できます',
       pTag:'有料商品のご案内',pName:'Wheny 精密四柱鑑定',pDesc:'占い師が命式（四柱推命）と西洋占星術を直接読み、<b style="color:#c7bfa9">恋愛・結婚・財運・仕事・健康・タイミング</b>を詳しく鑑定します。追加質問・相性も含む、決済後すぐオンライン提供のデジタルコンテンツです。',cur:'ウォン',trustKasi:'KASI暦データ基準の万年暦',trustRefund:'100%返金保証',trustSecure:'安全決済',
       badge:'ローンチ特価',hook:'結婚・転職・お金が<b>「いつ」</b>か — 年と月まで的確に',g1:'恋愛・結婚運が弾ける<b>年・月</b>',g2:'お金が入る時期と漏れる穴',g3:'仕事・転職・事業の最適<b>タイミング</b>',g4:'姓名判断＋相性（お相手の命式も）',g5:'占い師への<b>追加質問5回まで</b>（会話を記憶）',anchor:'対面鑑定3〜5万円・電話相談3万円',guarantee:'鑑定生成前のキャンセルは100%返金',cta:'今すぐ私のタイミングを見る',
