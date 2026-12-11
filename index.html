@@ -100,6 +100,8 @@
   input:focus,select:focus{outline:2px solid var(--hwang);outline-offset:1px;border-color:var(--hwang)}
   .row{display:flex;gap:11px}.row>div{flex:1}
   .drow{display:flex;gap:8px}.drow select{flex:1;min-width:0}
+  @media(max-width:430px){.drow{gap:6px}.drow select{padding-left:9px;padding-right:6px;font-size:15px}}
+  .drow #dM,.drow #pM{flex:1.08}
   .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#9a9280;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
   .langbar{display:flex;justify-content:flex-end;margin:14px 0 -6px;position:relative}
   .langwrap{position:relative}
@@ -118,6 +120,20 @@
   .lk{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;color:var(--gold);opacity:.92}
   .lk .ic svg{width:15px;height:15px}
   .lockblur{filter:blur(6px);opacity:.7;user-select:none;pointer-events:none}
+  /* 결과 상단의 얇은 잠금 안내 — 결제 버튼은 결과지 전체에서 여기와 잠금 카드 두 곳뿐 */
+  .locktop{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:11px 13px;border-radius:14px;
+    border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+  .locktop .lt-t{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.45;color:var(--paperdim);word-break:keep-all}
+  .locktop .lt-t b{color:var(--gold2);font-weight:800}
+  .locktop .lt-b{flex:none;border:0;border-radius:10px;padding:10px 13px;min-height:42px;font:inherit;font-size:13px;font-weight:800;color:#1a1408;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;white-space:nowrap}
+  @media(max-width:400px){.locktop{flex-direction:column;align-items:stretch}.locktop .lt-b{width:100%}}
+  /* 결과를 보는 중에는 홈 소개·가격표·후기·입력폼을 다시 보여주지 않는다(중복 화면 제거) */
+  body.has-result #form,body.has-result #onboard,body.has-result #astraBadge,body.has-result #whyw,
+  body.has-result #pricing,body.has-result #reviews,body.has-result #disclaimer,
+  body.has-result #wxShelf,body.has-result #wxPv{display:none!important}
+  body.has-result .restore-banner{display:none!important}
+  body.has-result{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .lockcard{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card));border:1px solid var(--gold);border-radius:18px;padding:22px 20px;margin:18px 0 0;text-align:center;box-shadow:0 24px 60px -30px rgba(201,169,97,.5)}
   .lockcard-h{font-size:16.5px;font-weight:800;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;line-height:1.45}
   .lockcard-h .ic svg{width:19px;height:19px}
@@ -688,12 +704,19 @@
     if(!host||document.getElementById(id))return;var k='wt:sv:'+D+':'+id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
     var L=SV[lang()]||SV.en,d=document.createElement('div');d.id=id;d.className='wt-sv';
     d.innerHTML='<div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div>';
-    d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});
+    /* 언어를 바꿨을 때 아직 누르지 않은 설문 문구도 함께 바꿔주기 위해 기록해 둔다 */
+    (window._SVQ=window._SVQ||[]).push({id:id,qk:qk,ak:ak,vals:vals,node:d});
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});d.dataset.answered='1';
       var r=react?react(v):'';if(r){d.innerHTML='<div class="wt-q">'+L.thx+'</div><div class="wt-r">'+r+'</div>';}
       else{d.innerHTML='<div class="wt-q">'+L.thx+'</div>';setTimeout(function(){d.remove();},1500);}});
     if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
   }catch(e){}}
   window.addEventListener('load',function(){trackEvent('visit');
+    /* 언어 전환 시 아직 안 누른 설문 문구를 현재 언어로 다시 그림(영어 설문이 한국어 화면에 남던 문제) */
+    window.refreshSurveyLang=function(){try{var L2=SV[lang()]||SV.en;(window._SVQ||[]).forEach(function(r){
+      var d=r.node;if(!d||!d.isConnected||d.dataset.answered==='1')return;
+      var q=d.querySelector('.wt-q');if(q)q.textContent=L2[r.qk];
+      d.querySelectorAll('button[data-v]').forEach(function(b,i){if(L2[r.ak][i]!=null)b.textContent=L2[r.ak][i];});});}catch(e){}};
     /* 입력 단계 */
     var FS=false,FD=false;['dY','dM','dD','gender'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
       el.addEventListener('change',function(){
@@ -784,10 +807,6 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </select></div>
       <div><label data-t="gender">성별</label><select id="gender" style="display:none"><option value="" selected data-t="pickGender">성별 선택</option><option value="female" data-t="female">여자</option><option value="male" data-t="male">남자</option></select><div class="gbtn" id="gbtn" role="radiogroup"><button type="button" data-g="female" data-t="female" onclick="pickG(this)">여자</button><button type="button" data-g="male" data-t="male" onclick="pickG(this)">남자</button></div><div class="gmsg" id="gmsg" aria-live="polite"></div><!-- ⚠ 기본값 금지: 성별로 대운 순행/역행이 바뀌어 타이밍이 전부 달라짐 --></div>
     </div>
-    <div id="nameField">
-      <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
-      <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
-    </div>
     <div id="partnerBox" style="display:none">
       <div class="lbl-t" style="color:var(--hong)" data-t="pTitle">💞 상대방 (양력 기준)</div>
       <label data-t="pBirth">상대 생년월일</label>
@@ -807,17 +826,21 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </div>
     </div>
 
-    <div class="concern" id="concernGroup" role="group" aria-label="Most curious topic">
-      <div class="concern-t" id="concernT">가장 궁금한 주제는?</div>
-      <div class="concern-chips" id="concernChips"></div>
-    </div>
-    <div class="pickline"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
-    <div class="pick-sub" id="pickSub" hidden></div>
-    <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
-
     <button class="go" data-t="go" onclick="run()">내 소름 리포트 보기</button>
     <div class="priceline" id="priceLine"></div>
     <div class="form-note" data-t="note">태어난 시각을 모르면 '시간 모름'을 선택하세요</div>
+
+    <!-- 이름·선생님은 기본값(불여사)으로 바로 진행 — 바꾸고 싶을 때만 펼친다(첫 화면 단순화) -->
+    <details class="adv" id="extraOpts">
+      <summary><span data-t="more">이름·선생님 바꾸기 (선택)</span></summary>
+      <div id="nameField">
+        <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
+        <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
+      </div>
+      <div class="pickline"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
+      <div class="pick-sub" id="pickSub" hidden></div>
+      <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
+    </details>
 
     <!-- 고급 설정: 한국어 이용자 외에는 기본값(양력·UTC+9)이 맞아 접어둔다 -->
     <details class="adv" id="advBox">
@@ -859,10 +882,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <div style="font-size:18px;font-weight:800">Wheny 정밀 사주 리포트</div>
         <div style="color:#9a9280;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
       </div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900</span><span style="color:#c9a961;font-size:17px;font-weight:700;margin-left:3px">원</span><div style="color:#9a9280;font-size:12px;margin-top:2px">해외 결제 $4.90</div></div>
+      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">$4.90</span><div style="color:#9a9280;font-size:12px;margin-top:2px">약 6,500원 · 국내 원화 결제 시 5,900원</div></div>
     </div>
     <div style="color:#9a9280;font-size:12.5px;line-height:1.7">
-      · 결제수단: 신용·체크카드 · PayPal (국내 PortOne · 해외 Gumroad $4.90)<br>
+      · 결제수단: 신용·체크카드 · PayPal (국내 PortOne 5,900원 · 해외 Gumroad $4.90 = 카드 청구 약 6,500원)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
     </div>
@@ -1129,7 +1152,7 @@ const LANG_META=[
 ];
 const LANGS=LANG_META.map(x=>x.c);
 /* /en·/ja·/zh 경로도 URL 언어로 인정 — 서버(api/page) 주입이 실패해도 외국어 페이지는 외국어로만 열린다 */
-const PATH_LANG=(()=>{const m=String(location.pathname||'').match(/^\/(en|ja|zh)(?:\/|$)/i);return m?m[1].toLowerCase():'';})();
+const PATH_LANG=(()=>{const m=String(location.pathname||'').match(/^\/(ko|en|ja|zh)(?:\/|$)/i);return m?m[1].toLowerCase():'';})();
 const PARAM_LANG=(QS.get('lang')||PATH_LANG||'').trim().toLowerCase().slice(0,2);
 const SAVED_LANG=(()=>{try{
   const s=JSON.parse(localStorage.getItem('wheny_sess')||'null');
@@ -1194,18 +1217,22 @@ function won(n){return n.toLocaleString('ko-KR')+'원';}
    국내: 정가 39,800원 → 1달 한정 5,900원(85% OFF) / 글로벌: 정가 $29.00 → $4.90(83% OFF)
    금액을 바꿀 때는 이 블록만 고친다(히어로·가격카드·잠금카드·PDF 안내가 함께 바뀜).
    ⚠ 서버 청구액(api/reading.js WHENY_PRICE)과 PG 대시보드 상품가를 같은 값으로 유지할 것. */
-const PRICE_KRW=5900;               // 국내 청구액(원)
+const PRICE_KRW=5900;               // 국내 청구액(원) — PortOne(국내 PG)로 결제될 때만 이 금액이 청구된다
+/* 해외(Gumroad) 결제에서 카드에 실제로 찍히는 원화 — Gumroad가 자체 환율로 $4.90를 원화 환산한다(2026-12 실측 ₩6,525).
+   표시가와 청구액이 다르면 환불정책 2조("표시와 다르게 청구 시 전액 환불")에 스스로 해당된다 → 해외 경로의 원화 병기는 '약 6,500원'으로만 적는다. */
+const PRICE_APPROX_KRW=6500;
 const PRICE_LIST_KRW=39800;         // 국내 정가
 const PRICE_USD=4.9;                // 글로벌 청구액(USD)
 const PRICE_LIST_USD=29;            // 글로벌 정가
 const OFF_KRW=Math.round((1-PRICE_KRW/PRICE_LIST_KRW)*100); // 85
 const OFF_USD=Math.round((1-PRICE_USD/PRICE_LIST_USD)*100); // 83
 /* 표시가는 '실제로 결제되는 것'과 같아야 한다(결제창에서 금액이 달라 보이면 그대로 이탈).
-   한국어 + 포트원 준비됨 → 원화 5,900원(PortOne) / 그 외(포트원 키 미설정·해외) → $4.90(Gumroad·Lemon) */
+   한국어 + 포트원 준비됨 → 원화 5,900원(PortOne) / 그 외(포트원 키 미설정·해외) → $4.90(Gumroad·Lemon)
+   해외 경로의 원화 병기는 실제 청구액(≈6,500원)으로만 표기한다 — 5,900원은 국내 PG 전용 */
 function priceDisp(l){
   if(l==='ko'&&payReadyKR())return {main:won(PRICE_KRW),was:won(PRICE_LIST_KRW),ref:'',badge:`1달 한정 런칭 특가 · ${OFF_KRW}% OFF`};
   const badge=({ko:`1달 한정 런칭 특가 · ${OFF_USD}% OFF`,en:`Launch Special · ${OFF_USD}% OFF`,ja:`ローンチ特価 · ${OFF_USD}% OFF`,zh:`上线特价 · ${OFF_USD}% OFF`})[l]||`Launch Special · ${OFF_USD}% OFF`;
-  const ref=l==='ko'?`≈ ${won(PRICE_KRW)}`:`≈ ₩${PRICE_KRW.toLocaleString('en-US')}`;
+  const ref=l==='ko'?`약 ${PRICE_APPROX_KRW.toLocaleString('ko-KR')}원`:`≈ ₩${PRICE_APPROX_KRW.toLocaleString('en-US')}`;
   return {main:'$'+PRICE_USD.toFixed(2),was:'$'+PRICE_LIST_USD.toFixed(2),ref,badge};
 }
 function priceMain(){return priceDisp(LANG).main;}
@@ -1258,6 +1285,7 @@ const LIC_L={
     error:'확인 중 문제가 생겼어요. 다시 시도해 주세요.',
     opened:'새 창에서 결제를 마친 뒤, 영수증에 있는 라이선스 키를 여기에 붙여넣으면 바로 열립니다.',
     blocked:'브라우저가 결제 창을 막았어요. 아래 “결제 창 열기”로 $4.90 결제를 마치고 라이선스 키를 붙여넣어 주세요.',
+    overlayFallback:'결제 화면이 바로 보이지 않으면 아래 “결제 창 열기”로 $4.90 결제를 진행해 주세요. 결제가 끝나면 영수증의 라이선스 키를 여기에 붙여넣으면 열립니다.',
     reopen:'결제 창 열기 · $4.90',secure:'안전 결제 · Gumroad',
     paste:'클립보드에서 붙여넣기',overlayOpening:'결제 창을 여는 중…',
     overlayOpened:'위 결제 화면에서 $4.90 결제를 끝내면 라이선스 키가 보입니다. 키를 아래에 붙여넣으면 바로 열립니다.',
@@ -1271,6 +1299,7 @@ const LIC_L={
     error:'Something went wrong while checking. Please try again.',
     opened:'Checkout opened in a new tab. When your $4.90 payment is done, paste the license key from your receipt here — this screen unlocks right away.',
     blocked:'Your browser blocked the checkout window. Tap “Open checkout” below, finish the $4.90 payment, then paste your license key here.',
+    overlayFallback:'If the checkout doesn’t appear, use “Open checkout” below for the $4.90 payment. When you’re done, paste the license key from your receipt here.',
     reopen:'Open checkout · $4.90',secure:'Secure checkout · Gumroad',
     paste:'Paste from clipboard',overlayOpening:'Opening secure checkout…',
     overlayOpened:'Finish the $4.90 payment above and your license key appears there. Paste it below and this screen unlocks instantly.',
@@ -1284,6 +1313,7 @@ const LIC_L={
     error:'確認中に問題が発生しました。もう一度お試しください。',
     opened:'新しいタブで決済を済ませたら、レシートのライセンスキーをここに貼り付けてください。すぐにこの画面が開きます。',
     blocked:'ブラウザが決済ウィンドウをブロックしました。下の「決済画面を開く」で$4.90を決済し、ライセンスキーを貼り付けてください。',
+    overlayFallback:'決済画面がすぐに表示されない場合は、下の「決済画面を開く」から $4.90 をお支払いください。終わったらレシートのライセンスキーをここに貼り付けてください。',
     reopen:'決済画面を開く · $4.90',secure:'安全決済 · Gumroad',
     paste:'クリップボードから貼り付け',overlayOpening:'決済画面を開いています…',
     overlayOpened:'上の決済画面で $4.90 を支払うとライセンスキーが表示されます。下に貼り付けるとすぐに開きます。',
@@ -1297,6 +1327,7 @@ const LIC_L={
     error:'验证时出现问题，请重试。',
     opened:'已在新标签页打开结算。完成 $4.90 付款后，把收据上的许可证密钥粘贴到这里，本页会立即解锁。',
     blocked:'浏览器拦截了结算窗口。请点击下方「打开结算」，完成 $4.90 付款后粘贴许可证密钥。',
+    overlayFallback:'如果结算画面没有立即出现，请点下方「打开结算」完成 $4.90 付款。付款后把收据上的许可证密钥粘贴到这里即可。',
     reopen:'打开结算 · $4.90',secure:'安全支付 · Gumroad',
     paste:'从剪贴板粘贴',overlayOpening:'正在打开结算…',
     overlayOpened:'在上方结算中完成 $4.90 付款后，会显示许可证密钥。粘贴到下方即可立即解锁。',
@@ -1368,7 +1399,20 @@ function gumroadOverlayOpen(){
   try{link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));return true;}catch(e){return false;}
 }
 function gumroadOverlayVisible(){
-  for(const el of document.body.children){const sr=el.shadowRoot;if(!sr)continue;const box=sr.querySelector('div.fixed.inset-0');if(box&&box.style.display!=='none')return true;}
+  // gumroad.js는 body에 자체 커스텀 엘리먼트(+shadow DOM iframe)를 붙인다. 구조가 바뀌어도 놓치지 않게 여러 신호를 본다.
+  try{
+    for(const el of document.body.children){
+      const tag=String(el.tagName||'').toLowerCase();
+      if(tag.indexOf('gumroad')>=0)return true;                 // <gumroad-overlay>
+      const sr=el.shadowRoot;
+      if(sr){
+        if(sr.querySelector('iframe'))return true;              // 오버레이 iframe
+        const box=sr.querySelector('div[class*="fixed"]');     // 오버레이 컨테이너
+        if(box&&box.style.display!=='none')return true;
+      }
+    }
+    if(document.querySelector('iframe[src*="gumroad"],iframe[src*="lemonsqueezy"]'))return true;
+  }catch(e){}
   return false;
 }
 function gumroadOverlayClose(){
@@ -1379,9 +1423,16 @@ function openGumroad(){
   openLicenseBox(T.overlayOpening);
   const tried=gumroadOverlayOpen();
   if(tried){
-    setTimeout(()=>{openLicenseBox(gumroadOverlayVisible()?T.overlayOpened:T.blocked);},1200); // iframe 로드 확인 후 안내 교체
+    // 오버레이가 실제로 떴는지 짧게 여러 번 확인한 뒤 안내를 교체한다(막히지도 않았는데 "차단됐다"고 겁주던 문제 수정)
+    let n=0;
+    const tick=()=>{n++;
+      if(gumroadOverlayVisible()){openLicenseBox(T.overlayOpened);return;}
+      if(n<8){setTimeout(tick,500);return;}                    // 최대 4초 관찰
+      openLicenseBox(T.overlayFallback);                       // 확인 불가 → 중립 안내(차단 단정 금지)
+    };
+    setTimeout(tick,700);
   }else{
-    openLicenseBox(T.blocked);
+    openLicenseBox(T.overlayFallback);                          // 클릭 자체가 실패한 경우만 대체 안내
   }
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'gumroad',overlay:tried});}catch(e){}}
   return false; // 결제 완료(라이선스 키 검증) 전에는 잠금 유지
@@ -1507,6 +1558,18 @@ const LOCK_L={
     btn:'立即解锁',listCap:'解锁内容',was:'原价',
     kasi:'基于KASI节气·农历数据',refund:'内容生成前取消可100%退款'}
 };
+/* 결과 상단의 얇은 잠금 안내(결제 CTA 1곳) — 자세한 잠금 카드는 잠긴 내용이 실제로 시작되는 지점에 한 번만 */
+function lockTopBar(){
+  if(!isLocked())return '';
+  const L=lv(LOCK_L);
+  return `<div class="locktop"><span class="lt-t">${IC.lock}<span><b>${L.title}</b></span></span><button type="button" class="lt-b" onclick="unlock()">${L.btn} · ${priceMain()} →</button></div>`;
+}
+/* 결과를 보고 있을 때 입력폼·소개 섹션을 숨기므로, '다시 보기'는 숨김을 풀고 폼으로 이동 */
+function redoForm(){
+  document.body.classList.remove('has-result');
+  const f=document.getElementById('form');
+  if(f)try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){f.scrollIntoView();}
+}
 function lockCTA(){
   if(!isLocked())return '';
   const L=lv(LOCK_L);
@@ -1694,7 +1757,7 @@ function ohLegend(el){
 }
 const HEALTH={木:"간·눈·근육(유연성)",火:"심장·혈압·표현력",土:"위장·소화·중심",金:"폐·대장·결단력",水:"신장·호르몬·융통성"};
 const CLOSER={
-  dokseol:["핑계 대지 말고 움직여.","알면서 왜 안 해.","엄살은 그만.","이번엔 진짜 챙겨.","시간 없다, 정신 차려."],
+  dokseol:["말보다 한 걸음이 빨라.","아는 걸 이제 시작으로 옮길 때야.","괜한 걱정은 덜어도 돼.","이번엔 챙길 때야.","미룰수록 손해, 지금이 적기야."],
   wiro:["먼저 다가가도 괜찮아요.","너무 애쓰지 말아요.","스스로도 좀 챙겨요.","몸이 먼저예요.","천천히 가도 돼요."],
   coach:["선제적으로 접근하세요.","숫자로 관리하세요.","리스크부터 줄이세요.","루틴으로 관리하세요.","타이밍을 지키세요."],
   shin:["먼저 마음을 열게.","욕심을 덜게.","마음을 비우게.","기운을 아끼게.","때를 기다리게."],
@@ -1742,16 +1805,16 @@ function report(persona,d,w,age,gender){
   const money=`${jae?"재물 그릇(재성)을 갖춰 버는 힘 자체는 있어요":"큰 재성이 뚜렷하진 않아 한 방보다 꾸준히 쌓는 방식이 맞아요"}. ${warnYr?`다만 <b>${warnYr.연도}년(${warnYr.십신})</b>은 <b>${warnYr.조언||'지출·손실 조심'}</b> — 큰 지출·보증·동업은 이 해를 피하세요.`:missing.length?`다만 결정적 순간 돈이 새기 쉬우니 매듭짓는 힘을 사람·시스템으로 보완하세요.`:"오행이 고루 있어 큰 기복 없이 모으는 안정형이에요."} ${goodYr?`반대로 <b>${goodYr.연도}년(${goodYr.십신}${goodYr.특수&&goodYr.특수.length?'·'+goodYr.특수.join('·'):''})</b>엔 ${goodYr.조언||'버는 문이 크게 열려요'} — 투자·큰 결정은 이때로 몰아요.`:`투자·큰 지출은 <b>${cur.k} 대운</b>의 결을 보고 타이밍을 잡으세요.`} ${cl[2]}`;
   const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>예요. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
   const _lt=(연애Yr.length?연애Yr:loveTiming(d.dStem,gender||"female")).slice().sort((a,b)=>a-b);
-  const loveTime=_lt.length?`<b>인연운이 강해지는 해</b>는 <b>${_lt.join('·')}년</b> 즈음이에요. ${gender==='male'?'재성(인연운)이 들어오는 때라 새 인연이 활발해요.':'관성(배우자운)이 들어오는 때라 좋은 인연·결혼 얘기가 나오기 쉬워요.'}${도화Yr.length?` 특히 <b>${도화Yr.join('·')}년</b>은 <b>도화</b>가 겹쳐 끌림·만남이 활발하니 소개·모임을 늘려두면 확률이 올라가요.`:' 이때 소개·모임 자리를 늘려두면 확률이 올라가요.'}${주의Yr.length?` 반대로 <b>${주의Yr.join('·')}년</b>은 흐름이 눌리는 해라, 관계는 서두르지 말고 정리·재고에 무게를 두세요.`:''} ${cl[1]}`:`가까운 10년 안에 인연운이 특별히 몰리는 해는 뚜렷하진 않아요. 대신 <b>${cur.k} 대운</b> 흐름에서 스스로 움직일 때 인연이 생겨요.${도화Yr.length?` 그래도 <b>${도화Yr.join('·')}년</b>엔 도화가 떠 만남이 늘 수 있어요.`:''} ${cl[1]}`;
+  const loveTime=_lt.length?`<b>인연운이 강해지는 해</b>는 <b>${_lt.join('·')}년</b> 즈음이에요. ${gender==='male'?'재성(인연운)이 들어오는 때라 새 인연이 활발해요.':'관성(배우자운)이 들어오는 때라 좋은 인연·결혼 얘기가 나오기 쉬워요.'}${도화Yr.length?` 특히 <b>${도화Yr.join('·')}년</b>은 <b>도화</b>가 겹쳐 끌림·만남이 활발하니 소개·모임을 늘려두면 확률이 올라가요.`:' 이때 소개·모임 자리를 늘려두면 확률이 올라가요.'}${주의Yr.length?` 반대로 <b>${주의Yr.join('·')}년</b>은 흐름이 눌리는 해라, 관계는 서두르지 말고 정리·재고에 무게를 두세요.`:''}`:`가까운 10년 안에 인연운이 특별히 몰리는 해는 뚜렷하진 않아요. 대신 <b>${cur.k} 대운</b> 흐름에서 스스로 움직일 때 인연이 생겨요.${도화Yr.length?` 그래도 <b>${도화Yr.join('·')}년</b>엔 도화가 떠 만남이 늘 수 있어요.`:''}`;
   const y27=YEAR_THEME[sipsin(d.dStem,yearGZ(NOW+1).s)],y28=YEAR_THEME[sipsin(d.dStem,yearGZ(NOW+2).s)];
-  const future3=`앞으로 3년 흐름이에요. <b>${NOW}</b> ${yt} → <b>${NOW+1}</b> ${y27} → <b>${NOW+2}</b> ${y28}. 세 해 모두 지금의 <b>${cur.k} 대운</b> 안에서 지나가니, ${nxt?`다음 대운(${Math.round(nxt.age)}살·${nxt.startYear}년)으로 넘어가기 전 <b>정리와 준비의 구간</b>`:'이 대운의 결실을 거두는 구간'}으로 보면 됩니다. ${cl[4]}`;
-  const strength=`한 줄로 정리하면 — 강점은 <b>${strongEls.length?ELEM_FULL[strongEls[0]]:'균형감과 적응력'}</b>, 약점은 <b>${missing.length?MISSING_JAB[missing[0]]:'지나친 신중함'}</b>이에요. 이 둘만 알고 있어도 언제 밀고 언제 물러설지 판단이 훨씬 쉬워집니다. ${cl[0]}`;
-  const health=`기운상 <b>${hz}</b> 쪽이 약점이에요. 무리하면 여기부터 신호가 오니, 이 부분을 평소에 미리 챙기는 게 좋아요. ${cl[3]}`;
-  const advice=`지금 <b>${cur.k} 대운</b>은 힘을 모으는 구간이에요. ${goodYr?`<b>${goodYr.연도}년(${goodYr.십신})을 노려요</b> — ${goodYr.조언||'흐름이 크게 열리는 해'}.`:''}${warnYr?` 단 <b>${warnYr.연도}년</b>은 지키고,`:' 큰 결정은'} ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년) 대운 전환</b> 전에 이직·계약·결혼 같은 큰 결정을 몰아서 하세요.`:'이 대운 안에서 결판을 보세요.'} ${cl[4]}`;
+  const future3=`앞으로 3년 흐름이에요. <b>${NOW}</b> ${yt} → <b>${NOW+1}</b> ${y27} → <b>${NOW+2}</b> ${y28}. 세 해 모두 지금의 <b>${cur.k} 대운</b> 안에서 지나가니, ${nxt?`다음 대운(${Math.round(nxt.age)}살·${nxt.startYear}년)으로 넘어가기 전 <b>정리와 준비의 구간</b>`:'이 대운의 결실을 거두는 구간'}으로 보면 됩니다.`;
+  const strength=`한 줄로 정리하면 — 강점은 <b>${strongEls.length?ELEM_FULL[strongEls[0]]:'균형감과 적응력'}</b>, 약점은 <b>${missing.length?MISSING_JAB[missing[0]]:'지나친 신중함'}</b>이에요. 이 둘만 알고 있어도 언제 밀고 언제 물러설지 판단이 훨씬 쉬워집니다.`;
+  const health=`기운상 <b>${hz}</b> 쪽이 약점이에요. 무리하면 여기부터 신호가 오니, 이 부분을 평소에 미리 챙기는 게 좋아요.`;
+  const advice=`지금 <b>${cur.k} 대운</b>은 힘을 모으는 구간이에요. ${goodYr?`<b>${goodYr.연도}년(${goodYr.십신})을 노려요</b> — ${goodYr.조언||'흐름이 크게 열리는 해'}.`:''}${warnYr?` 단 <b>${warnYr.연도}년</b>은 지키고,`:' 큰 결정은'} ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년) 대운 전환</b> 전에 이직·계약·결혼 같은 큰 결정을 몰아서 하세요.`:'이 대운 안에서 결판을 보세요.'}`;
   const P={
     dokseol:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음 대운이 갈렸어. 관계든 일이든 판이 한 번 크게 바뀌는 시기였고, 너도 느꼈을 거야. 그 흐름이 지금까지 이어져.`,
       me:`${d.dm[1]}${dmEl} 일간이야. ${ELEM_TRAIT[dmEl]}인데, ${missing.length?`사주에 <b>${missing[0]}(${missTxt})가 없어</b>. 그래서 늘 ${missTxt}에서 발목 잡히지. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어.`}`,
-      when:`지금 <b>${cur.k}</b> 대운이야. ${nxt?`판이 바뀌는 건 <b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터니까 그전에 정리할 거 정리해. 미루면 또 후회한다.`:`이 흐름 안에서 결판나. 딴 데 기웃대지 마.`}`},
+      when:`지금 <b>${cur.k}</b> 대운이야. ${nxt?`판이 바뀌는 건 <b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터니까 그전에 정리할 건 정리해 두면 좋아.`:`이 흐름 안에서 결판나. 한눈팔지 말고 여기에 집중해.`}`},
     wiro:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵 삶의 결이 한 번 바뀌었어요. 크고 작은 변화가 많았을 텐데, 그게 지금의 당신을 만든 거예요. 잘 지나왔어요.`,
       me:`당신은 ${d.dm[1]}${dmEl}, ${ELEM_TRAIT[dmEl]}을 가진 사람이에요. ${missing.length?`다만 <b>${missTxt}</b>이 좀 부족해서, 그게 스스로를 힘들게 했을 거예요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어 속이 단단한 편이에요.`}`,
       when:`지금은 <b>${cur.k}</b> 대운 안에 있어요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 결이 달라져요. 그때까지 너무 조급해하지 말아요.`:`이 시기 안에서 당신 자리를 찾게 돼요.`}`},
@@ -2081,9 +2144,10 @@ async function runCompat(){
       ${compatEvidence(CE)}
       <p style="margin:14px 0 0;font-size:13px;color:var(--paperdim)">${freeNote}</p></div>
       ${lockCTA()}
-      <div class="actions"><button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">${L.redo}</button></div>`;
+      <div class="actions"><button class="redo" onclick="redoForm()">${L.redo}</button></div>`;
     try{breakResult();}catch(_){}
     saveSession();
+    document.body.classList.add('has-result');
     box.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -2119,8 +2183,9 @@ async function runCompat(){
         <div class="chat-in"><input id="chatText" placeholder="${L.ph}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${L.send}</button></div></div>
       <div class="actions"><button class="aibtn" style="animation:none" onclick="downloadPdf()">🖨 ${({ko:'궁합 명리서 PDF 저장',en:'Save compatibility PDF',ja:'相性の鑑定書をPDF保存',zh:'保存合婚命书PDF'})[LANG]||'Save compatibility PDF'}</button>
         <button class="share" onclick="alert('${isK?'궁합 결과를 캡처해서 상대에게 보내보세요':'Screenshot your match and share it'}')">${IC.cam}${L.share}</button>
-        <button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">${L.redo}</button></div>`;
+        <button class="redo" onclick="redoForm()">${L.redo}</button></div>`;
     breakResult();renderCompatTopics(t.cv);saveSession(); // 궁합 결과도 저장(탭 이동·새로고침 후 복원)
+    document.body.classList.add('has-result');
   }catch(e){
     box.innerHTML=`<div class="block"><p style="color:var(--hong)">${errMsg(e)}</p><button class="ttsbtn" style="margin-top:12px" onclick="run()">${IC.spark}${U('retry')}</button></div>`;
   }
@@ -2198,6 +2263,14 @@ const KNAME_SUR=[ // 성씨 자원오행별
   {h:'洪',k:'홍',r:'Hong',el:'水'},{h:'沈',k:'심',r:'Shim',el:'水'},{h:'河',k:'하',r:'Ha',el:'水'},
   {h:'南',k:'남',r:'Nam',el:'火'},{h:'丁',k:'정',r:'Jeong',el:'火'},
 ];
+/* 이름 한자의 뜻 — 영어 뜻(e)을 일본어·중국어 화면에서도 그대로 쓰지 않도록 언어별 뜻을 따로 둔다 */
+const KNAME_MEAN={
+  榮:{ja:'繁栄・栄光',zh:'繁荣·荣耀'},桐:{ja:'桐の木',zh:'梧桐树'},松:{ja:'松・節操',zh:'松·气节'},楨:{ja:'堅い木材',zh:'坚实的木材'},蓮:{ja:'蓮の花',zh:'莲花'},柔:{ja:'しなやか',zh:'柔韧'},
+  炫:{ja:'輝く',zh:'闪耀'},熙:{ja:'明るく和やか',zh:'光明和乐'},煜:{ja:'輝き',zh:'光辉'},旻:{ja:'秋の空',zh:'秋日天空'},昭:{ja:'明るい',zh:'明亮'},晶:{ja:'水晶・澄んだ',zh:'水晶·清澈'},
+  均:{ja:'調和・均等',zh:'均衡'},圭:{ja:'玉・尊い',zh:'玉圭·尊贵'},城:{ja:'城・堅固',zh:'城池·坚固'},培:{ja:'育む',zh:'培育'},娥:{ja:'美しさ',zh:'美丽'},妍:{ja:'美しい',zh:'娇美'},
+  鎭:{ja:'落ち着き',zh:'沉稳'},錦:{ja:'錦・華やか',zh:'锦·华美'},鐘:{ja:'鐘・響き',zh:'钟·回响'},銀:{ja:'銀・尊い',zh:'银·珍贵'},珠:{ja:'真珠',zh:'珍珠'},瑞:{ja:'めでたい',zh:'祥瑞'},
+  潤:{ja:'潤い',zh:'润泽'},澈:{ja:'澄んだ',zh:'清澈'},河:{ja:'川・大きな流れ',zh:'河·大流'},泉:{ja:'泉',zh:'泉'},淑:{ja:'しとやか',zh:'娴淑'},汀:{ja:'水辺',zh:'水边'}
+};
 const KNAME_EL={木:{ko:'목(木)',en:'Wood (木)',ja:'木',zh:'木'},火:{ko:'화(火)',en:'Fire (火)',ja:'火',zh:'火'},土:{ko:'토(土)',en:'Earth (土)',ja:'土',zh:'土'},金:{ko:'금(金)',en:'Metal (金)',ja:'金',zh:'金'},水:{ko:'수(水)',en:'Water (水)',ja:'水',zh:'水'}};
 const KNAME_L={
   ko:{title:'당신의 한국 이름',sub:'사주에 부족한 기운을 채워 지은 한자 이름',why:'왜 이 이름?',fillA:'사주에 부족한',fillB:'기운을 채워 균형을 맞춘 이름이에요.',elword:e=>KNAME_EL[e].ko},
@@ -2244,7 +2317,8 @@ function koreanName(d,chart,해석){
     const noteL={ko:'틱톡·인스타 스토리에 바로 올리는 1080×1920',en:'1080×1920 — ready for TikTok & Instagram Story',ja:'TikTok・インスタのストーリーにそのまま 1080×1920',zh:'1080×1920，直接发 TikTok / IG 快拍'}[LANG]||'';
     const charHtml=[c1,c2].map(c=>{
       const el=Object.keys(KNAME_HANJA).find(k=>KNAME_HANJA[k].some(x=>x.h===c.h));
-      return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${c.r}</span><em>${ko?c.m:c.e}</em><i>${L.elword(el)}</i></div></div>`;
+      const mean=ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e); // JA·ZH는 현지어 뜻(영어 뜻풀이가 남지 않게)
+      return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${c.r}</span><em>${mean}</em><i>${L.elword(el)}</i></div></div>`;
     }).join('');
     return `<div class="block knm knm-top" id="sec-name" style="--tc:var(--gold)"><div class="knm-kick">${kickL}</div><h3>${L.title}</h3>
       <p class="knm-sub">${src}${L.sub}</p>
@@ -2336,6 +2410,7 @@ function run(){
       <div class="who"><span class="em">${avatar(picked)}</span><b>${t.nm}</b> 선생님이 봐드립니다</div>
       <div class="oneline">${r.P.head}</div>
     </div>
+    ${lockTopBar()}
     ${coreSummary(r)}
     ${koreanName(d,chart,chart.해석)}<!-- 바이럴 핵심: 결과 상단(요약 바로 아래)에서 반드시 보이게 -->
     <div class="block" data-concern="rel" style="--tc:var(${t.cv})"><h3>당신이라는 사람</h3><p>${r.P.me}</p>
@@ -2372,8 +2447,7 @@ function run(){
     ${goldenTime(d,age,chart.이름)}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${t.nm} 선생님의 정밀 해석</h3>
       <p style="margin-bottom:12px">위는 <b>1차 요약</b>이에요. 이제 <b>2차 — ${chart.이름?`${chart.이름}님`:'당신'}의 사주를 실제로 계산한 맞춤 해석</b>이에요. 누구에게나 하는 말이 아니라 <b>${chart.이름?`${chart.이름}님`:'당신'}만의 명식</b>을 <b>${t.nm}</b>의 말투로 해석해 연애·결혼·재물·직업·건강의 <b>'언제'</b>까지 짚어드려요.</p>
-      <button class="aibtn" onclick="askAI()">${isLocked()?`${t.nm} 정밀 해석 열기 · ${priceMain()}`:`${IC.spark}${t.nm} 정밀 해석 받기`}</button>
-      ${isLocked()?`<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">${({ko:'한 번 결제하면 <b style="color:var(--paperdim)">정밀 리포트 + 1:1 질문 5회 + 궁합</b>까지 이 화면에서 다 열립니다.',en:'One unlock opens the <b style="color:var(--paperdim)">full reading, 5 follow-up questions and compatibility</b> on this screen.',ja:'一度の決済で<b style="color:var(--paperdim)">精密鑑定＋質問5回＋相性</b>までこの画面で全部開きます。',zh:'一次解锁即可在本页打开<b style="color:var(--paperdim)">精读＋5次追问＋合婚</b>。'})[LANG]||''}</p>`:''}
+      ${isLocked()?`<p class="lc-inline-note" style="margin:0;font-size:13px;color:var(--paperdim)">${IC.lock} ${t.nm} 선생님의 정밀 해석은 <b style="color:var(--gold2)">위 잠금 안내</b>에서 결제 한 번으로 열립니다 — 이 화면 전체가 함께 열려요.</p>`:`<button class="aibtn" onclick="askAI()">${IC.spark}${t.nm} 정밀 해석 받기</button>`}
       <div id="ai-box"></div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${t.nm}에게 더 물어보기</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">아래 주제를 <b style="color:var(--gold)">눌러보세요</b> — <b>${t.nm}</b>${josa(t.nm,"이/가")} 그 주제만 콕 짚어 바로 답해드려요.</p>
@@ -2389,12 +2463,13 @@ function run(){
       <button class="saveh" onclick="saveReportHtml()">${lv(SAVE_L).btn}</button>
       <p class="saveh-hint">${lv(SAVE_L).hint}</p>
       <button class="share" onclick="shareCard()">${IC.cam}이 소름 이미지로 저장·공유</button>
-      <button class="redo" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">↑ 다른 선생님으로 다시 보기</button>
+      <button class="redo" onclick="redoForm()">↑ 다른 생년월일·선생님으로 다시 보기</button>
     </div>`;
   renderTopics(t.cv);
   breakResult();
   reorderByConcern();
   saveSession();
+  document.body.classList.add('has-result');
   (document.getElementById("summaryCard")||document.getElementById("result")).scrollIntoView({behavior:"smooth",block:"start"});
 }
 // 외국어 결과(A안): 시각요소는 그대로 + 본문은 AI가 그 언어로 스트리밍 생성
@@ -2409,6 +2484,7 @@ function renderForeign(t,d,w,noTime,conv){
     ${conv?`<div class="conv">${conv}</div>`:""}
     <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div><div class="kf-hero">${F.kfHero||'K-FORTUNE'}</div></div>
     ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
+    ${lockTopBar()}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     ${isLocked()?lockCTA():''}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
@@ -2416,9 +2492,9 @@ function renderForeign(t,d,w,noTime,conv){
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${F.myeongsik}</h3>
-      <table style="text-align:center"><tr><th>時</th><th>日</th><th>月</th><th>年</th></tr>
+      <table style="text-align:center"><tr>${(()=>{const P=({en:['Hour','Day','Month','Year'],ja:['時','日','月','年'],zh:['时','日','月','年']})[LANG]||['Hour','Day','Month','Year'];return P.map(x=>`<th>${x}</th>`).join('');})()}</tr>
       <tr><td class="hanja">${noTime?'—':d.P.hour.h}</td><td class="hanja">${d.P.day.h}</td><td class="hanja">${d.P.month.h}</td><td class="hanja">${d.P.year.h}</td></tr></table>
-      <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${d.dm[0]} · ${w.sun[0]} ☉ · ${w.moon[0]} ☾</p></div>
+      <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${d.dm[0]} · ${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾</p></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${TT(picked).nm} · ${F.ask}</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${F.askDesc}</p>
       <div class="followups" id="topics"></div>
@@ -2432,6 +2508,7 @@ function renderForeign(t,d,w,noTime,conv){
     <div class="note">${F.note}</div>`;
   saveSession();
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
+  document.body.classList.add('has-result');
   autoForeignReport(); // 잠금 상태면 서버 'teaser'(무료 맛보기)로 짧게 생성하고 잠금카드는 위에서 렌더
   (document.getElementById("summaryCard")||document.getElementById("result")).scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -2505,7 +2582,7 @@ function restoreSession(){
     if(s.kn)window._KN=s.kn;
     const r=document.getElementById('result');
     const htmlLang=(typeof LANG!=='undefined')?LANG:'';
-    if(s.html&&r&&(!s.lang||s.lang===htmlLang)){r.innerHTML=s.html;} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
+    if(s.html&&r&&(!s.lang||s.lang===htmlLang)){r.innerHTML=s.html;document.body.classList.add('has-result');} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
     else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; } // 언어가 다르면 현재 언어로 새로 생성
     try{breakResult();}catch(e){}
     try{if(CTX&&CTX.chat&&CTX.chat.length>0)renderChat();}catch(e){}
@@ -2516,10 +2593,11 @@ function restoreSession(){
   }catch(e){}
 }
 function showRestoreBanner(){try{
+  document.querySelectorAll('#restoreBanner').forEach(e=>e.remove()); // 언어 전환·재호출 시 중복 생성 방지
   const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s||(!s.date&&!s.html))return;
   if(sessExpired(s)){localStorage.removeItem(SESS_KEY);return;}
   const wrap=document.querySelector('.wrap'),card=document.getElementById('form');if(!wrap||!card)return;
-  const b=document.createElement('div');b.className='restore-banner';
+  const b=document.createElement('div');b.className='restore-banner';b.id='restoreBanner';
   const nq=(s.chat||[]).filter(m=>m.role==='user').length;
   const otherLang=!!(s.lang&&s.lang!==LANG); // 다른 언어로 저장된 리포트면 복원 대신 '이 언어로 다시 만들기' 안내
   const cnt=(s.html)
@@ -3054,6 +3132,16 @@ function mdToHtml(md){
   if(typeof LANG!=='undefined'&&LANG!=='ko')md=String(md||'').replace(/[\(（]\s*[가-힣]{1,6}(?:[·\s][가-힣]{1,6}){0,2}\s*[\)）]/g,'');
   return (md||"").split("\n").map(raw=>{
   let l=raw.trim();if(!l)return "";
+  // 빈 항목 필터 — AI가 남긴 "--", "—", 따옴표만 있는 불릿은 빈 줄로 그리지 않는다
+  if(/^["'“”‘’\-–—•·*\s]+$/.test(l))return "";
+  const _li=l.match(/^(?:[-*•]|\d+[.)])\s*(.*)$/);
+  if(_li&&/^["'“”‘’\-–—•·*\s]*$/.test(_li[1]))return "";
+  // 외국어 안전망: 한글로만 된 제목·문장(예: "## 무료 맛보기", "무료 맛보기 3개 항목…")은 남기지 않는다
+  if(typeof LANG!=='undefined'&&LANG!=='ko'&&/[가-힣]/.test(l)){
+    if(/^#{1,4}\s*/.test(l))return "";
+    const stripped=l.replace(/[가-힣]/g,'').replace(/[\p{P}\p{S}\s\d]/gu,'');
+    if(stripped.length<=1)return "";
+  }
   l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
   l=l.replace(/(^|[^*])\*([^*\n]{1,80})\*(?!\*)/g,"$1<em>$2</em>"); // EN 마크다운 *italic* → <em>
   l=l.replace(/(20\d\d년?|\b\d{1,3}세)/g,'<span class="yr">$1</span>');
@@ -3097,7 +3185,7 @@ function fillDob(yId,mId,dId,hiddenId){
   const suf=DATE_SUF[LANG]||DATE_SUF.en||DATE_SUF.ko;
   // ⚠ 생년월일 기본값 금지: 미리 채워두면 사용자가 안 고른 날짜로 그럴듯한 리포트가 나와 치명적(띠·명식 전부 틀림).
   // 반드시 '미선택'으로 시작하고, 셋 다 고를 때만 히든값을 채운다(run()의 needDob 가드가 작동).
-  const PH=({ko:['생년','월','일'],en:['Year','Month','Day'],ja:['生年','月','日'],zh:['出生年','月','日']})[LANG]||['Year','Month','Day'];
+  const PH=({ko:['생년','월','일'],en:['YYYY','MM','DD'],ja:['生年','月','日'],zh:['出生年','月','日']})[LANG]||['YYYY','MM','DD']; // EN은 좁은 칸에서 'Month'가 'Mont'로 잘리지 않게 짧은 표기
   const ALB=({ko:['연도','월','일'],en:['Year','Month','Day'],ja:['年','月','日'],zh:['年','月','日']})[LANG]||['Year','Month','Day'];
   yS.setAttribute('aria-label',ALB[0]);mS.setAttribute('aria-label',ALB[1]);dS.setAttribute('aria-label',ALB[2]); // 언어별 aria-label
   const _p=String(hid.value||'').split('-').map(Number);
@@ -3142,10 +3230,10 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'음력·시간대 설정',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
-  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',adv:'农历·时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'음력·시간대 설정',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주 만세력 × 서양 점성술 교차검증'},
+  en:{solo:'My Saju',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Lunar date · time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · SAJU × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'旧暦・タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'K-FORTUNE · 四柱 × 韓国名 × タイミング',kf:'K-FORTUNE',kfKr:'韓国名とタイミング'},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'农历·时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'K-FORTUNE · 八字 × 韩国名 × 时机',kf:'K-FORTUNE',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -3167,13 +3255,13 @@ const STATIC_I18N={
       wTitle:'Why Wheny',w1t:'We pin your "when" to the year and month',w1d:'Not feel-good fortunes. Your chart is computed on an ephemeris <b style="color:#c7bfa9">verified against KASI</b> (Korea Astronomy & Space Science Institute) down to the minute — so marriage, career moves and money are pinned to <b style="color:#e7d3a1">a year and month</b>, with reasons.',w2t:'Verify the past before you pay',w2d:'The free reading first calls out <b style="color:#c7bfa9">the turning points of your past</b>. If it nails where your life bent, you can trust where it points next. Cancel before generation for a <b style="color:#8fbf86">100% refund</b>.'},
   ja:{n1:'命式・大運・星座は実際の<b>万年暦・天文計算値</b>です。',n2:'旧暦は近似変換（閏月の境界年は公式の節気データで補正）。',n3:'<b>占い師の詳しい鑑定</b>は決済後に提供されます。',n3free:'<b style="color:#8fbf86">今は無料公開期間</b> — 決済なしで詳しい鑑定・質問・相性まですべてご利用いただけます。',freeNote:'今は<b style="color:#8fbf86">無料公開期間</b> — 決済なしですべて利用できます',
       pTag:'有料商品のご案内',pName:'Wheny 精密四柱鑑定',pDesc:'占い師が命式（四柱推命）と西洋占星術を直接読み、<b style="color:#c7bfa9">恋愛・結婚・財運・仕事・健康・タイミング</b>を詳しく鑑定します。追加質問・相性も含む、決済後すぐオンライン提供のデジタルコンテンツです。',cur:'ウォン',trustKasi:'KASI暦データ基準の万年暦',trustRefund:'100%返金保証',trustSecure:'安全決済',
-      badge:'ローンチ特価',hook:'結婚・転職・お金が<b>「いつ」</b>か — 年と月まで的確に',g1:'恋愛・結婚運が弾ける<b>年・月</b>',g2:'お金が入る時期と漏れる穴',g3:'仕事・転職・事業の最適<b>タイミング</b>',g4:'姓名判断＋相性（お相手の命式も）',g5:'占い師への<b>追加質問5回まで</b>（会話を記憶）',anchor:'対面鑑定3〜5万ウォン・電話相談3万ウォン',guarantee:'鑑定生成前のキャンセルは100%返金',cta:'今すぐ私のタイミングを見る',
+      badge:'ローンチ特価',hook:'結婚・転職・お金が<b>「いつ」</b>か — 年と月まで的確に',g1:'恋愛・結婚運が弾ける<b>年・月</b>',g2:'お金が入る時期と漏れる穴',g3:'仕事・転職・事業の最適<b>タイミング</b>',g4:'姓名判断＋相性（お相手の命式も）',g5:'占い師への<b>追加質問5回まで</b>（会話を記憶）',anchor:'対面鑑定3〜5万円・電話相談3万円',guarantee:'鑑定生成前のキャンセルは100%返金',cta:'今すぐ私のタイミングを見る',
       pay:'決済手段: クレジットカード・PayPal（Gumroad 安全決済 · $4.90）',deliver:'提供方法: 決済完了後すぐ画面でオンライン提供',refundLbl:'返金',refundLink:'返金・キャンセル方針',refundTail:'に従います（コンテンツ生成前のキャンセルは全額返金）。',
       fTerms:'利用規約',fPrivacy:'プライバシーポリシー',fRefund:'返金・キャンセル',lBiz:'商号',lRep:'代表者',lReg:'事業者登録番号',lMail:'通信販売業申告番号',lAddr:'所在地',lTel:'カスタマーセンター',lEmail:'メール',lHost:'ホスティング提供',disc:'本サービスの鑑定は参考・娯楽用であり、専門的な助言に代わるものではありません。',vBiz:'Laurenchoo Company Inc.',vRep:'Choo Se-eun',vAddr:'78 Centum jungang-ro, Haeundae-gu, Busan 48059, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       wTitle:'なぜWhenyなのか',w1t:'「いつ」を年・月まで特定します',w1d:'耳ざわりの良い占いではありません。<b style="color:#c7bfa9">韓国天文研究院(KASI)暦データ基準の万年暦</b>で節気を分単位まで計算し、結婚・転職・お金が<b style="color:#e7d3a1">何年何月</b>かを根拠とともに示します。',w2t:'まず過去が当たるか確かめてから',w2d:'無料鑑定がまず<b style="color:#c7bfa9">あなたの過去の転機</b>(流れが変わった年齢)を当てるか確認してください。過去が当たってこそ未来も信じられます。生成前のキャンセルは<b style="color:#8fbf86">100%返金</b>。',obEyebrow:'K-FORTUNE · 四柱推命とは？',obTitle:'生まれた八文字が、<b style="color:#e7d3a1">韓国名</b>と<b style="color:#e7d3a1">「いつ」</b>になる。',ob1t:'本物の韓国名',ob1d:'韓国では命式に足りない気を漢字の名前で補います。名前・漢字・その理由まで一度に受け取れます。',ob2t:'性格ではなく年表',ob2d:'四柱推命は六十干支と10年単位の大運で、恋愛・お金・仕事の転機を年と月で示します。',ob3t:'計算してから、人として読む',ob3d:'命式は分単位で計算し、太陽・月の星座と照らし合わせたうえで、選んだ占い師が読みます。'},
   zh:{n1:'命盘·大运·星座为真实的<b>万年历·天文推算值</b>。',n2:'农历为近似换算（闰月边界年以官方节气数据校正）。',n3:'<b>老师的精细解读</b>在付款后提供。',n3free:'<b style="color:#8fbf86">现为免费公开期</b> — 无需付款即可使用精细解读·提问·合婚全部功能。',freeNote:'现为<b style="color:#8fbf86">免费公开期</b> — 无需付款即可全部使用',
       pTag:'付费商品说明',pName:'Wheny 精密八字解读',pDesc:'老师直接研读命盘（八字）与西洋占星，详细解读<b style="color:#c7bfa9">恋爱·婚姻·财运·事业·健康·时机</b>。含追问与合婚，付款后即时在线提供的数字内容。',cur:'韩元',trustKasi:'基于KASI节气·农历数据',trustRefund:'100%退款保证',trustSecure:'安全支付',
-      badge:'上线特价',hook:'结婚·跳槽·财运<b>「何时」</b>——精确到年和月',g1:'恋爱·婚姻运爆发的<b>年·月</b>',g2:'财运进账的时机与漏财之处',g3:'事业·跳槽·创业的最佳<b>时机</b>',g4:'姓名学＋合婚（含对方命盘）',g5:'向老师<b>追问5次</b>（记住对话）',anchor:'线下算命3~5万韩元·电话咨询3万韩元',guarantee:'内容生成前取消可100%退款',cta:'立即查看我的时机',
+      badge:'上线特价',hook:'结婚·跳槽·财运<b>「何时」</b>——精确到年和月',g1:'恋爱·婚姻运爆发的<b>年·月</b>',g2:'财运进账的时机与漏财之处',g3:'事业·跳槽·创业的最佳<b>时机</b>',g4:'姓名学＋合婚（含对方命盘）',g5:'向老师<b>追问5次</b>（记住对话）',anchor:'线下算命 $25–40 · 电话咨询 $25',guarantee:'内容生成前取消可100%退款',cta:'立即查看我的时机',
       pay:'支付方式: 信用卡·PayPal（Gumroad 安全结算 · $4.90）',deliver:'提供方式: 付款完成后即时在页面在线提供',refundLbl:'退款',refundLink:'退款·撤销政策',refundTail:'（内容生成前取消可全额退款）。',
       fTerms:'服务条款',fPrivacy:'隐私政策',fRefund:'退款·撤销',lBiz:'商号',lRep:'代表',lReg:'营业执照号',lMail:'通信销售申告号',lAddr:'地址',lTel:'客服',lEmail:'邮箱',lHost:'主机托管',disc:'本服务的解读仅供参考·娱乐，不能替代专业咨询。',vBiz:'Laurenchoo Company Inc.',vRep:'Choo Se-eun',vAddr:'78 Centum jungang-ro, Haeundae-gu, Busan 48059, Republic of Korea',vMailNo:'2024-Busan Haeundae-0897',
       wTitle:'为什么选 Wheny',w1t:'把「何时」精确到年和月',w1d:'不是只说好话的运势。以<b style="color:#c7bfa9">韩国天文研究院(KASI)节气·农历数据的万年历</b>将节气计算到分钟级，结婚·跳槽·财运<b style="color:#e7d3a1">在哪年哪月</b>，连同依据一并点破。',w2t:'先验证过去，再决定付费',w2d:'先看免费解读能否说中<b style="color:#c7bfa9">你过去的转折点</b>(人生转向的年龄)。过去说得准，未来才值得信。内容生成前取消<b style="color:#8fbf86">100%退款</b>。',obEyebrow:'K-FORTUNE · 初识八字？',obTitle:'你出生的八个字，会成为你的<b style="color:#e7d3a1">韩国名字</b>与<b style="color:#e7d3a1">「何时」</b>。',ob1t:'真正的韩国名字',ob1d:'在韩国，人们用汉字名补足命盘所缺之气。名字、汉字与其中的理由，一次给你。',ob2t:'不是性格，而是时间表',ob2d:'八字以六十甲子与十年大运，把爱情、金钱、事业的转折落到具体年份与月份。',ob3t:'先计算，再由人解读',ob3d:'命盘精确到分钟推算，并与太阳·月亮星座交叉验证，再由老师解读。'},
@@ -3185,7 +3273,7 @@ function payMethodText(s){
   const p=payProviderId();
   if(p==='portone')return ({ko:'결제수단: 신용·체크카드 등 (전자결제대행 PortOne · 5,900원)',en:'Payment: credit/debit card (PortOne secure checkout, ₩5,900)',ja:'決済手段: クレジットカード（PortOne 安全決済 · ₩5,900）',zh:'支付方式: 信用卡（PortOne 安全结算 · ₩5,900）'})[LANG]||'';
   if(p==='lemonsqueezy')return ({ko:'결제수단: 신용·체크카드 · PayPal (Lemon Squeezy 안전 결제 · $4.90)',en:'Payment: card or PayPal via Lemon Squeezy ($4.90)',ja:'決済手段: クレジットカード・PayPal（Lemon Squeezy 安全決済 · $4.90）',zh:'支付方式: 信用卡·PayPal（Lemon Squeezy 安全结算 · $4.90）'})[LANG]||'';
-  return ({ko:'결제수단: 신용·체크카드 · PayPal (해외 결제 Gumroad 안전 결제 · $4.90)',en:s.pay,ja:s.pay,zh:s.pay})[LANG]||s.pay;
+  return ({ko:'결제수단: 신용·체크카드 · PayPal (해외 결제 Gumroad 안전 결제 · $4.90 · 카드 청구 약 6,500원)',en:s.pay,ja:s.pay,zh:s.pay})[LANG]||s.pay;
 }
 function renderStatic(){
   const s=STATIC_I18N[LANG]||STATIC_I18N.en||STATIC_I18N.ko;
@@ -3292,6 +3380,8 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   renderStatic();
   renderAstraBadge();
   if(typeof loadReviews==='function')loadReviews();
+  try{showRestoreBanner();}catch(e){}   // 복원 배너도 언어에 맞춰 다시 그린다(영어 배너가 한국어 화면에 남던 문제)
+  try{if(typeof window.refreshSurveyLang==='function')window.refreshSurveyLang();}catch(e){} // 이탈 설문 문구도 현재 언어로
 }
 // ── 후기(리뷰) ──
 const REVIEW_L={
@@ -4515,20 +4605,24 @@ function pdfToolbarI18N(){return ({
    스스로 완결되는 HTML 파일로 묶어 바로 내려받는다. 열어서 인쇄하면 그대로 PDF가 된다. */
 const SAVE_L={
   ko:{btn:'📥 리포트 저장 (.html)',hint:'모바일(틱톡 인앱 포함)에서 파일로 바로 소장 — 열어서 인쇄하면 PDF가 됩니다.',
-    ok:'저장했어요. 파일 앱에서 열어보세요.',fail:'저장을 시작하지 못했어요. 브라우저 인쇄 버튼으로 PDF 저장을 시도해주세요.'},
+    ok:'저장했어요. 파일 앱에서 열어보세요.',fail:'저장을 시작하지 못했어요. 브라우저 인쇄 버튼으로 PDF 저장을 시도해주세요.',
+    locked:'잠금을 해제하면 리포트를 파일로 저장할 수 있어요 — 잠금 안내로 이동합니다.'},
   en:{btn:'📥 Save report (.html)',hint:'Works on mobile, incl. in-app browsers — open it anytime; print it to get a PDF.',
-    ok:'Saved. Open it from your Files app.',fail:'Couldn’t start the download. Try the print button to save as PDF.'},
+    ok:'Saved. Open it from your Files app.',fail:'Couldn’t start the download. Try the print button to save as PDF.',
+    locked:'Unlock the reading to save it as a file — taking you to the unlock card.'},
   ja:{btn:'📥 鑑定書を保存 (.html)',hint:'スマホ(アプリ内ブラウザ含)でもファイル保存 — 開いて印刷すればPDFになります。',
-    ok:'保存しました。ファイルアプリから開けます。',fail:'保存を開始できませんでした。印刷ボタンでPDF保存をお試しください。'},
+    ok:'保存しました。ファイルアプリから開けます。',fail:'保存を開始できませんでした。印刷ボタンでPDF保存をお試しください。',
+    locked:'ロックを解除すると鑑定書をファイルで保存できます — 解除案内へ移動します。'},
   zh:{btn:'📥 保存报告 (.html)',hint:'手机（含应用内浏览器）也能存成文件 — 打开后打印即可转成PDF。',
-    ok:'已保存，可在文件App中打开。',fail:'无法开始下载。请用打印按钮保存为PDF。'}
+    ok:'已保存，可在文件App中打开。',fail:'无法开始下载。请用打印按钮保存为PDF。',
+    locked:'解锁后即可将报告保存为文件 — 正在前往解锁说明。'}
 };
 function flash(msg){
   try{const d=document.createElement('div');d.className='flash';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>{try{d.remove();}catch(e){}},3400);}catch(e){}
 }
 function saveReportHtml(){
   const S=lv(SAVE_L);
-  if(isLocked()){const lc=document.querySelector('.lockcard');if(lc){lc.scrollIntoView({behavior:'smooth',block:'center'});}return;}
+  if(isLocked()){flash(S.locked);const lc=document.querySelector('.lockcard')||document.querySelector('.locktop');if(lc){lc.scrollIntoView({behavior:'smooth',block:'center'});}return;}
   const src=document.getElementById('result');
   if(!src||!((src.textContent||'').trim())||!CTX){alert(S.fail);return;}
   let inner='';

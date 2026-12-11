@@ -21,10 +21,10 @@ const PRODUCTS=[
    en:[['Peak years','At what age things open up most'],['Lifetime wealth','When money tends to flow in'],['Years to pause','When to hold off on big decisions']],
    ja:[['人生のピーク','何歳ごろ大きく開けるか'],['生涯の金運','お金が集まりやすい時期'],['慎重にしたい年','大きな決断を待ちたいとき']],
    zh:[['人生巅峰','几岁时最顺'],['一生财运','钱财聚集的时期'],['谨慎之年','宜暂缓大决定的年份']]},
-  lines:{ko:['일과 자리가 가장 크게 풀리는 해는 {Y}년이에요.','재물 흐름이 가장 좋은 시기는 {Y}~{Y}년이에요.','큰 결정을 미루고 숨을 고를 해는 {Y}년이에요.','다음 10년 대운은 {A}세에 바뀌어요.'],
-   en:['Your career opens up most in {Y}.','Your strongest money window is {Y}–{Y}.','The year to pause on big decisions is {Y}.','Your next 10-year cycle begins at age {A}.'],
-   ja:['仕事と立場がいちばん開けるのは{Y}年です。','金運の流れがいちばん良いのは{Y}〜{Y}年です。','大きな決断を待ちたい年は{Y}年です。','次の10年運（大運）は{A}歳で切り替わります。'],
-   zh:['事业与地位最顺的一年是{Y}年。','财运最旺的时期是{Y}～{Y}年。','宜暂缓大决定的一年是{Y}年。','下一个十年大运从{A}岁开始。']}},
+  lines:{ko:['일과 자리가 가장 크게 풀리는 해는 {Y}년이에요.','재물 흐름이 가장 좋은 시기는 {Y}~{Y}년이에요.','큰 결정을 미루고 숨을 고를 해는 {Y}년이에요.','다음 10년 대운이 바뀌는 해가 인생의 분기점이 돼요.'],
+   en:['Your career opens up most in {Y}.','Your strongest money window is {Y}–{Y}.','The year to pause on big decisions is {Y}.','The year your next 10-year cycle turns is the turning point.'],
+   ja:['仕事と立場がいちばん開けるのは{Y}年です。','金運の流れがいちばん良いのは{Y}〜{Y}年です。','大きな決断を待ちたい年は{Y}年です。','次の10年運（大運）が切り替わる年が人生の分岐点になります。'],
+   zh:['事业与地位最顺的一年是{Y}年。','财运最旺的时期是{Y}～{Y}年。','宜暂缓大决定的一年是{Y}年。','下一个十年大运交替之年，就是人生的分水岭。']}},
  {id:'love',concern:'love',mode:'solo',persona:'doryeong',
   k:{ko:'연애운',en:'Love',ja:'恋愛運',zh:'桃花运'},
   q:{ko:'다음 인연은\n언제 올까?',en:'When will I meet\nmy next person?',ja:'次の恋は\nいつ来る？',zh:'下一段缘分\n何时到来？'},
@@ -92,6 +92,8 @@ const TXT={
  shelfK:{ko:'WHENY · 무엇이 궁금하세요',en:'WHENY · WHAT DO YOU WANT TO KNOW',ja:'WHENY · 何が知りたい？',zh:'WHENY · 你想知道什么'},
  shelfT:{ko:'가장 궁금한 ‘언제’를 골라 보세요',en:'Pick the “when” you want to know',ja:'いちばん知りたい「いつ」を選んで',zh:'选出你最想知道的“何时”'},
  see:{ko:'미리보기',en:'Preview',ja:'見てみる',zh:'预览'},
+ arrPrev:{ko:'이전 카드',en:'Previous',ja:'前へ',zh:'上一张'},
+ arrNext:{ko:'다음 카드',en:'Next',ja:'次へ',zh:'下一张'},
  threeT:{ko:'이 풀이에서 알 수 있는 세 가지',en:'Three things this reading answers',ja:'この鑑定でわかる3つのこと',zh:'这份解读回答的三件事'},
  linesT:{ko:'내 풀이엔 이렇게 적혀 있어요',en:'Your reading will say',ja:'あなたの鑑定にはこう書かれます',zh:'你的解读会这样写'},
  note:{ko:'가린 칸은 내 생년월일로 채워져요. 무료 미리보기로 먼저 확인하고, 미래 시기는 원할 때만 열면 돼요.',
@@ -112,7 +114,10 @@ const T=k=>L4(TXT[k]);
 
 function blurLine(s,seed){
   let i=0;const r=()=>{i++;return (seed*7+i*13)%10;};
-  return esc(s)
+  const ys=27+(seed%4); // 기간 표기는 항상 시작<끝이 되게(2027~2029 등) 고정
+  let t=String(s).replace(/\{Y\}\s*[~〜–—-]\s*\{Y\}/g,'{YR}'); // '{Y}~{Y}' 범위 역전 방지
+  return esc(t)
+    .replace(/\{YR\}/g,()=>`20<span class="wx-b">${ys}</span>~20<span class="wx-b">${ys+2}</span>`)
     .replace(/\{Y\}/g,()=>`20<span class="wx-b">${2+r()%2}${r()}</span>`)
     .replace(/\{A\}/g,()=>`<span class="wx-b">${3+r()%3}${r()}</span>`)
     .replace(/\{M\}/g,()=>LANG==='en'?`<span class="wx-b">Mar</span>`:`<span class="wx-b">${1+r()}</span>`)
@@ -160,8 +165,7 @@ const css=`
 #form.wx-flash{animation:wxFlash 1.4s ease 1}
 @keyframes wxFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--gold2),0 0 40px -6px rgba(231,211,161,.5)}}
 body.wx-has-bar{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
-body.wx-has-bar.wx-nobar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-.wx-bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:900;display:flex;justify-content:center;pointer-events:none;transition:transform .3s,opacity .3s}
+body.wx-has-bar.wx-nobar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.wx-bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:900;display:flex;justify-content:center;pointer-events:none;transition:transform .3s,opacity .3s}
 .wx-nobar .wx-bar{transform:translateY(30px);opacity:0}
 .wx-bari{pointer-events:auto;width:min(600px,100%);margin:0 10px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;
   background:rgba(21,21,28,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(201,169,97,.3);box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}
@@ -174,7 +178,7 @@ body.wx-has-bar.wx-nobar{padding-bottom:calc(70px + env(safe-area-inset-bottom))
 .wx-tab svg{width:21px;height:21px}
 .wx-tab.on{color:var(--gold2)}
 .wx-dot{position:absolute;top:7px;left:calc(50% + 8px);width:7px;height:7px;border-radius:50%;background:#e0483c}
-.flash{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+.flash{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .wx-sheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);animation:wxFade .2s}
 @keyframes wxFade{from{opacity:0}to{opacity:1}}
 .wx-shi{width:min(600px,100%);max-height:88vh;overflow:auto;background:var(--ink2,#101015);border:1px solid rgba(201,169,97,.25);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:wxUp .28s ease}
@@ -221,7 +225,7 @@ function renderShelf(){
   const form=$('form');if(!form)return;
   if(!sh){sh=document.createElement('section');sh.id='wxShelf';sh.className='wx-shelf';form.parentNode.insertBefore(sh,form.nextSibling);} // 입력폼을 첫 화면에, 상품 선반은 폼 아래
   sh.innerHTML=`<div class="wx-shk">${esc(T('shelfK'))}</div><div class="wx-sht">${esc(T('shelfT'))}</div>`+
-   `<div class="wx-railw"><button type="button" class="wx-arr l" aria-label="Previous" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:-260,behavior:'smooth'})">‹</button><button type="button" class="wx-arr r" aria-label="Next" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:260,behavior:'smooth'})">›</button><div class="wx-rail" role="list">`+PRODUCTS.map(p=>
+   `<div class="wx-railw"><button type="button" class="wx-arr l" aria-label="${esc(T('arrPrev'))}" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:-260,behavior:'smooth'})">‹</button><button type="button" class="wx-arr r" aria-label="${esc(T('arrNext'))}" onclick="this.parentNode.querySelector('.wx-rail').scrollBy({left:260,behavior:'smooth'})">›</button><div class="wx-rail" role="list">`+PRODUCTS.map(p=>
     `<button type="button" role="listitem" class="wx-card${cur===p.id?' on':''}" data-p="${p.id}" onclick="WX.open('${p.id}')" aria-label="${esc(L4(p.k))}: ${esc(L4(p.q).replace(/\n/g,' '))}">`+
      coverHTML(p)+`<span class="wx-cgo">${esc(T('see'))} ↗</span>`+
      `<span class="wx-ct"><span class="wx-ck">${esc(L4(p.k))}</span><span class="wx-cq">${nl(L4(p.q))}</span><span class="wx-cs">${esc(L4(p.s))}</span></span></button>`).join('')+`</div></div>`;
@@ -273,11 +277,8 @@ const ICO={
  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9.5 13h5"/></svg>'
 };
 function renderBar(){
-  let bar=$('wxBar');
-  if(!bar){bar=document.createElement('div');bar.id='wxBar';bar.className='wx-bar';document.body.appendChild(bar);}
-  const p=cur?P_BY[cur]:null;
-  bar.innerHTML=`<div class="wx-bari"><div class="wx-bart"><b>${esc(p?L4(p.k)+' · '+L4(p.q).replace(/\n/g,' '):T('barDefault'))}</b><span>${esc(T('barSub'))}</span></div>`+
-    `<button type="button" class="wx-barb" onclick="WX.go()">${esc(T('barBtn'))} ↗</button></div>`;
+  /* 하단 고정 CTA바는 제거 — 탭바와 이중으로 겹쳐 화면을 가리고, 이제 '내 사주 보기'가 첫 화면 안에 들어온다 */
+  const old=$('wxBar');if(old)old.remove();
   let tb=$('wxTabs');
   if(!tb){tb=document.createElement('nav');tb.id='wxTabs';tb.className='wx-tabs';tb.setAttribute('aria-label','Wheny');document.body.appendChild(tb);}
   const seen=ls.get('wx_today_seen','')===todayKey();
@@ -285,7 +286,7 @@ function renderBar(){
    `<button type="button" class="wx-tab on" onclick="WX.home()">${ICO.home}<span>${esc(T('tabHome'))}</span></button>`+
    `<button type="button" class="wx-tab" onclick="WX.today()">${ICO.today}<span>${esc(T('tabToday'))}</span>${seen?'':'<i class="wx-dot" aria-hidden="true"></i>'}</button>`+
    `<button type="button" class="wx-tab" onclick="WX.lib()">${ICO.lib}<span>${esc(T('tabLib'))} ${libList().length?`<small>${libList().length}</small>`:''}</span></button></div>`;
-  document.body.classList.add('wx-has-bar');
+  document.body.classList.add('wx-has-bar','wx-nobar'); // 탭바만 남김 → 하단 패딩도 탭 높이만큼
 }
 function go(){
   const dv=($('date')||{}).value,g=($('gender')||{}).value;
@@ -295,13 +296,10 @@ function go(){
   run();
 }
 function flash(msg){const d=document.createElement('div');d.className='flash';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
-// 결과가 화면에 보이면 바를 숨긴다(채팅 입력·결과를 가리지 않게)
+// 결과가 화면에 보이면 바를 숨긴다(과거 구현 호환용 — 고정 바는 이미 제거됨)
 function watchResult(){
-  const r=$('result');if(!r||!('IntersectionObserver' in window))return;
-  const ob=new IntersectionObserver(es=>{const e=es[0];
-    document.body.classList.toggle('wx-nobar',!!(e.isIntersecting&&r.innerHTML.trim()));},{threshold:0});
-  ob.observe(r);
-  new MutationObserver(()=>{if(!r.innerHTML.trim())document.body.classList.remove('wx-nobar');}).observe(r,{childList:true});
+  const r=$('result');if(!r)return;
+  if(r.innerHTML.trim())document.body.classList.add('wx-nobar');
 }
 
 /* ───────── 4) 오늘의 운세(매일 무료) ───────── */
