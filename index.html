@@ -2275,12 +2275,12 @@ function summaryCard(d,r,w,t,chart,age){
   }catch(_){return '';}
 }
 // ── 사주 기반 한국 이름 짓기(외국인용) : 부족한 오행을 채우는 한자 이름 ──
-const KNAME_HANJA={ // g: m=남성 f=여성 n=중성
-  木:[{h:'榮',k:'영',r:'Yeong',m:'번영·영광',e:'glory, flourish',g:'n'},{h:'桐',k:'동',r:'Dong',m:'오동나무',e:'paulownia tree',g:'n'},{h:'松',k:'송',r:'Song',m:'소나무·지조',e:'pine, integrity',g:'m'},{h:'楨',k:'정',r:'Jeong',m:'단단한 나무',e:'sturdy tree',g:'m'},{h:'蓮',k:'련',r:'Ryeon',m:'연꽃',e:'lotus',g:'f'},{h:'柔',k:'유',r:'Yu',m:'부드러움',e:'gentle, graceful',g:'f'}],
-  火:[{h:'炫',k:'현',r:'Hyeon',m:'빛나다',e:'to shine',g:'n'},{h:'熙',k:'희',r:'Hui',m:'빛나고 화목함',e:'bright, harmonious',g:'n'},{h:'煜',k:'욱',r:'Uk',m:'밝게 빛남',e:'radiant',g:'m'},{h:'旻',k:'민',r:'Min',m:'가을 하늘',e:'autumn sky',g:'m'},{h:'昭',k:'소',r:'So',m:'밝음',e:'bright',g:'f'},{h:'晶',k:'정',r:'Jeong',m:'수정·맑음',e:'crystal, clear',g:'f'}],
-  土:[{h:'均',k:'균',r:'Gyun',m:'고름·균형',e:'balance, even',g:'m'},{h:'圭',k:'규',r:'Gyu',m:'옥·귀함',e:'jade tablet, noble',g:'m'},{h:'城',k:'성',r:'Seong',m:'성·굳건함',e:'fortress, steadfast',g:'m'},{h:'培',k:'배',r:'Bae',m:'북돋움',e:'to nurture',g:'n'},{h:'娥',k:'아',r:'A',m:'아름다움',e:'beauty, grace',g:'f'},{h:'妍',k:'연',r:'Yeon',m:'고움',e:'beautiful',g:'f'}],
-  金:[{h:'鎭',k:'진',r:'Jin',m:'진중함',e:'calm, steadfast',g:'m'},{h:'錦',k:'금',r:'Geum',m:'비단·화려함',e:'brocade, splendid',g:'n'},{h:'鐘',k:'종',r:'Jong',m:'종·울림',e:'bell, resonance',g:'m'},{h:'銀',k:'은',r:'Eun',m:'은·귀함',e:'silver, precious',g:'n'},{h:'珠',k:'주',r:'Ju',m:'진주',e:'pearl',g:'f'},{h:'瑞',k:'서',r:'Seo',m:'상서로움',e:'auspicious',g:'f'}],
-  水:[{h:'潤',k:'윤',r:'Yun',m:'윤택·불림',e:'to enrich, moisten',g:'n'},{h:'澈',k:'철',r:'Cheol',m:'맑음',e:'clear, pure',g:'m'},{h:'河',k:'하',r:'Ha',m:'강·큰 흐름',e:'river, great flow',g:'m'},{h:'泉',k:'천',r:'Cheon',m:'샘',e:'spring, fountain',g:'n'},{h:'淑',k:'숙',r:'Suk',m:'정숙·맑음',e:'graceful, pure',g:'f'},{h:'汀',k:'정',r:'Jeong',m:'물가',e:'waterside',g:'f'}],
+const KNAME_HANJA={ // g: m=남성 f=여성 n=중성 — 2026-12-11 교체: 요즘 한국에서 실제로 많이 쓰는 이름 글자 위주(두음법칙 ㄹ 글자·옛스러운 글자 제외), 자원오행(부수) 기준
+  木:[{h:'秀',k:'수',r:'Su',m:'빼어남',e:'outstanding',g:'n'},{h:'藝',k:'예',r:'Ye',m:'재주·예술',e:'art, talent',g:'f'},{h:'柔',k:'유',r:'Yu',m:'부드러움',e:'gentle, graceful',g:'f'},{h:'荷',k:'하',r:'Ha',m:'연꽃',e:'lotus',g:'f'},{h:'芝',k:'지',r:'Ji',m:'상서로운 풀',e:'auspicious herb',g:'f'},{h:'英',k:'영',r:'Yeong',m:'꽃부리·뛰어남',e:'blossom, excellence',g:'n',p:'2'},{h:'東',k:'동',r:'Dong',m:'동녘·해 뜨는 곳',e:'east, sunrise',g:'m',p:'1'},{h:'建',k:'건',r:'Geon',m:'세움',e:'to build',g:'m',p:'1'},{h:'桓',k:'환',r:'Hwan',m:'굳셈',e:'strong, firm',g:'m',p:'2'},{h:'梓',k:'재',r:'Jae',m:'훌륭한 재목',e:'fine timber',g:'m'},{h:'柱',k:'주',r:'Ju',m:'기둥',e:'pillar',g:'m',p:'1'},{h:'榮',k:'영',r:'Yeong',m:'번영·영광',e:'glory, flourish',g:'m'}],
+  火:[{h:'智',k:'지',r:'Ji',m:'지혜',e:'wisdom',g:'n'},{h:'恩',k:'은',r:'Eun',m:'은혜',e:'grace, kindness',g:'f'},{h:'慧',k:'혜',r:'Hye',m:'슬기',e:'wisdom, insight',g:'f'},{h:'昭',k:'소',r:'So',m:'밝음',e:'bright',g:'f',p:'1'},{h:'熙',k:'희',r:'Hui',m:'빛나고 화목함',e:'bright, harmonious',g:'f',p:'2'},{h:'彩',k:'채',r:'Chae',m:'빛깔·광채',e:'color, radiance',g:'f',p:'1'},{h:'旼',k:'민',r:'Min',m:'온화함',e:'gentle, harmonious',g:'n'},{h:'俊',k:'준',r:'Jun',m:'준수함',e:'outstanding, handsome',g:'m'},{h:'炫',k:'현',r:'Hyeon',m:'빛나다',e:'to shine',g:'m'},{h:'昊',k:'호',r:'Ho',m:'넓은 하늘',e:'vast sky',g:'m',p:'2'},{h:'佑',k:'우',r:'U',m:'도움·보살핌',e:'to help, bless',g:'m',p:'2'},{h:'晟',k:'성',r:'Seong',m:'밝고 성함',e:'bright, prosperous',g:'m'},{h:'志',k:'지',r:'Ji',m:'뜻·의지',e:'will, aspiration',g:'m',p:'1'},{h:'燦',k:'찬',r:'Chan',m:'빛남',e:'brilliant',g:'m'}],
+  土:[{h:'妍',k:'연',r:'Yeon',m:'고움',e:'beautiful',g:'f'},{h:'允',k:'윤',r:'Yun',m:'진실·믿음',e:'sincere, trustworthy',g:'n'},{h:'娜',k:'나',r:'Na',m:'아리따움',e:'graceful',g:'f'},{h:'媛',k:'원',r:'Won',m:'아름다운 여인',e:'beauty, grace',g:'f',p:'2'},{h:'娥',k:'아',r:'A',m:'아름다움',e:'beauty, grace',g:'f',p:'2'},{h:'宥',k:'유',r:'Yu',m:'너그러움',e:'generous',g:'n'},{h:'宇',k:'우',r:'U',m:'집·우주',e:'universe, home',g:'m'},{h:'峻',k:'준',r:'Jun',m:'높고 큼',e:'lofty',g:'m'},{h:'在',k:'재',r:'Jae',m:'있음·존재',e:'presence, being',g:'m'},{h:'圭',k:'규',r:'Gyu',m:'옥·귀함',e:'jade tablet, noble',g:'m'},{h:'宙',k:'주',r:'Ju',m:'하늘·우주',e:'sky, cosmos',g:'m',p:'1'}],
+  金:[{h:'瑞',k:'서',r:'Seo',m:'상서로움',e:'auspicious',g:'n'},{h:'玟',k:'민',r:'Min',m:'옥돌',e:'jade stone',g:'f'},{h:'珍',k:'진',r:'Jin',m:'보배',e:'treasure',g:'f'},{h:'玹',k:'현',r:'Hyeon',m:'옥빛',e:'jade glow',g:'f'},{h:'銀',k:'은',r:'Eun',m:'은·귀함',e:'silver, precious',g:'n'},{h:'瑜',k:'유',r:'Yu',m:'아름다운 옥',e:'fine jade',g:'f'},{h:'鎭',k:'진',r:'Jin',m:'진중함',e:'calm, steadfast',g:'m'},{h:'鉉',k:'현',r:'Hyeon',m:'중책·귀함',e:'pillar of state',g:'m'},{h:'珉',k:'민',r:'Min',m:'옥돌',e:'jade-like stone',g:'m'},{h:'錫',k:'석',r:'Seok',m:'귀한 선물',e:'precious gift',g:'m',p:'2'},{h:'璟',k:'경',r:'Gyeong',m:'옥빛',e:'jade luster',g:'m',p:'2'}],
+  水:[{h:'河',k:'하',r:'Ha',m:'강·큰 흐름',e:'river, great flow',g:'n'},{h:'洙',k:'수',r:'Su',m:'맑은 물',e:'clear stream',g:'n'},{h:'潤',k:'윤',r:'Yun',m:'윤택·불림',e:'to enrich, moisten',g:'n'},{h:'淵',k:'연',r:'Yeon',m:'깊은 못',e:'deep pool',g:'f'},{h:'沅',k:'원',r:'Won',m:'강 이름',e:'river',g:'f',p:'2'},{h:'雨',k:'우',r:'U',m:'은혜로운 비',e:'rain, blessing',g:'n',p:'2'},{h:'浩',k:'호',r:'Ho',m:'넓고 큼',e:'vast',g:'m',p:'2'},{h:'泰',k:'태',r:'Tae',m:'크고 편안함',e:'great, peaceful',g:'m'},{h:'永',k:'영',r:'Yeong',m:'길고 오램',e:'eternal',g:'m'},{h:'濬',k:'준',r:'Jun',m:'깊음',e:'deep, profound',g:'m'}],
 };
 const KNAME_SUR=[ // 성씨 자원오행별
   {h:'金',k:'김',r:'Kim',el:'金'},{h:'白',k:'백',r:'Baek',el:'金'},{h:'申',k:'신',r:'Shin',el:'金'},
@@ -2291,11 +2291,11 @@ const KNAME_SUR=[ // 성씨 자원오행별
 ];
 /* 이름 한자의 뜻 — 영어 뜻(e)을 일본어·중국어 화면에서도 그대로 쓰지 않도록 언어별 뜻을 따로 둔다 */
 const KNAME_MEAN={
-  榮:{ja:'繁栄・栄光',zh:'繁荣·荣耀'},桐:{ja:'桐の木',zh:'梧桐树'},松:{ja:'松・節操',zh:'松·气节'},楨:{ja:'堅い木材',zh:'坚实的木材'},蓮:{ja:'蓮の花',zh:'莲花'},柔:{ja:'しなやか',zh:'柔韧'},
-  炫:{ja:'輝く',zh:'闪耀'},熙:{ja:'明るく和やか',zh:'光明和乐'},煜:{ja:'輝き',zh:'光辉'},旻:{ja:'秋の空',zh:'秋日天空'},昭:{ja:'明るい',zh:'明亮'},晶:{ja:'水晶・澄んだ',zh:'水晶·清澈'},
-  均:{ja:'調和・均等',zh:'均衡'},圭:{ja:'玉・尊い',zh:'玉圭·尊贵'},城:{ja:'城・堅固',zh:'城池·坚固'},培:{ja:'育む',zh:'培育'},娥:{ja:'美しさ',zh:'美丽'},妍:{ja:'美しい',zh:'娇美'},
-  鎭:{ja:'落ち着き',zh:'沉稳'},錦:{ja:'錦・華やか',zh:'锦·华美'},鐘:{ja:'鐘・響き',zh:'钟·回响'},銀:{ja:'銀・尊い',zh:'银·珍贵'},珠:{ja:'真珠',zh:'珍珠'},瑞:{ja:'めでたい',zh:'祥瑞'},
-  潤:{ja:'潤い',zh:'润泽'},澈:{ja:'澄んだ',zh:'清澈'},河:{ja:'川・大きな流れ',zh:'河·大流'},泉:{ja:'泉',zh:'泉'},淑:{ja:'しとやか',zh:'娴淑'},汀:{ja:'水辺',zh:'水边'}
+  秀:{ja:'秀でる',zh:'秀美'},藝:{ja:'芸・才能',zh:'才艺'},柔:{ja:'しなやか',zh:'柔韧'},荷:{ja:'蓮の花',zh:'荷花'},芝:{ja:'瑞草',zh:'灵芝'},英:{ja:'花・英才',zh:'英才'},東:{ja:'東・日の出',zh:'东方'},建:{ja:'建てる',zh:'建立'},桓:{ja:'強く大きい',zh:'刚健'},梓:{ja:'良材',zh:'梓木·良材'},柱:{ja:'柱',zh:'支柱'},榮:{ja:'繁栄・栄光',zh:'繁荣·荣耀'},
+  智:{ja:'知恵',zh:'智慧'},恩:{ja:'恵み',zh:'恩惠'},慧:{ja:'聡明',zh:'聪慧'},昭:{ja:'明るい',zh:'明亮'},熙:{ja:'明るく和やか',zh:'光明和乐'},彩:{ja:'彩り',zh:'光彩'},旼:{ja:'和やか',zh:'温和'},俊:{ja:'秀でた',zh:'俊秀'},炫:{ja:'輝く',zh:'闪耀'},昊:{ja:'大空',zh:'昊天'},佑:{ja:'助け・守り',zh:'庇佑'},晟:{ja:'明るく盛ん',zh:'光明兴盛'},志:{ja:'志',zh:'志向'},燦:{ja:'輝く',zh:'灿烂'},
+  妍:{ja:'美しい',zh:'娇美'},允:{ja:'誠・信',zh:'诚信'},娜:{ja:'たおやか',zh:'婀娜'},媛:{ja:'美しい女性',zh:'淑媛'},娥:{ja:'美しさ',zh:'美丽'},宥:{ja:'寛大',zh:'宽厚'},宇:{ja:'宇宙・家',zh:'宇宙'},峻:{ja:'高く大きい',zh:'峻伟'},在:{ja:'在る',zh:'存在'},圭:{ja:'玉・尊い',zh:'玉圭·尊贵'},宙:{ja:'宇宙',zh:'宇宙'},
+  瑞:{ja:'めでたい',zh:'祥瑞'},玟:{ja:'玉石',zh:'美玉'},珍:{ja:'宝',zh:'珍宝'},玹:{ja:'玉の光',zh:'玉光'},銀:{ja:'銀・尊い',zh:'银·珍贵'},瑜:{ja:'美しい玉',zh:'美玉'},鎭:{ja:'落ち着き',zh:'沉稳'},鉉:{ja:'要職・尊い',zh:'重任·尊贵'},珉:{ja:'玉石',zh:'珉玉'},錫:{ja:'授かりもの',zh:'赐予'},璟:{ja:'玉の輝き',zh:'玉光'},
+  河:{ja:'川・大きな流れ',zh:'河·大流'},洙:{ja:'清らかな流れ',zh:'清流'},潤:{ja:'潤い',zh:'润泽'},淵:{ja:'深い淵',zh:'深潭'},沅:{ja:'川の名',zh:'沅水'},雨:{ja:'恵みの雨',zh:'甘霖'},浩:{ja:'広大',zh:'浩大'},泰:{ja:'大きく安らか',zh:'泰然'},永:{ja:'永遠',zh:'永恒'},濬:{ja:'深い',zh:'深邃'}
 };
 const KNAME_EL={木:{ko:'목(木)',en:'Wood (木)',ja:'木',zh:'木'},火:{ko:'화(火)',en:'Fire (火)',ja:'火',zh:'火'},土:{ko:'토(土)',en:'Earth (土)',ja:'土',zh:'土'},金:{ko:'금(金)',en:'Metal (金)',ja:'金',zh:'金'},水:{ko:'수(水)',en:'Water (水)',ja:'水',zh:'水'}};
 const KNAME_L={
@@ -2316,9 +2316,10 @@ function koreanName(d,chart,해석){
     const isF=(chart&&chart.성별)==='여';
     const age=(chart&&chart.나이)||30;
     const seed=((d.dStem||0)+((d.P&&d.P.day&&d.P.day.b)||0)+Math.floor(age/9))||3; // 나이대 반영
-    const pool=(el)=>{const a=KNAME_HANJA[el];const w=isF?['f','n']:['m','n'];const f=a.filter(z=>w.includes(z.g));return f.length?f:a;};
-    const pick=(el,off)=>{const a=pool(el);return a[(seed+off)%a.length];};
-    let c1=pick(e1,0); let c2=pick(e2, e2===e1?2:0); if(c2.h===c1.h) c2=pick(e2,3);
+    const KN_BAD=['하수','수우','유우','나아','주유','예수','수예','지지']; // 어색하게 읽히는 조합 금지
+    const pool=(el,pos)=>{const a=KNAME_HANJA[el];const w=isF?['f','n']:['m','n'];const f=a.filter(z=>w.includes(z.g));const b=f.length?f:a;const q=b.filter(z=>z.p!==(pos===1?'2':'1'));return q.length?q:b;}; // pos 1=앞 글자, 2=뒷 글자 (p로 자리 제한)
+    const pick=(el,off,pos)=>{const a=pool(el,pos);return a[(seed+off)%a.length];};
+    let c1=pick(e1,0,1); let c2=pick(e2, e2===e1?2:0, 2); if(c2.h===c1.h) c2=pick(e2,3,2);
     // 한국어 이용자는 성(姓)을 바꾸지 않음 — 입력한 이름의 성을 그대로 두고 이름 두 글자만 새로 지음
     let sur=null;
     const _inNm=String((chart&&chart.이름)||'').trim().replace(/\s+/g,'');
@@ -2330,8 +2331,8 @@ function koreanName(d,chart,해석){
     if(!sur){const surP=KNAME_SUR.filter(z=>z.el===e1); const surList=surP.length?surP:KNAME_SUR; sur=surList[seed%surList.length];} // 성 미입력·외국어면 부족 오행에 맞춰 추천
     // 성과 같은 한자(예: 河河…)는 피한다 — 이름 글자가 성과 겹치면 어색하다
     if(sur){
-      if(c1.h===sur.h){const a1=pool(e1).filter(z=>z.h!==sur.h);if(a1.length)c1=a1[(seed+1)%a1.length];}
-      if(c2.h===sur.h||c2.h===c1.h){const a2=pool(e2).filter(z=>z.h!==sur.h&&z.h!==c1.h);if(a2.length)c2=a2[(seed+2)%a2.length];}
+      if(c1.h===sur.h){const a1=pool(e1,1).filter(z=>z.h!==sur.h);if(a1.length)c1=a1[(seed+1)%a1.length];}
+      if(c2.h===sur.h||c2.h===c1.h||c2.k===c1.k||KN_BAD.includes(c1.k+c2.k)){const a2=pool(e2,2).filter(z=>z.h!==sur.h&&z.h!==c1.h&&z.k!==c1.k&&!KN_BAD.includes(c1.k+z.k));if(a2.length)c2=a2[(seed+2)%a2.length];}
     }
     const gh=c1.h+c2.h, gk=c1.k+c2.k;
     const roman=[sur.r,`${c1.r}${c2.r.toLowerCase()}`].filter(Boolean).join(' ');
