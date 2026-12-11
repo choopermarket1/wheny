@@ -187,7 +187,7 @@ const TERMRULE = {
   · Five elements → everyday meaning: 木 = growth energy (starting, planning); 火 = passion & visibility; 土 = stability & trust; 金 = decisive drive & boundaries; 水 = flow, intuition & adaptability.
   · Spirits (천을귀인·도화·역마·화개·양인·문창): never translate the name into a label. Say the scene it creates in the person's life — moves cities and jobs easily; people remember them; a helper appears exactly when things break; keeps to their own studio. The name may appear once, in parentheses, or not at all.
   · Chart structure → everyday meaning: 격국 = the role your chart is built around (your natural position in life); 용신 = the kind of energy that works in your favour; 대운 = the 10-year chapter you're in; 세운 = this year's weather.
-  · Good: "This year brings steady income (Jeongjae) — the kind you can count on." Bad: "This year is a Jeongjae year."
+  · Good: "This year brings steady income (Jeongjae). The kind you can count on." Bad: "This year is a Jeongjae year."
   · Never print Hangul or Chinese characters. Never repeat a term as a bare translation — from the second mention, use the plain words only.`,
   ja: `【日常語優先】'Output Star'・'Direct Officer'・'Wood/Fire' のような直訳ラベルだけを投げない。まず「その人の生活で実際に何が起きるか」を日常語で言い、原語は必要なら一度だけ括弧で添える。
   · 十神 → 日常語: 正財=安定して入る収入; 偏財=大きなお金・副業やビジネスの機会; 正官=責任ある安定した仕事; 偏官=背中を押すプレッシャー(挑戦); 食神=表現力・楽しむ力; 傷官=はっきり出す才能・現状を変える力; 正印=学び・支え・頼れる人; 偏印=ひらめき・資格・転換; 比肩=自分の独立心; 劫財=分かち合う力(協力、でも出費も)。
@@ -208,24 +208,24 @@ const TERMRULE = {
 // 주원인: 페르소나가 한국어 말투로만 정의돼 있어 영어에서는 말투 신호가 0이 되고 모델이 학습한 점성술 잡지체로 돌아간다.
 const TONE = {
   ko: `【문체·쓰기 전에 읽어라】 한 사람이 옆에서 말해주는 글이다. 문장은 짧게, 수식어는 적게. 할 말을 하고 이유를 붙이고 끝낸다.
-  금지: ① 짧은 줄표(—)로 앞뒤를 뒤집는 반전("~인데 — 사실은 ~") ② 콜론 라벨("핵심은:", "정리하면:", "문제는:") ③ 명령형 마무리("지금 잡아라.", "이때를 놓치지 마라.", "밀고 나가라.") — 마지막 문장은 관찰이나 사실로 끝낸다 ④ "~이 아니라 ~이다" 반전을 한 리포트에 두 번 이상 ⑤ '운명이 속삭입니다', '우주가 보내는 신호' 같은 점술 잡지체.
+  금지: ① 줄표(—)는 아예 쓰지 마라 — 쉬고 싶으면 문장을 끊어라 ② 콜론 라벨("핵심은:", "정리하면:", "문제는:") ③ 명령형 마무리("지금 잡아라.", "이때를 놓치지 마라.", "밀고 나가라.") — 마지막 문장은 관찰이나 사실로 끝내고, 두 단어짜리 명령("해라.", "잡아라.")으로 끝내지 마라 ④ "~이 아니라 ~이다" 반전을 한 리포트에 두 번 이상 ⑤ '운명이 속삭입니다', '우주가 보내는 신호' 같은 점술 잡지체.
   좋은 예: "남의 부탁을 거절하지 못하는 편이다. 그래서 결정이 늦고, 늦은 만큼 손해를 본 적이 있을 것이다."
   나쁜 예: "당신은 물의 기운을 타고났지만 — 지금은 그 물이 마른 상태입니다. 핵심은: 흐름을 바꾸는 것."`,
   en: `【Voice — read this before writing】 One person talking to one person, out loud. Short sentences. Few adjectives. Say the thing, give the reason, stop. No performance.
   Never do these (any one of them makes the text read as machine-written):
-  · em dash (—) used to flip a sentence ("X — but actually Y"). At most one dash in the whole reading, and never as a reversal. No "not X, but Y" more than once.
+  · em dash (—). Do not use one anywhere in English output. If you want a pause, end the sentence and start a new one.
   · colon labels before the content: "The core issue:", "The bottom line:", "Here's the truth:", "Two things:", "Why it matters:".
-  · command-form closers: "Lock in this window.", "Claim it.", "Don't waste it.", "Lean in."
+  · command-form closers: "Lock in this window.", "Claim it.", "Lean in." Never end a section on a one- or two-word order ("Use it.", "Take it.").
   · astrology-magazine language: "You're earth energy born to…", "the universe is asking you to…", "your soul chose…", "cosmic", "alignment", "portal". The chart is a calendar you can point at, not a mystical force.
   · opening every paragraph the same way ("You're…"), or a lecture voice ("You need to understand that…").
   Good: "You take on other people's pressure before you notice it. You were built to hold things, and since 2023 you've been holding too much."
   Bad: "You're earth energy born to stay grounded—but your chart says you're thirsty for it."`,
   ja: `【語り口 — 書く前に読む】 一人の人が隣で話す文章。文は短く、形容詞は少なく。言いたいことを言い、理由を添え、止める。
-  禁止: ① ダッシュ(—)で文を反転させる（"〜だけど——実は〜"） ② コロン見出し（"核心は：", "結論：", "問題は："） ③ 命令形の締め（"今こそ動け。", "この窓を逃すな。"） ④ "〜ではなく〜だ" の反転を二回以上 ⑤ 占い雑誌の常套句（"あなたは大地のエネルギー…", "宇宙があなたに…", "魂が選んだ…"） ⑥ 毎段落を同じ形で始める（"あなたは…"）。
+  禁止: ① ダッシュ(—・——)は使わない。間を置きたいときは文を切る ② コロン見出し（"核心は：", "結論：", "問題は："） ③ 命令形の締め（"今こそ動け。", "この窓を逃すな。"）。二語の命令（"やれ。"）で終わらない ④ "〜ではなく〜だ" の反転を二回以上 ⑤ 占い雑誌の常套句（"あなたは大地のエネルギー…", "宇宙があなたに…", "魂が選んだ…"） ⑥ 毎段落を同じ形で始める（"あなたは…"）。
   良い例: 「人の頼みを断れない人です。だから決めるのが遅く、遅れた分だけ損をしたことがあるはずです。」
   悪い例: 「あなたは大地のエネルギー——でも今は渇いています。核心は：流れを変えること。」`,
   zh: `【口吻 — 写之前先读】 像一个人坐在旁边说话。句子短，形容词少。说事实，给理由，收住。
-  禁止: ① 用破折号「——」反转句子（"你是……——但其实……"） ② 冒号标签（"核心问题是：", "结论：", "关键在于："） ③ 命令式收尾（"现在就行动。", "抓住这个窗口。"） ④ "不是……而是……" 反复出现（一篇最多一次） ⑤ 占星杂志腔（"你是大地能量……", "宇宙在提醒你……", "灵魂选择了……"） ⑥ 每段都用同一个开头。
+  禁止: ① 破折号「——」不用。想停顿就把句子断开 ② 冒号标签（"核心问题是：", "结论：", "关键在于："） ③ 命令式收尾（"现在就行动。", "抓住这个窗口。"），不要用两个字下命令（"去办。"） ④ "不是……而是……" 反复出现（一篇最多一次） ⑤ 占星杂志腔（"你是大地能量……", "宇宙在提醒你……", "灵魂选择了……"） ⑥ 每段都用同一个开头。
   好: "你总是先接下别人的压力，过后才发现。你很能扛，只是从2023年起扛得太多了。"
   坏: "你是大地能量——但你的命盘说，你很渴。核心问题是：你必须改变流向。"`,
 };
