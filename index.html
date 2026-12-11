@@ -3522,8 +3522,11 @@ initPortoneReturn();  // PortOne 모바일 결제 후 ?paymentId=... 로 돌아�
     body.printing>*:not(#pdfDoc){display:none!important}
     body.printing #pdfDoc{display:block!important}
     #pdfDoc,#pdfDoc *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-    /* 챕터는 통째로 유지하되 페이지를 이어서 채움(빈 페이지 방지). 표지·목차만 전용 페이지 */
-    .pg{position:relative;break-inside:avoid;page-break-inside:avoid;margin-bottom:9mm}
+    /* 챕터 안에서도 페이지를 이어서 채움(섹션 끝마다 생기던 빈 공간 제거). 표지·목차만 전용 페이지 */
+    .pg{position:relative;break-inside:auto;page-break-inside:auto;margin-bottom:7mm}
+    .pg h1,.pg h2,.pg h3,.ai-h{break-after:avoid;page-break-after:avoid}
+    .pg p,.pg li,.ai-p{orphans:3;widows:3}
+    .pen,.biyu,.yr,.tl-wrap,.pg table{break-inside:avoid;page-break-inside:avoid}
     #pdfDoc>.pg:nth-child(-n+2){min-height:262mm;page-break-after:always;break-after:page;margin-bottom:0}
     .pg:last-child{page-break-after:auto}
   }
@@ -4749,7 +4752,10 @@ function downloadPdf(){
  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box}
  html,body{margin:0;background:#fff;color:#1a1a1a;font-family:'Noto Serif KR',serif}
  @page{size:A4;margin:13mm 13mm 15mm}
- .pg{position:relative;break-inside:avoid;page-break-inside:avoid;margin-bottom:9mm;padding:0 2mm}
+ .pg{position:relative;break-inside:auto;page-break-inside:auto;margin-bottom:7mm;padding:0 2mm}
+ .pg h1,.pg h2,.pg h3,.ai-h{break-after:avoid;page-break-after:avoid}
+ .pg p,.pg li,.ai-p{orphans:3;widows:3}
+ .pen,.biyu,.yr,.tl-wrap,.pg table{break-inside:avoid;page-break-inside:avoid}
  .pg:nth-child(-n+2){min-height:255mm;page-break-after:always;break-after:page;margin-bottom:0}
  .pg:last-child{page-break-after:auto}
  img{max-width:100%}
