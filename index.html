@@ -2734,7 +2734,8 @@ function renderForeign(t,d,w,noTime,conv){
         wiro:({en:'You held on so well — ',ko:'그동안 참 애썼어요 — ',ja:'よく頑張ったね — ',zh:'辛苦你撑到现在 — '})[LANG]||'You held on so well — ',
         dosa:({en:'Look at the quiet shift — ',ko:'운의 결을 보아라 — ',ja:'静かな転換点を見よ — ',zh:'看清这一转折 — '})[LANG]||'Look at the quiet shift — '
       })[picked]||'';
-      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(tonePfx+knLine).replace(/"/g,'&quot;')}" data-tone="${tonePfx.replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
+      const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${d.dm||''}`;
+      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(tonePfx+knLine).replace(/"/g,'&quot;')}" data-fb="${(tonePfx+chartFb).replace(/"/g,'&quot;')}" data-tone="${tonePfx.replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
         <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:2">
           <button type="button" class="sp-tab on" onclick="spGo(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
           <button type="button" class="sp-tab" onclick="spGo(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
@@ -2810,6 +2811,7 @@ async function autoForeignReport(attempt){
     clearInterval(_t);clearTimeout(to);
     if(!acc.trim()&&attempt<2){setTimeout(()=>autoForeignReport(2),1500);return;} // 콜드스타트·순간끊김 → 자동 1회 재시도
     box.innerHTML=acc.trim()?whenTimeline(acc)+mdToHtml(acc)+ttsBtn():`<p style="color:var(--hong)">${errMsg(e)}</p><button class="ttsbtn" style="margin-top:12px" onclick="autoForeignReport(1)">${IC.spark}${U('retry')}</button>`;breakResult();
+    if(typeof _spIdx!=='undefined'&&_spIdx===2&&typeof spGo==='function')spGo(2);
   }
 }
 // 로그인 없이 이 기기에 저장/복원 (localStorage). 진짜 계정(다기기)은 Supabase 단계에서.
@@ -5155,14 +5157,6 @@ function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
 function decorPhotos(){return;}
 var _spTimer=null,_spSound=false,_spIdx=0;
-function spSpeak(txt){
-  try{if(!_spSound||!window.speechSynthesis||!txt)return;
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(txt);
-    u.lang=({ko:'ko-KR',ja:'ja-JP',zh:'zh-CN'})[LANG]||'en-US';
-    u.rate=0.98;window.speechSynthesis.speak(u);
-  }catch(_){}
-}
 function spSnippet(){
   var box=document.getElementById('foreignReport');
   if(!box)return '';
@@ -5175,30 +5169,27 @@ function spGo(i){
   var sp=document.getElementById('storyPlayer'),v=document.getElementById('spVid'),sb=document.getElementById('spSubBox');
   if(!sp||!v||!sb)return;
   clearTimeout(_spTimer);_spIdx=i;
-  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(_){}
   [...sp.querySelectorAll('.sp-tab')].forEach((b,idx)=>{
     b.style.background=idx===i?'var(--gold)':'rgba(255,255,255,.1)';
     b.style.color=idx===i?'#12100a':'var(--paperdim)';
   });
+  if(v.getAttribute('src')!==sp.dataset.vf)v.src=sp.dataset.vf;
   if(i===0){
-    sb.style.display='none';v.src=sp.dataset.vf;v.loop=false;v.muted=!_spSound;
+    sb.style.display='none';v.loop=false;v.muted=!_spSound;
     v.play().catch(()=>{});
     _spTimer=setTimeout(()=>spGo(1),6200);
   }else if(i===1){
-    v.src='/cover/lifetime.mp4';v.loop=true;v.muted=true;v.play().catch(()=>{});
+    v.loop=true;v.muted=true;v.play().catch(()=>{});
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR KOREAN NAME & BALANCE',ko:'나의 한국 이름 · 오행',ja:'あなたの韓国名',zh:'你的韩国名字'})[LANG]||'YOUR KOREAN NAME';
-    var knTxt=sp.dataset.kn||'';
-    document.getElementById('spText').textContent=knTxt;
-    spSpeak(knTxt);
+    document.getElementById('spText').textContent=sp.dataset.kn||'';
     _spTimer=setTimeout(()=>spGo(2),5200);
   }else{
-    v.src='/cover/money.mp4';v.loop=true;v.muted=true;v.play().catch(()=>{});
+    v.loop=true;v.muted=true;v.play().catch(()=>{});
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
-    var sn=spSnippet()||(({en:'Reading your chart now — scroll below for full details.',ko:'사주를 풀이하는 중이에요 — 아래에서 바로 확인하세요.',ja:'命式を読み解いています。',zh:'正在解读你的命盘。'})[LANG]);
+    var sn=spSnippet()||(sp.dataset.fb||'');
     document.getElementById('spText').textContent=sn;
-    spSpeak(sn);
     _spTimer=setTimeout(()=>spGo(0),6500);
   }
 }
@@ -5207,8 +5198,6 @@ function spToggleSound(){
   var sp=document.getElementById('storyPlayer'),btn=document.getElementById('spSndBtn'),v=document.getElementById('spVid');
   if(btn&&sp)btn.textContent=_spSound?('🔊 '+sp.dataset.on):('🔇 '+sp.dataset.snd);
   if(_spIdx===0&&v){v.muted=!_spSound;if(_spSound)v.play().catch(()=>{});}
-  else if(_spSound){var t=document.getElementById('spText');if(t)spSpeak(t.textContent);}
-  else{try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(_){}}
 }
 function initStoryPlayer(){
   var v=document.getElementById('spVid');
