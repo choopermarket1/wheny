@@ -72,7 +72,7 @@
   #bizfooter .bf-copy{margin-top:9px;color:#575246;font-size:10.5px;letter-spacing:.02em}
 
   /* ── 히어로 ── */
-  header{text-align:center;padding:34px 0 16px;position:relative}
+  header{text-align:center;padding:24px 0 14px;position:relative}
   .mun{width:46px;height:46px;margin:0 auto 14px;display:block;opacity:.98}
   .brand{font-family:"Cormorant Garamond","Noto Serif KR",serif;font-weight:600;
     font-size:54px;letter-spacing:.05em;line-height:1;display:inline-block;position:relative;
@@ -84,7 +84,7 @@
     width:52%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .tagline{font-family:"Noto Serif KR","Noto Serif KR",serif;color:var(--paper);font-size:18px;
     margin:22px 0 4px;font-weight:600;letter-spacing:.01em}
-  @media(max-width:430px){header{padding:20px 0 10px}.brand{font-size:46px}.tagline{font-size:16px;margin:16px 0 2px}.mun{width:38px;height:38px;margin-bottom:10px}}
+  @media(max-width:430px){header{padding:12px 0 8px}.brand{font-size:46px}.tagline{font-size:16px;margin:15px 0 2px}.mun{width:38px;height:38px;margin-bottom:9px}}
   .tagline b{color:var(--gold);font-weight:700}
   .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 
@@ -110,7 +110,7 @@
   @media(max-width:430px){.drow{gap:6px}.drow select{padding-left:9px;padding-right:6px;font-size:15px}}
   .drow #dM,.drow #pM{flex:1.08}
   .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#9a9280;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
-  .langbar{display:flex;justify-content:flex-end;margin:14px 0 -6px;position:relative}
+  .langbar{display:flex;justify-content:flex-end;margin:8px 0 -8px;position:relative}
   .langwrap{position:relative}
   .langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;background:var(--ink2);color:var(--gold2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.06em}
   .langbtn:hover,.langbtn[aria-expanded="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--ink2))}
@@ -607,20 +607,109 @@
   .kf-kick i{font-style:normal;letter-spacing:.4px;font-size:10.5px;color:var(--gold);opacity:.9}
   .kf-hero{margin:0 0 12px;font-size:10.5px;letter-spacing:2.2px;font-weight:800;color:var(--gold);text-align:center}
   @media(max-width:400px){.kf-kick{font-size:9.5px;letter-spacing:2px;padding:5px 11px}}
-  /* ── 첫 화면 결과 샘플 1컷(폼 위) — 무엇을 받는지 3초에. 아주 슬림하게(CTA를 첫 화면 아래로 밀지 않는다) ── */
-  .samp{margin:0 0 12px;padding:9px 13px 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
-    background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 9%,var(--card)),var(--card) 64%);
-    box-shadow:inset 0 1px 0 rgba(231,211,161,.06)}
-  .samp-k{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2;
-    font-size:9.5px;letter-spacing:1.5px;font-weight:800;color:var(--gold);text-transform:uppercase}
-  .samp-tag{font-size:10px;letter-spacing:.2px;color:var(--gold2);font-weight:800;white-space:nowrap;text-transform:none;
-    background:color-mix(in srgb,var(--gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:999px;padding:2px 8px}
-  .samp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px;line-height:1.25}
-  .samp-nm{font-family:"Noto Serif KR","Cormorant Garamond",serif;font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:.06em;white-space:nowrap}
-  .samp-rom{font-size:11px;color:var(--paperdim);margin-left:8px;white-space:nowrap}
-  .samp-rom::before{content:"·";margin-right:6px;color:var(--gold);opacity:.6}
-  .samp-dsc{font-size:10.5px;color:var(--dim);text-align:right;word-break:keep-all;flex:1;min-width:0}
-  @media(max-width:400px){.samp{padding:8px 11px 9px;margin-bottom:10px}.samp-nm{font-size:16px}.samp-dsc{font-size:10px}.samp-k{font-size:9px;letter-spacing:1.2px}}
+  /* ── 첫 화면 결과 샘플(폼 위) — '무엇을 받는지'를 3초에 알아보게. 골드 테두리·그라데이션으로 배경에서 확실히 띄우고, 누르면 실제 결과 예시가 열린다 ── */
+  .samp{position:relative;display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+    margin:0 0 14px;padding:13px 15px 12px;border-radius:17px;
+    border:1px solid color-mix(in srgb,var(--gold) 62%,transparent);
+    background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 60%),
+      linear-gradient(135deg,color-mix(in srgb,var(--gold) 15%,var(--card)),color-mix(in srgb,var(--gold) 5%,var(--card)) 58%,var(--ink2));
+    box-shadow:0 18px 40px -26px rgba(201,169,97,.55),inset 0 1px 0 rgba(231,211,161,.16);
+    overflow:hidden;transition:transform .16s,border-color .16s,box-shadow .16s}
+  .samp:hover,.samp:focus-visible{border-color:var(--gold2);outline:none;transform:translateY(-1px);
+    box-shadow:0 22px 46px -24px rgba(201,169,97,.7),inset 0 1px 0 rgba(231,211,161,.22)}
+  .samp::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.8}
+  .samp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .samp-k{flex:1;min-width:0;font-size:9.5px;letter-spacing:1.3px;font-weight:800;color:var(--gold);text-transform:uppercase;line-height:1.25}
+  .samp-tap{flex:none;font-size:10px;font-weight:800;letter-spacing:.2px;color:var(--gold2);white-space:nowrap;
+    border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+  .samp-body{display:flex;align-items:center;gap:12px;margin-top:9px}
+  .samp-l{flex:1;min-width:0}
+  .samp-nm{font-family:"Noto Serif KR",serif;font-size:27px;font-weight:700;letter-spacing:.14em;line-height:1.15;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.samp-nm{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}}
+  .samp-rom{margin-top:3px;font-size:12.5px;color:var(--paper);font-weight:600;line-height:1.3}
+  .samp-el{margin-top:1px;font-size:10.5px;color:var(--paperdim);line-height:1.4}
+  .samp-r{flex:none;width:106px}
+  .samp-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:7px;height:44px;border-bottom:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-bottom:2px}
+  .samp-bar{display:block;flex:1;border-radius:5px 5px 3px 3px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 30%,transparent),color-mix(in srgb,var(--gold) 9%,transparent))}
+  .samp-bar.pk{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);box-shadow:0 0 14px rgba(201,169,97,.5);position:relative}
+  .samp-bar.pk::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+  .samp-yrs{display:flex;justify-content:space-between;gap:7px;margin-top:4px}
+  .samp-yrs span{flex:1;text-align:center;font-size:8.5px;letter-spacing:.2px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .samp-yrs span.pk{color:var(--gold2);font-weight:800}
+  .samp-foot{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;
+    border-top:1px solid color-mix(in srgb,var(--gold) 26%,transparent);font-size:10.5px;font-weight:700;color:var(--gold2);line-height:1.35;word-break:keep-all}
+  .samp-foot .ar{color:var(--gold);flex:none;font-weight:800}
+  @media(max-width:400px){.samp{padding:12px 13px 11px;border-radius:16px;margin-bottom:12px}
+    .samp-nm{font-size:24px}.samp-rom{font-size:12px}.samp-el{font-size:10px}.samp-r{width:96px}
+    .samp-k{font-size:9px;letter-spacing:1.1px}.samp-tap{font-size:9.5px;padding:3px 8px}}
+  /* ── 샘플 결과 미리보기 모달(카드를 누르면 열림) ── */
+  .sm-ov{position:fixed;inset:0;z-index:920;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,5,8,.78);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  .sm-ov[hidden]{display:none}
+  .sm-sheet{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:linear-gradient(180deg,var(--card2),var(--ink2));border:1px solid color-mix(in srgb,var(--gold) 46%,transparent);border-bottom:0;
+    border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -24px 60px -22px rgba(0,0,0,.92);
+    animation:smUp .22s ease-out}
+  @keyframes smUp{from{transform:translateY(20px);opacity:.35}to{transform:none;opacity:1}}
+  @media(min-width:640px){.sm-ov{align-items:center}.sm-sheet{border-radius:22px;border-bottom:1px solid color-mix(in srgb,var(--gold) 46%,transparent);max-height:86vh}}
+  .sm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sm-kick{font-size:9.5px;letter-spacing:2px;font-weight:800;color:var(--gold);text-transform:uppercase}
+  .sm-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+    background:rgba(255,255,255,.03);color:var(--paperdim);font-size:18px;line-height:1;font-family:inherit;cursor:pointer}
+  .sm-x:hover,.sm-x:focus-visible{border-color:var(--gold);color:var(--gold2);outline:none}
+  .sm-title{margin:6px 0 0;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;color:var(--paper);line-height:1.35;word-break:keep-all}
+  .sm-name{margin-top:14px;padding:16px 14px 14px;border-radius:16px;text-align:center;
+    background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--gold) 16%,transparent),transparent 62%),linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid color-mix(in srgb,var(--gold) 44%,transparent);position:relative;overflow:hidden}
+  .sm-name::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85}
+  .sm-nkick{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:8px}
+  .sm-hanja{font-family:"Noto Serif KR",serif;font-size:38px;font-weight:700;letter-spacing:6px;line-height:1.1;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.sm-hanja{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}}
+  .sm-hangul{margin-top:5px;font-family:"Noto Serif KR",serif;font-size:18px;color:var(--paper);letter-spacing:2px}
+  .sm-roman{margin-top:4px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:1.4px;color:var(--gold)}
+  .sm-ch{margin-top:14px;display:grid;gap:9px;text-align:left}
+  .sm-chrow{display:flex;align-items:center;gap:12px;padding-top:9px;border-top:1px solid var(--goldLine)}
+  .sm-chrow:first-child{border-top:0;padding-top:0}
+  .sm-chrow>b{font-family:"Noto Serif KR",serif;font-size:26px;color:var(--gold2);flex:none;width:36px;text-align:center;line-height:1}
+  .sm-chrow>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .sm-chrow span{font-size:12.5px;color:var(--paper);font-weight:600}
+  .sm-chrow em{font-size:11.5px;color:var(--paperdim);font-style:normal}
+  .sm-chrow i{font-size:10px;color:var(--gold);font-style:normal;letter-spacing:.3px}
+  .sm-why{margin:12px 0 0;text-align:left;font-size:12px;line-height:1.6;color:var(--paperdim)}
+  .sm-why b{color:var(--gold2);font-weight:700}
+  .sm-sec{margin-top:16px}
+  .sm-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .sm-sec-h b{font-size:12px;letter-spacing:.06em;color:var(--paper);font-weight:800}
+  .sm-sec-h span{font-size:10px;color:var(--dim)}
+  .sm-el{display:flex;gap:6px}
+  .sm-elc{flex:1;text-align:center}
+  .sm-elb{height:44px;display:flex;align-items:flex-end;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--gold) 6%,transparent);padding:0 3px 3px}
+  .sm-elb i{display:block;width:56%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 55%,transparent),color-mix(in srgb,var(--gold) 20%,transparent))}
+  .sm-elb.miss{border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);align-items:center;padding:0}
+  .sm-elb.miss i{display:none}
+  .sm-elb.miss::after{content:"+";color:var(--gold2);font-size:17px;font-weight:800;line-height:1}
+  .sm-elc span{display:block;margin-top:4px;font-size:9.5px;color:var(--dim)}
+  .sm-elc.miss span{color:var(--gold2);font-weight:800}
+  .sm-elcap{margin:7px 0 0;font-size:10.5px;color:var(--dim);line-height:1.5;word-break:keep-all}
+  .sm-tm{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:2px}
+  .sm-tmb{flex:1;position:relative}
+  .sm-tmb i{display:block;border-radius:6px 6px 3px 3px;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 32%,transparent),color-mix(in srgb,var(--gold) 8%,transparent))}
+  .sm-tmb.pk i{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);box-shadow:0 0 18px rgba(201,169,97,.45)}
+  .sm-tmb b{position:absolute;left:0;right:0;top:-15px;text-align:center;font-size:8.5px;letter-spacing:.4px;color:var(--gold2);font-weight:800}
+  .sm-tmr{display:flex;gap:7px;margin-top:5px}
+  .sm-tmr span{flex:1;text-align:center;font-size:9px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sm-tmr span.pk{color:var(--gold2);font-weight:800}
+  .sm-tmcap{margin:9px 0 0;font-size:11.5px;line-height:1.6;color:var(--paperdim);word-break:keep-all}
+  .sm-tmcap b{color:var(--gold2);font-weight:700}
+  .sm-cta{width:100%;margin-top:18px;min-height:50px;border:0;border-radius:13px;font-family:inherit;font-size:15px;font-weight:800;
+    color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;box-shadow:0 14px 30px -16px rgba(201,169,97,.8)}
+  .sm-cta:hover,.sm-cta:focus-visible{filter:brightness(1.05);outline:none}
+  .sm-note{margin:8px 0 0;text-align:center;font-size:10.5px;color:var(--dim);word-break:keep-all}
+  body.sm-lock{overflow:hidden}
   /* ⚙ 안 음력 체크박스 — OS 기본 체크박스는 다크 화면에서 흰 사각형으로 뜨므로 직접 그린다 */
   .lunaropt{display:none}
   .lunaropt input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin:0;padding:0;cursor:pointer;
@@ -815,10 +904,13 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
   <!-- 틱톡(@wheny.owl) 유입 배지 — ?ref=tiktok 일 때만 한 줄 -->
   <div id="astraBadge"></div>
 
-  <!-- 첫 화면 결과 샘플 1컷 — 폼 위. 낯선 해외 유저가 '무엇을 받는지'를 3초에 알아보게. 아주 슬림(스크립트가 언어별로 그림) -->
-  <div class="samp" id="sampleCard">
-    <div class="samp-k"><span id="sampK"></span><span class="samp-tag" id="sampTag"></span></div>
-    <div class="samp-row"><span><span class="samp-nm" id="sampNm">韓 瑞 潤</span><span class="samp-rom" id="sampRom"></span></span><span class="samp-dsc" id="sampDsc"></span></div>
+  <!-- 첫 화면 결과 샘플 — 폼 위. 낯선 유저가 '무엇을 받는지'를 3초에 알아보게. 누르면 실제 결과 예시(이름 카드·오행·타이밍)가 모달로 열린다 -->
+  <div class="samp" id="sampleCard" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="sampModal"
+       onclick="openSamplePreview()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSamplePreview();}"></div>
+
+  <!-- 샘플 결과 미리보기 모달 —  renderSample()이 내용을 언어별로 채운다 -->
+  <div class="sm-ov" id="sampModal" hidden onclick="if(event.target===this)closeSamplePreview()">
+    <div class="sm-sheet" id="smSheet" role="dialog" aria-modal="true" aria-labelledby="smTitle"></div>
   </div>
 
   <!-- 사주가 처음인 해외 유저용 안내 — 접힌 상태 1줄(필요할 때만 펼침). 첫 화면의 CTA를 가리지 않게 입력카드 뒤로 옮겼다 -->
@@ -3489,19 +3581,102 @@ const ASTRA_L={
   ja:{hd:'@wheny.owl より',tx:'ふくろう案内役<b>Astra</b>から来ましたね。あなたの命式が<b>「いつ」</b>かを年と月で教えます。'},
   zh:{hd:'来自 @wheny.owl',tx:'由猫头鹰向导<b>Astra</b>介绍而来吧？你的命盘会告诉你<b>「何时」</b>，精确到年和月。'}
 };
-/* 첫 화면 결과 샘플 1컷 — 언어별 문구(예시 카드). 실제 리포트의 한국 이름 카드·타이밍 한 줄을 그대로 축소한 형태 */
+/* 첫 화면 결과 샘플 — 언어별 문구. 실제 리포트의 한국 이름 카드·오행 밸런스·타이밍을 그대로 축소한 형태.
+   연도는 보는 해 기준으로 계산한다(2026년 12월에 '2025 예시'가 남아 낡아 보이지 않게). */
 const SAMPLE_L={
-  ko:{k:'이렇게 나와요',nm:'韓 瑞 潤',rom:'서윤',tag:'2026 · 전환점',dsc:'돈이 트이는 해'},
-  en:{k:'Sample · what you get',nm:'韓 瑞 潤',rom:'Seo-yun',tag:'2026 · Turning point',dsc:'Money starts to flow'},
-  ja:{k:'サンプル · こんな鑑定です',nm:'韓 瑞 潤',rom:'ソユン',tag:'2026 · 転機',dsc:'金運が開ける年'},
-  zh:{k:'示例 · 报告长这样',nm:'韓 瑞 潤',rom:'Seo-yun',tag:'2026 · 转折点',dsc:'财运开启之年'}
+  ko:{k:'결과 예시 · 이렇게 나와요',tap:'눌러서 미리보기 ↗',nm:'韓 瑞 潤',rom:'서윤 (Seo-yun)',rom2:'Seo-yun',hangul:'서윤',el:'금(金)·수(水)를 채운 이름',
+      foot:'전환점은 <b>{yp}년</b> — 돈이 트이는 해',
+      mKick:'K-FORTUNE · 예시 결과',mTitle:'실제 리포트는 이렇게 나와요',nKick:'이름 카드',close:'닫기',
+      why:'사주에 <b>금(金)·수(水)</b> 기운이 비어 있어서, 그 두 기운으로 이름 글자를 골랐어요.',
+      elH:'오행 밸런스',elCap:'비어 있던 금·수 자리를 이름으로 채웠어요',
+      tmH:'인생 타이밍',tmCap:'<b>{yp}년</b>이 전환점이에요. 돈이 트이고 일이 풀리는 해. 다음 창은 <b>{next}년</b>.',
+      cta:'내 사주로 보기 →',note:'예시일 뿐, 아직 당신 사주는 아니에요'},
+  en:{k:'Sample result · what you’ll get',tap:'Tap to preview ↗',nm:'韓 瑞 潤',rom:'Seo-yun',rom2:'Seo-yun',el:'Metal & Water · balanced harmony',
+      foot:'Your turning point arrives in <b>{yp}</b>',
+      mKick:'SAMPLE · WHAT YOU GET',mTitle:'A real reading looks like this',nKick:'Name card',close:'Close',
+      why:'Your chart is empty in <b>metal and water</b>, so both characters were chosen to carry those elements.',
+      elH:'Five elements',elCap:'The two empty elements are filled by the name',
+      tmH:'Life timing',tmCap:'<b>{yp}</b> is the turning point — the year money starts to move. The next window opens <b>{next}</b>.',
+      cta:'Get my own reading →',note:'A sample — not your chart yet'},
+  ja:{k:'サンプル · 実際の鑑定イメージ',tap:'タップでプレビュー ↗',nm:'韓 瑞 潤',rom:'ソユン',el:'金・水で整えた名前',
+      foot:'転機は<b>{yp}年</b> — お金が動き出す年',
+      mKick:'K-FORTUNE · サンプル',mTitle:'実際の鑑定はこんな形です',nKick:'名前カード',close:'閉じる',
+      why:'四柱に<b>金と水</b>の気がなかったため、その二字で名前を補いました。',
+      elH:'五行バランス',elCap:'欠けていた金・水を名前で補いました',
+      tmH:'人生のタイミング',tmCap:'<b>{yp}年</b>が転機です。お金が動き出し、流れが変わる年。次の窓は<b>{next}年</b>。',
+      cta:'自分の鑑定を見る →',note:'サンプルです。まだあなたの命式ではありません'},
+  zh:{k:'示例 · 实际报告预览',tap:'点击预览 ↗',nm:'韓 瑞 潤',rom:'Seo-yun',el:'金·水补足的名字',
+      foot:'转折点在<b>{yp}年</b> — 财运开启之年',
+      mKick:'K-FORTUNE · 示例',mTitle:'真实报告长这样',nKick:'名字卡',close:'关闭',
+      why:'命盘里<b>金、水</b>之气空缺，所以用这两个字来补。',
+      elH:'五行平衡',elCap:'用名字补上了缺的金、水',
+      tmH:'人生时机',tmCap:'<b>{yp}年</b>是转折点，财运开始流动。下一个窗口在<b>{next}年</b>。',
+      cta:'查看我自己的解读 →',note:'只是示例，还不是你的命盘'}
 };
+const SAMPLE_EL=[['木',2],['火',1],['土',2],['金',0],['水',0]];
+function sampleFill(str,yp,next){return String(str||'').replace(/\{yp\}/g,yp).replace(/\{next\}/g,next);}
+function sampleChar(h){for(const k in KNAME_HANJA){const f=KNAME_HANJA[k].find(x=>x.h===h);if(f)return Object.assign({el:k},f);}return {h:h,el:'金',k:'',r:'',m:'',e:''};}
+function sampleMean(f){if(LANG==='ko')return f.m||'';const m=KNAME_MEAN[f.h]||{};return m[LANG]||f.e||'';}
+function sampleElWord(e){const m=(typeof KNAME_EL!=='undefined'&&KNAME_EL[e])||{};return m[LANG]||m.en||e;}
 function renderSample(){
-  const el=document.getElementById('sampleCard');if(!el)return;
+  const card=document.getElementById('sampleCard');if(!card)return;
   const s=SAMPLE_L[LANG]||SAMPLE_L.en;
-  const set=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v;};
-  set('sampK',s.k);set('sampNm',s.nm);set('sampRom',s.rom);set('sampTag',s.tag);set('sampDsc',s.dsc);
+  const yp=new Date().getFullYear()+1, next=yp+4, y0=yp-1, y2=yp+1;
+  card.innerHTML=`<div class="samp-top"><span class="samp-k">${s.k}</span><span class="samp-tap">${s.tap}</span></div>`+
+    `<div class="samp-body"><div class="samp-l"><div class="samp-nm">${s.nm}</div><div class="samp-rom">${s.rom}</div><div class="samp-el">${s.el}</div></div>`+
+    `<div class="samp-r"><div class="samp-bars"><i class="samp-bar" style="height:26px"></i><i class="samp-bar pk" style="height:44px"></i><i class="samp-bar" style="height:30px"></i></div>`+
+    `<div class="samp-yrs"><span>${y0}</span><span class="pk">${yp}</span><span>${y2}</span></div></div></div>`+
+    `<div class="samp-foot"><span class="ar">→</span><span>${sampleFill(s.foot,yp,next)}</span></div>`;
+  card.setAttribute('aria-label',[s.k,s.nm,s.rom,sampleFill(s.foot,yp,next).replace(/<[^>]+>/g,'')].filter(Boolean).join(' · '));
+  renderSampleModal(s,yp,next);
 }
+function renderSampleModal(s,yp,next){
+  const sh=document.getElementById('smSheet');if(!sh)return;
+  s=s||SAMPLE_L[LANG]||SAMPLE_L.en;
+  if(!yp){yp=new Date().getFullYear()+1;next=yp+4;}
+  const c1=sampleChar('瑞'), c2=sampleChar('潤');
+  const chRow=f=>`<div class="sm-chrow"><b>${f.h}</b><div><span>${(LANG==='ko'&&f.k)?f.k+' · '+f.r:f.r}</span><em>${sampleMean(f)}</em><i>${sampleElWord(f.el)}</i></div></div>`;
+  const maxEl=Math.max.apply(null,SAMPLE_EL.map(x=>x[1]))||1;
+  const elHtml=SAMPLE_EL.map(([e,n])=>{
+    const miss=n===0;
+    return `<div class="sm-elc${miss?' miss':''}"><div class="sm-elb${miss?' miss':''}"><i style="height:${Math.round(n/maxEl*32)}px"></i></div><span>${e} ${miss?'+':n}</span></div>`;
+  }).join('');
+  const years=[yp-1,yp,yp+1,yp+2,yp+3], hts=[22,62,34,26,44], pkAt=1;
+  const tmHtml=years.map((y,i)=>`<div class="sm-tmb${i===pkAt?' pk':''}">${i===pkAt?'<b>PEAK</b>':''}<i style="height:${hts[i]}px"></i></div>`).join('');
+  const tmrHtml=years.map((y,i)=>`<span${i===pkAt?' class="pk"':''}>${y}</span>`).join('');
+  sh.innerHTML=`<div class="sm-head"><span class="sm-kick">${s.mKick}</span>`+
+    `<button type="button" class="sm-x" id="smClose" aria-label="${s.close||'Close'}" onclick="closeSamplePreview()">✕</button></div>`+
+    `<h2 class="sm-title" id="smTitle">${s.mTitle}</h2>`+
+    `<div class="sm-name"><div class="sm-nkick">${s.nKick}</div><div class="sm-hanja">${s.nm}</div>`+
+      `<div class="sm-hangul">${s.hangul||''}</div><div class="sm-roman">${s.rom2||s.rom||''}</div>`+
+      `<div class="sm-ch">${chRow(c1)}${chRow(c2)}</div>`+
+      `<p class="sm-why">${s.why}</p></div>`+
+    `<div class="sm-sec"><div class="sm-sec-h"><b>${s.elH}</b></div><div class="sm-el">${elHtml}</div><p class="sm-elcap">${s.elCap}</p></div>`+
+    `<div class="sm-sec"><div class="sm-sec-h"><b>${s.tmH}</b></div><div class="sm-tm">${tmHtml}</div><div class="sm-tmr">${tmrHtml}</div><p class="sm-tmcap">${sampleFill(s.tmCap,yp,next)}</p></div>`+
+    `<button type="button" class="sm-cta" onclick="sampleStartMine()">${s.cta}</button>`+
+    `<p class="sm-note">${s.note}</p>`;
+}
+let _smPrevFocus=null;
+function openSamplePreview(){
+  const ov=document.getElementById('sampModal');if(!ov)return;
+  _smPrevFocus=document.activeElement;
+  ov.hidden=false;document.body.classList.add('sm-lock');
+  const sh=document.getElementById('smSheet');if(sh)sh.scrollTop=0;
+  const x=document.getElementById('smClose');if(x){try{x.focus({preventScroll:true});}catch(_){}}
+}
+function closeSamplePreview(){
+  const ov=document.getElementById('sampModal');if(!ov||ov.hidden)return;
+  ov.hidden=true;document.body.classList.remove('sm-lock');
+  if(_smPrevFocus&&_smPrevFocus.focus){try{_smPrevFocus.focus({preventScroll:true});}catch(_){}}
+}
+function sampleStartMine(){
+  closeSamplePreview();
+  const f=document.getElementById('form');
+  if(f){try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){f.scrollIntoView();}}
+  const y=document.getElementById('dY');
+  if(y)setTimeout(function(){try{y.focus({preventScroll:true});}catch(_){}},420);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')closeSamplePreview();});
 function renderAstraBadge(){
   const el=document.getElementById('astraBadge');if(!el)return;
   if(!FROM_TIKTOK){el.innerHTML='';el.hidden=true;return;} // 틱톡 유입에만 노출(그 외는 입문 안내 1줄로 대체)
