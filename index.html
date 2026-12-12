@@ -3702,12 +3702,18 @@ const SAMPLE_L={
         {t:'汉字姓名处方＋十年大运图',d:'名字用字的处方、十年大运图，以及追加提问。'}],
       cta:'查看我自己的解读 →',note:'只是示例，还不是你的命盘'}
 };
-const SAMPLE_EL=[['木',2,'#4ade80'],['火',1,'#fb7185'],['土',2,'#fbbf24'],['金',0,'#e2e8f0'],['水',0,'#38bdf8']];
+const SAMPLE_EL=[
+  ['木',2,'#4ade80',{ko:'목(木)',en:'Wood',ja:'木',zh:'木'}],
+  ['火',1,'#fb7185',{ko:'화(火)',en:'Fire',ja:'火',zh:'火'}],
+  ['土',2,'#fbbf24',{ko:'토(土)',en:'Earth',ja:'土',zh:'土'}],
+  ['金',0,'#e2e8f0',{ko:'금(金)',en:'Metal',ja:'金',zh:'金'}],
+  ['水',0,'#38bdf8',{ko:'수(水)',en:'Water',ja:'水',zh:'水'}]
+];
 const SAMPLE_PIL=[
-  {lb:{ko:'시주',en:'Hour',ja:'時柱',zh:'时柱'},hj:'乙卯',c:'#4ade80'},
-  {lb:{ko:'일주',en:'Day',ja:'日柱',zh:'日柱'},hj:'丁巳',c:'#fb7185'},
-  {lb:{ko:'월주',en:'Month',ja:'月柱',zh:'月柱'},hj:'戊戌',c:'#fbbf24'},
-  {lb:{ko:'년주',en:'Year',ja:'年柱',zh:'年柱'},hj:'甲辰',c:'#4ade80'}
+  {lb:{ko:'시주',en:'Hour',ja:'時柱',zh:'时柱'},hj:'乙卯',ko:'을묘',en:'Wood Rabbit',rom:'Eul-myo',c:'#4ade80'},
+  {lb:{ko:'일주',en:'Day',ja:'日柱',zh:'日柱'},hj:'丁巳',ko:'정사',en:'Fire Snake',rom:'Jeong-sa',c:'#fb7185'},
+  {lb:{ko:'월주',en:'Month',ja:'月柱',zh:'月柱'},hj:'戊戌',ko:'무술',en:'Earth Dog',rom:'Mu-sul',c:'#fbbf24'},
+  {lb:{ko:'년주',en:'Year',ja:'年柱',zh:'年柱'},hj:'甲辰',ko:'갑진',en:'Wood Dragon',rom:'Gap-jin',c:'#4ade80'}
 ];
 function sampleFill(str,yp,next){const p1=yp-6,p2=yp-5;return String(str||'').replace(/\{yp\}/g,yp).replace(/\{next\}/g,next).replace(/\{p1\}/g,p1).replace(/\{p2\}/g,p2);}
 function sampleChar(h){for(const k in KNAME_HANJA){const f=KNAME_HANJA[k].find(x=>x.h===h);if(f)return Object.assign({el:k},f);}return {h:h,el:'金',k:'',r:'',m:'',e:''};}
@@ -3718,7 +3724,10 @@ function renderSample(){
   const s=SAMPLE_L[LANG]||SAMPLE_L.en;
   const yp=new Date().getFullYear()+1, next=yp+4, y0=yp-1, y2=yp+1;
   const badge=({ko:'SAMPLE · 예시',en:'SAMPLE',ja:'SAMPLE · 見本',zh:'SAMPLE · 示例'})[LANG]||'SAMPLE';
-  const pilMini=SAMPLE_PIL.map(p=>`<span class="samp-pil"><i style="background:${p.c}"></i>${p.hj}</span>`).join('');
+  const pilMini=SAMPLE_PIL.map(p=>{
+    const txt=LANG==='ko'?`${p.ko}(${p.hj})`:(LANG==='en'?p.en:p.hj);
+    return `<span class="samp-pil"><i style="background:${p.c}"></i>${txt}</span>`;
+  }).join('');
   const elMini=SAMPLE_EL.map(([,n,c])=>`<span style="background:${c};opacity:${n?'.95':'.28'}"></span>`).join('');
   card.innerHTML=`<div class="samp-top"><span class="samp-badge">${badge}</span><span class="samp-k">${s.k}</span><span class="samp-tap">${s.tap}</span></div>`+
     `<div class="samp-body"><div class="samp-l"><div class="samp-nm">${s.nm}</div><div class="samp-rom">${s.rom}</div><div class="samp-pillars">${pilMini}</div><div class="samp-el">${s.el}</div></div>`+
@@ -3735,11 +3744,16 @@ function renderSampleModal(s,yp,next){
   try{sh.setAttribute('lang',LANG||'ko');}catch(_){ }
   const c1=sampleChar('瑞'), c2=sampleChar('潤');
   const chRow=f=>`<div class="sm-chrow"><b>${f.h}</b><div><span>${(LANG==='ko'&&f.k)?f.k+' · '+f.r:f.r}</span><em>${sampleMean(f)}</em><i>${sampleElWord(f.el)}</i></div></div>`;
-  const pilHtml=SAMPLE_PIL.map(p=>`<div class="sm-pil" style="border-color:color-mix(in srgb,${p.c} 38%,transparent)"><small>${p.lb[LANG]||p.lb.en}</small><b style="color:${p.c}">${p.hj}</b></div>`).join('');
+  const pilHtml=SAMPLE_PIL.map(p=>{
+    const main=LANG==='ko'?p.ko:(LANG==='en'?p.en:p.hj);
+    const sub=LANG==='ko'?p.hj:(LANG==='en'?`${p.hj} · ${p.rom}`:'');
+    return `<div class="sm-pil" style="border-color:color-mix(in srgb,${p.c} 38%,transparent)"><small>${p.lb[LANG]||p.lb.en}</small><b style="color:${p.c};font-size:${LANG==='en'?'12.5px':'16px'}">${main}</b>${sub?`<span style="display:block;font-size:9px;color:var(--dim);margin-top:2px">${sub}</span>`:''}</div>`;
+  }).join('');
   const maxEl=Math.max.apply(null,SAMPLE_EL.map(x=>x[1]))||1;
-  const elHtml=SAMPLE_EL.map(([e,n,c])=>{
+  const elHtml=SAMPLE_EL.map(([e,n,c,lb])=>{
     const miss=n===0;
-    return `<div class="sm-elc${miss?' miss':''}" style="--ec:${c}"><div class="sm-elb${miss?' miss':''}"><i style="height:${Math.round(n/maxEl*32)}px;background:linear-gradient(180deg,${c},color-mix(in srgb,${c} 35%,transparent))"></i></div><span>${e} ${miss?'+':n}</span></div>`;
+    const name=(lb&&lb[LANG])||e;
+    return `<div class="sm-elc${miss?' miss':''}" style="--ec:${c}"><div class="sm-elb${miss?' miss':''}"><i style="height:${Math.round(n/maxEl*32)}px;background:linear-gradient(180deg,${c},color-mix(in srgb,${c} 35%,transparent))"></i></div><span>${name} ${miss?'+':n}</span></div>`;
   }).join('');
   const years=[yp-1,yp,yp+1,yp+2,yp+3], hts=[22,62,34,26,44], pkAt=1;
   const tmHtml=years.map((y,i)=>`<div class="sm-tmb${i===pkAt?' pk':''}">${i===pkAt?'<b>PEAK</b>':''}<i style="height:${hts[i]}px"></i></div>`).join('');
@@ -5088,13 +5102,7 @@ const KPH_RX=[
 ];
 function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
-function decorPhotos(){const R=document.getElementById('result');if(!R||!R.firstElementChild)return;
-  const used=new Set([...R.querySelectorAll('.kph')].map(e=>e.dataset.k));
-  const put=(k,el,where)=>{if(used.has(k))return;used.add(k);el.insertAdjacentHTML(where,kphFig(k));};
-  const kn=R.querySelector('.knm');if(kn)put('name',kn,'afterbegin');
-  R.querySelectorAll('.ai-out .ai-h, .block > h3').forEach(h=>{const t=h.textContent||'';for(const [k,rx] of KPH_RX){if(rx.test(t)){put(k,h,h.tagName==='H3'?'afterend':'beforebegin');break;}}});
-  if(used.size&&!R.querySelector('.kph-cr')){R.insertAdjacentHTML('beforeend',`<p class="kph-cr"><a href="/img/kr/credits.html" target="_blank" rel="noopener">${({ko:'사진 출처',en:'Photo credits',ja:'写真クレジット',zh:'图片来源'})[LANG]||'Photo credits'}</a></p>`);}
-}
+function decorPhotos(){return;}
 (function(){const R=document.getElementById('result');if(!R)return;let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(decorPhotos,150);}).observe(R,{childList:true,subtree:true});})();
 function saveReportHtml(){
   const S=lv(SAVE_L);
