@@ -1,4 +1,4 @@
-import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
+import { EdgeTTS } from 'edge-tts-universal';
 
 const VOICES = {
   en: {
@@ -32,12 +32,9 @@ export default async function handler(req, res) {
     const reader = ['dokseol', 'wiro', 'dosa'].includes(q.reader) ? q.reader : 'dokseol';
     const cfg = (VOICES[lang] && VOICES[lang][reader]) || VOICES.en.dokseol;
 
-    const tts = new MsEdgeTTS();
-    await tts.setMetadata(cfg.voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-    const { audioStream } = tts.toStream(text, { rate: cfg.rate, pitch: cfg.pitch });
-    const chunks = [];
-    for await (const chunk of audioStream) chunks.push(chunk);
-    const buf = Buffer.concat(chunks);
+    const tts = new EdgeTTS(text, cfg.voice, { rate: cfg.rate, pitch: cfg.pitch });
+    const result = await tts.synthesize();
+    const buf = Buffer.from(await result.audio.arrayBuffer());
 
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Cache-Control', 'public, max-age=86400');

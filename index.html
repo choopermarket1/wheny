@@ -2218,8 +2218,18 @@ function showMonthDetail(M){
   const advice=m.sc>=1?U('mAdvGood'):m.sc<=-.8?U('mAdvBad'):U('mAdvMid');
   const cls=m.sc>=1?'good':m.sc<=-.8?'bad':'mid';
   const gzSuf=LANG==='ko'?'월':LANG==='en'?'':'月';
+  const gzText=(()=>{
+    if(LANG==='ko')return `${m.h} ${m.k}${gzSuf}`;
+    if(LANG==='en'){
+      const ST={甲:['Wood','Gap'],乙:['Wood','Eul'],丙:['Fire','Byeong'],丁:['Fire','Jeong'],戊:['Earth','Mu'],己:['Earth','Gi'],庚:['Metal','Gyeong'],辛:['Metal','Sin'],壬:['Water','Im'],癸:['Water','Gye']};
+      const BR={子:['Rat','ja'],丑:['Ox','chuk'],寅:['Tiger','in'],卯:['Rabbit','myo'],辰:['Dragon','jin'],巳:['Snake','sa'],午:['Horse','o'],未:['Goat','mi'],申:['Monkey','sin'],酉:['Rooster','yu'],戌:['Dog','sul'],亥:['Pig','hae']};
+      const s=ST[m.h&&m.h[0]],b=BR[m.h&&m.h[1]];
+      return (s&&b)?`${s[0]} ${b[0]} (${m.h})`:m.h;
+    }
+    return `${m.h}${LANG==='zh'?'月':''}`;
+  })();
   const nextM=M===12?monthLabel(1):monthLabel(M+1);
-  box.innerHTML=`<div class="mh-detail ${cls}"><div class="mh-dh"><b>${monthLabel(M)}</b><span class="mh-gz">${m.h} ${m.k}${gzSuf}</span><span class="mh-tag ${cls}">${m.st}</span></div>`+
+  box.innerHTML=`<div class="mh-detail ${cls}"><div class="mh-dh"><b>${monthLabel(M)}</b><span class="mh-gz">${gzText}</span><span class="mh-tag ${cls}">${m.st}</span></div>`+
     `<p>${U('mThemeIntro').replace('{T}',theme)} ${advice}</p>`+
     `<p class="mh-cap">${U('mSolarCap').replace('{M}',monthLabel(M)).replace('{N}',nextM)}</p></div>`;
   box.querySelectorAll('p').forEach(p=>p.innerHTML=brk(p.innerHTML));
