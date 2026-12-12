@@ -606,13 +606,15 @@ export default async function handler(req, res) {
     if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "서버에 ANTHROPIC_API_KEY 미설정" });
 
     // 결제 검증: 페이월 켜져 있으면 유효한 포트원 결제건이 있어야 AI 생성. (프론트 우회 방지)
-    // 단, teaser(무료 맛보기)는 결제 없이 허용 — 짧은 1차 감상만 생성한다.
+    // 단, teaser(무료 맛보기) 및 건강·인간관계 무료 샘플 2종(free_chat)은 결제 없이 허용.
     const isTeaser = mode === "teaser";
-    const pay = isTeaser ? { ok: true, free: true } : await verifyPayment(paymentId, lang, String(req.headers["x-vercel-ip-country"] || "").toUpperCase());
+    const lastQ = Array.isArray(messages) && messages.length ? String((messages[messages.length - 1] || {}).content || "") : "";
+    const isFreeSampleChat = mode === "free_chat" && /(건강|체력|질병|Health|몸|인간관계|대인|Relationships|人間関係|人际关系|健康)/i.test(lastQ);
+    const pay = (isTeaser || isFreeSampleChat) ? { ok: true, free: true } : await verifyPayment(paymentId, lang, String(req.headers["x-vercel-ip-country"] || "").toUpperCase());
     if (!pay.ok) return res.status(pay.code || 402).json({ error: pay.msg, needPay: true });
 
     const compat = mode === "compat" && chartB;             // 궁합 모드
-    const chat = mode === "chat" && Array.isArray(messages) && messages.length; // 대화 기억 모드
+    const chat = (mode === "chat" || mode === "free_chat") && Array.isArray(messages) && messages.length; // 대화 기억 모드
     const focused = !compat && !chat && !isTeaser && !!(question && String(question).trim()); // 후속 질문 모드
 
     let system, userContent, maxTok, msgs;

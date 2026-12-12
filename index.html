@@ -3007,11 +3007,16 @@ const TOPICS_I18N={
 function topicsList(){return TOPICS_I18N[LANG]||TOPICS_I18N.ko;}
 function renderTopics(cv){
   const box=document.getElementById('topics');if(!box)return;
-  box.innerHTML=topicsList().map((tp,i)=>`<button class="ask" style="--tc:var(${cv})" onclick="askTopic(${i},this)"><span>${noEmoji(tp[0])}</span><i class="ask-ch">›</i></button>`).join('');
+  const freeL=({ko:'무료',en:'FREE',ja:'無料',zh:'免费'})[LANG]||'FREE';
+  box.innerHTML=topicsList().map((tp,i)=>{
+    const isFree=(i===5||i===8);
+    const bdg=isFree?`<em style="font-style:normal;font-size:9.5px;font-weight:800;color:#12100a;background:var(--gold2);padding:2px 6px;border-radius:999px;margin-left:6px">${freeL}</em>`:'';
+    return `<button class="ask" style="--tc:var(${cv})" onclick="askTopic(${i},this)"><span>${noEmoji(tp[0])}${bdg}</span><i class="ask-ch">›</i></button>`;
+  }).join('');
   renderChatQuota();
 }
-// 주제 버튼 = 대화 시작. 자유 입력도 같은 대화로 이어짐(선생님이 앞 대화 기억)
-function askTopic(i){if(!CTX)return;sendChat(topicsList()[i][1]);}
+// 주제 버튼 = 대화 시작. 건강(8)·인간관계(5)는 무료 맛보기 허용
+function askTopic(i){if(!CTX)return;sendChat(topicsList()[i][1], i===5||i===8);}
 // 궁합 채팅 주제
 const COMPAT_TOPICS_I18N={
   ko:[
@@ -3148,10 +3153,10 @@ function renderChatQuota(){
   });
   document.querySelectorAll('#topics .ask, #ctopics .ask').forEach(x=>{x.disabled=out||CHAT_BUSY;});
 }
-async function sendChat(text){
+async function sendChat(text,isFree){
   if(!CTX||CHAT_BUSY)return;
   if(chatLeftCount()<=0){renderChatQuota();return;} // 5회 소진 — 칩/입력이 막혀 있어도 다른 경로로 들어오면 여기서 차단
-  if(!await ensurePaid())return;
+  if(!isFree && !await ensurePaid())return;
   CHAT_BUSY=true;setChatBusy(true);
   const _inp=document.getElementById('chatText');if(_inp)_inp.value='';
   CTX.chat.push({role:'user',content:text});
@@ -3159,7 +3164,7 @@ async function sendChat(text){
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),55000);
   let acc='';
   try{
-    const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({mode:'chat',stream:true,chart:CTX.chart,chartB:CTX.chartB,persona:CTX.persona,lang:LANG,messages:CTX.chat,paymentId:PAID_ID})});
+    const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({mode:isFree?'free_chat':'chat',stream:true,chart:CTX.chart,chartB:CTX.chartB,persona:CTX.persona,lang:LANG,messages:CTX.chat,paymentId:PAID_ID})});
     if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearPaid();try{renderChat();}catch(e){}const lc=lockCTA();if(lc){const r=document.getElementById('result');if(r)r.insertAdjacentHTML('beforeend',lc);}} throw new Error(j.error||("연결 오류 "+res.status));}
     if(res.body&&res.body.getReader){
       clearInterval(CHAT_TIMER);
@@ -5241,7 +5246,7 @@ function spGo(i){
     spPlayTts(knTxt);
     _spTimer=setTimeout(()=>spGo(2),5800);
   }else{
-    v.loop=false;v.muted=true;v.pause();
+    v.loop=true;v.muted=true;v.play().catch(()=>{});
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
     var sn=spSnippet()||(sp.dataset.fb||'');
