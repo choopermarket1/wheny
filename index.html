@@ -5341,6 +5341,7 @@ function spScene(i){
   var sp=document.getElementById('storyPlayer'),sb=document.getElementById('spSubBox');
   if(!sp||!sb)return;
   var L={ko:{n:'나의 한국 이름 · 오행',c:'나의 실제 사주',dm:'일간'},en:{n:'YOUR KOREAN NAME & BALANCE',c:'YOUR PERSONAL CHART',dm:'Day master'},ja:{n:'あなたの韓国名',c:'あなたの命式',dm:'日干'},zh:{n:'你的韩国名字',c:'你的命盘',dm:'日干'}}[LANG]||{};
+  var ko=(LANG==='ko');
   var kn=window._KN||{};
   var msg=spEsc(sp.dataset.kn||'');
   if(i===1){
