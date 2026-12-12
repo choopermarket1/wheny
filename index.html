@@ -889,10 +889,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <div style="font-size:18px;font-weight:800">Wheny 정밀 사주 리포트</div>
         <div style="color:#9a9280;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
       </div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">$4.90</span><div style="color:#9a9280;font-size:12px;margin-top:2px">약 6,500원 · 국내 원화 결제 시 5,900원</div></div>
+      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">약 6,500원</span><div style="color:#9a9280;font-size:12px;margin-top:2px">해외 안전결제 $4.90로 청구</div></div>
     </div>
     <div style="color:#9a9280;font-size:12.5px;line-height:1.7">
-      · 결제수단: 신용·체크카드 · PayPal (국내 PortOne 5,900원 · 해외 Gumroad $4.90 = 카드 청구 약 6,500원)<br>
+      · 결제수단: 신용·체크카드 · PayPal (해외 안전결제 Gumroad $4.90 · 카드 청구 약 6,500원)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
     </div>
@@ -1221,26 +1221,23 @@ let _UI_MODE=''; // 화면 가격·결제문구를 마지막으로 그린 결제
 function payReadyKR(){return !!(PAY.on&&PAY.storeId&&PAY.channelKey);}
 function won(n){return n.toLocaleString('ko-KR')+'원';}
 /* ===== 런칭 프로모션 가격 — 단일 소스 =====
-   국내: 정가 39,800원 → 1달 한정 5,900원(85% OFF) / 글로벌: 정가 $29.00 → $4.90(83% OFF)
+   2026-12-12: 가짜 정가·취소선·%OFF 전면 삭제(판 적 없는 정가 = 허위 할인표시). 가격은 실제 청구액 하나만 표시.
+   국내 5,900원(PortOne) / 해외 $4.90(Gumroad, 한국어 화면은 '약 6,500원'으로 표기)
    금액을 바꿀 때는 이 블록만 고친다(히어로·가격카드·잠금카드·PDF 안내가 함께 바뀜).
    ⚠ 서버 청구액(api/reading.js WHENY_PRICE)과 PG 대시보드 상품가를 같은 값으로 유지할 것. */
 const PRICE_KRW=5900;               // 국내 청구액(원) — PortOne(국내 PG)로 결제될 때만 이 금액이 청구된다
 /* 해외(Gumroad) 결제에서 카드에 실제로 찍히는 원화 — Gumroad가 자체 환율로 $4.90를 원화 환산한다(2026-12 실측 ₩6,525).
    표시가와 청구액이 다르면 환불정책 2조("표시와 다르게 청구 시 전액 환불")에 스스로 해당된다 → 해외 경로의 원화 병기는 '약 6,500원'으로만 적는다. */
 const PRICE_APPROX_KRW=6500;
-const PRICE_LIST_KRW=39800;         // 국내 정가
 const PRICE_USD=4.9;                // 글로벌 청구액(USD)
-const PRICE_LIST_USD=29;            // 글로벌 정가
-const OFF_KRW=Math.round((1-PRICE_KRW/PRICE_LIST_KRW)*100); // 85
-const OFF_USD=Math.round((1-PRICE_USD/PRICE_LIST_USD)*100); // 83
 /* 표시가는 '실제로 결제되는 것'과 같아야 한다(결제창에서 금액이 달라 보이면 그대로 이탈).
    한국어 + 포트원 준비됨 → 원화 5,900원(PortOne) / 그 외(포트원 키 미설정·해외) → $4.90(Gumroad·Lemon)
    해외 경로의 원화 병기는 실제 청구액(≈6,500원)으로만 표기한다 — 5,900원은 국내 PG 전용 */
 function priceDisp(l){
-  if(l==='ko'&&payReadyKR())return {main:won(PRICE_KRW),was:won(PRICE_LIST_KRW),ref:'',badge:`1달 한정 런칭 특가 · ${OFF_KRW}% OFF`};
-  const badge=({ko:`1달 한정 런칭 특가 · ${OFF_USD}% OFF`,en:`Launch Special · ${OFF_USD}% OFF`,ja:`ローンチ特価 · ${OFF_USD}% OFF`,zh:`上线特价 · ${OFF_USD}% OFF`})[l]||`Launch Special · ${OFF_USD}% OFF`;
-  const ref=l==='ko'?`약 ${PRICE_APPROX_KRW.toLocaleString('ko-KR')}원`:`≈ ₩${PRICE_APPROX_KRW.toLocaleString('en-US')}`;
-  return {main:'$'+PRICE_USD.toFixed(2),was:'$'+PRICE_LIST_USD.toFixed(2),ref,badge};
+  const badge=({ko:'1회 결제 · 구독 없음',en:'One-time payment · no subscription',ja:'1回払い · サブスクなし',zh:'一次付费 · 无订阅'})[l]||'One-time payment · no subscription';
+  if(l==='ko'&&payReadyKR())return {main:won(PRICE_KRW),was:'',ref:'',badge};
+  if(l==='ko')return {main:`약 ${PRICE_APPROX_KRW.toLocaleString('ko-KR')}원`,was:'',ref:`해외 안전결제 $${PRICE_USD.toFixed(2)}로 청구`,badge};
+  return {main:'$'+PRICE_USD.toFixed(2),was:'',ref:'',badge};
 }
 function priceMain(){return priceDisp(LANG).main;}
 function priceWas(){return priceDisp(LANG).was;}
@@ -1541,26 +1538,26 @@ async function ensurePaid(){
 function isLocked(){return !PAID_ID&&!isFreeLaunch();}
 function lockYr(y){return isLocked()?`<span class="lk">${IC.lock}</span>`:y;} // 미래 연도 마스킹(과거·현재는 그대로)
 async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();else run();}} // 결제 성공 시 그 언어로 재생성(연도 공개)
-/* ===== 잠금 카드 문구 — "39,800원 정밀 사주를 1달 한정 5,900원($4.90)에 즉시 잠금 해제" 톤 ===== */
+/* ===== 잠금 카드 문구 — 실제 청구액만 표시(가짜 정가·할인 없음) ===== */
 const LOCK_L={
   ko:{title:'미래의 ‘언제’와 전체 풀이가 잠겨 있어요',
-    desc:`정가 <b>${won(PRICE_LIST_KRW)}</b>짜리 정밀 사주를 <b>1달 한정 ${won(PRICE_KRW)}</b>에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.`,
-    descG:'정가 <b>$29.00</b>짜리 정밀 사주를 <b>한시 특가 $4.90</b>에 지금 바로 엽니다(해외 결제 · 카드/PayPal). 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.',
+    desc:`정밀 사주 전체를 <b>${won(PRICE_KRW)}</b>(1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.`,
+    descG:'정밀 사주 전체를 <b>약 6,500원</b>(해외 안전결제 $4.90 · 카드/PayPal, 1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.',
     items:['미래 골든타임 — 몇 년 몇 월인지','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
     btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
     kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
   en:{title:'Your future “when” and the full reading are locked',
-    desc:'A <b>$29.00</b> precision reading for <b>$4.90</b> in this launch month. You’ve already seen the past, your Korean name and your natural temperament for free.',
+    desc:'The full precision reading for <b>$4.90</b> — one-time, no subscription. You’ve already seen the past, your Korean name and your natural temperament for free.',
     items:['Your future golden windows — the exact year & month','All 12 months of this year + the next 3 years','Deep compatibility (both charts)','5 follow-up questions','Full reading report, printable'],
     btn:'Unlock now',listCap:'What unlocks',was:'List price',
     kasi:'Based on KASI ephemeris data',refund:'100% refund before generation'},
   ja:{title:'未来の「いつ」と鑑定書の完全版はロック中',
-    desc:'定価<b>$29.00</b>の精密鑑定を、ローンチ月限定<b>$4.90</b>で。過去・韓国名・生まれ持った気質はすでに無料でご覧いただけます。',
+    desc:'精密鑑定の完全版を<b>$4.90</b>（1回払い・サブスクなし）で。過去・韓国名・生まれ持った気質はすでに無料でご覧いただけます。',
     items:['未来のゴールデンタイム — 何年何月か','今年12か月の運勢すべて＋今後3年','相性の深掘り(お相手の命式も)','追加質問5回まで','鑑定書の完全版'],
     btn:'今すぐ開く',listCap:'解放される内容',was:'定価',
     kasi:'KASI暦データに基づく',refund:'生成前のキャンセルは100%返金'},
   zh:{title:'未来的「何时」与完整解读仍锁定中',
-    desc:'原价<b>$29.00</b>的精准解读，上线当月<b>$4.90</b> 即可解锁。过去·韩国名·天生的性格已免费看过。',
+    desc:'完整精准解读，一次性 <b>$4.90</b> 即可解锁（无订阅）。过去·韩国名·天生的性格已免费看过。',
     items:['未来黄金时机 — 哪年哪月','今年12个月运势全部＋未来3年','合婚深读(含对方命盘)','追加提问5次','完整命理报告'],
     btn:'立即解锁',listCap:'解锁内容',was:'原价',
     kasi:'基于KASI节气·农历数据',refund:'内容生成前取消可100%退款'}
@@ -1582,7 +1579,7 @@ function lockCTA(){
   const L=lv(LOCK_L);
   return `<div class="lockcard" id="lockCard">
   <div class="lockcard-h">${IC.lock}<span>${L.title}</span></div>
-  <div class="lc-price"><span class="lc-was">${L.was} ${priceWas()}</span><span class="lc-now">${priceMain()}</span><span class="lc-badge">${priceBadge()}</span></div>
+  <div class="lc-price">${priceWas()?`<span class="lc-was">${L.was} ${priceWas()}</span>`:''}<span class="lc-now">${priceMain()}</span><span class="lc-badge">${priceBadge()}</span></div>
   <p class="lc-desc">${LANG==='ko'&&payProviderId()!=='portone'?(L.descG||L.desc):L.desc}</p>
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -3350,7 +3347,7 @@ function renderStatic(){
       <span style="color:#7d7768;font-size:12px">${s.pName}</span></div>
     <div style="font-size:19px;font-weight:800;line-height:1.5;margin-bottom:14px">${s.hook}</div>
     <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
-      <span style="color:#7d7768;font-size:15px;text-decoration:line-through">${priceWas()}</span>
+      ${priceWas()?`<span style="color:#7d7768;font-size:15px;text-decoration:line-through">${priceWas()}</span>`:''}
       <span style="font-size:34px;font-weight:800;color:#e7d3a1;font-variant-numeric:tabular-nums;letter-spacing:-.01em">${priceMain()}</span>
       ${priceRef()?`<span style="color:#7d7768;font-size:12px">${priceRef()}</span>`:''}</div>
     <div style="color:#7d7768;font-size:12px;margin-top:6px">${s.anchor}</div>
