@@ -2716,8 +2716,30 @@ function renderForeign(t,d,w,noTime,conv){
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3>${(()=>{
       const vmap={dokseol:'reader-scold.mp4',wiro:'reader-warm.mp4',dosa:'reader-deep.mp4',coach:'reader-scold.mp4',shin:'reader-deep.mp4',doryeong:'reader-warm.mp4'};
       const vf=vmap[picked]||'reader-scold.mp4';
-      const cap=({en:'Tap for sound · Your reader speaks',ko:'소리 켜고 듣기',ja:'タップで音声ON',zh:'点击开启声音'})[LANG]||'Tap for sound';
-      return `<div style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:#08080c"><video src="/cover/${vf}" autoplay loop muted playsinline controls style="width:100%;max-height:420px;object-fit:cover;display:block"></video><div style="padding:7px 12px;font-size:11px;color:var(--gold2);text-align:center;border-top:1px solid rgba(201,169,97,.2)">🔊 ${cap}</div></div>`;
+      const kn=window._KN||{};
+      const kname=kn.roman?`${kn.roman} (${kn.sur?kn.sur.k:''}${kn.gk||''})`:'';
+      const kels=kn.els||'';
+      const capSnd=({en:'Tap for sound',ko:'소리 켜기',ja:'音声ON',zh:'开启声音'})[LANG]||'Tap for sound';
+      const capMute=({en:'Sound on',ko:'소리 켜짐',ja:'音声ON中',zh:'声音已开'})[LANG]||'Sound on';
+      const c1Lbl=({en:'1 · Reader',ko:'1 · 점술가',ja:'1 · 占い師',zh:'1 · 老师'})[LANG]||'1 · Reader';
+      const c2Lbl=({en:'2 · Your Name',ko:'2 · 한국 이름',ja:'2 · 韓国名',zh:'2 · 韩国名'})[LANG]||'2 · Your Name';
+      const c3Lbl=({en:'3 · Your Chart',ko:'3 · 내 사주 핵심',ja:'3 · 鑑定ハイライト',zh:'3 · 解读重点'})[LANG]||'3 · Your Chart';
+      const knLine=kname?`${kname} — ${kels}`:`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾`;
+      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(knLine||'').replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
+        <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:2">
+          <button type="button" class="sp-tab on" onclick="spGo(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
+          <button type="button" class="sp-tab" onclick="spGo(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
+          <button type="button" class="sp-tab" onclick="spGo(2)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c3Lbl}</button>
+        </div>
+        <div style="position:relative;min-height:280px;max-height:420px;overflow:hidden">
+          <video id="spVid" src="/cover/${vf}" autoplay muted playsinline style="width:100%;max-height:420px;object-fit:cover;display:block"></video>
+          <div id="spSubBox" style="display:none;position:absolute;inset:0;padding:24px 18px;background:radial-gradient(circle at 50% 30%,rgba(201,169,97,.18),rgba(8,8,14,.84));flex-direction:column;justify-content:center;align-items:center;text-align:center">
+            <div id="spBadge" style="font-size:10px;letter-spacing:1.4px;font-weight:800;color:#fbbf24;text-transform:uppercase;margin-bottom:8px"></div>
+            <div id="spText" style="font-size:17px;line-height:1.5;font-weight:700;color:#fff;max-width:340px;word-break:keep-all"></div>
+          </div>
+          <button type="button" id="spSndBtn" onclick="spToggleSound()" style="position:absolute;right:10px;bottom:10px;z-index:3;padding:5px 11px;border-radius:999px;border:1px solid rgba(231,211,161,.5);background:rgba(10,10,16,.78);color:var(--gold2);font-size:11px;font-weight:700;cursor:pointer">🔇 ${capSnd}</button>
+        </div>
+      </div>`;
     })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
@@ -2756,6 +2778,7 @@ function renderForeign(t,d,w,noTime,conv){
   saveSession();
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
   document.body.classList.add('has-result');
+  if(typeof initStoryPlayer==='function')initStoryPlayer();
   autoForeignReport(); // 잠금 상태면 서버 'teaser'(무료 맛보기)로 짧게 생성하고 잠금카드는 위에서 렌더
   (document.getElementById("summaryCard")||document.getElementById("result")).scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -5122,6 +5145,67 @@ const KPH_RX=[
 function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
 function decorPhotos(){return;}
+var _spTimer=null,_spSound=false,_spIdx=0;
+function spSpeak(txt){
+  try{if(!_spSound||!window.speechSynthesis||!txt)return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang=({ko:'ko-KR',ja:'ja-JP',zh:'zh-CN'})[LANG]||'en-US';
+    u.rate=0.98;window.speechSynthesis.speak(u);
+  }catch(_){}
+}
+function spSnippet(){
+  var box=document.getElementById('foreignReport');
+  if(!box)return '';
+  var ps=[...box.querySelectorAll('p')].map(p=>(p.textContent||'').trim()).filter(t=>t.length>25&&!/^(Reading|Loading|분석)/i.test(t));
+  if(!ps.length)return '';
+  var sents=ps[0].split(/(?<=[.!?。])\s+/).slice(0,2).join(' ');
+  return sents.length>170?sents.slice(0,167)+'...':sents;
+}
+function spGo(i){
+  var sp=document.getElementById('storyPlayer'),v=document.getElementById('spVid'),sb=document.getElementById('spSubBox');
+  if(!sp||!v||!sb)return;
+  clearTimeout(_spTimer);_spIdx=i;
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(_){}
+  [...sp.querySelectorAll('.sp-tab')].forEach((b,idx)=>{
+    b.style.background=idx===i?'var(--gold)':'rgba(255,255,255,.1)';
+    b.style.color=idx===i?'#12100a':'var(--paperdim)';
+  });
+  if(i===0){
+    sb.style.display='none';v.src=sp.dataset.vf;v.loop=false;v.muted=!_spSound;
+    v.play().catch(()=>{});
+    _spTimer=setTimeout(()=>spGo(1),6200);
+  }else if(i===1){
+    v.src='/cover/lifetime.mp4';v.loop=true;v.muted=true;v.play().catch(()=>{});
+    sb.style.display='flex';
+    document.getElementById('spBadge').textContent=({en:'YOUR KOREAN NAME & BALANCE',ko:'나의 한국 이름 · 오행',ja:'あなたの韓国名',zh:'你的韩国名字'})[LANG]||'YOUR KOREAN NAME';
+    var knTxt=sp.dataset.kn||'';
+    document.getElementById('spText').textContent=knTxt;
+    spSpeak(knTxt);
+    _spTimer=setTimeout(()=>spGo(2),5200);
+  }else{
+    v.src='/cover/money.mp4';v.loop=true;v.muted=true;v.play().catch(()=>{});
+    sb.style.display='flex';
+    document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
+    var sn=spSnippet()||(({en:'Reading your chart now — scroll below for full details.',ko:'사주를 풀이하는 중이에요 — 아래에서 바로 확인하세요.',ja:'命式を読み解いています。',zh:'正在解读你的命盘。'})[LANG]);
+    document.getElementById('spText').textContent=sn;
+    spSpeak(sn);
+    _spTimer=setTimeout(()=>spGo(0),6500);
+  }
+}
+function spToggleSound(){
+  _spSound=!_spSound;
+  var sp=document.getElementById('storyPlayer'),btn=document.getElementById('spSndBtn'),v=document.getElementById('spVid');
+  if(btn&&sp)btn.textContent=_spSound?('🔊 '+sp.dataset.on):('🔇 '+sp.dataset.snd);
+  if(_spIdx===0&&v){v.muted=!_spSound;if(_spSound)v.play().catch(()=>{});}
+  else if(_spSound){var t=document.getElementById('spText');if(t)spSpeak(t.textContent);}
+  else{try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(_){}}
+}
+function initStoryPlayer(){
+  var v=document.getElementById('spVid');
+  if(v)v.onended=()=>{if(_spIdx===0)spGo(1);};
+  spGo(0);
+}
 (function(){const R=document.getElementById('result');if(!R)return;let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(decorPhotos,150);}).observe(R,{childList:true,subtree:true});})();
 function saveReportHtml(){
   const S=lv(SAVE_L);
