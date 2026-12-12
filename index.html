@@ -2194,7 +2194,7 @@ function loveTimeline(dStem,gender){
 // 월별 히트맵 — 절기(節氣) 기준 정확 계산. 각 달 15일의 월주를 computeSaju로 구함(절기·연간 자동 처리).
 let MONTHS=[];
 /* 무료 맛보기 2개월: 이번 달 + 다음 달(잠금 상태에서도 열림) */
-function freeMonths(){const c=new Date().getMonth()+1;return c===12?[c]:[c,c+1];} // 이번 달 + 다음 달(12월이면 이번 달만)
+function freeMonths(){return [2,8,10];} // 지나간 달(2·8·10월)만 무료 검증용 공개, 정작 궁금한 12월·나머지는 잠금
 function monthHeatmap(dStem){
   MONTHS=[];
   const FREE=freeMonths(),LOCKED=isLocked();
@@ -2207,12 +2207,12 @@ function monthHeatmap(dStem){
   const cells=MONTHS.map(m=>{
     if(!m.free)return `<div class="mh-cell locked" role="button" tabindex="0" onclick="showMonthDetail(${m.M})" onkeydown="if(event.key==='Enter')showMonthDetail(${m.M})"><b>${monthLabel(m.M)}</b><span class="mh-lk">${IC.lock}</span></div>`;
     return `<div class="mh-cell ${m.sc>=1?'good':m.sc<=-.8?'bad':'mid'}" role="button" tabindex="0" onclick="showMonthDetail(${m.M})" onkeydown="if(event.key==='Enter')showMonthDetail(${m.M})"><i class="mh-arrow">＋</i><b>${monthLabel(m.M)}</b><span>${m.st}</span></div>`;}).join("");
-  const note=LOCKED?`<p class="mh-free">${({ko:FREE.length>1?'이번 달·다음 달은 무료 맛보기 — 나머지 달은 잠금 해제 후 펼쳐집니다.':'이번 달은 무료 맛보기 — 다른 달은 잠금 해제 후 펼쳐집니다.',en:FREE.length>1?'This month and next are free samples — unlock for the rest.':'This month is a free sample — unlock for the rest.',ja:FREE.length>1?'今月と来月は無料のお試し。残りは解放後に見られます。':'今月は無料のお試し。他は解放後に見られます。',zh:FREE.length>1?'本月与下月为免费试看 — 其余解锁后观看。':'本月为免费试看 — 其余解锁后观看。'})[LANG]||''}</p>`:'';
+  const note=LOCKED?`<p class="mh-free">${({ko:'2월·8월·10월은 무료로 먼저 검증해 보세요 — 12월과 나머지 달은 잠금 해제 후 펼쳐집니다.',en:'Feb, Aug & Oct are free to verify your past — unlock to reveal Dec and the rest.',ja:'2月・8月・10月は無料で的中確認できます。12月と残りの月は解放後に見られます。',zh:'2月、8月、10月免费试看用于验证准度 — 12月及剩余月份解锁后查看。'})[LANG]||''}</p>`:'';
   return `<div class="mh">${cells}</div>${note}<div id="mhDetail"></div>`;
 }
 function showMonthDetail(M){
   const m=MONTHS.find(x=>x.M===M),box=document.getElementById('mhDetail');if(!m||!box)return;
-  if(!m.free){ box.innerHTML=`<div class="mh-detail locked"><div class="mh-dh"><b>${monthLabel(M)}</b><span class="mh-tag">${IC.lock}</span></div><p>${({ko:`${monthLabel(M)}의 운세는 잠금 해제 후 볼 수 있어요. 이번 달·다음 달 맛보기로 결이 맞는지 먼저 확인해보세요.`,en:`${monthLabel(M)} is locked. Check this month and next as a free sample first.`,ja:`${monthLabel(M)}の運勢は解放後に見られます。今月と来月のお試しで先に相性を確かめてください。`,zh:`${monthLabel(M)}的运势解锁后可看。先用本月与下月试看是否对味。`})[LANG]||''}</p><button class="lockcard-btn" style="margin-top:10px" onclick="unlock()">${priceMain()} · ${({ko:'잠금 해제',en:'Unlock',ja:'解放する',zh:'解锁'})[LANG]||'Unlock'} →</button></div>`;
+  if(!m.free){ box.innerHTML=`<div class="mh-detail locked"><div class="mh-dh"><b>${monthLabel(M)}</b><span class="mh-tag">${IC.lock}</span></div><p>${({ko:`${monthLabel(M)}의 운세는 잠금 해제 후 볼 수 있어요. 무료로 열린 2·8·10월로 먼저 적중하는지 확인해보세요.`,en:`${monthLabel(M)} is locked. Verify Feb, Aug & Oct for free first, then unlock.`,ja:`${monthLabel(M)}の運勢は解放後に見られます。無料の2月・8月・10月でまず的中するか確かめてみてください。`,zh:`${monthLabel(M)}的运势解锁后可看。先用免费开放的2月、8月、10月验证是否准确。`})[LANG]||''}</p><button class="lockcard-btn" style="margin-top:10px" onclick="unlock()">${priceMain()} · ${({ko:'잠금 해제',en:'Unlock',ja:'解放する',zh:'解锁'})[LANG]||'Unlock'} →</button></div>`;
     box.scrollIntoView({behavior:'smooth',block:'nearest'});return; }
   const theme=yearTheme(m.ss)||U('mSmooth');
   const advice=m.sc>=1?U('mAdvGood'):m.sc<=-.8?U('mAdvBad'):U('mAdvMid');
@@ -2500,6 +2500,38 @@ const KNAME_L={
   ja:{title:'あなたの韓国名',sub:'四柱に足りない気を補う漢字の名前',why:'この名前の理由',fillA:'四柱に足りない',fillB:'の気を補い、バランスを整えた名前です。',elword:e=>(KNAME_EL[e]||{}).ja||(KNAME_EL[e]||{}).en||''},
   zh:{title:'你的韩国名字',sub:'补足命盘所缺之气的汉字名',why:'为何取此名',fillA:'补足命盘所缺的',fillB:'之气，令其归于平衡。',elword:e=>(KNAME_EL[e]||{}).zh||(KNAME_EL[e]||{}).en||''},
 };
+function koToKata(s){
+  const CHO=['ク','ク','ン','ト','ト','ン','ル','ム','プ','プ','ス','ス','','チ','チ','チ','ク','ト','プ','フ'];
+  const BASE=[
+    ['カ','キ','ク','ケ','コ'], ['ッカ','ッキ','ック','ッケ','ッコ'], ['ナ','ニ','ヌ','ネ','ノ'],
+    ['タ','ティ','トゥ','テ','ト'], ['ッタ','ッティ','ットゥ','ッテ','ット'], ['ラ','リ','ル','レ','ロ'],
+    ['マ','ミ','ム','メ','モ'], ['パ','ピ','プ','ペ','ポ'], ['ッパ','ッピ','ップ','ッペ','ッポ'],
+    ['サ','シ','ス','セ','ソ'], ['ッサ','ッシ','ッス','ッセ','ッソ'], ['ア','イ','ウ','エ','オ'],
+    ['ジャ','ジ','ジュ','ジェ','ジョ'], ['ッチャ','ッチ','ッチュ','ッチェ','ッチョ'],
+    ['チャ','チ','チュ','チェ','チョ'], ['カ','キ','ク','ケ','コ'], ['タ','ティ','トゥ','テ','ト'],
+    ['パ','ピ','プ','ペ','ポ'], ['ハ','ヒ','フ','ヘ','ホ']
+  ];
+  const VMAP=[0,0,4,4,4,4,2,2,4,0,0,0,2,2,2,2,2,2,2,2,1]; // ㅏ..ㅣ -> a,i,u,e,o
+  const VEX={1:'エ',2:'ヤ',3:'イェ',6:'ヨ',7:'イェ',9:'ワ',10:'ウェ',11:'ウェ',12:'ヨ',14:'ウェ',15:'ウィ',16:'ユ',17:'ユ',19:'ウィ'};
+  const JONG=['','ク','ク','ク','ン','ン','ン','ト','ル','ル','ル','ル','ル','ル','ル','ル','ム','プ','プ','ス','ッ','ン','チ','チ','ク','ト','プ','フ'];
+  let out='';
+  for(const ch of String(s||'')){
+    const code=ch.charCodeAt(0);
+    if(code<0xAC00||code>0xD7A3){out+=ch;continue;}
+    const idx=code-0xAC00, c=Math.floor(idx/588), v=Math.floor((idx%588)/28), j=idx%28;
+    let syl=BASE[c][VMAP[v]];
+    if(v===2||v===6)syl=(c===11?'':BASE[c][1])+({2:'ヤ',6:'ヨ'})[v];
+    else if(v===12||v===17)syl=(c===11?'':BASE[c][1])+({12:'ヨ',17:'ユ'})[v];
+    else if(v===9)syl=(c===11?'ワ':BASE[c][2]+'ァ');
+    else if(v===10||v===11||v===14||v===15||v===19)syl=(c===11?'':BASE[c][2])+({10:'ェ',11:'ェ',14:'ェ',15:'ィ',19:'ィ'})[v];
+    else if(v===1||v===3||v===5||v===7)syl=BASE[c][3];
+    else if(v===8||v===13)syl=BASE[c][4];
+    else if(v===18)syl=BASE[c][2];
+    else if(v===20)syl=BASE[c][1];
+    out+=syl+(JONG[j]||'');
+  }
+  return out;
+}
 function koreanName(d,chart,해석){
   try{
     if(!d||!d.el) return '';
@@ -2532,9 +2564,10 @@ function koreanName(d,chart,해석){
     }
     const gh=c1.h+c2.h, gk=c1.k+c2.k;
     const roman=[sur.r,`${c1.r}${c2.r.toLowerCase()}`].filter(Boolean).join(' ');
+    const kata=LANG==='ja'?[koToKata(sur.k),koToKata(gk)].filter(Boolean).join('・'):'';
     const src=chart&&chart.이름?`<span class="knm-from">${chart.이름} →</span>`:'';
     const els=[...new Set([e1,e2])].map(L.elword).join(ko?'·':' & ');
-    window._KN={sur,c1,c2,gh,gk,roman,els,ko};
+    window._KN={sur,c1,c2,gh,gk,roman,kata,els,ko};
     // '왜 이 이름?' — 모든 사용자에게 같은 문장을 찍던 부분. 이제 두 한자의 뜻과 이 사주에 실제로 빠진 오행으로 문장을 만든다.
     const _mean=c=>ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e);
     const _lack=missing.length>0;
@@ -2551,11 +2584,11 @@ function koreanName(d,chart,해석){
     const charHtml=[c1,c2].map(c=>{
       const el=Object.keys(KNAME_HANJA).find(k=>KNAME_HANJA[k].some(x=>x.h===c.h));
       const mean=ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e); // JA·ZH는 현지어 뜻(영어 뜻풀이가 남지 않게)
-      return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${c.r}</span><em>${mean}</em><i>${L.elword(el)}</i></div></div>`;
+      return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${LANG==='ja'?koToKata(c.k):c.r}</span><em>${mean}</em><i>${L.elword(el)}</i></div></div>`;
     }).join('');
     return `<div class="block knm knm-top" id="sec-name" style="--tc:var(--gold)"><div class="knm-kick">${kickL}</div><h3>${L.title}</h3>
       <p class="knm-sub">${src}${L.sub}</p>
-      <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${roman}</div></div>
+      <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${LANG==='ja'?kata:(LANG==='zh'?`韩语读音 · ${roman}`:roman)}</div></div>
       <div class="knm-chars">${charHtml}</div>
       <p class="knm-why"><b>${L.why}</b> ${whyTxt}</p>
       <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
@@ -2718,10 +2751,11 @@ function renderForeign(t,d,w,noTime,conv){
     <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div><div class="kf-hero">${F.kfHero||'K-FORTUNE'}</div></div>
     ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3>${(()=>{
-      const vmap={dokseol:'reader-scold.mp4',wiro:'reader-warm.mp4',dosa:'reader-deep.mp4',coach:'reader-scold.mp4',shin:'reader-deep.mp4',doryeong:'reader-warm.mp4'};
-      const vf=vmap[picked]||'reader-scold.mp4';
+      const vmap={dokseol:'reader-scold',wiro:'reader-warm',dosa:'reader-deep',coach:'reader-scold',shin:'reader-deep',doryeong:'reader-warm'};
+      const lsuf=(LANG==='ja'||LANG==='zh')?('-'+LANG):'';
+      const vf=(vmap[picked]||'reader-scold')+lsuf+'.mp4';
       const kn=window._KN||{};
-      const kname=kn.roman?`${kn.roman}${LANG==='ko'&&kn.sur?' ('+kn.sur.k+kn.gk+')':''}`:'';
+      const kname=LANG==='ja'?(kn.kata||kn.roman):(kn.roman?`${kn.roman}${LANG==='ko'&&kn.sur?' ('+kn.sur.k+kn.gk+')':''}`:'');
       const kels=kn.els||'';
       const capSnd=({en:'Tap for sound',ko:'소리 켜기',ja:'音声ON',zh:'开启声音'})[LANG]||'Tap for sound';
       const capMute=({en:'Sound on',ko:'소리 켜짐',ja:'音声ON中',zh:'声音已开'})[LANG]||'Sound on';
@@ -5186,12 +5220,11 @@ function spGo(i){
     document.getElementById('spText').textContent=sp.dataset.kn||'';
     _spTimer=setTimeout(()=>spGo(2),5200);
   }else{
-    v.loop=true;v.muted=true;v.play().catch(()=>{});
+    v.loop=false;v.muted=true;v.pause();
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
     var sn=spSnippet()||(sp.dataset.fb||'');
     document.getElementById('spText').textContent=sn;
-    _spTimer=setTimeout(()=>spGo(0),6500);
   }
 }
 function spToggleSound(){
