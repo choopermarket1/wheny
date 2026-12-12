@@ -34,11 +34,11 @@
 <style>
   :root{
     --ink:#0a0a0d; --ink2:#101015; --card:#15151c; --card2:#1c1c24; --line:#2b2933;
-    --paper:#ece4d3; --paperdim:#b7ad97; --dim:#807869;
+    --paper:#f2ecdd; --paperdim:#d0ccc2; --dim:#a8a296;
     /* 절제된 주얼 톤 (선생님 액센트) */
     --hong:#c06a5f; --hwang:#c9a961; --cheong:#6aa89a; --nam:#7f95cf; --san:#b08d57; --rok:#8fae7a;
     /* 샴페인 골드 시스템 */
-    --gold:#c9a961; --gold2:#e7d3a1; --goldDeep:#9c7f42; --goldLine:rgba(201,169,97,.18);
+    --gold:#e8c97a; --gold2:#f6dfa4; --goldHi:#fff1cc; --goldDeep:#c2a15e; --goldLine:rgba(246,223,164,.24);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -109,7 +109,7 @@
   .drow{display:flex;gap:8px}.drow select{flex:1;min-width:0}
   @media(max-width:430px){.drow{gap:6px}.drow select{padding-left:9px;padding-right:6px;font-size:15px}}
   .drow #dM,.drow #pM{flex:1.08}
-  .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#9a9280;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
+  .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#cfc9bb;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
   .langbar{display:flex;justify-content:flex-end;margin:8px 0 -8px;position:relative}
   .langwrap{position:relative}
   .langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;background:var(--ink2);color:var(--gold2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.06em}
@@ -555,19 +555,25 @@
   .knm-from{color:var(--gold2);font-weight:600;margin-right:4px}
   .knm-name{text-align:center;padding:16px 0 18px;border-top:1px solid var(--goldLine);border-bottom:1px solid var(--goldLine)}
   .knm-hanja{font-family:"Noto Serif KR",serif;font-size:44px;font-weight:700;letter-spacing:6px;
-    color:#c9a961; /* 인쇄·배경그래픽 OFF 환경 fallback — 아래에서 그라데이션 텍스트로 덮어씀 */
-    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15}
-  @media print{.knm-hanja{background:none;-webkit-text-fill-color:#8a6d2f;color:#8a6d2f!important}}
-  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.knm-hanja{-webkit-text-fill-color:#c9a961;color:#c9a961}}
+    color:#fff1cc; /* 밝은 골드 — 모바일 다크 화면에서도 또렷하게 */
+    background:linear-gradient(180deg,#fff8e2 0%,#fff1cc 38%,#f6dfa4 78%,#eecf8c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15;
+    filter:drop-shadow(0 1px 10px rgba(246,223,164,.22))}
+  @media print{.knm-hanja{background:none;-webkit-text-fill-color:#8a6d2f;color:#8a6d2f!important;filter:none}}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.knm-hanja{-webkit-text-fill-color:#fff1cc;color:#fff1cc}}
   .knm-hangul{margin-top:4px;font-family:"Noto Serif KR",serif;font-size:21px;color:var(--paper);letter-spacing:2px}
   .knm-roman{margin-top:5px;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:1.5px;color:var(--gold)}
   .knm-chars{display:flex;flex-direction:column;gap:11px;margin:16px 0 4px}
   .knm-c{display:flex;align-items:center;gap:13px}
-  .knm-c>b{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--gold2);flex:none;width:40px;text-align:center;line-height:1}
-  .knm-c>div{display:flex;flex-direction:column;gap:1px}
+  .knm-c>b{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--goldHi);flex:none;width:40px;text-align:center;line-height:1;text-shadow:0 1px 12px rgba(246,223,164,.20)}
+  .knm-c>div{display:flex;flex-direction:column;gap:1px;min-width:0}
   .knm-c span{font-size:13px;color:var(--paper);font-weight:600}
   .knm-c em{font-size:12px;color:var(--paperdim);font-style:normal}
   .knm-c i{font-size:10.5px;color:var(--gold);font-style:normal;letter-spacing:.3px}
+  /* 성씨 행 — 이름 두 글자와 구분되게, '성(Surname)' 라벨을 붙인다 */
+  .knm-c.knm-sur{padding-bottom:11px;margin-bottom:1px;border-bottom:1px dashed var(--goldLine)}
+  .knm-c.knm-sur>b{font-size:32px}
+  .knm-role{margin-left:auto;align-self:flex-start;margin-top:2px;flex:none;font-size:10px;font-weight:800;letter-spacing:.08em;
+    color:#fff1cc;background:rgba(246,223,164,.20);border:1px solid rgba(246,223,164,.46);border-radius:999px;padding:3px 9px;white-space:nowrap}
   .knm-why{margin:16px 0 0;padding:12px 14px;border-radius:11px;background:rgba(201,169,97,.07);border:1px solid var(--goldLine);font-size:12.5px;line-height:1.6;color:var(--paperdim)}
   .knm-sns{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
   .knm-sns button{flex:1;min-width:64px;padding:9px 6px;border-radius:9px;border:1px solid var(--goldLine);background:rgba(255,255,255,.02);color:var(--paperdim);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer}
@@ -630,9 +636,9 @@
     border:1px solid rgba(56,189,248,.42);border-radius:999px;padding:3px 9px;background:rgba(56,189,248,.1)}
   .samp-body{display:flex;align-items:center;gap:12px;margin-top:10px}
   .samp-l{flex:1;min-width:0}
-  .samp-nm{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;letter-spacing:.12em;line-height:1.15;
-    background:linear-gradient(180deg,#fff3d1,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.samp-nm{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}}
+  .samp-nm{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;letter-spacing:.12em;line-height:1.15;color:#fff1cc;
+    background:linear-gradient(180deg,#fff8e2,#fff1cc 42%,#f6dfa4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.samp-nm{-webkit-text-fill-color:#fff1cc;color:#fff1cc}}
   .samp-rom{margin-top:3px;font-size:12.5px;color:var(--paper);font-weight:700;line-height:1.3}
   .samp-pillars{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
   .samp-pil{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;
@@ -682,21 +688,47 @@
     border:1px solid color-mix(in srgb,var(--gold) 44%,transparent);position:relative;overflow:hidden}
   .sm-name::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85}
   .sm-nkick{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:8px}
-  .sm-hanja{font-family:"Noto Serif KR",serif;font-size:38px;font-weight:700;letter-spacing:6px;line-height:1.1;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.sm-hanja{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}}
+  .sm-hanja{font-family:"Noto Serif KR",serif;font-size:38px;font-weight:700;letter-spacing:6px;line-height:1.1;color:#fff1cc;
+    background:linear-gradient(180deg,#fff8e2 0%,#fff1cc 38%,#f6dfa4 78%,#eecf8c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 10px rgba(246,223,164,.22))}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.sm-hanja{-webkit-text-fill-color:#fff1cc;color:#fff1cc}}
   .sm-hangul{margin-top:5px;font-family:"Noto Serif KR",serif;font-size:18px;color:var(--paper);letter-spacing:2px}
   .sm-roman{margin-top:4px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:1.4px;color:var(--gold)}
   .sm-ch{margin-top:14px;display:grid;gap:9px;text-align:left}
   .sm-chrow{display:flex;align-items:center;gap:12px;padding-top:9px;border-top:1px solid var(--goldLine)}
   .sm-chrow:first-child{border-top:0;padding-top:0}
-  .sm-chrow>b{font-family:"Noto Serif KR",serif;font-size:26px;color:var(--gold2);flex:none;width:36px;text-align:center;line-height:1}
+  .sm-chrow>b{font-family:"Noto Serif KR",serif;font-size:26px;color:var(--goldHi);flex:none;width:36px;text-align:center;line-height:1;text-shadow:0 1px 12px rgba(246,223,164,.2)}
   .sm-chrow>div{display:flex;flex-direction:column;gap:1px;min-width:0}
   .sm-chrow span{font-size:12.5px;color:var(--paper);font-weight:600}
   .sm-chrow em{font-size:11.5px;color:var(--paperdim);font-style:normal}
   .sm-chrow i{font-size:10px;color:var(--gold);font-style:normal;letter-spacing:.3px}
-  .sm-why{margin:12px 0 0;text-align:left;font-size:12px;line-height:1.6;color:var(--paperdim)}
-  .sm-why b{color:var(--gold2);font-weight:700}
+  .sm-chrow.sm-sur{border-bottom:1px dashed var(--goldLine);padding-bottom:9px}
+  .sm-role{margin-left:auto;align-self:flex-start;flex:none;font-size:9px;font-weight:800;letter-spacing:.08em;
+    color:#fff1cc;background:rgba(246,223,164,.20);border:1px solid rgba(246,223,164,.46);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  /* ── 결과 스토리 플레이어 2·3컷 전용 화면(이름·사주) — 전용 영상 파일이 없어 데이터로 그리는 컷 ── */
+  #spSubBox{display:none;position:absolute;inset:0;z-index:3;padding:16px 14px 46px;overflow:hidden;
+    background:radial-gradient(130% 80% at 50% 0,rgba(232,201,122,.18),rgba(8,8,12,.97) 62%),#07070a;
+    flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  #spSubBox.on{display:flex}
+  #spSubBox::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 46% at 50% 8%,rgba(246,223,164,.10),transparent 70%)}
+  .sp-scene{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;animation:spFade .42s ease-out both}
+  @keyframes spFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sp-badge{font-size:9px;letter-spacing:1.6px;font-weight:800;color:var(--gold2);text-transform:uppercase}
+  .sp-hanja{font-family:"Noto Serif KR",serif;font-size:clamp(34px,11vw,46px);font-weight:700;letter-spacing:.16em;line-height:1.15;
+    color:#fff1cc;background:linear-gradient(180deg,#fff8e2,#fff1cc 42%,#f6dfa4 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 14px rgba(246,223,164,.28))}
+  .sp-rom{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:1.2px;color:var(--gold)}
+  .sp-msg{margin:4px 0 0;font-size:14px;line-height:1.55;font-weight:700;color:#fff;max-width:330px;word-break:keep-all}
+  .sp-pils{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:360px;margin:2px 0 0}
+  .sp-pil{padding:7px 2px 6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(246,223,164,.3)}
+  .sp-pil small{display:block;font-size:8px;color:var(--dim);letter-spacing:.3px;margin-bottom:2px}
+  .sp-pil b{display:block;font-family:"Noto Serif KR",serif;font-size:17px;color:#fff1cc;line-height:1.2}
+  .sp-pil i{display:block;font-size:8px;font-style:normal;color:var(--gold);margin-top:1px}
+  .sp-dm{font-size:11px;color:var(--paperdim);letter-spacing:.2px}
+  .sp-dm b{color:var(--gold2);font-weight:800}
+  .sp-note{margin-top:6px;font-size:10px;color:var(--dim);letter-spacing:.2px}
+  .sm-why{margin:12px 0 0;text-align:left;font-size:12px;line-height:1.6;color:var(--paperdim)}  .sm-why b{color:var(--gold2);font-weight:700}
   .sm-sec{margin-top:16px}
   .sm-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
   .sm-sec-h b{font-size:12px;letter-spacing:.06em;color:var(--paper);font-weight:800}
@@ -1065,11 +1097,11 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #2b2f3a;padding-bottom:16px;margin-bottom:16px">
       <div>
         <div style="font-size:18px;font-weight:800">Wheny 정밀 사주 리포트</div>
-        <div style="color:#9a9280;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
+        <div style="color:#cfc9bb;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
       </div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900원</span><div style="color:#9a9280;font-size:12px;margin-top:2px">부가세 포함 · 1회 결제 · 카드/PayPal</div></div>
+      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900원</span><div style="color:#cfc9bb;font-size:12px;margin-top:2px">부가세 포함 · 1회 결제 · 카드/PayPal</div></div>
     </div>
-    <div style="color:#9a9280;font-size:12.5px;line-height:1.7">
+    <div style="color:#cfc9bb;font-size:12.5px;line-height:1.7">
       · 결제수단: 신용·체크카드 · PayPal (Gumroad 안전결제 · 5,900원 부가세 포함)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
@@ -2488,13 +2520,74 @@ const KNAME_HANJA={ // g: m=남성 f=여성 n=중성 — 2026-12-11 교체: 요�
   金:[{h:'瑞',k:'서',r:'Seo',m:'상서로움',e:'auspicious',g:'n'},{h:'玟',k:'민',r:'Min',m:'옥돌',e:'jade stone',g:'f'},{h:'珍',k:'진',r:'Jin',m:'보배',e:'treasure',g:'f'},{h:'玹',k:'현',r:'Hyeon',m:'옥빛',e:'jade glow',g:'f'},{h:'銀',k:'은',r:'Eun',m:'은·귀함',e:'silver, precious',g:'n'},{h:'瑜',k:'유',r:'Yu',m:'아름다운 옥',e:'fine jade',g:'f'},{h:'鎭',k:'진',r:'Jin',m:'진중함',e:'calm, steadfast',g:'m'},{h:'鉉',k:'현',r:'Hyeon',m:'중책·귀함',e:'pillar of state',g:'m'},{h:'珉',k:'민',r:'Min',m:'옥돌',e:'jade-like stone',g:'m'},{h:'錫',k:'석',r:'Seok',m:'귀한 선물',e:'precious gift',g:'m',p:'2'},{h:'璟',k:'경',r:'Gyeong',m:'옥빛',e:'jade luster',g:'m',p:'2'}],
   水:[{h:'河',k:'하',r:'Ha',m:'강·큰 흐름',e:'river, great flow',g:'n'},{h:'洙',k:'수',r:'Su',m:'맑은 물',e:'clear stream',g:'n'},{h:'潤',k:'윤',r:'Yun',m:'윤택·불림',e:'to enrich, moisten',g:'n'},{h:'淵',k:'연',r:'Yeon',m:'깊은 못',e:'deep pool',g:'f'},{h:'沅',k:'원',r:'Won',m:'강 이름',e:'river',g:'f',p:'2'},{h:'雨',k:'우',r:'U',m:'은혜로운 비',e:'rain, blessing',g:'n',p:'2'},{h:'浩',k:'호',r:'Ho',m:'넓고 큼',e:'vast',g:'m',p:'2'},{h:'泰',k:'태',r:'Tae',m:'크고 편안함',e:'great, peaceful',g:'m'},{h:'永',k:'영',r:'Yeong',m:'길고 오램',e:'eternal',g:'m'},{h:'濬',k:'준',r:'Jun',m:'깊음',e:'deep, profound',g:'m'}],
 };
-const KNAME_SUR=[ // 성씨 자원오행별
-  {h:'金',k:'김',r:'Kim',el:'金'},{h:'白',k:'백',r:'Baek',el:'金'},{h:'申',k:'신',r:'Shin',el:'金'},
-  {h:'李',k:'이',r:'Lee',el:'木'},{h:'朴',k:'박',r:'Park',el:'木'},{h:'林',k:'임',r:'Lim',el:'木'},{h:'柳',k:'유',r:'Yoo',el:'木'},{h:'權',k:'권',r:'Kwon',el:'木'},
-  {h:'崔',k:'최',r:'Choi',el:'土'},{h:'黃',k:'황',r:'Hwang',el:'土'},{h:'安',k:'안',r:'Ahn',el:'土'},
-  {h:'洪',k:'홍',r:'Hong',el:'水'},{h:'沈',k:'심',r:'Shim',el:'水'},{h:'河',k:'하',r:'Ha',el:'水'},
-  {h:'南',k:'남',r:'Nam',el:'火'},{h:'丁',k:'정',r:'Jeong',el:'火'},
-];
+const KNAME_SUR=Object.values({ // 성씨 — 자원오행별. 성씨도 한자·로마자·오행·뜻(ko/en/ja/zh)이 모두 있어야 이름 카드에서 3글자 풀이가 완성된다.
+  金:[{h:'金',k:'김',r:'Kim',el:'金',m:'쇠·금',e:'gold, metal',ja:'金・黄金',zh:'金·黄金'},
+  {h:'白',k:'백',r:'Baek',el:'金',m:'흰빛',e:'white',ja:'白',zh:'白'},
+  {h:'申',k:'신',r:'Shin',el:'金',m:'펼·납(원숭이)',e:'to unfold',ja:'伸びる',zh:'伸展'},
+  {h:'石',k:'석',r:'Seok',el:'金',m:'돌',e:'stone',ja:'石',zh:'石头'},
+  {h:'玉',k:'옥',r:'Ok',el:'金',m:'구슬',e:'jade',ja:'玉',zh:'玉石'},
+  {h:'具',k:'구',r:'Koo',el:'金',m:'갖출',e:'to equip',ja:'備える',zh:'具备'},
+  {h:'王',k:'왕',r:'Wang',el:'金',m:'임금',e:'king',ja:'王',zh:'王'},
+  {h:'孫',k:'손',r:'Son',el:'金',m:'손자·성씨',e:'descendant',ja:'孫',zh:'子孙'},
+  {h:'許',k:'허',r:'Heo',el:'金',m:'허락할',e:'to allow',ja:'許す',zh:'允许'},
+  {h:'劉',k:'유',r:'Yoo',el:'金',m:'성(姓)',e:'surname Yoo',ja:'姓（ユ）',zh:'姓氏（刘）'},
+  {h:'辛',k:'신',r:'Shin',el:'金',m:'매울',e:'pungent, toilsome',ja:'辛い',zh:'辛苦'},
+  {h:'兪',k:'유',r:'Yu',el:'金',m:'성(姓)',e:'surname Yu',ja:'姓（ユ）',zh:'姓氏（俞）'},
+  {h:'諸葛',k:'제갈',r:'Jegal',el:'金',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'},
+  {h:'西門',k:'서문',r:'Seomun',el:'金',m:'서쪽 문(복성)',e:'west gate',ja:'西の門',zh:'西门'}],
+  木:[{h:'李',k:'이',r:'Lee',el:'木',m:'오얏(자두)나무',e:'plum tree',ja:'李（すもも）の木',zh:'李树'},
+  {h:'朴',k:'박',r:'Park',el:'木',m:'순박함·성씨',e:'simple, sincere',ja:'素朴',zh:'质朴'},
+  {h:'林',k:'임',r:'Lim',el:'木',m:'수풀(숲)',e:'forest',ja:'森',zh:'森林'},
+  {h:'柳',k:'유',r:'Yoo',el:'木',m:'버들',e:'willow',ja:'柳',zh:'柳树'},
+  {h:'權',k:'권',r:'Kwon',el:'木',m:'권세·저울',e:'authority',ja:'権威',zh:'权势'},
+  {h:'文',k:'문',r:'Moon',el:'木',m:'글월',e:'writing',ja:'文',zh:'文章'},
+  {h:'宋',k:'송',r:'Song',el:'木',m:'나라(송)',e:'state of Song',ja:'宋（国名）',zh:'宋（国名）'},
+  {h:'吳',k:'오',r:'Oh',el:'木',m:'성(姓)',e:'surname Oh',ja:'姓（オ）',zh:'姓氏（吴）'},
+  {h:'高',k:'고',r:'Ko',el:'木',m:'높을',e:'high',ja:'高い',zh:'高'},
+  {h:'梁',k:'양',r:'Yang',el:'木',m:'들보',e:'beam',ja:'梁',zh:'梁'},
+  {h:'朱',k:'주',r:'Joo',el:'木',m:'붉을',e:'vermilion',ja:'朱',zh:'朱红'},
+  {h:'羅',k:'나',r:'Na',el:'木',m:'벌일(그물)',e:'to spread; net',ja:'広げる',zh:'罗列'},
+  {h:'卓',k:'탁',r:'Tak',el:'木',m:'높을',e:'towering',ja:'卓越',zh:'卓越'},
+  {h:'印',k:'인',r:'In',el:'木',m:'도장',e:'seal',ja:'印',zh:'印章'},
+  {h:'片',k:'편',r:'Pyeon',el:'木',m:'조각',e:'piece',ja:'片',zh:'片'},
+  {h:'東方',k:'동방',r:'Dongbang',el:'木',m:'동쪽(복성)',e:'east',ja:'東方',zh:'东方'},
+  {h:'獨孤',k:'독고',r:'Dokgo',el:'木',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'}],
+  土:[{h:'崔',k:'최',r:'Choi',el:'土',m:'높을',e:'high, lofty',ja:'高い',zh:'高'},
+  {h:'黃',k:'황',r:'Hwang',el:'土',m:'누를(누런빛)',e:'yellow',ja:'黄色',zh:'黄色'},
+  {h:'安',k:'안',r:'Ahn',el:'土',m:'편안함',e:'peace, safety',ja:'安らか',zh:'安宁'},
+  {h:'鄭',k:'정',r:'Jung',el:'土',m:'나라·성씨',e:'nation; surname',ja:'国・姓',zh:'国家·姓氏'},
+  {h:'全',k:'전',r:'Jeon',el:'土',m:'온전할',e:'whole, complete',ja:'完全',zh:'完全'},
+  {h:'陳',k:'진',r:'Jin',el:'土',m:'진(나라)',e:'state of Chen',ja:'陳（国名）',zh:'陈（国名）'},
+  {h:'呂',k:'여',r:'Yeo',el:'土',m:'성(姓)',e:'surname Yeo',ja:'姓（ヨ）',zh:'姓氏（吕）'},
+  {h:'方',k:'방',r:'Bang',el:'土',m:'방향',e:'direction',ja:'方角',zh:'方向'},
+  {h:'牟',k:'모',r:'Mo',el:'土',m:'보리·성씨',e:'barley; surname',ja:'麦・姓',zh:'麦·姓氏'},
+  {h:'南宮',k:'남궁',r:'Namgung',el:'土',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'},
+  {h:'皇甫',k:'황보',r:'Hwangbo',el:'土',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'},
+  {h:'司空',k:'사공',r:'Sagong',el:'土',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'}],
+  水:[{h:'洪',k:'홍',r:'Hong',el:'水',m:'큰물·넓을',e:'flood, vast',ja:'大水・広い',zh:'洪水·广大'},
+  {h:'沈',k:'심',r:'Shim',el:'水',m:'성(姓)·잠길',e:'surname Shim; deep',ja:'姓（シム）',zh:'姓氏（沈）'},
+  {h:'河',k:'하',r:'Ha',el:'水',m:'물·강',e:'river',ja:'川',zh:'河'},
+  {h:'韓',k:'한',r:'Han',el:'水',m:'나라(한국)',e:'Korea, great',ja:'韓（国名）',zh:'韩（国名）'},
+  {h:'孟',k:'맹',r:'Maeng',el:'水',m:'맏',e:'eldest',ja:'長子',zh:'长子'},
+  {h:'禹',k:'우',r:'Woo',el:'水',m:'우임금',e:'Great Yu',ja:'禹（王名）',zh:'禹（王名）'},
+  {h:'魚',k:'어',r:'Eo',el:'水',m:'물고기',e:'fish',ja:'魚',zh:'鱼'},
+  {h:'吉',k:'길',r:'Gil',el:'水',m:'길할',e:'auspicious',ja:'吉',zh:'吉'},
+  {h:'咸',k:'함',r:'Ham',el:'水',m:'다(모두)',e:'all',ja:'皆',zh:'皆'},
+  {h:'千',k:'천',r:'Cheon',el:'水',m:'일천',e:'thousand',ja:'千',zh:'千'},
+  {h:'孔',k:'공',r:'Kong',el:'水',m:'구멍·공자',e:'hole; Confucius',ja:'穴・孔子',zh:'孔·孔子'},
+  {h:'鮮于',k:'선우',r:'Sunwoo',el:'水',m:'성(복성)',e:'compound surname',ja:'複姓',zh:'复姓'}],
+  火:[{h:'南',k:'남',r:'Nam',el:'火',m:'남쪽',e:'south',ja:'南',zh:'南'},
+  {h:'丁',k:'정',r:'Jeong',el:'火',m:'고무래·넷째 천간',e:'fourth stem',ja:'丁（四番目の干）',zh:'丁（第四天干）'},
+  {h:'趙',k:'조',r:'Cho',el:'火',m:'나라(조)',e:'state of Zhao',ja:'趙（国名）',zh:'赵（国名）'},
+  {h:'尹',k:'윤',r:'Yoon',el:'火',m:'다스릴',e:'to govern',ja:'治める',zh:'治理'},
+  {h:'徐',k:'서',r:'Seo',el:'火',m:'천천할',e:'gradual, calm',ja:'ゆるやか',zh:'徐徐'},
+  {h:'車',k:'차',r:'Cha',el:'火',m:'수레',e:'cart, car',ja:'車',zh:'车'},
+  {h:'秋',k:'추',r:'Chu',el:'火',m:'가을',e:'autumn',ja:'秋',zh:'秋'},
+  {h:'馬',k:'마',r:'Ma',el:'火',m:'말',e:'horse',ja:'馬',zh:'马'},
+  {h:'裴',k:'배',r:'Bae',el:'火',m:'성(姓)',e:'surname Bae',ja:'姓（ペ）',zh:'姓氏（裴）'},
+  {h:'玄',k:'현',r:'Hyun',el:'火',m:'검을',e:'dark, profound',ja:'玄（深い）',zh:'玄'},
+  {h:'卞',k:'변',r:'Byun',el:'火',m:'성(姓)',e:'surname Byun',ja:'姓（ビョン）',zh:'姓氏（卞）'}]
+}).flat();
 /* 이름 한자의 뜻 — 영어 뜻(e)을 일본어·중국어 화면에서도 그대로 쓰지 않도록 언어별 뜻을 따로 둔다 */
 const KNAME_MEAN={
   秀:{ja:'秀でる',zh:'秀美'},藝:{ja:'芸・才能',zh:'才艺'},柔:{ja:'しなやか',zh:'柔韧'},荷:{ja:'蓮の花',zh:'荷花'},芝:{ja:'瑞草',zh:'灵芝'},英:{ja:'花・英才',zh:'英才'},東:{ja:'東・日の出',zh:'东方'},建:{ja:'建てる',zh:'建立'},桓:{ja:'強く大きい',zh:'刚健'},梓:{ja:'良材',zh:'梓木·良材'},柱:{ja:'柱',zh:'支柱'},榮:{ja:'繁栄・栄光',zh:'繁荣·荣耀'},
@@ -2580,17 +2673,27 @@ function koreanName(d,chart,해석){
     window._KN={sur,c1,c2,gh,gk,roman,kata,els,ko};
     // '왜 이 이름?' — 모든 사용자에게 같은 문장을 찍던 부분. 이제 두 한자의 뜻과 이 사주에 실제로 빠진 오행으로 문장을 만든다.
     const _mean=c=>ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e);
+    // 성씨 뜻 — 언어별(ko/en/ja/zh)로 있으면 그 뜻, 없으면 빈 문자열
+    const _surMean=()=>{const S=sur||{}; if(ko) return S.m||''; if(LANG==='ja') return S.ja||S.e||''; if(LANG==='zh') return S.zh||S.e||''; return S.e||'';};
     const _lack=missing.length>0;
     const whyTxt=(()=>{
-      const m1=_mean(c1),m2=_mean(c2);
-      if(ko) return `이 이름에 쓴 두 글자는 <b>${c1.h}</b>('${m1}'), <b>${c2.h}</b>('${m2}')예요. ${_lack?`사주에 <b>${els}</b> 기운이 한 칸도 없어서, 두 글자를 다 그 기운으로 골랐어요.`:`사주에서 <b>${els}</b> 기운이 가장 얇아서, 그 자리를 이름으로 받쳤어요.`}`;
-      if(LANG==='ja') return `名前に使った二字は<b>${c1.h}</b>（${m1}）と<b>${c2.h}</b>（${m2}）。${_lack?`四柱に<b>${els}</b>の気がまったくないため、二字ともその気で選びました。`:`四柱で<b>${els}</b>の気が最も薄いので、その気を名前で補いました。`}`;
-      if(LANG==='zh') return `名字用的两个字是<b>${c1.h}</b>（${m1}）和<b>${c2.h}</b>（${m2}）。${_lack?`命盘里<b>${els}</b>之气一点也没有，所以两个字都取了这个五行。`:`命盘里<b>${els}</b>之气最薄，所以用名字补上了这一块。`}`;
-      return `The two characters are <b>${c1.h}</b> (${m1}) and <b>${c2.h}</b> (${m2}). ${_lack?`Your chart has no <b>${els}</b> at all, so both were chosen for that element.`:`<b>${els}</b> is the thinnest element in your chart, so the name carries it.`}`;
+      const m1=_mean(c1),m2=_mean(c2),mS=_surMean();
+      const nmLoc=ko?(sur.k+gk):(LANG==='ja'?kata:roman); // 일본어·중국어 화면에 한글 이름이 남지 않게
+      const sT=mS?`（${mS}）`:'', sE=mS?` (${mS})`:'';
+      if(ko) return `성 <b>${sur.h}</b>${mS?`('${mS}')`:''} + 이름 <b>${c1.h}</b>('${m1}')·<b>${c2.h}</b>('${m2}') = <b>${nmLoc}</b>. ${_lack?`사주에 <b>${els}</b> 기운이 한 칸도 없어서, 이름 두 글자를 다 그 기운으로 골랐어요.`:`사주에서 <b>${els}</b> 기운이 가장 얇아서, 그 자리를 이름으로 받쳤어요.`}`;
+      if(LANG==='ja') return `姓の<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）・<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`四柱に<b>${els}</b>の気がまったくないため、名の二字ともその気で選びました。`:`四柱で<b>${els}</b>の気が最も薄いので、その気を名の二字で補いました。`}`;
+      if(LANG==='zh') return `姓<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）·<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`命盘里<b>${els}</b>之气一点也没有，所以名字两字都取了这个五行。`:`命盘里<b>${els}</b>之气最薄，所以用名字补上了这一块。`}`;
+      return `Surname <b>${sur.h}</b>${sE} + <b>${c1.h}</b> (${m1}) · <b>${c2.h}</b> (${m2}) = <b>${nmLoc}</b>. ${_lack?`Your chart has no <b>${els}</b> at all, so both name characters were chosen for that element.`:`<b>${els}</b> is the thinnest element in your chart, so the name carries it.`}`;
     })();
     const shareL={ko:'9:16 스토리카드로 저장',en:'Save 9:16 story card',ja:'9:16ストーリーで保存',zh:'保存9:16故事卡'}[LANG]||'Save 9:16 story card';
     const kickL={ko:'K-FORTUNE · 이름 카드',en:'K-FORTUNE · NAME CARD',ja:'韓国式 占い · 名前カード',zh:'韩国算命 · 名字卡'}[LANG]||'K-FORTUNE · NAME CARD';
     const noteL={ko:'틱톡·인스타 스토리에 바로 올리는 1080×1920',en:'1080×1920 — ready for TikTok & Instagram Story',ja:'TikTok・インスタのストーリーにそのまま 1080×1920',zh:'1080×1920，直接发 TikTok / IG 快拍'}[LANG]||'';
+    const roleL={ko:'성',en:'Surname',ja:'姓',zh:'姓'}[LANG]||'Surname';
+    const surRow=(()=>{
+      const mS=_surMean(), elw=sur.el?L.elword(sur.el):'';
+      const rom=sur.k?(LANG==='ja'?koToKata(sur.k):(sur.r||'')):'';
+      return `<div class="knm-c knm-sur"><b>${sur.h}</b><div><span>${[sur.k,rom].filter(Boolean).join(' · ')}</span>${mS?`<em>${mS}</em>`:''}${elw?`<i>${elw}</i>`:''}</div><span class="knm-role">${roleL}</span></div>`;
+    })();
     const charHtml=[c1,c2].map(c=>{
       const el=Object.keys(KNAME_HANJA).find(k=>KNAME_HANJA[k].some(x=>x.h===c.h));
       const mean=ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e); // JA·ZH는 현지어 뜻(영어 뜻풀이가 남지 않게)
@@ -2599,7 +2702,7 @@ function koreanName(d,chart,해석){
     return `<div class="block knm knm-top" id="sec-name" style="--tc:var(--gold)"><div class="knm-kick">${kickL}</div><h3>${L.title}</h3>
       <p class="knm-sub">${src}${L.sub}</p>
       <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${LANG==='ja'?kata:(LANG==='zh'?`韩语读音 · ${roman}`:roman)}</div></div>
-      <div class="knm-chars">${charHtml}</div>
+      <div class="knm-chars">${surRow}${charHtml}</div>
       <p class="knm-why"><b>${L.why}</b> ${whyTxt}</p>
       <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
       <div class="knm-story-note">${noteL}</div>
@@ -2780,19 +2883,22 @@ function renderForeign(t,d,w,noTime,conv){
       const dmRaw=(d.dm||[])[0]||'';
       const dmEn=({甲:'Wood (Gap)',乙:'Wood (Eul)',丙:'Fire (Byeong)',丁:'Fire (Jeong)',戊:'Earth (Mu)',己:'Earth (Gi)',庚:'Metal (Gyeong)',辛:'Metal (Sin)',壬:'Water (Im)',癸:'Water (Gye)'})[dmRaw]||dmRaw;
       const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${LANG==='en'?dmEn:(d.dm||[]).join('')}`;
-      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-reader="${picked}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
-        <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:2">
-          <button type="button" class="sp-tab on" onclick="spGo(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
-          <button type="button" class="sp-tab" onclick="spGo(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
-          <button type="button" class="sp-tab" onclick="spGo(2)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c3Lbl}</button>
+      /* 2컷(이름)·3컷(사주)은 전용 영상 파일이 없어(reader-*.mp4만 존재) 사주 데이터·이름 데이터를 그대로 그린 전용 화면으로 보여준다 */
+      const STW={甲:{en:'Wood',ja:'木',zh:'木',ko:'목(木)'},乙:{en:'Wood',ja:'木',zh:'木',ko:'목(木)'},丙:{en:'Fire',ja:'火',zh:'火',ko:'화(火)'},丁:{en:'Fire',ja:'火',zh:'火',ko:'화(火)'},戊:{en:'Earth',ja:'土',zh:'土',ko:'토(土)'},己:{en:'Earth',ja:'土',zh:'土',ko:'토(土)'},庚:{en:'Metal',ja:'金',zh:'金',ko:'금(金)'},辛:{en:'Metal',ja:'金',zh:'金',ko:'금(金)'},壬:{en:'Water',ja:'水',zh:'水',ko:'수(水)'},癸:{en:'Water',ja:'水',zh:'水',ko:'수(水)'}};
+      const LB=({ko:['년','월','일','시'],en:['Year','Month','Day','Hour'],ja:['年','月','日','時'],zh:['年','月','日','时']})[LANG]||['Year','Month','Day','Hour'];
+      const pilData=[d.P.year.h,d.P.month.h,d.P.day.h,(noTime?'—':d.P.hour.h)].map((h,i)=>({l:LB[i],h:h,e:((STW[(h||'-')[0]]||{})[LANG])||((STW[(h||'-')[0]]||{}).en||'')}));
+      const dmStr=dmRaw+((STW[dmRaw]||{})[LANG]?(' '+(STW[dmRaw]||{})[LANG]):'');
+      const dmLbl=({ko:'일간',en:'Day master',ja:'日干',zh:'日干'})[LANG]||'Day master';
+      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-reader="${picked}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-pil="${JSON.stringify(pilData).replace(/"/g,'&quot;')}" data-dm="${dmLbl}:${dmStr.replace(/"/g,'&quot;')}" data-c2l="${c2Lbl.replace(/"/g,'&quot;')}" data-c3l="${c3Lbl.replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
+        <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:4">
+          <button type="button" class="sp-tab on" onclick="spTab(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
+          <button type="button" class="sp-tab" onclick="spTab(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
+          <button type="button" class="sp-tab" onclick="spTab(2)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c3Lbl}</button>
         </div>
-        <div style="position:relative;min-height:280px;max-height:420px;overflow:hidden">
-          <video id="spVid" src="/cover/${vf}" autoplay muted playsinline style="width:100%;max-height:420px;object-fit:cover;display:block"></video>
-          <div id="spSubBox" style="display:none;position:absolute;inset:0;padding:24px 18px;background:radial-gradient(circle at 50% 30%,rgba(201,169,97,.18),rgba(8,8,14,.84));flex-direction:column;justify-content:center;align-items:center;text-align:center">
-            <div id="spBadge" style="font-size:10px;letter-spacing:1.4px;font-weight:800;color:#fbbf24;text-transform:uppercase;margin-bottom:8px"></div>
-            <div id="spText" style="font-size:17px;line-height:1.5;font-weight:700;color:#fff;max-width:340px;word-break:keep-all"></div>
-          </div>
-          <button type="button" id="spSndBtn" onclick="spToggleSound()" style="position:absolute;right:10px;bottom:10px;z-index:3;padding:5px 11px;border-radius:999px;border:1px solid rgba(231,211,161,.5);background:rgba(10,10,16,.78);color:var(--gold2);font-size:11px;font-weight:700;cursor:pointer">🔇 ${capSnd}</button>
+        <div style="position:relative;min-height:300px;max-height:420px;overflow:hidden">
+          <video id="spVid" src="/cover/${vf}" autoplay muted playsinline preload="auto" style="width:100%;max-height:420px;object-fit:cover;display:block"></video>
+          <div id="spSubBox" style="display:none"></div>
+          <button type="button" id="spSndBtn" onclick="spToggleSound()" style="position:absolute;right:10px;bottom:10px;z-index:5;padding:5px 11px;border-radius:999px;border:1px solid rgba(246,223,164,.5);background:rgba(10,10,16,.82);color:var(--gold2);font-size:11px;font-weight:700;cursor:pointer">🔇 ${capSnd}</button>
         </div>
       </div>`;
     })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
@@ -3288,7 +3394,7 @@ function _storyFooter(x){
   const S=_sl();
   x.textAlign='center';
   x.fillStyle='#e7d3a1';x.font=_fDisp(80,600);x.fillText('Wheny',540,1600);
-  x.fillStyle='#9a927e';x.font=_fSans(30,400);x.fillText(S.tag,540,1656);
+  x.fillStyle='#cfc9bb';x.font=_fSans(30,400);x.fillText(S.tag,540,1656);
   const url='wheny.vercel.app';
   x.font=_fSans(40,700);
   const w=Math.max(340,x.measureText(url).width+76);
@@ -3304,14 +3410,14 @@ function buildNameStory(){
   const k=window._KN;if(!k)return null;
   const S=_sl(),ko=k.ko,dm=(CTX&&CTX.dm)||null;
   const {c,x}=_storyBase();
-  x.fillStyle='#c9a961';x.font=_fSans(30,700);x.fillText(S.kick,540,214);
-  x.fillStyle='#b7ad97';x.font=_fSans(28,400);x.fillText(S.sub,540,264);
+  x.fillStyle='#f6dfa4';x.font=_fSans(30,700);x.fillText(S.kick,540,214);
+  x.fillStyle='#d0ccc2';x.font=_fSans(28,400);x.fillText(S.sub,540,264);
   // 한자 이름 — 큰 금박 (글자별 배치: 폰트 폭이 달라도 절대 겹치지 않게)
   const han=k.sur.h+k.gh, hc=[...han];
   const fs=hc.length>=4?172:(hc.length===3?206:236);
   x.font=_fSerif(fs,700);
   const gg=x.createLinearGradient(0,380,0,620);
-  gg.addColorStop(0,'#f2e2b6');gg.addColorStop(.55,'#e7d3a1');gg.addColorStop(1,'#bf9f52');
+  gg.addColorStop(0,'#fff8e2');gg.addColorStop(.55,'#fff1cc');gg.addColorStop(1,'#f6dfa4');
   x.fillStyle=gg;
   x.textAlign='left'; // 중앙정렬 대신 직접 가운데로 — CJK 폴백에서 글자가 몰리는 현상 방지
   const ws=hc.map(ch=>x.measureText(ch).width), g=fs*0.14;
@@ -3320,30 +3426,31 @@ function buildNameStory(){
   hc.forEach((ch,i)=>{x.fillText(ch,hx,600);hx+=ws[i]+g;});
   x.textAlign='center';
   x.fillStyle='#ece4d3';x.font=_fSerif(94,500);x.fillText(k.sur.k+k.gk,540,724);
-  x.fillStyle='#c9a961';x.font=_fDisp(58,500);x.fillText(k.roman,540,806);
+  x.fillStyle='#f6dfa4';x.font=_fDisp(58,500);x.fillText(k.roman,540,806);
   x.fillStyle='rgba(201,169,97,.28)';x.fillRect(300,864,480,1);
-  // 글자별 풀이
-  let cy=964;
-  [k.c1,k.c2].forEach(ch=>{
-    const el=Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===ch.h))||'';
+  // 글자별 풀이 — 성씨 행을 맨 위에 함께(이름 2글자와 같은 형식)
+  let cy=922;
+  const rolePfx=({ko:'성 · ',en:'Surname · ',ja:'姓 · ',zh:'姓 · '})[LANG]||'Surname · ';
+  const rows=[{h:k.sur.h,k:k.sur.k,r:k.sur.r||'',m:(ko?(k.sur.m||''):(k.sur.e||'')),el:k.sur.el||'',sur:true},{h:k.c1.h,k:k.c1.k,r:k.c1.r,m:(ko?k.c1.m:k.c1.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c1.h))||''},{h:k.c2.h,k:k.c2.k,r:k.c2.r,m:(ko?k.c2.m:k.c2.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c2.h))||''}];
+  rows.forEach(ch=>{
     x.textAlign='left';
-    x.fillStyle='#e7d3a1';x.font=_fSerif(92,700);x.fillText(ch.h,200,cy+24);
-    x.fillStyle='#ece4d3';x.font=_fSans(44,700);x.fillText(ch.k+' · '+ch.r,330,cy-6);
-    x.fillStyle='#b7ad97';x.font=_fSans(29,400);
-    x.fillText((ko?ch.m:ch.e)+'  ·  '+(((KNAME_EL[el]||{})[ko?'ko':'en'])||''),330,cy+44);
+    x.fillStyle='#fff1cc';x.font=_fSerif(76,700);x.fillText(ch.h,200,cy+20);
+    x.fillStyle='#f2ecdd';x.font=_fSans(38,700);x.fillText((ch.sur?rolePfx:'')+ch.k+' · '+ch.r,330,cy-8);
+    x.fillStyle='#d0ccc2';x.font=_fSans(26,400);
+    x.fillText((ch.m||'')+'  ·  '+(((KNAME_EL[ch.el]||{})[ko?'ko':'en'])||''),330,cy+34);
     x.textAlign='center';
-    cy+=172;
+    cy+=140;
   });
   // 부족 오행 채움 pill
-  x.fillStyle='rgba(201,169,97,.10)';_rr(x,110,1216,860,92,20);x.fill();
-  x.strokeStyle='rgba(201,169,97,.32)';x.lineWidth=2;_rr(x,110,1216,860,92,20);x.stroke();
-  x.fillStyle='#e7d3a1';x.font=_fSans(33,700);x.fillText(S.fills(k.els),540,1276);
+  x.fillStyle='rgba(246,223,164,.10)';_rr(x,110,1264,860,92,20);x.fill();
+  x.strokeStyle='rgba(246,223,164,.34)';x.lineWidth=2;_rr(x,110,1264,860,92,20);x.stroke();
+  x.fillStyle='#f6dfa4';x.font=_fSans(33,700);x.fillText(S.fills(k.els),540,1324);
   // 일간
   if(dm){
-    x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.dm,540,1366);
-    x.fillStyle='#ece4d3';x.font=_fSerif(54,700);x.fillText(dm.h+'  '+dm.k,540,1428);
-    x.fillStyle='#9a927e';x.font=_fSans(27,400);
-    x.fillText(((KNAME_EL[dm.el]||{})[ko?'ko':'en'])||dm.el,540,1466);
+    x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.dm,540,1400);
+    x.fillStyle='#f2ecdd';x.font=_fSerif(54,700);x.fillText(dm.h+'  '+dm.k,540,1460);
+    x.fillStyle='#cfc9bb';x.font=_fSans(27,400);
+    x.fillText(((KNAME_EL[dm.el]||{})[ko?'ko':'en'])||dm.el,540,1498);
   }
   _storyFooter(x);
   return c;
@@ -3364,15 +3471,15 @@ function buildTimingStory(){
   const snap=_timingSnap();if(!snap)return null;
   const S=_sl(),kn=LANG==='ko',b=snap.best,dm=(CTX&&CTX.dm)||null;
   const {c,x}=_storyBase();
-  x.fillStyle='#c9a961';x.font=_fSans(30,700);x.fillText(S.tkick,540,214);
-  x.fillStyle='#b7ad97';x.font=_fSans(28,400);
+  x.fillStyle='#f6dfa4';x.font=_fSans(30,700);x.fillText(S.tkick,540,214);
+  x.fillStyle='#d0ccc2';x.font=_fSans(28,400);
   x.fillText(NOW+(dm?('  ·  '+dm.h+' '+dm.k):''),540,264);
   // 큰 월
   const big=_storyMonth(b.M);
   const bfs=big.length>7?150:(big.length>5?176:206);
   // 큰 달 — 한국어·일본어·중국어는 [숫자] + [월/月] 크기를 달리해 한 글자처럼
   const gg=x.createLinearGradient(0,400,0,700);
-  gg.addColorStop(0,'#f2e2b6');gg.addColorStop(.55,'#e7d3a1');gg.addColorStop(1,'#bf9f52');
+  gg.addColorStop(0,'#fff8e2');gg.addColorStop(.55,'#fff1cc');gg.addColorStop(1,'#f6dfa4');
   x.fillStyle=gg;
   if(LANG!=='en'){
     const num=String(b.M), suf=(LANG==='ko'?'월':'月');
@@ -3387,7 +3494,7 @@ function buildTimingStory(){
     x.font=_fDisp(bfs,600);x.fillText(big,540,650);
   }
   x.fillStyle='#ece4d3';x.font=_fSerif(62,600);x.fillText(b.h+' '+b.k,540,782);
-  x.fillStyle='#b7ad97';x.font=_fSans(38,500);x.fillText(yearTheme(b.ss)||'',540,848);
+  x.fillStyle='#d0ccc2';x.font=_fSans(38,500);x.fillText(yearTheme(b.ss)||'',540,848);
   // 가장 강한 달 pill
   x.font=_fSans(30,700);
   const tw=x.measureText(S.tbest).width+70;
@@ -3396,14 +3503,14 @@ function buildTimingStory(){
   x.fillStyle='#e7d3a1';x.fillText(S.tbest,540,933);
   // 월별 리스트
   x.fillStyle='rgba(201,169,97,.26)';x.fillRect(150,1006,780,1);
-  x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.tlist,540,1060);
+  x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.tlist,540,1060);
   let ry=1146;
   snap.list.forEach(it=>{
     const col=it.tag==='caution'?'#e0655a':'#8fbf86';
     const lbl=it.tag==='caution'?S.tcau:(it.tag==='best'?S.tbestS:S.tgood);
     x.textAlign='left';
     x.fillStyle='#ece4d3';x.font=_fSans(42,700);x.fillText(_storyMonthShort(it.M),150,ry);
-    x.fillStyle='#9a927e';x.font=_fSans(28,400);x.fillText(it.h+' '+it.k,404,ry);
+    x.fillStyle='#cfc9bb';x.font=_fSans(28,400);x.fillText(it.h+' '+it.k,404,ry);
     x.textAlign='right';
     x.fillStyle=col;x.font=_fSans(27,700);x.fillText(lbl,930,ry);
     x.textAlign='center';
@@ -3411,7 +3518,7 @@ function buildTimingStory(){
     ry+=100;
   });
   if(dm){
-    x.fillStyle='#7d7768';x.font=_fSans(24,700);x.fillText(S.dm,540,1420);
+    x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.dm,540,1420);
     x.fillStyle='#ece4d3';x.font=_fSerif(46,700);x.fillText(dm.h+'  '+dm.k,540,1480);
   }
   _storyFooter(x);
@@ -3660,27 +3767,27 @@ function renderStatic(){
     <div class="obx-body">
     ${[[IC.penta,s.ob1t,s.ob1d],[IC.clock,s.ob2t,s.ob2d],[IC.spark,s.ob3t,s.ob3d]].map(([ic,t2,d2])=>`<div style="display:flex;gap:11px;align-items:flex-start">
       <span style="flex:none;width:28px;height:28px;border:1px solid rgba(201,169,97,.35);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#c9a961;margin-top:1px">${ic}</span>
-      <div style="min-width:0"><div style="font-weight:800;font-size:13.5px;color:#e7d3a1">${t2}</div><div style="color:#9a9280;font-size:12.5px;line-height:1.6;margin-top:2px">${d2}</div></div></div>`).join('')}
+      <div style="min-width:0"><div style="font-weight:800;font-size:13.5px;color:#e7d3a1">${t2}</div><div style="color:#cfc9bb;font-size:12.5px;line-height:1.6;margin-top:2px">${d2}</div></div></div>`).join('')}
     </div></details>`:'';
   const ww=document.getElementById('whyw');if(ww&&s.wTitle)ww.innerHTML=`<div style="color:#c9a961;font-weight:700;letter-spacing:1px;font-size:13px;margin-bottom:12px;text-align:center">${s.wTitle}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
     ${[[s.w1t,s.w1d,IC.clock],[s.w2t,s.w2d,IC.spark]].map(([t2,d2,ic])=>`<div style="background:linear-gradient(180deg,#16161d,#101015);border:1px solid rgba(201,169,97,.20);border-radius:18px;padding:20px 19px">
       <div style="display:flex;align-items:center;gap:8px;color:#e7d3a1;font-weight:800;font-size:15px;margin-bottom:9px">${ic}${t2}</div>
-      <div style="color:#9a9280;font-size:13.5px;line-height:1.7">${d2}</div></div>`).join('')}</div>`;
+      <div style="color:#cfc9bb;font-size:13.5px;line-height:1.7">${d2}</div></div>`).join('')}</div>`;
   const pc=document.getElementById('pricing');if(pc)pc.innerHTML=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
       <span style="display:inline-block;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px">${priceBadge()}</span>
-      <span style="color:#7d7768;font-size:12px">${s.pName}</span></div>
+      <span style="color:#b3ada0;font-size:12px">${s.pName}</span></div>
     <div style="font-size:19px;font-weight:800;line-height:1.5;margin-bottom:14px">${s.hook}</div>
     <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
-      ${priceWas()?`<span style="color:#7d7768;font-size:15px;text-decoration:line-through">${priceWas()}</span>`:''}
+      ${priceWas()?`<span style="color:#b3ada0;font-size:15px;text-decoration:line-through">${priceWas()}</span>`:''}
       <span style="font-size:34px;font-weight:800;color:#e7d3a1;font-variant-numeric:tabular-nums;letter-spacing:-.01em">${priceMain()}</span>
-      ${priceRef()?`<span style="color:#7d7768;font-size:12px">${priceRef()}</span>`:''}</div>
-    <div style="color:#7d7768;font-size:12px;margin-top:6px">${s.anchor}</div>
+      ${priceRef()?`<span style="color:#b3ada0;font-size:12px">${priceRef()}</span>`:''}</div>
+    <div style="color:#b3ada0;font-size:12px;margin-top:6px">${s.anchor}</div>
     <div style="display:grid;gap:10px;margin:18px 0 20px;border-top:1px solid #2b2f3a;padding-top:16px">${[s.g1,s.g2,s.g3,s.g4,s.g5].map(g=>`<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#d8d2c4">${chk}<span>${g}</span></div>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center;color:#9aa892;font-size:12px;font-weight:600">${[s.trustKasi,s.trustRefund,s.trustSecure].map(x=>`<span style="display:inline-flex;align-items:center;gap:5px">${chk}${x}</span>`).join('')}</div>
     <button onclick="unlockOrForm()" style="width:100%;margin-top:14px;background:linear-gradient(180deg,#e7d3a1,#c9a961);color:#1a1408;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">${s.cta} · ${priceMain()} →</button>
     ${isFreeLaunch()?`<div style="text-align:center;margin-top:13px;background:rgba(143,191,134,.10);border:1px solid rgba(143,191,134,.35);border-radius:11px;padding:10px 12px;color:#c7d9c2;font-size:13px">${s.freeNote}</div>`:`<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:13px;color:#8fbf86;font-size:12.5px">${chk}<span>${s.guarantee}</span></div>`}
-    <div style="color:#7d7768;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${payMethodText(s)}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
+    <div style="color:#b3ada0;font-size:11.5px;line-height:1.7;margin-top:14px;border-top:1px solid #23262f;padding-top:12px">· ${payMethodText(s)}<br>· ${s.deliver}<br>· ${s.refundLbl}: <a href="./policy.html#refund" style="color:#c9a961">${s.refundLink}</a>${s.refundTail}</div>
     <p style="margin:12px 0 0;color:#5c5749;font-size:11px;line-height:1.65">${disclaimerTxt()}</p>`;
   const ft=document.getElementById('bizfooter');
   if(ft){
@@ -3731,7 +3838,7 @@ const SAMPLE_L={
   ko:{k:'결과 예시 · 이렇게 나와요',tap:'눌러서 미리보기 ↗',nm:'韓 瑞 潤',rom:'한서윤 (Han Seo-yun)',rom2:'Han Seo-yun',hangul:'한서윤',el:'금(金)·수(水)를 채운 이름',
       foot:'전환점은 <b>{yp}년</b> — 돈이 트이는 해',
       mKick:'SAMPLE · 예시 결과',mTitle:'실제 리포트는 이렇게 나와요',nKick:'이름 카드',close:'닫기',
-      why:'사주에 <b>금(金)·수(水)</b> 기운이 비어 있어서, 그 두 기운으로 이름 글자를 골랐어요.',
+      why:'성 <b>韓</b>("나라·한국")은 그대로 두고, 사주에 비어 있는 <b>금(金)·수(水)</b> 기운을 이름 두 글자로 채웠어요.',
       elH:'오행 밸런스',elCap:'비어 있던 금·수 자리를 이름으로 채웠어요',
       tmH:'인생 타이밍',tmCap:'<b>{yp}년</b>이 전환점이에요. 돈이 트이고 일이 풀리는 해. 다음 창은 <b>{next}년</b>.',
       rdSub:'실제 문장 발췌',rdH:'실제 사주 풀이는 이렇게 나옵니다',
@@ -3750,7 +3857,7 @@ const SAMPLE_L={
   en:{k:'Sample result · what you’ll get',tap:'Tap to preview ↗',nm:'韓 瑞 潤',rom:'Han Seo-yun',rom2:'Han Seo-yun',hangul:'한서윤',el:'Metal & Water · balanced harmony',
       foot:'Your turning point arrives in <b>{yp}</b>',
       mKick:'SAMPLE · WHAT YOU GET',mTitle:'A real reading looks like this',nKick:'Name card',close:'Close',
-      why:'Your chart is empty in <b>metal and water</b>, so both characters were chosen to carry those elements.',
+      why:'The surname <b>韓</b> (“Korea”) stays as it is; the two name characters carry the <b>metal and water</b> your chart lacks.',
       elH:'Five elements',elCap:'The two empty elements are filled by the name',
       tmH:'Life timing',tmCap:'<b>{yp}</b> is the turning point — the year money starts to move. The next window opens <b>{next}</b>.',
       rdSub:'Excerpt from a real reading',rdH:'This is how an actual reading reads',
@@ -3769,7 +3876,7 @@ const SAMPLE_L={
   ja:{k:'サンプル · 実際の鑑定イメージ',tap:'タップでプレビュー ↗',nm:'韓 瑞 潤',rom:'ハン・ソユン (Han Seo-yun)',rom2:'Han Seo-yun',hangul:'한서윤',el:'金・水で整えた名前',
       foot:'転機は<b>{yp}年</b> — お金が動き出す年',
       mKick:'SAMPLE · 見本',mTitle:'実際の鑑定はこんな形です',nKick:'名前カード',close:'閉じる',
-      why:'四柱に<b>金と水</b>の気がなかったため、その二字で名前を補いました。',
+      why:'姓の<b>韓</b>（国名）はそのまま、四柱に足りない<b>金と水</b>を名の二字で補いました。',
       elH:'五行バランス',elCap:'欠けていた金・水を名前で補いました',
       tmH:'人生のタイミング',tmCap:'<b>{yp}年</b>が転機です。お金が動き出し、流れが変わる年。次の窓は<b>{next}年</b>。',
       rdSub:'実際の文章より抜粋',rdH:'実際の鑑定文はこんなふうに出ます',
@@ -3788,7 +3895,7 @@ const SAMPLE_L={
   zh:{k:'示例 · 实际报告预览',tap:'点击预览 ↗',nm:'韓 瑞 潤',rom:'Han Seo-yun (韩瑞润)',rom2:'Han Seo-yun',hangul:'한서윤',el:'金·水补足的名字',
       foot:'转折点在<b>{yp}年</b> — 财运开启之年',
       mKick:'SAMPLE · 示例',mTitle:'真实报告长这样',nKick:'名字卡',close:'关闭',
-      why:'命盘里<b>金、水</b>之气空缺，所以用这两个字来补。',
+      why:'姓<b>韓</b>（国名）保持不变，用名字两字补足命盘缺的<b>金、水</b>之气。',
       elH:'五行平衡',elCap:'用名字补上了缺的金、水',
       tmH:'人生时机',tmCap:'<b>{yp}年</b>是转折点，财运开始流动。下一个窗口在<b>{next}年</b>。',
       rdSub:'真实报告摘录',rdH:'真实的解读文字长这样',
@@ -3846,7 +3953,10 @@ function renderSampleModal(s,yp,next){
   if(!yp){yp=new Date().getFullYear()+1;next=yp+4;}
   try{sh.setAttribute('lang',LANG||'ko');}catch(_){ }
   const c1=sampleChar('瑞'), c2=sampleChar('潤');
+  const smSur=KNAME_SUR.find(z=>z.h==='韓')||{h:'韓',k:'한',r:'Han',el:'水',m:'나라(한국)',e:'Korea, great',ja:'韓（国名）',zh:'韩（国名）'};
   const chRow=f=>`<div class="sm-chrow"><b>${f.h}</b><div><span>${(LANG==='ko'&&f.k)?f.k+' · '+f.r:f.r}</span><em>${sampleMean(f)}</em><i>${sampleElWord(f.el)}</i></div></div>`;
+  const smSurMean=LANG==='ko'?(smSur.m||''):(smSur[LANG]||smSur.e||'');
+  const surRow=`<div class="sm-chrow sm-sur"><b>${smSur.h}</b><div><span>${smSur.k} · ${smSur.r}</span>${smSurMean?`<em>${smSurMean}</em>`:''}<i>${sampleElWord(smSur.el)}</i></div><span class="sm-role">${({ko:'성',en:'Surname',ja:'姓',zh:'姓'})[LANG]||'Surname'}</span></div>`;
   const pilHtml=SAMPLE_PIL.map(p=>{
     const main=LANG==='ko'?p.ko:(LANG==='en'?p.en:p.hj);
     const sub=LANG==='ko'?p.hj:(LANG==='en'?`${p.hj} · ${p.rom}`:'');
@@ -3874,7 +3984,7 @@ function renderSampleModal(s,yp,next){
     `<div class="sm-saju">${pilHtml}</div>`+
     `<div class="sm-name"><div class="sm-nkick">${s.nKick}</div><div class="sm-hanja">${s.nm}</div>`+
       `<div class="sm-hangul">${s.hangul||''}</div><div class="sm-roman">${s.rom2||s.rom||''}</div>`+
-      `<div class="sm-ch">${chRow(c1)}${chRow(c2)}</div>`+
+      `<div class="sm-ch">${surRow}${chRow(c1)}${chRow(c2)}</div>`+
       `<p class="sm-why">${s.why}</p></div>`+
     `<div class="sm-sec"><div class="sm-sec-h"><b>${s.elH}</b></div><div class="sm-el">${elHtml}</div><p class="sm-elcap">${s.elCap}</p></div>`+
     `<div class="sm-sec"><div class="sm-sec-h"><b>${s.tmH}</b></div><div class="sm-tm">${tmHtml}</div><div class="sm-tmr">${tmrHtml}</div><p class="sm-tmcap">${sampleFill(s.tmCap,yp,next)}</p></div>`+
@@ -5206,7 +5316,7 @@ const KPH_RX=[
 function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
 function decorPhotos(){return;}
-var _spTimer=null,_spSound=false,_spIdx=0,_spAud=null;
+var _spTimer=null,_spSound=false,_spIdx=0,_spAud=null,_spManual=false;
 function spStopAud(){try{if(_spAud){_spAud.pause();_spAud.currentTime=0;}}catch(_){}}
 function spPlayTts(txt){
   spStopAud();
@@ -5224,34 +5334,59 @@ function spSnippet(){
   var sents=ps[0].split(/(?<=[.!?。])\s+/).slice(0,2).join(' ');
   return sents.length>170?sents.slice(0,167)+'...':sents;
 }
+function spTab(i){_spManual=true;spGo(i);}
+function spEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'"');}
+/* 2컷(이름) — 전용 영상이 없어 이름 카드 데이터로 그리는 화면. 3컷(사주) — 4기둥·일간·실제 풀이 문장으로 그리는 화면 */
+function spScene(i){
+  var sp=document.getElementById('storyPlayer'),sb=document.getElementById('spSubBox');
+  if(!sp||!sb)return;
+  var L={ko:{n:'나의 한국 이름 · 오행',c:'나의 실제 사주',dm:'일간'},en:{n:'YOUR KOREAN NAME & BALANCE',c:'YOUR PERSONAL CHART',dm:'Day master'},ja:{n:'あなたの韓国名',c:'あなたの命式',dm:'日干'},zh:{n:'你的韩国名字',c:'你的命盘',dm:'日干'}}[LANG]||{};
+  var kn=window._KN||{};
+  var msg=spEsc(sp.dataset.kn||'');
+  if(i===1){
+    var hanja=kn.sur&&kn.gh?(kn.sur.h+kn.gh):'';
+    var hangul=kn.sur&&kn.gk?(kn.sur.k+kn.gk):'';
+    sb.innerHTML='<div class="sp-scene"><div class="sp-badge">'+(L.n||'YOUR KOREAN NAME')+'</div>'+
+      (hanja?'<div class="sp-hanja">'+hanja+'</div>':'')+
+      (hangul?'<div class="sp-rom">'+hangul+(kn.roman?' · '+spEsc(kn.roman):'')+'</div>':'')+
+      (msg?'<p class="sp-msg" id="spText">'+msg+'</p>':'<p class="sp-msg" id="spText">'+(kn.els||'')+'</p>')+'</div>';
+  }else{
+    var pil=[];try{pil=JSON.parse(sp.dataset.pil||'[]');}catch(e){pil=[];}
+    var dm=(sp.dataset.dm||'').split(':');
+    var sn=spSnippet()||sp.dataset.fb||'';
+    sb.innerHTML='<div class="sp-scene"><div class="sp-badge">'+(L.c||'YOUR CHART')+'</div>'+
+      (pil.length?'<div class="sp-pils">'+pil.map(function(p){return '<div class="sp-pil"><small>'+spEsc(p.l)+'</small><b>'+spEsc(p.h)+'</b><i>'+spEsc(p.e)+'</i></div>';}).join('')+'</div>':'')+
+      (dm[1]?'<div class="sp-dm">'+spEsc(dm[0]||L.dm||'Day master')+' <b>'+spEsc(dm[1])+'</b></div>':'')+
+      '<p class="sp-msg" id="spText">'+spEsc(sn)+'</p></div>';
+  }
+}
 function spGo(i){
   var sp=document.getElementById('storyPlayer'),v=document.getElementById('spVid'),sb=document.getElementById('spSubBox');
   if(!sp||!v||!sb)return;
   clearTimeout(_spTimer);_spIdx=i;spStopAud();
-  [...sp.querySelectorAll('.sp-tab')].forEach((b,idx)=>{
-    b.style.background=idx===i?'var(--gold)':'rgba(255,255,255,.1)';
-    b.style.color=idx===i?'#12100a':'var(--paperdim)';
+  [...sp.querySelectorAll('.sp-tab')].forEach(function(b,idx){
+    var on=idx===i;
+    b.style.background=on?'var(--gold)':'rgba(255,255,255,.1)';
+    b.style.color=on?'#12100a':'var(--paperdim)';
+    b.classList.toggle('on',on);
   });
   if(v.getAttribute('src')!==sp.dataset.vf)v.src=sp.dataset.vf;
   if(i===0){
-    sb.style.display='none';v.loop=false;v.muted=!_spSound;
-    v.play().catch(()=>{});
-    _spTimer=setTimeout(()=>spGo(1),6200);
-  }else if(i===1){
-    v.loop=true;v.muted=true;v.play().catch(()=>{});
-    sb.style.display='flex';
-    document.getElementById('spBadge').textContent=({en:'YOUR KOREAN NAME & BALANCE',ko:'나의 한국 이름 · 오행',ja:'あなたの韓国名',zh:'你的韩国名字'})[LANG]||'YOUR KOREAN NAME';
-    var knTxt=sp.dataset.kn||'';
-    document.getElementById('spText').textContent=knTxt;
-    spPlayTts(knTxt);
-    _spTimer=setTimeout(()=>spGo(2),5800);
+    /* 1컷 — 점술가 영상. 2·3컷 화면을 닫고 영상을 되살린다 */
+    sb.classList.remove('on');sb.innerHTML='';sb.style.display='none';
+    v.style.display='block';v.loop=false;v.muted=!_spSound;
+    try{v.currentTime=0;}catch(_){}
+    v.play().catch(function(){});
+    if(!_spManual)_spTimer=setTimeout(function(){spGo(1);},6200);
   }else{
-    v.loop=true;v.muted=true;v.play().catch(()=>{});
-    sb.style.display='flex';
-    document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
-    var sn=spSnippet()||(sp.dataset.fb||'');
-    document.getElementById('spText').textContent=sn;
-    spPlayTts(sn);
+    /* 2·3컷 — 영상은 멈추고 데이터로 그린 전용 화면을 올린다(같은 영상이 그대로 보이지 않게) */
+    try{v.pause();}catch(_){}
+    v.style.display='none';
+    spScene(i);
+    sb.style.display='flex';sb.classList.add('on');
+    var t=document.getElementById('spText');
+    spPlayTts(t?t.textContent:'');
+    if(i===1&&!_spManual)_spTimer=setTimeout(function(){spGo(2);},5800);
   }
 }
 function spToggleSound(){
@@ -5264,7 +5399,8 @@ function spToggleSound(){
 }
 function initStoryPlayer(){
   var v=document.getElementById('spVid');
-  if(v)v.onended=()=>{if(_spIdx===0)spGo(1);};
+  _spManual=false;
+  if(v)v.onended=function(){if(_spIdx===0)spGo(1);};
   spGo(0);
 }
 (function(){const R=document.getElementById('result');if(!R)return;let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(decorPhotos,150);}).observe(R,{childList:true,subtree:true});})();
@@ -5297,8 +5433,8 @@ function saveReportHtml(){
 .saved-hd{max-width:760px;margin:0 auto 16px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,97,.28)}
 .saved-hd .k{font-size:11px;letter-spacing:.16em;color:#c9a961;font-weight:800}
 .saved-hd b{display:block;font-size:19px;color:#e7d3a1;margin-top:4px}
-.saved-hd span{font-size:12px;color:#9a9280}
-.saved-ft{max-width:760px;margin:26px auto 0;padding-top:12px;border-top:1px solid rgba(201,169,97,.28);font-size:11.5px;color:#7d7768;line-height:1.7}
+.saved-hd span{font-size:12px;color:#cfc9bb}
+.saved-ft{max-width:760px;margin:26px auto 0;padding-top:12px;border-top:1px solid rgba(201,169,97,.28);font-size:11.5px;color:#b3ada0;line-height:1.7}
 #result{max-width:760px;margin:0 auto}img,svg{max-width:100%}</style></head>
 <body>
 <div class="saved-hd"><div class="k">WHENY · K-FORTUNE</div><b>${ttl}</b><span>${nm} · ${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}</span></div>
