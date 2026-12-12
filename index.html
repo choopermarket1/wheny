@@ -607,43 +607,53 @@
   .kf-kick i{font-style:normal;letter-spacing:.4px;font-size:10.5px;color:var(--gold);opacity:.9}
   .kf-hero{margin:0 0 12px;font-size:10.5px;letter-spacing:2.2px;font-weight:800;color:var(--gold);text-align:center}
   @media(max-width:400px){.kf-kick{font-size:9.5px;letter-spacing:2px;padding:5px 11px}}
-  /* ── 첫 화면 결과 샘플(폼 위) — '무엇을 받는지'를 3초에 알아보게. 골드 테두리·그라데이션으로 배경에서 확실히 띄우고, 누르면 실제 결과 예시가 열린다 ── */
+  /* ── 첫 화면 결과 샘플(폼 위) — 컬러 배지·사주 4기둥·오행 색감으로 샘플임을 확실히 강조하고 풍성하게 보여준다 ── */
   .samp{position:relative;display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;
-    margin:0 0 14px;padding:13px 15px 12px;border-radius:17px;
-    border:1px solid color-mix(in srgb,var(--gold) 62%,transparent);
-    background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 60%),
-      linear-gradient(135deg,color-mix(in srgb,var(--gold) 15%,var(--card)),color-mix(in srgb,var(--gold) 5%,var(--card)) 58%,var(--ink2));
-    box-shadow:0 18px 40px -26px rgba(201,169,97,.55),inset 0 1px 0 rgba(231,211,161,.16);
+    margin:0 0 14px;padding:14px 15px 12px;border-radius:18px;
+    border:1px solid color-mix(in srgb,var(--gold) 68%,transparent);
+    background:radial-gradient(120% 110% at 0% 0%,rgba(245,158,11,.18),transparent 54%),
+      radial-gradient(90% 90% at 100% 100%,rgba(56,189,248,.13),transparent 55%),
+      linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,var(--card)),var(--ink2) 68%);
+    box-shadow:0 18px 42px -24px rgba(201,169,97,.6),inset 0 1px 0 rgba(255,232,179,.22);
     overflow:hidden;transition:transform .16s,border-color .16s,box-shadow .16s}
   .samp:hover,.samp:focus-visible{border-color:var(--gold2);outline:none;transform:translateY(-1px);
-    box-shadow:0 22px 46px -24px rgba(201,169,97,.7),inset 0 1px 0 rgba(231,211,161,.22)}
-  .samp::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.8}
+    box-shadow:0 22px 48px -22px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,232,179,.28)}
+  .samp::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,#fbbf24,#38bdf8,transparent);opacity:.85}
   .samp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .samp-k{flex:1;min-width:0;font-size:9.5px;letter-spacing:1.3px;font-weight:800;color:var(--gold);text-transform:uppercase;line-height:1.25}
-  .samp-tap{flex:none;font-size:10px;font-weight:800;letter-spacing:.2px;color:var(--gold2);white-space:nowrap;
-    border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
-  .samp-body{display:flex;align-items:center;gap:12px;margin-top:9px}
+  .samp-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;
+    color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 4px 12px -2px rgba(245,158,11,.55);flex:none}
+  .samp-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;opacity:.95}
+  .samp-k{flex:1;min-width:0;font-size:10px;letter-spacing:.4px;font-weight:700;color:var(--gold2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .samp-tap{flex:none;font-size:10px;font-weight:800;letter-spacing:.2px;color:#38bdf8;white-space:nowrap;
+    border:1px solid rgba(56,189,248,.42);border-radius:999px;padding:3px 9px;background:rgba(56,189,248,.1)}
+  .samp-body{display:flex;align-items:center;gap:12px;margin-top:10px}
   .samp-l{flex:1;min-width:0}
-  .samp-nm{font-family:"Noto Serif KR",serif;font-size:27px;font-weight:700;letter-spacing:.14em;line-height:1.15;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .samp-nm{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;letter-spacing:.12em;line-height:1.15;
+    background:linear-gradient(180deg,#fff3d1,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   @supports not ((-webkit-background-clip:text) or (background-clip:text)){.samp-nm{-webkit-text-fill-color:var(--gold2);color:var(--gold2)}}
-  .samp-rom{margin-top:3px;font-size:12.5px;color:var(--paper);font-weight:600;line-height:1.3}
-  .samp-el{margin-top:1px;font-size:10.5px;color:var(--paperdim);line-height:1.4}
-  .samp-r{flex:none;width:106px}
-  .samp-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:7px;height:44px;border-bottom:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-bottom:2px}
-  .samp-bar{display:block;flex:1;border-radius:5px 5px 3px 3px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
-    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 30%,transparent),color-mix(in srgb,var(--gold) 9%,transparent))}
-  .samp-bar.pk{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);box-shadow:0 0 14px rgba(201,169,97,.5);position:relative}
-  .samp-bar.pk::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+  .samp-rom{margin-top:3px;font-size:12.5px;color:var(--paper);font-weight:700;line-height:1.3}
+  .samp-pillars{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .samp-pil{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:var(--paperdim);font-family:"Noto Serif KR",serif}
+  .samp-pil i{width:5px;height:5px;border-radius:50%;display:inline-block}
+  .samp-el{margin-top:5px;font-size:10.5px;color:var(--paperdim);line-height:1.4}
+  .samp-r{flex:none;width:112px;padding:8px 8px 6px;border-radius:12px;background:rgba(10,12,18,.55);border:1px solid rgba(255,255,255,.08)}
+  .samp-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:7px;height:40px;border-bottom:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-bottom:2px}
+  .samp-bar{display:block;flex:1;border-radius:5px 5px 3px 3px;border:1px solid rgba(148,163,184,.28);
+    background:linear-gradient(180deg,rgba(148,163,184,.38),rgba(148,163,184,.12))}
+  .samp-bar.pk{background:linear-gradient(180deg,#34d399,#f59e0b);border-color:#fde68a;box-shadow:0 0 14px rgba(52,211,153,.45);position:relative}
+  .samp-bar.pk::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
   .samp-yrs{display:flex;justify-content:space-between;gap:7px;margin-top:4px}
   .samp-yrs span{flex:1;text-align:center;font-size:8.5px;letter-spacing:.2px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .samp-yrs span.pk{color:var(--gold2);font-weight:800}
+  .samp-yrs span.pk{color:#6ee7b7;font-weight:800}
+  .samp-elmini{display:flex;gap:3px;margin-top:6px}
+  .samp-elmini span{flex:1;height:4px;border-radius:999px;opacity:.9}
   .samp-foot{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;
-    border-top:1px solid color-mix(in srgb,var(--gold) 26%,transparent);font-size:10.5px;font-weight:700;color:var(--gold2);line-height:1.35;word-break:keep-all}
-  .samp-foot .ar{color:var(--gold);flex:none;font-weight:800}
+    border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent);font-size:10.5px;font-weight:700;color:var(--gold2);line-height:1.35;word-break:keep-all}
+  .samp-foot .ar{color:#f59e0b;flex:none;font-weight:900}
   @media(max-width:400px){.samp{padding:12px 13px 11px;border-radius:16px;margin-bottom:12px}
-    .samp-nm{font-size:24px}.samp-rom{font-size:12px}.samp-el{font-size:10px}.samp-r{width:96px}
-    .samp-k{font-size:9px;letter-spacing:1.1px}.samp-tap{font-size:9.5px;padding:3px 8px}}
+    .samp-nm{font-size:23px}.samp-rom{font-size:12px}.samp-el{font-size:10px}.samp-r{width:100px;padding:7px 7px 5px}
+    .samp-k{font-size:9.5px}.samp-tap{font-size:9.5px;padding:3px 8px}.samp-badge{font-size:9px;padding:2px 8px}}
   /* ── 샘플 결과 미리보기 모달(카드를 누르면 열림) ── */
   .sm-ov{position:fixed;inset:0;z-index:920;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,5,8,.78);
     backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
@@ -655,13 +665,18 @@
   @keyframes smUp{from{transform:translateY(20px);opacity:.35}to{transform:none;opacity:1}}
   @media(min-width:640px){.sm-ov{align-items:center}.sm-sheet{border-radius:22px;border-bottom:1px solid color-mix(in srgb,var(--gold) 46%,transparent);max-height:86vh}}
   .sm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .sm-kick{font-size:9.5px;letter-spacing:2px;font-weight:800;color:var(--gold);text-transform:uppercase}
+  .sm-kick{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:9.5px;letter-spacing:1.2px;font-weight:900;
+    color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 4px 12px -2px rgba(245,158,11,.5);text-transform:uppercase}
   .sm-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
     background:rgba(255,255,255,.03);color:var(--paperdim);font-size:18px;line-height:1;font-family:inherit;cursor:pointer}
   .sm-x:hover,.sm-x:focus-visible{border-color:var(--gold);color:var(--gold2);outline:none}
-  .sm-title{margin:6px 0 0;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;color:var(--paper);line-height:1.35;word-break:keep-all}
-  .sm-name{margin-top:14px;padding:16px 14px 14px;border-radius:16px;text-align:center;
-    background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--gold) 16%,transparent),transparent 62%),linear-gradient(180deg,var(--card2),var(--card));
+  .sm-title{margin:8px 0 0;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;color:var(--paper);line-height:1.35;word-break:keep-all}
+  .sm-saju{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .sm-pil{padding:8px 4px;border-radius:12px;text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+  .sm-pil small{display:block;font-size:9px;color:var(--dim);letter-spacing:.4px;margin-bottom:3px}
+  .sm-pil b{display:block;font-family:"Noto Serif KR",serif;font-size:17px;font-weight:700;line-height:1.25}
+  .sm-name{margin-top:12px;padding:16px 14px 14px;border-radius:16px;text-align:center;
+    background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--gold) 18%,transparent),transparent 62%),linear-gradient(180deg,var(--card2),var(--card));
     border:1px solid color-mix(in srgb,var(--gold) 44%,transparent);position:relative;overflow:hidden}
   .sm-name::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85}
   .sm-nkick{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:8px}
@@ -686,25 +701,25 @@
   .sm-sec-h span{font-size:10px;color:var(--dim)}
   .sm-el{display:flex;gap:6px}
   .sm-elc{flex:1;text-align:center}
-  .sm-elb{height:44px;display:flex;align-items:flex-end;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--gold) 6%,transparent);padding:0 3px 3px}
-  .sm-elb i{display:block;width:56%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 55%,transparent),color-mix(in srgb,var(--gold) 20%,transparent))}
-  .sm-elb.miss{border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);align-items:center;padding:0}
+  .sm-elb{height:44px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:rgba(255,255,255,.04);padding:0 3px 3px}
+  .sm-elb i{display:block;width:58%;border-radius:4px 4px 2px 2px}
+  .sm-elb.miss{border:1px dashed var(--ec,var(--gold));background:color-mix(in srgb,var(--ec,var(--gold)) 10%,transparent);align-items:center;padding:0}
   .sm-elb.miss i{display:none}
-  .sm-elb.miss::after{content:"+";color:var(--gold2);font-size:17px;font-weight:800;line-height:1}
+  .sm-elb.miss::after{content:"+";color:var(--ec,var(--gold2));font-size:17px;font-weight:800;line-height:1}
   .sm-elc span{display:block;margin-top:4px;font-size:9.5px;color:var(--dim)}
-  .sm-elc.miss span{color:var(--gold2);font-weight:800}
+  .sm-elc.miss span{color:var(--ec,var(--gold2));font-weight:800}
   .sm-elcap{margin:7px 0 0;font-size:10.5px;color:var(--dim);line-height:1.5;word-break:keep-all}
   .sm-tm{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:2px}
   .sm-tmb{flex:1;position:relative}
-  .sm-tmb i{display:block;border-radius:6px 6px 3px 3px;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);
-    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 32%,transparent),color-mix(in srgb,var(--gold) 8%,transparent))}
-  .sm-tmb.pk i{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);box-shadow:0 0 18px rgba(201,169,97,.45)}
-  .sm-tmb b{position:absolute;left:0;right:0;top:-15px;text-align:center;font-size:8.5px;letter-spacing:.4px;color:var(--gold2);font-weight:800}
+  .sm-tmb i{display:block;border-radius:6px 6px 3px 3px;border:1px solid rgba(148,163,184,.26);
+    background:linear-gradient(180deg,rgba(148,163,184,.36),rgba(148,163,184,.1))}
+  .sm-tmb.pk i{background:linear-gradient(180deg,#34d399,#f59e0b);border-color:#fde68a;box-shadow:0 0 18px rgba(52,211,153,.45)}
+  .sm-tmb b{position:absolute;left:0;right:0;top:-15px;text-align:center;font-size:8.5px;letter-spacing:.4px;color:#6ee7b7;font-weight:800}
   .sm-tmr{display:flex;gap:7px;margin-top:5px}
   .sm-tmr span{flex:1;text-align:center;font-size:9px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .sm-tmr span.pk{color:var(--gold2);font-weight:800}
+  .sm-tmr span.pk{color:#6ee7b7;font-weight:800}
   .sm-tmcap{margin:9px 0 0;font-size:11.5px;line-height:1.6;color:var(--paperdim);word-break:keep-all}
-  .sm-tmcap b{color:var(--gold2);font-weight:700}
+  .sm-tmcap b{color:#6ee7b7;font-weight:700}
   .sm-cta{width:100%;margin-top:18px;min-height:50px;border:0;border-radius:13px;font-family:inherit;font-size:15px;font-weight:800;
     color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;box-shadow:0 14px 30px -16px rgba(201,169,97,.8)}
   .sm-cta:hover,.sm-cta:focus-visible{filter:brightness(1.05);outline:none}
@@ -3610,9 +3625,9 @@ const ASTRA_L={
 /* 첫 화면 결과 샘플 — 언어별 문구. 실제 리포트의 한국 이름 카드·오행 밸런스·타이밍을 그대로 축소한 형태.
    연도는 보는 해 기준으로 계산한다(2026년 12월에 '2025 예시'가 남아 낡아 보이지 않게). */
 const SAMPLE_L={
-  ko:{k:'결과 예시 · 이렇게 나와요',tap:'눌러서 미리보기 ↗',nm:'韓 瑞 潤',rom:'서윤 (Seo-yun)',rom2:'Seo-yun',hangul:'서윤',el:'금(金)·수(水)를 채운 이름',
+  ko:{k:'결과 예시 · 이렇게 나와요',tap:'눌러서 미리보기 ↗',nm:'韓 瑞 潤',rom:'한서윤 (Han Seo-yun)',rom2:'Han Seo-yun',hangul:'한서윤',el:'금(金)·수(水)를 채운 이름',
       foot:'전환점은 <b>{yp}년</b> — 돈이 트이는 해',
-      mKick:'K-FORTUNE · 예시 결과',mTitle:'실제 리포트는 이렇게 나와요',nKick:'이름 카드',close:'닫기',
+      mKick:'SAMPLE · 예시 결과',mTitle:'실제 리포트는 이렇게 나와요',nKick:'이름 카드',close:'닫기',
       why:'사주에 <b>금(金)·수(水)</b> 기운이 비어 있어서, 그 두 기운으로 이름 글자를 골랐어요.',
       elH:'오행 밸런스',elCap:'비어 있던 금·수 자리를 이름으로 채웠어요',
       tmH:'인생 타이밍',tmCap:'<b>{yp}년</b>이 전환점이에요. 돈이 트이고 일이 풀리는 해. 다음 창은 <b>{next}년</b>.',
@@ -3629,7 +3644,7 @@ const SAMPLE_L={
         {t:'재물 · 이직 · 사업 타이밍',d:'돈이 모이는 해, 새는 해, 크게 흔들리는 시기.'},
         {t:'한자 이름 처방 + 10년 대운 지도',d:'이름 글자 처방, 10년 대운 지도, 그리고 추가 질문까지.'}],
       cta:'내 사주로 보기 →',note:'예시일 뿐, 아직 당신 사주는 아니에요'},
-  en:{k:'Sample result · what you’ll get',tap:'Tap to preview ↗',nm:'韓 瑞 潤',rom:'Seo-yun',rom2:'Seo-yun',el:'Metal & Water · balanced harmony',
+  en:{k:'Sample result · what you’ll get',tap:'Tap to preview ↗',nm:'韓 瑞 潤',rom:'Han Seo-yun',rom2:'Han Seo-yun',hangul:'한서윤',el:'Metal & Water · balanced harmony',
       foot:'Your turning point arrives in <b>{yp}</b>',
       mKick:'SAMPLE · WHAT YOU GET',mTitle:'A real reading looks like this',nKick:'Name card',close:'Close',
       why:'Your chart is empty in <b>metal and water</b>, so both characters were chosen to carry those elements.',
@@ -3648,9 +3663,9 @@ const SAMPLE_L={
         {t:'Money, job change, business',d:'The years money gathers, the years it leaks, the years it shakes.'},
         {t:'Korean hanja name remedy + 10-year map',d:'The characters for your name, a ten-year luck map, and follow-up questions.'}],
       cta:'Get my own reading →',note:'A sample — not your chart yet'},
-  ja:{k:'サンプル · 実際の鑑定イメージ',tap:'タップでプレビュー ↗',nm:'韓 瑞 潤',rom:'ソユン',el:'金・水で整えた名前',
+  ja:{k:'サンプル · 実際の鑑定イメージ',tap:'タップでプレビュー ↗',nm:'韓 瑞 潤',rom:'ハン・ソユン (Han Seo-yun)',rom2:'Han Seo-yun',hangul:'한서윤',el:'金・水で整えた名前',
       foot:'転機は<b>{yp}年</b> — お金が動き出す年',
-      mKick:'K-FORTUNE · サンプル',mTitle:'実際の鑑定はこんな形です',nKick:'名前カード',close:'閉じる',
+      mKick:'SAMPLE · 見本',mTitle:'実際の鑑定はこんな形です',nKick:'名前カード',close:'閉じる',
       why:'四柱に<b>金と水</b>の気がなかったため、その二字で名前を補いました。',
       elH:'五行バランス',elCap:'欠けていた金・水を名前で補いました',
       tmH:'人生のタイミング',tmCap:'<b>{yp}年</b>が転機です。お金が動き出し、流れが変わる年。次の窓は<b>{next}年</b>。',
@@ -3667,9 +3682,9 @@ const SAMPLE_L={
         {t:'金運・転職・事業のタイミング',d:'貯まる年、漏れる年、大きく揺れる時期。'},
         {t:'韓国漢字の名前処方＋10年大運',d:'名前の字の処方、10年の大運マップ、追加の質問まで。'}],
       cta:'自分の鑑定を見る →',note:'サンプルです。まだあなたの命式ではありません'},
-  zh:{k:'示例 · 实际报告预览',tap:'点击预览 ↗',nm:'韓 瑞 潤',rom:'Seo-yun',el:'金·水补足的名字',
+  zh:{k:'示例 · 实际报告预览',tap:'点击预览 ↗',nm:'韓 瑞 潤',rom:'Han Seo-yun (韩瑞润)',rom2:'Han Seo-yun',hangul:'한서윤',el:'金·水补足的名字',
       foot:'转折点在<b>{yp}年</b> — 财运开启之年',
-      mKick:'K-FORTUNE · 示例',mTitle:'真实报告长这样',nKick:'名字卡',close:'关闭',
+      mKick:'SAMPLE · 示例',mTitle:'真实报告长这样',nKick:'名字卡',close:'关闭',
       why:'命盘里<b>金、水</b>之气空缺，所以用这两个字来补。',
       elH:'五行平衡',elCap:'用名字补上了缺的金、水',
       tmH:'人生时机',tmCap:'<b>{yp}年</b>是转折点，财运开始流动。下一个窗口在<b>{next}年</b>。',
@@ -3687,7 +3702,13 @@ const SAMPLE_L={
         {t:'汉字姓名处方＋十年大运图',d:'名字用字的处方、十年大运图，以及追加提问。'}],
       cta:'查看我自己的解读 →',note:'只是示例，还不是你的命盘'}
 };
-const SAMPLE_EL=[['木',2],['火',1],['土',2],['金',0],['水',0]];
+const SAMPLE_EL=[['木',2,'#4ade80'],['火',1,'#fb7185'],['土',2,'#fbbf24'],['金',0,'#e2e8f0'],['水',0,'#38bdf8']];
+const SAMPLE_PIL=[
+  {lb:{ko:'시주',en:'Hour',ja:'時柱',zh:'时柱'},hj:'乙卯',c:'#4ade80'},
+  {lb:{ko:'일주',en:'Day',ja:'日柱',zh:'日柱'},hj:'丁巳',c:'#fb7185'},
+  {lb:{ko:'월주',en:'Month',ja:'月柱',zh:'月柱'},hj:'戊戌',c:'#fbbf24'},
+  {lb:{ko:'년주',en:'Year',ja:'年柱',zh:'年柱'},hj:'甲辰',c:'#4ade80'}
+];
 function sampleFill(str,yp,next){const p1=yp-6,p2=yp-5;return String(str||'').replace(/\{yp\}/g,yp).replace(/\{next\}/g,next).replace(/\{p1\}/g,p1).replace(/\{p2\}/g,p2);}
 function sampleChar(h){for(const k in KNAME_HANJA){const f=KNAME_HANJA[k].find(x=>x.h===h);if(f)return Object.assign({el:k},f);}return {h:h,el:'金',k:'',r:'',m:'',e:''};}
 function sampleMean(f){if(LANG==='ko')return f.m||'';const m=KNAME_MEAN[f.h]||{};return m[LANG]||f.e||'';}
@@ -3696,12 +3717,15 @@ function renderSample(){
   const card=document.getElementById('sampleCard');if(!card)return;
   const s=SAMPLE_L[LANG]||SAMPLE_L.en;
   const yp=new Date().getFullYear()+1, next=yp+4, y0=yp-1, y2=yp+1;
-  card.innerHTML=`<div class="samp-top"><span class="samp-k">${s.k}</span><span class="samp-tap">${s.tap}</span></div>`+
-    `<div class="samp-body"><div class="samp-l"><div class="samp-nm">${s.nm}</div><div class="samp-rom">${s.rom}</div><div class="samp-el">${s.el}</div></div>`+
-    `<div class="samp-r"><div class="samp-bars"><i class="samp-bar" style="height:26px"></i><i class="samp-bar pk" style="height:44px"></i><i class="samp-bar" style="height:30px"></i></div>`+
-    `<div class="samp-yrs"><span>${y0}</span><span class="pk">${yp}</span><span>${y2}</span></div></div></div>`+
+  const badge=({ko:'SAMPLE · 예시',en:'SAMPLE',ja:'SAMPLE · 見本',zh:'SAMPLE · 示例'})[LANG]||'SAMPLE';
+  const pilMini=SAMPLE_PIL.map(p=>`<span class="samp-pil"><i style="background:${p.c}"></i>${p.hj}</span>`).join('');
+  const elMini=SAMPLE_EL.map(([,n,c])=>`<span style="background:${c};opacity:${n?'.95':'.28'}"></span>`).join('');
+  card.innerHTML=`<div class="samp-top"><span class="samp-badge">${badge}</span><span class="samp-k">${s.k}</span><span class="samp-tap">${s.tap}</span></div>`+
+    `<div class="samp-body"><div class="samp-l"><div class="samp-nm">${s.nm}</div><div class="samp-rom">${s.rom}</div><div class="samp-pillars">${pilMini}</div><div class="samp-el">${s.el}</div></div>`+
+    `<div class="samp-r"><div class="samp-bars"><i class="samp-bar" style="height:24px"></i><i class="samp-bar pk" style="height:40px"></i><i class="samp-bar" style="height:28px"></i></div>`+
+    `<div class="samp-yrs"><span>${y0}</span><span class="pk">${yp}</span><span>${y2}</span></div><div class="samp-elmini">${elMini}</div></div></div>`+
     `<div class="samp-foot"><span class="ar">→</span><span>${sampleFill(s.foot,yp,next)}</span></div>`;
-  card.setAttribute('aria-label',[s.k,s.nm,s.rom,sampleFill(s.foot,yp,next).replace(/<[^>]+>/g,'')].filter(Boolean).join(' · '));
+  card.setAttribute('aria-label',[badge,s.k,s.nm,s.rom,sampleFill(s.foot,yp,next).replace(/<[^>]+>/g,'')].filter(Boolean).join(' · '));
   renderSampleModal(s,yp,next);
 }
 function renderSampleModal(s,yp,next){
@@ -3711,10 +3735,11 @@ function renderSampleModal(s,yp,next){
   try{sh.setAttribute('lang',LANG||'ko');}catch(_){ }
   const c1=sampleChar('瑞'), c2=sampleChar('潤');
   const chRow=f=>`<div class="sm-chrow"><b>${f.h}</b><div><span>${(LANG==='ko'&&f.k)?f.k+' · '+f.r:f.r}</span><em>${sampleMean(f)}</em><i>${sampleElWord(f.el)}</i></div></div>`;
+  const pilHtml=SAMPLE_PIL.map(p=>`<div class="sm-pil" style="border-color:color-mix(in srgb,${p.c} 38%,transparent)"><small>${p.lb[LANG]||p.lb.en}</small><b style="color:${p.c}">${p.hj}</b></div>`).join('');
   const maxEl=Math.max.apply(null,SAMPLE_EL.map(x=>x[1]))||1;
-  const elHtml=SAMPLE_EL.map(([e,n])=>{
+  const elHtml=SAMPLE_EL.map(([e,n,c])=>{
     const miss=n===0;
-    return `<div class="sm-elc${miss?' miss':''}"><div class="sm-elb${miss?' miss':''}"><i style="height:${Math.round(n/maxEl*32)}px"></i></div><span>${e} ${miss?'+':n}</span></div>`;
+    return `<div class="sm-elc${miss?' miss':''}" style="--ec:${c}"><div class="sm-elb${miss?' miss':''}"><i style="height:${Math.round(n/maxEl*32)}px;background:linear-gradient(180deg,${c},color-mix(in srgb,${c} 35%,transparent))"></i></div><span>${e} ${miss?'+':n}</span></div>`;
   }).join('');
   const years=[yp-1,yp,yp+1,yp+2,yp+3], hts=[22,62,34,26,44], pkAt=1;
   const tmHtml=years.map((y,i)=>`<div class="sm-tmb${i===pkAt?' pk':''}">${i===pkAt?'<b>PEAK</b>':''}<i style="height:${hts[i]}px"></i></div>`).join('');
@@ -3729,6 +3754,7 @@ function renderSampleModal(s,yp,next){
   sh.innerHTML=`<div class="sm-head"><span class="sm-kick">${s.mKick}</span>`+
     `<button type="button" class="sm-x" id="smClose" aria-label="${s.close||'Close'}" onclick="closeSamplePreview()">✕</button></div>`+
     `<h2 class="sm-title" id="smTitle">${s.mTitle}</h2>`+
+    `<div class="sm-saju">${pilHtml}</div>`+
     `<div class="sm-name"><div class="sm-nkick">${s.nKick}</div><div class="sm-hanja">${s.nm}</div>`+
       `<div class="sm-hangul">${s.hangul||''}</div><div class="sm-roman">${s.rom2||s.rom||''}</div>`+
       `<div class="sm-ch">${chRow(c1)}${chRow(c2)}</div>`+
