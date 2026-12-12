@@ -5346,9 +5346,11 @@ function spScene(i){
   if(i===1){
     var hanja=kn.sur&&kn.gh?(kn.sur.h+kn.gh):'';
     var hangul=kn.sur&&kn.gk?(kn.sur.k+kn.gk):'';
+    var romL=(LANG==='ja'&&kn.kata)?kn.kata:(kn.roman||'');
+    var sub=[(ko||LANG==='en')?hangul:'',romL].filter(Boolean).join(' · ');
     sb.innerHTML='<div class="sp-scene"><div class="sp-badge">'+(L.n||'YOUR KOREAN NAME')+'</div>'+
       (hanja?'<div class="sp-hanja">'+hanja+'</div>':'')+
-      (hangul?'<div class="sp-rom">'+hangul+(kn.roman?' · '+spEsc(kn.roman):'')+'</div>':'')+
+      (sub?'<div class="sp-rom">'+spEsc(sub)+'</div>':'')+
       (msg?'<p class="sp-msg" id="spText">'+msg+'</p>':'<p class="sp-msg" id="spText">'+(kn.els||'')+'</p>')+'</div>';
   }else{
     var pil=[];try{pil=JSON.parse(sp.dataset.pil||'[]');}catch(e){pil=[];}
