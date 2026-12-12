@@ -19,7 +19,9 @@ const HANGUL_ANY = /[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/;
 const HANGUL_BLOCK = /[\uAC00-\uD7A3]+/g;
 export function hasHangul(s) { return HANGUL_ANY.test(String(s == null ? "" : s)); }
 export function hangulCount(s) { const m = String(s == null ? "" : s).match(/[\uAC00-\uD7A3]/g); return m ? m.length : 0; }
-const isForeign = (lang) => !!lang && lang !== "ko";
+// 이 모듈이 사전을 갖춘 언어만 다룬다. (es 등 새 언어를 열 때는 이 목록과 V 사전을 함께 추가할 것)
+const SUPPORTED = new Set(["en", "ja", "zh"]);
+const isForeign = (lang) => SUPPORTED.has(String(lang || ""));
 
 /* ── 60갑자: 한글 발음 → 한자 (외국어 화면은 한자 표기가 표준) ───────────── */
 const STEM_H = { 갑: "甲", 을: "乙", 병: "丙", 정: "丁", 무: "戊", 기: "己", 경: "庚", 신: "辛", 임: "壬", 계: "癸" };
@@ -447,6 +449,9 @@ function localizeValueString(v, lang) {
    opt.keepKeys: 그 키의 값은 건드리지 않는다(사용자 한국 이름 등 의도된 고유명사). 키 이름은 번역한다. */
 export function localizeChart(chart, lang, opt) {
   if (!chart || !isForeign(lang)) return chart;
+  try { return localizeChartUnsafe(chart, lang, opt); } catch (_) { return chart; } // 현지화 실패해도 리포트는 나가야 한다
+}
+function localizeChartUnsafe(chart, lang, opt) {
   const keep = new Set((opt && opt.keepKeys) || ["이름"]);
   const dict = DICT[lang] || DICT.en;
   const walk = (node) => {
@@ -515,7 +520,10 @@ function tidyText(t, opt) {
 export function scrubForeignText(text, lang, opt) {
   if (!isForeign(lang)) return text == null ? "" : String(text);
   if (text == null) return "";
-  let s = String(text);
+  try { return scrubUnsafe(String(text), lang, opt); } catch (_) { return String(text); } // 후처리 실패해도 본문은 나가야 한다
+}
+function scrubUnsafe(s0, lang, opt) {
+  let s = String(s0);
   if (!hasHangul(s)) return s;
 
   // 0) 사용자 이름은 자리표시자로 보호(한국 이름 자체가 지워지지 않게)
