@@ -5400,7 +5400,7 @@ function spToggleSound(){
 function initStoryPlayer(){
   var v=document.getElementById('spVid');
   _spManual=false;
-  if(v)v.onended=function(){if(_spIdx===0)spGo(1);};
+  if(v)v.onended=function(){if(_spIdx===0&&!_spManual)spGo(1);};
   spGo(0);
 }
 (function(){const R=document.getElementById('result');if(!R)return;let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(decorPhotos,150);}).observe(R,{childList:true,subtree:true});})();
