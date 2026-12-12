@@ -18,7 +18,7 @@ const VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
 //   (Gumroad 상품 편집 → Content → Insert → License key 블록에 표시되는 값)
 export const GUMROAD_PRODUCT_ID = process.env.GUMROAD_PRODUCT_ID || "cv20_dCvKpv37pBeh0GDWQ==";
 // 언어별 상품: 영어(cbbokz) + 일본어(wheny-ja). 키 검증은 이 목록을 차례로 시도한다. env GUMROAD_PRODUCT_IDS="id1,id2" 로 덮어쓸 수 있음
-export const GUMROAD_PRODUCT_IDS = String(process.env.GUMROAD_PRODUCT_IDS || GUMROAD_PRODUCT_ID + ",UQAuAZJsh8hY_TxmJxCw-w==").split(",").map((s) => s.trim()).filter(Boolean);
+export const GUMROAD_PRODUCT_IDS = String(process.env.GUMROAD_PRODUCT_IDS || GUMROAD_PRODUCT_ID + ",UQAuAZJsh8hY_TxmJxCw-w==,zzW8HniYgU1xpixRO6eU6w==").split(",").map((s) => s.trim()).filter(Boolean);
 export const GUMROAD_PERMALINK = process.env.GUMROAD_PERMALINK || "cbbokz";
 
 const TTL_OK = 10 * 60 * 1000; // 유효 키는 10분 캐시(같은 키로 매 요청 Gumroad를 때리지 않게)
