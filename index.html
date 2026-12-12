@@ -202,9 +202,17 @@
   .pickline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 12px}
   .pick-h{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#12100a;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:6px 14px;border-radius:999px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 14px rgba(201,169,97,.28)}
   .pick-sub{color:var(--dim);font-size:11.5px;line-height:1.55;margin:0 2px 8px;word-break:keep-all}
+  /* 선생님 선택 — 한 줄 가로 스크롤. 카드 폭을 148px로 두어 390px 화면에서 3번째 카드가 오른쪽에 살짝 걸치고, 끝에 › 화살표로 더 있음을 알린다 */
+  .twrap{position:relative}
   .teachers{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .teachers::-webkit-scrollbar{display:none}
-  .t{flex:1 0 112px;min-width:112px;scroll-snap-align:start;background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:0;cursor:pointer;font-family:inherit;
+  .tnav{position:absolute;top:34%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid rgba(246,223,164,.6);
+    background:rgba(10,10,16,.9);color:var(--gold2);font-size:17px;line-height:1;font-family:inherit;padding:0;
+    display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3;box-shadow:0 3px 12px rgba(0,0,0,.55)}
+  .tnav.on{display:flex}
+  .tnav:hover,.tnav:focus-visible{border-color:var(--gold2);outline:none;background:rgba(20,18,12,.95)}
+  .tnav.next{right:1px}.tnav.prev{left:1px}
+  .t{flex:1 0 148px;min-width:148px;scroll-snap-align:start;background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:0;cursor:pointer;font-family:inherit;
     display:flex;flex-direction:column;transition:.15s;position:relative;overflow:hidden}
   .t .em{width:100%;aspect-ratio:7/5;flex:none;overflow:hidden;position:relative;display:block} /* 이미지 비율과 동일 → 얼굴 안 잘림 */
   .t .em::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(10,10,13,.55));pointer-events:none}
@@ -492,7 +500,7 @@
     #result>*:nth-child(2){animation-delay:.05s}#result>*:nth-child(3){animation-delay:.1s}
     #result>*:nth-child(4){animation-delay:.15s}#result>*:nth-child(5){animation-delay:.2s}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media(max-width:400px){.brand{font-size:40px}.teachers{grid-template-columns:1fr}}
+  @media(max-width:400px){.brand{font-size:40px}}
   /* 골든타임 카드 — 명품·신뢰 톤 (앱 .block 헤어라인 시스템과 통일) */
   .golden{margin:16px 0;padding:24px 24px 20px;border-radius:18px;border:1px solid var(--goldLine);
     background:linear-gradient(180deg,rgba(201,169,97,.05),rgba(201,169,97,.015)),var(--card);position:relative;overflow:hidden}
@@ -897,7 +905,11 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
 
     <div class="pickline" style="margin-top:16px"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
     <div class="pick-sub" id="pickSub" hidden></div>
-    <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
+    <div class="twrap">
+      <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
+      <button type="button" class="tnav prev" id="tPrev" aria-label="Previous reader" onclick="tStep(-1)">‹</button>
+      <button type="button" class="tnav next" id="tNext" aria-label="Next reader" onclick="tStep(1)">›</button>
+    </div>
 
     <button class="go" data-t="go" onclick="run()">내 소름 리포트 보기</button>
     <div class="priceline" id="priceLine"></div>
@@ -1728,7 +1740,25 @@ function renderTeachers(){const box=document.getElementById("teachers");if(!box)
   const tags={dokseol:'🔥',wiro:'🤍',dosa:'🌙',doryeong:'🌸',coach:'🥂',shin:'🔮'};
   box.innerHTML=list.map(([k,t])=>{const T=TT(k);
     return `<button type="button" class="t" role="radio" aria-checked="${k===picked}" aria-pressed="${k===picked}" style="--tc:var(${t.cv})" title="${T.ds}" onclick="pick('${k}')">`+
-      `<span class="em">${avatar(k)}</span><span class="tn">${T.nm}</span><span class="tds">${tags[k]||''} ${T.ds}</span></button>`;}).join("");}
+      `<span class="em">${avatar(k)}</span><span class="tn">${T.nm}</span><span class="tds">${tags[k]||''} ${T.ds}</span></button>`;}).join("");
+  var NAV={ko:{p:'이전 선생님',n:'다음 선생님'},en:{p:'Previous reader',n:'Next reader'},ja:{p:'前の占い師',n:'次の占い師'},zh:{p:'上一位老师',n:'下一位老师'}}[LANG]||{p:'Previous reader',n:'Next reader'};
+  var pb=document.getElementById('tPrev'),nb=document.getElementById('tNext');
+  if(pb)pb.setAttribute('aria-label',NAV.p);if(nb)nb.setAttribute('aria-label',NAV.n);
+  box.onscroll=tSync;
+  requestAnimationFrame(tSync);}
+/* 선생님 목록이 화면보다 길면 오른쪽 끝에 › 화살표를 띄워 뒤에 더 있음을 알린다(누르면 한 칸씩 스크롤) */
+function tSync(){
+  var b=document.getElementById('teachers');if(!b)return;
+  var more=b.scrollWidth-b.clientWidth-2, p=document.getElementById('tPrev'), n=document.getElementById('tNext');
+  if(p)p.classList.toggle('on',b.scrollLeft>4);
+  if(n)n.classList.toggle('on',b.scrollLeft<more);
+}
+function tStep(d){
+  var b=document.getElementById('teachers');if(!b)return;
+  var c=b.querySelector('.t'), step=c?Math.round(c.getBoundingClientRect().width+10):158;
+  b.scrollBy({left:d*step,behavior:'smooth'});
+  setTimeout(tSync,420);
+}
 function pick(k){picked=k;renderTeachers();if(typeof trackEvent==='function')trackEvent('teacher_select',{teacher:k});}
 /* ===== 고민 주제 선택(결과 표시 순서에만 반영, 계산 불변) ===== */
 const CONCERN_L={
