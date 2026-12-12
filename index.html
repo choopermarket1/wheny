@@ -1956,7 +1956,9 @@ function lifeGraph(d){
   const fut=pts.filter(p=>p.year+10>NOW); // 현재+미래 대운만 (지나간 시기는 하이라이트 제외)
   const opp=[...fut].filter(p=>p.score>=1).sort((a,b)=>b.score-a.score).slice(0,2);
   const cau=[...fut].filter(p=>p.score<=-.8).sort((a,b)=>a.score-b.score).slice(0,2);
-  const li=arr=>arr.map(p=>`<li>${(isLocked()&&p.year>NOW)?`<b class="lk">${IC.lock}</b>`:`<b>${p.year}~</b> ${ageFmt(p.age)}`} · ${yearTheme(p.ss)}</li>`).join("");
+  const li=arr=>arr.map(p=>(isLocked()&&p.year>NOW)
+    ? `<li><b class="lk">${IC.lock}</b> ${yearTheme(p.ss)}</li>` // 잠금: 연도 자리를 비워 '· '만 남기지 않는다(앞머리 빈 목록처럼 보이던 문제)
+    : `<li><b>${p.year}~</b> ${ageFmt(p.age)} · ${yearTheme(p.ss)}</li>`).join("");
   return `<div class="lg">
     <svg viewBox="0 0 ${W} ${H}" class="lg-svg">
       <defs>
