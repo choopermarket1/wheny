@@ -2721,21 +2721,22 @@ function renderForeign(t,d,w,noTime,conv){
       const vmap={dokseol:'reader-scold.mp4',wiro:'reader-warm.mp4',dosa:'reader-deep.mp4',coach:'reader-scold.mp4',shin:'reader-deep.mp4',doryeong:'reader-warm.mp4'};
       const vf=vmap[picked]||'reader-scold.mp4';
       const kn=window._KN||{};
-      const kname=kn.roman?`${kn.roman} (${kn.sur?kn.sur.k:''}${kn.gk||''})`:'';
+      const kname=kn.roman?`${kn.roman}${LANG==='ko'&&kn.sur?' ('+kn.sur.k+kn.gk+')':''}`:'';
       const kels=kn.els||'';
       const capSnd=({en:'Tap for sound',ko:'소리 켜기',ja:'音声ON',zh:'开启声音'})[LANG]||'Tap for sound';
       const capMute=({en:'Sound on',ko:'소리 켜짐',ja:'音声ON中',zh:'声音已开'})[LANG]||'Sound on';
       const c1Lbl=({en:'1 · Reader',ko:'1 · 점술가',ja:'1 · 占い師',zh:'1 · 老师'})[LANG]||'1 · Reader';
       const c2Lbl=({en:'2 · Your Name',ko:'2 · 한국 이름',ja:'2 · 韓国名',zh:'2 · 韩国名'})[LANG]||'2 · Your Name';
       const c3Lbl=({en:'3 · Your Chart',ko:'3 · 내 사주 핵심',ja:'3 · 鑑定ハイライト',zh:'3 · 解读重点'})[LANG]||'3 · Your Chart';
-      const knLine=kname?`${kname} — ${kels}`:`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾`;
-      const tonePfx=({
-        dokseol:({en:'No sugar-coating — ',ko:'돌려 말 안 할게 — ',ja:'はっきり言うよ — ',zh:'不拐弯抹角 — '})[LANG]||'No sugar-coating — ',
-        wiro:({en:'You held on so well — ',ko:'그동안 참 애썼어요 — ',ja:'よく頑張ったね — ',zh:'辛苦你撑到现在 — '})[LANG]||'You held on so well — ',
-        dosa:({en:'Look at the quiet shift — ',ko:'운의 결을 보아라 — ',ja:'静かな転換点を見よ — ',zh:'看清这一转折 — '})[LANG]||'Look at the quiet shift — '
-      })[picked]||'';
-      const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${d.dm||''}`;
-      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(tonePfx+knLine).replace(/"/g,'&quot;')}" data-fb="${(tonePfx+chartFb).replace(/"/g,'&quot;')}" data-tone="${tonePfx.replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
+      const nameMsg=({
+        dokseol:({en:`I named you ${kname}. You lack ${kels} — stop drifting and anchor yourself.`,ko:`네 이름은 ${kname}. ${kels} 기운이 비어서 채워 줬어.`,ja:`あなたの韓国名は ${kname}。${kels} の気を補ったよ。`,zh:`你的韩国名字叫 ${kname}，补的就是 ${kels}。`})[LANG],
+        wiro:({en:`I chose ${kname} for you. Let ${kels} energy hold you steady.`,ko:`${kname}이라는 이름을 지었어요. 부족한 ${kels} 기운이 따뜻하게 지켜줄 거예요.`,ja:`${kname} という名前を選びました。${kels} が優しく支えてくれます。`,zh:`我为你取名 ${kname}，让 ${kels} 稳稳托住你。`})[LANG],
+        dosa:({en:`Your name is ${kname}. It supplies the ${kels} your chart is missing.`,ko:`이름은 ${kname}이다. 명식에 없는 ${kels}을 채웠다.`,ja:`名は ${kname}。命式に欠けた ${kels} を補う。`,zh:`名为 ${kname}，补足你命局所缺之 ${kels}。`})[LANG]
+      })[picked]||`${kname} · ${kels}`;
+      const dmRaw=(d.dm||[])[0]||'';
+      const dmEn=({甲:'Wood (Gap)',乙:'Wood (Eul)',丙:'Fire (Byeong)',丁:'Fire (Jeong)',戊:'Earth (Mu)',己:'Earth (Gi)',庚:'Metal (Gyeong)',辛:'Metal (Sin)',壬:'Water (Im)',癸:'Water (Gye)'})[dmRaw]||dmRaw;
+      const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${LANG==='en'?dmEn:(d.dm||[]).join('')}`;
+      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
         <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:2">
           <button type="button" class="sp-tab on" onclick="spGo(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
           <button type="button" class="sp-tab" onclick="spGo(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
@@ -5160,7 +5161,7 @@ var _spTimer=null,_spSound=false,_spIdx=0;
 function spSnippet(){
   var box=document.getElementById('foreignReport');
   if(!box)return '';
-  var ps=[...box.querySelectorAll('p')].map(p=>(p.textContent||'').trim()).filter(t=>t.length>25&&!/^(Reading|Loading|분석)/i.test(t));
+  var ps=[...box.querySelectorAll('.ai-p, p')].map(p=>(p.textContent||'').trim()).filter(t=>t.length>25&&!/^(Reading|Loading|분석)/i.test(t));
   if(!ps.length)return '';
   var sents=ps[0].split(/(?<=[.!?。])\s+/).slice(0,2).join(' ');
   return sents.length>170?sents.slice(0,167)+'...':sents;
