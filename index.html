@@ -2721,8 +2721,22 @@ function renderForeign(t,d,w,noTime,conv){
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${F.myeongsik}</h3>
       <table style="text-align:center"><tr>${(()=>{const P=({en:['Hour','Day','Month','Year'],ja:['時','日','月','年'],zh:['时','日','月','年']})[LANG]||['Hour','Day','Month','Year'];return P.map(x=>`<th>${x}</th>`).join('');})()}</tr>
-      <tr><td class="hanja">${noTime?'—':d.P.hour.h}</td><td class="hanja">${d.P.day.h}</td><td class="hanja">${d.P.month.h}</td><td class="hanja">${d.P.year.h}</td></tr></table>
-      <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${d.dm[0]} · ${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾</p></div>
+      <tr>${(()=>{
+        const ST={甲:['Wood','Gap'],乙:['Wood','Eul'],丙:['Fire','Byeong'],丁:['Fire','Jeong'],戊:['Earth','Mu'],己:['Earth','Gi'],庚:['Metal','Gyeong'],辛:['Metal','Sin'],壬:['Water','Im'],癸:['Water','Gye']};
+        const BR={子:['Rat','ja'],丑:['Ox','chuk'],寅:['Tiger','in'],卯:['Rabbit','myo'],辰:['Dragon','jin'],巳:['Snake','sa'],午:['Horse','o'],未:['Goat','mi'],申:['Monkey','sin'],酉:['Rooster','yu'],戌:['Dog','sul'],亥:['Pig','hae']};
+        const fmt=h=>{
+          if(!h||h==='—')return '<td class="hanja">—</td>';
+          if(LANG!=='en')return `<td class="hanja">${h}</td>`;
+          const s=ST[h[0]],b=BR[h[1]];
+          if(!s||!b)return `<td class="hanja">${h}</td>`;
+          return `<td class="hanja"><span style="display:block;font-size:13px;font-weight:700;color:var(--gold2);font-family:inherit;letter-spacing:0">${s[0]} ${b[0]}</span><span style="display:block;font-size:11px;color:var(--dim);margin-top:2px;letter-spacing:0">${h} · ${s[1]}-${b[1]}</span></td>`;
+        };
+        return [noTime?'—':d.P.hour.h,d.P.day.h,d.P.month.h,d.P.year.h].map(fmt).join('');
+      })()}</tr></table>
+      <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${(()=>{
+        const ST={甲:'Wood (甲 Gap)',乙:'Wood (乙 Eul)',丙:'Fire (丙 Byeong)',丁:'Fire (丁 Jeong)',戊:'Earth (戊 Mu)',己:'Earth (己 Gi)',庚:'Metal (庚 Gyeong)',辛:'Metal (辛 Sin)',壬:'Water (壬 Im)',癸:'Water (癸 Gye)'};
+        return LANG==='en'?(ST[d.dm[0]]||d.dm[0]):d.dm[0];
+      })()} · ${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾</p></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${TT(picked).nm} · ${F.ask}</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${F.askDesc}</p>
       <div class="followups" id="topics"></div>
