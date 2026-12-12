@@ -2770,7 +2770,7 @@ function renderForeign(t,d,w,noTime,conv){
       const dmRaw=(d.dm||[])[0]||'';
       const dmEn=({甲:'Wood (Gap)',乙:'Wood (Eul)',丙:'Fire (Byeong)',丁:'Fire (Jeong)',戊:'Earth (Mu)',己:'Earth (Gi)',庚:'Metal (Gyeong)',辛:'Metal (Sin)',壬:'Water (Im)',癸:'Water (Gye)'})[dmRaw]||dmRaw;
       const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${LANG==='en'?dmEn:(d.dm||[]).join('')}`;
-      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
+      return `<div id="storyPlayer" data-vf="/cover/${vf}" data-reader="${picked}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
         <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:2">
           <button type="button" class="sp-tab on" onclick="spGo(0)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--gold);color:#12100a">${c1Lbl}</button>
           <button type="button" class="sp-tab" onclick="spGo(1)" style="flex:1;padding:4px 6px;border-radius:999px;border:0;font-size:10.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:var(--paperdim)">${c2Lbl}</button>
@@ -5191,7 +5191,16 @@ const KPH_RX=[
 function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
 function decorPhotos(){return;}
-var _spTimer=null,_spSound=false,_spIdx=0;
+var _spTimer=null,_spSound=false,_spIdx=0,_spAud=null;
+function spStopAud(){try{if(_spAud){_spAud.pause();_spAud.currentTime=0;}}catch(_){}}
+function spPlayTts(txt){
+  spStopAud();
+  if(!_spSound||!txt)return;
+  var sp=document.getElementById('storyPlayer'),rd=(sp&&sp.dataset.reader)||'dokseol';
+  var url='/api/tts?lang='+encodeURIComponent(LANG)+'&reader='+encodeURIComponent(rd)+'&text='+encodeURIComponent(txt);
+  _spAud=new Audio(url);
+  _spAud.play().catch(()=>{});
+}
 function spSnippet(){
   var box=document.getElementById('foreignReport');
   if(!box)return '';
@@ -5203,7 +5212,7 @@ function spSnippet(){
 function spGo(i){
   var sp=document.getElementById('storyPlayer'),v=document.getElementById('spVid'),sb=document.getElementById('spSubBox');
   if(!sp||!v||!sb)return;
-  clearTimeout(_spTimer);_spIdx=i;
+  clearTimeout(_spTimer);_spIdx=i;spStopAud();
   [...sp.querySelectorAll('.sp-tab')].forEach((b,idx)=>{
     b.style.background=idx===i?'var(--gold)':'rgba(255,255,255,.1)';
     b.style.color=idx===i?'#12100a':'var(--paperdim)';
@@ -5217,21 +5226,26 @@ function spGo(i){
     v.loop=true;v.muted=true;v.play().catch(()=>{});
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR KOREAN NAME & BALANCE',ko:'나의 한국 이름 · 오행',ja:'あなたの韓国名',zh:'你的韩国名字'})[LANG]||'YOUR KOREAN NAME';
-    document.getElementById('spText').textContent=sp.dataset.kn||'';
-    _spTimer=setTimeout(()=>spGo(2),5200);
+    var knTxt=sp.dataset.kn||'';
+    document.getElementById('spText').textContent=knTxt;
+    spPlayTts(knTxt);
+    _spTimer=setTimeout(()=>spGo(2),5800);
   }else{
     v.loop=false;v.muted=true;v.pause();
     sb.style.display='flex';
     document.getElementById('spBadge').textContent=({en:'YOUR PERSONAL CHART',ko:'나의 실제 사주 풀이',ja:'あなたの鑑定',zh:'你的命盘解读'})[LANG]||'YOUR PERSONAL CHART';
     var sn=spSnippet()||(sp.dataset.fb||'');
     document.getElementById('spText').textContent=sn;
+    spPlayTts(sn);
   }
 }
 function spToggleSound(){
   _spSound=!_spSound;
   var sp=document.getElementById('storyPlayer'),btn=document.getElementById('spSndBtn'),v=document.getElementById('spVid');
   if(btn&&sp)btn.textContent=_spSound?('🔊 '+sp.dataset.on):('🔇 '+sp.dataset.snd);
-  if(_spIdx===0&&v){v.muted=!_spSound;if(_spSound)v.play().catch(()=>{});}
+  if(!_spSound){if(v)v.muted=true;spStopAud();return;}
+  if(_spIdx===0&&v){v.muted=false;v.play().catch(()=>{});}
+  else{var t=document.getElementById('spText');if(t)spPlayTts(t.textContent);}
 }
 function initStoryPlayer(){
   var v=document.getElementById('spVid');
