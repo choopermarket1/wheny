@@ -937,6 +937,7 @@ function wipeMyData(){ // 이 기기에 남은 Wheny 기록(사주 결과·채�
 </script>
 <script src="https://gumroad.com/js/gumroad.js" defer></script><!-- Gumroad 결제 오버레이(해외 $4.90) — 아래 숨김 링크를 programmatic 클릭해 연다 -->
 <a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
+<a id="gumroadOverlayLinkJa" href="https://choopermarket.gumroad.com/l/wheny-ja" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout (JA)</a><!-- 일본어 전용 상품. gumroad.js는 로드 시점의 href를 붙잡으므로 링크를 언어별로 따로 둔다 -->
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
 <script>
 /* ===== 공통 천문 ===== */
@@ -1399,9 +1400,8 @@ function openLicenseBox(msg){
 // 핸들러가 없다면(스크립트 차단·로딩 실패) 클릭이 탭 이동으로 이어지지 않도록 capture에서 막고,
 // 라이선스 박스의 '결제 창 열기' 링크로 폴백한다.
 function gumroadOverlayOpen(){
-  const link=document.getElementById('gumroadOverlayLink');
+  const link=document.getElementById(LANG==='ja'?'gumroadOverlayLinkJa':'gumroadOverlayLink'); // 언어별 숨김 링크(ja→wheny-ja)
   if(!link)return false;
-  link.href=gumroadUrlFor(); // 언어별 Gumroad 상품(ja→wheny-ja)
   link.addEventListener('click',e=>e.preventDefault(),{capture:true,once:true});
   try{link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));return true;}catch(e){return false;}
 }
