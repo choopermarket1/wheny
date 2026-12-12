@@ -17,6 +17,8 @@ const VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
 //   2023-01-09 이후 생성 상품은 product_permalink를 받지 않으므로 반드시 이 값을 써야 한다.
 //   (Gumroad 상품 편집 → Content → Insert → License key 블록에 표시되는 값)
 export const GUMROAD_PRODUCT_ID = process.env.GUMROAD_PRODUCT_ID || "cv20_dCvKpv37pBeh0GDWQ==";
+// 언어별 상품: 영어(cbbokz) + 일본어(wheny-ja). 키 검증은 이 목록을 차례로 시도한다. env GUMROAD_PRODUCT_IDS="id1,id2" 로 덮어쓸 수 있음
+export const GUMROAD_PRODUCT_IDS = String(process.env.GUMROAD_PRODUCT_IDS || GUMROAD_PRODUCT_ID + ",UQAuAZJsh8hY_TxmJxCw-w==").split(",").map((s) => s.trim()).filter(Boolean);
 export const GUMROAD_PERMALINK = process.env.GUMROAD_PERMALINK || "cbbokz";
 
 const TTL_OK = 10 * 60 * 1000; // 유효 키는 10분 캐시(같은 키로 매 요청 Gumroad를 때리지 않게)
@@ -56,30 +58,35 @@ export async function verifyGumroadKey(rawKey, opts = {}) {
   const cached = cacheGet(key);
   if (cached) return cached;
 
-  const body = new URLSearchParams();
-  body.set("product_id", GUMROAD_PRODUCT_ID);
-  body.set("license_key", key);
-  body.set("increment_uses_count", opts.increment ? "true" : "false"); // 검증만으로 사용 횟수를 소모하지 않음
-
-  let data;
-  try {
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 8000);
-    const r = await fetch(VERIFY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
-      signal: ctrl.signal,
-    });
-    clearTimeout(to);
+  // 상품이 둘(영어/일본어)이라 키가 어느 상품 것인지 모름 → 목록을 차례로 검증, 하나라도 success면 통과
+  let data = null;
+  for (const pid of GUMROAD_PRODUCT_IDS) {
+    const body = new URLSearchParams();
+    body.set("product_id", pid);
+    body.set("license_key", key);
+    body.set("increment_uses_count", opts.increment ? "true" : "false"); // 검증만으로 사용 횟수를 소모하지 않음
+    let r;
+    try {
+      const ctrl = new AbortController();
+      const to = setTimeout(() => ctrl.abort(), 8000);
+      r = await fetch(VERIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+        signal: ctrl.signal,
+      });
+      clearTimeout(to);
+    } catch (e) {
+      return { valid: false, reason: "unavailable" }; // 네트워크/타임아웃은 캐시하지 않음
+    }
     if (!r.ok) {
-      const res = { valid: false, reason: r.status === 404 ? "invalid" : "unavailable" };
+      if (r.status === 404) { data = null; continue; } // 이 상품의 키가 아님 → 다음 상품으로
+      const res = { valid: false, reason: "unavailable" };
       cacheSet(key, res);
       return res;
     }
-    data = await r.json();
-  } catch (e) {
-    return { valid: false, reason: "unavailable" }; // 네트워크/타임아웃은 캐시하지 않음
+    try { data = await r.json(); } catch (e) { return { valid: false, reason: "unavailable" }; }
+    if (data && data.success === true) break;
   }
 
   if (!data || data.success !== true) {
