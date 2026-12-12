@@ -462,7 +462,9 @@ function maskFutureYears(t, lang, opt) {
     return l;
   }).join("\n");
   let res = out;
-  // 8) 문장 첫머리면 대문자로 (영어)
+  // 8) 모델이 스스로 붙인 자물쇠 이모지는 문장을 깨 보이게 하므로 걷어낸다(잠금 안내는 아래 잠금 카드가 이미 한다)
+  res = res.replace(/[ \t]*🔒[ \t]*/g, " ").replace(/^[ \t]+|[ \t]+$/gm, "").replace(/ {2,}/g, " ");
+  // 8b) 문장 첫머리면 대문자로 (영어)
   if (L === "en") {
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     const caps = [P1, P2, PL, MASK_PLIN.en].filter((v, i, a) => v && a.indexOf(v) === i).sort((a, b) => b.length - a.length).map(escRe).join("|");
