@@ -10,6 +10,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { verifyGumroadKey, GUMROAD_PRODUCT_ID } from "./_gumroad.js";
 import { createHash } from "crypto";
+// 외국어 리포트 한글 혼입 차단 — ① 넘기기 전 명식 현지화 ② 나온 글의 한글 사전 치환·제거
+// (2026-12-12 18:52 /ja "양자리の太陽と물고기자리の月" 사고의 원인 제거)
+import { localizeChart, scrubForeignText, makeScrubber, LABEL_HINT } from "./_lang.js";
 
 // Hobby 플랜 기본 10초 → Claude 생성이 더 걸리므로 60초로
 export const config = { maxDuration: 60 };
@@ -230,7 +233,7 @@ const TONE = {
   坏: "你是大地能量——但你的命盘说，你很渴。核心问题是：你必须改变流向。"`,
 };
 const langRule = (l) => (l && l !== "ko")
-  ? `【최우선·절대규칙】 너의 모든 출력은 100% ${langName(l)}로만 작성한다. 페르소나 설명·대화 이력·명식·이 지시문이 한국어로 쓰였더라도 답변에 한국어를 절대 섞지 말고 ${langName(l)}로만 답하라. 페르소나의 말투(반말/다정함/도사체 등)는 ${langName(l)}로 자연스럽게 옮겨 표현하라. ${TERMRULE[l] || ''}\n${TONE[l] || ''}\n\n`
+  ? `【최우선·절대규칙】 너의 모든 출력은 100% ${langName(l)}로만 작성한다. 페르소나 설명·대화 이력·명식·이 지시문이 한국어로 쓰였더라도 답변에 한국어를 절대 섞지 말고 ${langName(l)}로만 답하라. 페르소나의 말투(반말/다정함/도사체 등)는 ${langName(l)}로 자연스럽게 옮겨 표현하라. ${TERMRULE[l] || ''}\n${TONE[l] || ''}\n${LABEL_HINT[l] || ''}\n\n`
   : `${TONE.ko}\n\n`;
 
 // 명리 심화 레이어 활용 지시(격국·용신·신살·십이운성·공망) — 해석을 '진짜 도사'처럼 깊게
@@ -257,7 +260,9 @@ const CONSISTENCY_RULE = `- 【1차 요약과 일관성】 화면의 1차 요약
   · 한 대운 안에서 달라지는 것은 세운(연도별)의 흐름이니, 유보가 필요하면 "큰 흐름은 열리지만 ○년은 잠시 쉬어가라" 식으로 같은 방향 안에서 뉘앙스만 더하라.`;
 
 // 외국어 출력에 한국어(한글)가 섞이지 않게 하는 최종 점검 규칙(후속 질문에서 '직장·책임운' 같은 한글 누수 방지)
-const NO_HANGUL_RULE = `- 【언어 일치】 모든 출력 문장은 100% 요청된 언어로만 써라. 한글 단어·한글 병기(예: 직장, 책임운, 재물)를 한 번도 쓰지 마라. 명리 용어는 그 언어의 의미어로만 쓴다(예: career, responsibility luck, wealth). 인용·예시라도 한글을 출력하지 마라.`;
+// + 입력 [명식]의 라벨이 한국어여도 그 표기를 그대로 옮겨 적지 말 것(별자리·띠·십신 이름이 가장 자주 샜다).
+const NO_HANGUL_RULE = `- 【언어 일치】 모든 출력 문장은 100% 요청된 언어로만 써라. 한글 단어·한글 병기(예: 직장, 책임운, 재물)를 한 번도 쓰지 마라. 명리 용어는 그 언어의 의미어로만 쓴다(예: career, responsibility luck, wealth). 인용·예시라도 한글을 출력하지 마라.
+  · [명식]의 라벨·값에 한국어가 보이더라도 그 소리를 옮겨 적지 마라. 별자리는 Aries/Taurus 같은 그 언어 명칭으로, 띠는 Rat/Ox/Dragon 같은 동물명으로, 십신·격국·신살도 뜻으로 써라.`;
 
 // 해석 뼈대(2층 규칙엔진 신호) — AI는 신호에 '살'만 붙임. 모델 무관 품질 유지의 핵심.
 const HAESEOK_RULE = `- 【해석 뼈대·최우선】 [명식]에 '해석'(규칙엔진이 미리 뽑은 결정론적 신호)이 있으면 그것을 답변의 뼈대로 삼아라. 무시하거나 모순되게 말하지 마라:
@@ -572,6 +577,16 @@ export default async function handler(req, res) {
     const { chart, chartB, mode, persona = "dokseol", lang = "ko", question, paymentId, messages, stream } = body || {};
     if (!chart) return res.status(400).json({ error: "chart(계산된 명식) 필요" });
 
+    // --- 외국어(en·ja·zh): 모델에 넘기기 전 명식부터 그 언어로 바꿔 둔다 ---
+    //   프론트가 보내는 chart는 라벨·값이 모두 한국어라(예: "태양별자리":"양자리"), 모델이 그 한글을 문장에 그대로 인용했다.
+    //   사용자가 넣은 한국 이름은 고유명사라 보존하고, 출력 후처리에서도 지워지지 않게 keep으로 넘긴다.
+    const foreign = !!lang && lang !== "ko";
+    const keepNames = [chart && chart["이름"], chartB && chartB["이름"]]
+      .filter((n) => typeof n === "string" && n.trim())
+      .map((n) => n.trim());
+    const chartIn = foreign ? localizeChart(chart, lang) : chart;
+    const chartBIn = foreign && chartB ? localizeChart(chartB, lang) : chartB;
+
     // --- 채팅 질문 5회 제한 (서버 강제) ---
     //   프론트(index.html)는 UX용으로 먼저 막지만, localStorage 조작·직접 fetch 호출로는 우회되지 않도록
     //   서버도 messages 안의 role==='user' 개수로 판정해 5회 초과를 여기서 차단한다.
@@ -603,7 +618,7 @@ export default async function handler(req, res) {
     let system, userContent, maxTok, msgs;
     if (isTeaser) {
       system = TEASER(persona, lang);
-      userContent = "다음은 내 사주·점성술 계산 결과다. 이 명식으로 '무료 맛보기' 3개 항목만 써줘.\n\n" + JSON.stringify(chart, null, 2);
+      userContent = "다음은 내 사주·점성술 계산 결과다. 이 명식으로 '무료 맛보기' 3개 항목만 써줘.\n\n" + JSON.stringify(chartIn, null, 2);
       maxTok = 1500;
       msgs = [{ role: "user", content: userContent }];
     } else if (chat) {
@@ -613,26 +628,26 @@ export default async function handler(req, res) {
         .map((m) => ({ role: m.role, content: String(m.content).slice(0, 2000) }));
       if (!hist.length || hist[hist.length - 1].role !== "user")
         return res.status(400).json({ error: "대화 형식 오류(마지막은 user)" });
-      system = CHAT(persona, lang, chart);
-      if (chartB) system += "\n\n[상대방 명식 B]\n" + JSON.stringify(chartB, null, 2) +
+      system = CHAT(persona, lang, chartIn);
+      if (chartBIn) system += "\n\n[상대방 명식 B]\n" + JSON.stringify(chartBIn, null, 2) +
         "\n※ 지금은 두 사람의 '궁합·관계' 상담이다. A=본인, B=상대. 재회·결혼·이별·속마음·궁합 관련 질문에 두 명식(오행 상생상극·일간 관계·대운)을 함께 근거로 답하라.";
       msgs = hist;
       maxTok = 2400;
     } else if (compat) {
       system = COMPAT(persona, lang);
       userContent =
-        "두 사람의 궁합을 봐줘.\n\n[A · 본인]\n" + JSON.stringify(chart, null, 2) +
-        "\n\n[B · 상대]\n" + JSON.stringify(chartB, null, 2);
+        "두 사람의 궁합을 봐줘.\n\n[A · 본인]\n" + JSON.stringify(chartIn, null, 2) +
+        "\n\n[B · 상대]\n" + JSON.stringify(chartBIn, null, 2);
       maxTok = 3800;
       msgs = [{ role: "user", content: userContent }];
     } else if (focused) {
       system = FOCUS(persona, lang, question);
-      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chart, null, 2);
+      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chartIn, null, 2);
       maxTok = 4200;
       msgs = [{ role: "user", content: userContent }];
     } else {
       system = SYSTEM(persona, lang);
-      userContent = "다음은 내 사주·점성술 계산 결과다. 이 페르소나로 나만을 위한 해석을 써줘.\n\n" + JSON.stringify(chart, null, 2);
+      userContent = "다음은 내 사주·점성술 계산 결과다. 이 페르소나로 나만을 위한 해석을 써줘.\n\n" + JSON.stringify(chartIn, null, 2);
       maxTok = 6800;
       msgs = [{ role: "user", content: userContent }];
     }
@@ -673,10 +688,11 @@ export default async function handler(req, res) {
         // 연도·연도 지칭이 청크 경계에서 잘릴 수 있으니, 확정 못 하는 꼬리는 붙잡아뒀다가 다음 청크와 합쳐 가린다.
         // 가림은 매번 '지금까지 받은 텍스트 전체'에 적용하고 새로 늘어난 부분만 내보낸다
         // (문장 첫머리 대문자·괄호 속 연도 삭제가 청크 경계에서 어긋나지 않게).
+        // 외국어는 가린 뒤 한글까지 걷어낸다(사전 치환 + 잔여 제거).
         let acc = "", written = 0;
         const flushMasked = (final) => {
           const safe = final ? acc : acc.slice(0, maskFlushPoint(acc));
-          const masked = maskFutureYears(safe, lang, { stream: true });
+          const masked = scrubForeignText(maskFutureYears(safe, lang, { stream: true }), lang, { keep: keepNames, partial: true });
           if (masked.length > written) { try { res.write(masked.slice(written)); } catch (_) {} written = masked.length; }
         };
         s.on("text", (t) => { acc += t; flushMasked(false); });
@@ -684,8 +700,14 @@ export default async function handler(req, res) {
         flushMasked(true);
         return res.end();
       }
-      s.on("text", (t) => { try { res.write(t); } catch (_) {} });
+      // 본문 스트리밍: 외국어는 문장 단위로 확정해 한글을 걷어낸 뒤 내보낸다(청크 경계에서 글자가 깨지지 않게).
+      const guard = makeScrubber(lang, { keep: keepNames });
+      s.on("text", (t) => {
+        const out = guard ? guard.push(t) : t;
+        if (out) { try { res.write(out); } catch (_) {} }
+      });
       try { await s.finalMessage(); } catch (e) { /* 부분 전송 상태로 종료 */ }
+      if (guard) { const tail = guard.end(); if (tail) { try { res.write(tail); } catch (_) {} } }
       return res.end();
     }
 
@@ -698,6 +720,7 @@ export default async function handler(req, res) {
     });
     let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
     if (isTeaser) text = maskFutureYears(text, lang);
+    text = scrubForeignText(text, lang, { keep: keepNames }); // 외국어 본문에 한글 0글자
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
     return res.status(200).json({ reading: text });
   } catch (e) {
