@@ -1008,20 +1008,21 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </div>
     </div>
 
+    <div class="pickline" style="margin-top:16px"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
+    <div class="pick-sub" id="pickSub" hidden></div>
+    <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
+
     <button class="go" data-t="go" onclick="run()">내 소름 리포트 보기</button>
     <div class="priceline" id="priceLine"></div>
     <div class="form-note" data-t="note">태어난 시각을 모르면 '시간 모름'을 선택하세요</div>
 
-    <!-- 이름·선생님은 기본값(불여사)으로 바로 진행 — 바꾸고 싶을 때만 펼친다(첫 화면 단순화) -->
+    <!-- 이름은 선택 사항이라 접어두고, 선생님 선택은 바로 보이게 꺼냈다 -->
     <details class="adv" id="extraOpts">
-      <summary><span data-t="more">이름·선생님 바꾸기 (선택)</span></summary>
+      <summary><span data-t="more">이름 입력 (선택)</span></summary>
       <div id="nameField">
         <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
         <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
       </div>
-      <div class="pickline"><span class="pick-h" data-t="pickTeacher">선생님 선택</span></div>
-      <div class="pick-sub" id="pickSub" hidden></div>
-      <div class="teachers" id="teachers" role="radiogroup" aria-label="Choose your reader"></div>
     </details>
 
     <!-- 고급 설정: 한국어 이용자 외에는 기본값(양력·UTC+9)이 맞아 접어둔다 -->
@@ -2712,7 +2713,12 @@ function renderForeign(t,d,w,noTime,conv){
     ${conv?`<div class="conv">${conv}</div>`:""}
     <div class="hero-r" style="--tc:var(${t.cv})"><div class="who"><span class="em">${avatar(picked)}</span><b>${TT(picked).nm}</b> ${F.reads}</div><div class="kf-hero">${F.kfHero||'K-FORTUNE'}</div></div>
     ${koreanName(d,CTX.chart,CTX.chart&&CTX.chart.해석)}<!-- 글로벌 바이럴: 히어로 바로 아래에서 바로 보이게 -->
-    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3><div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
+    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}${F.aiReading}</h3>${(()=>{
+      const vmap={dokseol:'reader-scold.mp4',wiro:'reader-warm.mp4',dosa:'reader-deep.mp4',coach:'reader-scold.mp4',shin:'reader-deep.mp4',doryeong:'reader-warm.mp4'};
+      const vf=vmap[picked]||'reader-scold.mp4';
+      const cap=({en:'Tap for sound · Your reader speaks',ko:'소리 켜고 듣기',ja:'タップで音声ON',zh:'点击开启声音'})[LANG]||'Tap for sound';
+      return `<div style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:#08080c"><video src="/cover/${vf}" autoplay loop muted playsinline controls style="width:100%;max-height:420px;object-fit:cover;display:block"></video><div style="padding:7px 12px;font-size:11px;color:var(--gold2);text-align:center;border-top:1px solid rgba(201,169,97,.2)">🔊 ${cap}</div></div>`;
+    })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
