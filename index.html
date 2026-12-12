@@ -1202,6 +1202,8 @@ const APP_VER='v2-conv'; // 전환강화 테스트 버전(골든타임·초개�
    · 잠금 해제: Gumroad 라이선스 키를 /api/gumroad-verify 로 검증 → localStorage에 영속(새로고침해도 유지)
    · Lemon Squeezy 승인 후에는 서버 env LEMON_CHECKOUT_URL 만 넣으면 그쪽 결제로 자동 전환(코드 수정 불필요) */
 const GUMROAD_URL='https://choopermarket.gumroad.com/l/wheny';
+const GUMROAD_URL_JA='https://choopermarket.gumroad.com/l/wheny-ja'; // 일본어 전용 상품(제목·설명·영수증 전부 일본어) — 결제 화면 언어 혼용 금지
+function gumroadUrlFor(){return LANG==='ja'?GUMROAD_URL_JA:GUMROAD_URL;}
 const GUMROAD_PRODUCT_ID='cv20_dCvKpv37pBeh0GDWQ=='; // Gumroad 상품 id(URL 슬러그 cbbokz 아님)
 const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링크: https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7)
 let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
@@ -1269,7 +1271,7 @@ const PG={
   lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!checkoutUrl('lemonsqueezy')&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
 };
 function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'gumroad';}
-function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(c.gumroad||GUMROAD_URL))||'').trim();}
+function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(LANG==='ja'?GUMROAD_URL_JA:(c.gumroad||GUMROAD_URL)))||'').trim();}
 function payProviderId(){return (LANG==='ko'&&payReadyKR())?'portone':checkoutProvider();} // 국내 원화 준비됨=PortOne, 그 외(포트원 키 미설정·해외)=Gumroad(또는 Lemon)
 function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
 const PAY_L={
@@ -1354,7 +1356,7 @@ function clearPaid(){PAID_ID=null;try{localStorage.removeItem(ACCESS_KEY);}catch
 function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)||'null');if(a&&a.id){PAID_ID=a.id;return a;}}catch(e){}return null;}
 function payNote(){
   if(payProviderId()==='portone')return ''; // 국내 원화(PortOne) — 결제창이 원화·한국어라 안내 불필요
-  const t=({ko:'다음 화면은 해외 결제(Gumroad)예요 — 카드나 PayPal로 $4.90을 결제하면 라이선스 키가 나옵니다. 아래에 키를 붙여넣으면 바로 열립니다.',ja:'次は英語の決済画面です。メールとカードを入れるだけでOK',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card'})[LANG]||'Secure checkout by Gumroad — just your email and card';
+  const t=({ko:'다음 화면은 해외 결제(Gumroad)예요 — 카드나 PayPal로 $4.90을 결제하면 라이선스 키가 나옵니다. 아래에 키를 붙여넣으면 바로 열립니다.',ja:'次は決済画面です。メールとカードを入力するだけ（価格は日本円で表示されます）',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card · price shown in your local currency'})[LANG]||'Secure checkout by Gumroad — just your email and card · price shown in your local currency';
   return `<div class="lc-pay-note">${t}</div>`;
 }
 function pickG(b){const s=document.getElementById('gender');if(!s)return;s.value=b.getAttribute('data-g');s.dispatchEvent(new Event('change',{bubbles:true}));const g=document.getElementById('gbtn');if(g){g.classList.remove('need');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});}const m=document.getElementById('gmsg');if(m)m.textContent='';}
@@ -1399,6 +1401,7 @@ function openLicenseBox(msg){
 function gumroadOverlayOpen(){
   const link=document.getElementById('gumroadOverlayLink');
   if(!link)return false;
+  link.href=gumroadUrlFor(); // 언어별 Gumroad 상품(ja→wheny-ja)
   link.addEventListener('click',e=>e.preventDefault(),{capture:true,once:true});
   try{link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));return true;}catch(e){return false;}
 }
