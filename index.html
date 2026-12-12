@@ -1777,14 +1777,17 @@ const OHWORD={
   zh:{木:'成长',火:'热情',土:'稳定',金:'决断',水:'变通'}
 };
 const OHCOL={木:'#8fbf86',火:'#e0655a',土:'#e8b84b',金:'#dcd0b5',水:'#7f95cf'};
+// 정식 영문 원소명 — 영어판은 한자 대신 이걸 축 라벨로 (사장님 지적 2026-12-12: 영어 화면에 한자만 있으면 못 읽음)
+const OHNAME_EN={木:'Wood',火:'Fire',土:'Earth',金:'Metal',水:'Water'};
+function ohAxisLabel(e){return LANG==='en'?OHNAME_EN[e]:e;}
 function ohWords(){return OHWORD[LANG]||OHWORD.en;}
 function ohLegend(el){
   if(LANG==='ko')return '';
   const W=ohWords();
-  const cap={en:'Growth · Passion · Stability · Drive · Flow — the five energies your chart is built from. None is “better”; the mix just shows where your strengths sit.',
+  const cap={en:'Wood · Fire · Earth · Metal · Water — the five elements your chart is built from (in everyday words: Growth · Passion · Stability · Drive · Flow). None is “better”; the mix just shows where your strengths sit.',
     ja:'成長・情熱・安定・決断・柔軟 — あなたの命式をつくる5つの気。多い少ないに良し悪しはなく、強みの場所を示すだけです。',
     zh:'成长·热情·稳定·决断·变通 — 构成你命盘的五行能量。多少没有好坏，只说明你的强项在哪里。'}[LANG]||'';
-  return `<div class="oh-legend">${['木','火','土','金','水'].map(e=>`<span class="oh-li"><i style="background:${OHCOL[e]}"></i>${W[e]}<b>${(el&&el[e])||0}</b></span>`).join('')}</div><p class="oh-cap">${cap}</p>`;
+  return `<div class="oh-legend">${['木','火','土','金','水'].map(e=>`<span class="oh-li"><i style="background:${OHCOL[e]}"></i>${LANG==='en'?OHNAME_EN[e]+' <span style="opacity:.65">· '+W[e]+'</span>':e+' '+W[e]}<b>${(el&&el[e])||0}</b></span>`).join('')}</div><p class="oh-cap">${cap}</p>`;
 }
 const HEALTH={木:"간·눈·근육(유연성)",火:"심장·혈압·표현력",土:"위장·소화·중심",金:"폐·대장·결단력",水:"신장·호르몬·융통성"};
 const CLOSER={
@@ -1986,7 +1989,7 @@ function ohaengRadar(el){
   const dp=els.map((e,i)=>pt(i,R*(cnt[i]/maxS||.001)).map(v=>v.toFixed(1)).join(',')).join(' ');
   const OHC={木:'#8fbf86',火:'#e0655a',土:'#e8b84b',金:'#dcd0b5',水:'#7f95cf'};
   const verts=els.map((e,i)=>{const[x,y]=pt(i,R*(cnt[i]/maxS||.001)),m=cnt[i]===0;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${m?'#e0655a':'#c9a961'}" stroke="#0a0a0d" stroke-width="1"/>`;}).join("");
-  const labels=els.map((e,i)=>{const[x,y]=pt(i,R+19),m=cnt[i]===0;return `<text x="${x.toFixed(1)}" y="${(y).toFixed(1)}" class="oh-lbl" style="fill:${m?'#e0655a':OHC[e]}">${e}</text><text x="${x.toFixed(1)}" y="${(y+13).toFixed(1)}" class="oh-cnt" style="fill:${m?'#e0655a':'#b7ad97'}">${m?U('zero'):cnt[i]}</text>`;}).join("");
+  const labels=els.map((e,i)=>{const[x,y]=pt(i,R+19),m=cnt[i]===0;return `<text x="${x.toFixed(1)}" y="${(y).toFixed(1)}" class="oh-lbl" style="fill:${m?'#e0655a':OHC[e]}${LANG==='en'?';font-size:9.5px;font-weight:700;letter-spacing:.3px':''}">${ohAxisLabel(e)}</text><text x="${x.toFixed(1)}" y="${(y+13).toFixed(1)}" class="oh-cnt" style="fill:${m?'#e0655a':'#b7ad97'}">${m?U('zero'):cnt[i]}</text>`;}).join("");
   return `<svg viewBox="0 0 200 200" class="oh-svg">${grid}${axes}<polygon points="${dp}" class="oh-data"/>${verts}${labels}</svg>`;
 }
 
