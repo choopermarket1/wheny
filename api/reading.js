@@ -370,28 +370,42 @@ function thisYear() { const y = Number(new Date().toLocaleString("en-US", { time
    · 예전처럼 🔒를 문장 가운데 끼워 넣으면 "Don't. 🔒 is the real win year"처럼 문장이 깨지므로,
      언어별 자연어 표현('the year ahead' / '近いうち' …)으로 바꿔 문장이 그대로 읽히게 한다. */
 const MASK_P1 = { ko: "머지않은 시기", en: "the year ahead", ja: "近いうち", zh: "今后" };
-const MASK_P2 = { ko: "그다음 시기", en: "a little later", ja: "その後", zh: "之后" };
+const MASK_P2 = { ko: "조금 더 지난 뒤", en: "a bit later", ja: "もう少し先", zh: "再过一阵" };
+const MASK_PL = { ko: "머지않은 몇 해", en: "the years ahead", ja: "近いうちの数年", zh: "今后几年" }; // 범위·나열(2027~2029)
+const MASK_PLIN = { en: "in the years ahead" }; // "From 2028 to 2031 …"처럼 전치사가 함께 삼켜질 때
 const KANJI_NUM = { "〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
 const YCH = "0-9０-９〇零一二三四五六七八九";
-const YTOK = "(?:20\\d{2}|[２][０][２][０-９]|[二][〇零][〇零一二三四五六七八九]{2})";
+const YTOK = "(?:20\\d{2}|[２][０][０-９][０-９]|[二][〇零][〇零一二三四五六七八九]{2})";
+const YUNIT = "(?:\\s?(?:년도|년|年度|年))?";
 const YWORDS = {
   ko: /(?:내년|명년|이듬해)/g,
   ja: /(?:再来年|さ来年|来年|明年|翌年)/g,
   zh: /(?:后年|後年|明年|來年|来年)/g,
   en: /\b(?:next\s+year(?:['’]s)?|the\s+coming\s+year)\b/gi,
 };
+// 범위(2027~2029 / 2027年から2029年にかけて)·나열(2027と2029)은 한 덩어리로 보고 복수 표현으로 바꾼다
+const YSPAN = {
+  ko: { from: "", sep: "부터|에서|~|～|-|–|—", tail: "까지?", pair: "와|과|,|·|및" },
+  ja: { from: "", sep: "から|より|~|～|-|–|—", tail: "にかけて|まで|にわたって", pair: "と|や|、|・" },
+  zh: { from: "", sep: "到|至|~|～|-|–|—", tail: "为止|之間|之间", pair: "和|与|、|及" },
+  en: { from: "(?:[Ff]rom\\s+)?", sep: "to|through|until|till|-|–|—|~", tail: "inclusive", pair: "and|,|&" },
+};
 function yearNum(tok) {
   const a = String(tok).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
     .replace(/[〇零一二三四五六七八九]/g, (c) => String(KANJI_NUM[c]));
   return /^\d{4}$/.test(a) ? Number(a) : NaN;
 }
+const escRe = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // opt.stream: 스트리밍 청크에 조각조각 적용될 때 — 이미 내보낸 글자를 줄이는 정리(목록 앞머리 등)는 건너뛴다
 function maskFutureYears(t, lang, opt) {
   const y = thisYear();
   const L = MASK_P1[lang] ? lang : "en";
-  const P1 = MASK_P1[L], P2 = MASK_P2[L];
-  const reParen = new RegExp(`[（(]\\s*(${YTOK})\\s*(?:년도|년|年度|年)?\\s*[）)]`, "g"); // (2027) / （二〇二七年）
-  const reYear = new RegExp(`(?<![${YCH}])(${YTOK})(?:\\s?(?:년도|년|年度|年))?(\\s?\\d{1,2}\\s?[월月])?`, "g");
+  const P1 = MASK_P1[L], P2 = MASK_P2[L], PL = MASK_PL[L];
+  const S = YSPAN[L];
+  const reParen = new RegExp(`[（(]\\s*(${YTOK})\\s*(?:년도|년|年度|年)?\\s*[）)]`, "g");
+  const reSpan = new RegExp(`${S.from}(${YTOK})${YUNIT}\\s*(?:${S.sep})\\s*(${YTOK})${YUNIT}(?:\\s*(?:${S.tail}))?`, "g");
+  const rePair = new RegExp(`(${YTOK})${YUNIT}\\s*(?:${S.pair})\\s*(${YTOK})${YUNIT}`, "g");
+  const reYear = new RegExp(`(?<![${YCH}])(${YTOK})${YUNIT}(\\s?\\d{1,2}\\s?[월月])?`, "g");
   const withMonth = (p, mon) => {
     if (!mon) return p;
     const mo = mon.trim();
@@ -399,31 +413,48 @@ function maskFutureYears(t, lang, opt) {
     if (L === "zh") return `${p}的${mo}`;
     return `${p} ${mo}`;
   };
+  const alts = [PL, P2, P1].map(escRe).join("|"); // 긴 표현이 먼저 오게
   // 줄마다 처리 — 목록 앞머리(빈 연도 자리)까지 함께 정리한다
   const out = String(t == null ? "" : t).split("\n").map((line) => {
     let l = line;
-    const hits = []; // {a, b, s} — b는 end, s는 끼울 문구(a===b면 삭제)
+    const hits = [];     // {a, b, s} — b는 end, s는 끼울 문구(""면 삭제)
+    const covered = [];  // 이미 처리한 구간
+    const free = (a, b) => !covered.some(([x, z]) => a < z && b > x);
+    const mark = (a, b) => covered.push([a, b]);
     // 1) 괄호 속 미래 연도는 통째로 지운다 — "来年（二〇二七年）" → "来年"
     l.replace(reParen, (m, tok, off) => {
-      if (yearNum(tok) > y) hits.push({ a: off, b: off + m.length, s: "" });
+      if (yearNum(tok) > y) { hits.push({ a: off, b: off + m.length, s: "" }); mark(off, off + m.length); }
       return m;
     });
-    const inParen = (i) => hits.some((h) => h.s === "" && i >= h.a && i < h.b);
-    // 2) 숫자 연도(아스키·전각·한자) — 뒤에 붙은 年/년/월도 자연스럽게 삼킨다
+    // 2) 범위·나열 — 한 덩어리로 보고 복수 표현 하나로
+    const span = (m, t1, t2, off, whole) => {
+      if (yearNum(t1) > y && yearNum(t2) > y && free(off, off + m.length)) {
+        const ph = /^\s*from/i.test(m) && MASK_PLIN[L] ? MASK_PLIN[L] : PL;
+        hits.push({ a: off, b: off + m.length, s: ph }); mark(off, off + m.length);
+      }
+      return m;
+    };
+    l.replace(reSpan, span);
+    l.replace(rePair, span);
+    // 3) 숫자 연도(아스키·전각·한자) — 뒤에 붙은 年/년/월도 자연스럽게 삼킨다
     l.replace(reYear, (m, tok, mon, off) => {
-      if (yearNum(tok) > y && !inParen(off)) hits.push({ a: off, b: off + m.length, s: "\u0000MON:" + (mon || "") });
+      if (yearNum(tok) > y && free(off, off + m.length)) { hits.push({ a: off, b: off + m.length, mon, k: "y" }); mark(off, off + m.length); }
       return m;
     });
-    // 3) '来年/내년/next year' 같은 연도 지칭 (来年은 2027과 똑같은 누출)
+    // 4) '来年/내년/next year' 같은 연도 지칭 (来年은 2027과 똑같은 누출)
     if (YWORDS[L]) l.replace(YWORDS[L], (m, off) => {
-      if (!inParen(off)) hits.push({ a: off, b: off + m.length, s: "\u0000W" });
+      if (free(off, off + m.length)) { hits.push({ a: off, b: off + m.length, k: "w" }); mark(off, off + m.length); }
       return m;
     });
-    // 4) 문장 순서대로 P1·P2를 배정하고 뒤에서부터 끼워 넣는다
+    // 5) 문장 순서대로 표현을 배정하고 뒤에서부터 끼워 넣는다
     hits.sort((x, z) => x.a - z.a);
-    hits.forEach((h, i) => { h.s = h.s.indexOf("\u0000MON:") === 0 ? withMonth(i ? P2 : P1, h.s.slice(5)) : h.s === "" ? "" : (i ? P2 : P1); });
+    let n = 0;
+    hits.forEach((h) => { if (h.s === undefined) h.s = h.k === "y" ? withMonth(n++ ? P2 : P1, h.mon) : (n++ ? P2 : P1); });
     for (let i = hits.length - 1; i >= 0; i--) l = l.slice(0, hits[i].a) + hits[i].s + l.slice(hits[i].b);
-    // 5) 목록 앞머리에 구분자만 겹쳐 남는 경우 정리 (빈 연도 자리 방지)
+    // 6) 겹친 표현은 하나로 — "近いうちその後は" / "その後からその後にかけて" 같은 어색한 반복 제거
+    l = l.replace(new RegExp(`(?:${alts})(?:[\\s、,，・·]*(?:${alts}))+`, "g"), (m) => m.match(new RegExp(alts))[0]);
+    l = l.replace(new RegExp(`(${alts})\\s*(?:${S.sep}|${S.pair}|の|に|은|는|이|가|을|를)\\s*(?:${alts})`, "g"), "$1");
+    // 7) 목록 앞머리에 구분자만 겹쳐 남는 경우 정리 (빈 연도 자리 방지)
     if (!(opt && opt.stream)) {
       l = l.replace(/^(\s*[-*•·])\s*(?:[·•:：]\s*)+/, "$1 ");
       l = l.replace(/^(\s*[-*•·]\s*)[·•:：\-–—]\s*$/, "");
@@ -431,14 +462,17 @@ function maskFutureYears(t, lang, opt) {
     return l;
   }).join("\n");
   let res = out;
-  // 6) 문장 첫머리면 대문자로 (영어)
+  // 8) 문장 첫머리면 대문자로 (영어)
   if (L === "en") {
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-    res = res.replace(new RegExp(`(^|[.!?]\\s+|\\n\\s*(?:[-*•·]\\s*)?)(${P1}|${P2})`, "g"), (m, pre, w) => pre + cap(w));
+    const caps = [P1, P2, PL, MASK_PLIN.en].filter((v, i, a) => v && a.indexOf(v) === i).sort((a, b) => b.length - a.length).map(escRe).join("|");
+    res = res.replace(new RegExp(`(^|[.!?]\\s+|\\n\\s*(?:[-*•·]\\s*)?)(${caps})`, "g"), (m, pre, w) => pre + cap(w));
   }
-  // 7) 조사·표현 다듬기
-  if (L === "ko") res = res.replace(/(머지않은 시기|그다음 시기)([은이을])/g, (m, p, j) => p + (j === "은" ? "는" : j === "이" ? "가" : "를"));
+  // 9) 조사·표현 다듬기
+  if (L === "ko") res = res.replace(/(머지않은 시기|조금 더 지나면|머지않은 몇 해)([은이을])/g, (m, p, j) => p + (j === "은" ? "는" : j === "이" ? "가" : "를"));
   if (L === "zh") res = res.replace(/从今后/g, "从今以后");
+  if (L === "ja") res = res.replace(new RegExp(`(${alts})(?:以降|以後)`, "g"), "$1"); // "もう少し先以降" → "もう少し先"
+  if (L === "en") res = res.slice(0, 1).toUpperCase() + res.slice(1);
   return res;
 }
 // 스트리밍: 문장이 끝난 곳까지만 확정해 내보낸다 —
