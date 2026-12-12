@@ -364,9 +364,96 @@ const TEASER_SECS = {
   zh: ['你这个人', '过去的转折点', '今年'],
 };
 // 맛보기에서 미래 연도 차단용 — 한국 시간 기준 올해
-function thisYear() { return Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul", year: "numeric" })); }
-// 2차 안전장치: 모델이 규칙을 어겨도 올해 이후 4자리 연도(20xx)는 🔒로 가린다
-function maskFutureYears(t) { const y = thisYear(); return String(t).replace(/(?<!\d)(20\d\d)(?!\d)/g, (m) => (Number(m) > y ? "🔒" : m)); }
+function thisYear() { const y = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul", year: "numeric" })); return Number.isFinite(y) && y > 2000 ? y : new Date().getUTCFullYear(); } // Intl 없는 런타임에서도 가림이 통째로 꺼지지 않게
+/* [MASK-BEGIN] 미래 연도 가림 — 올해 이후 연도가 무료 맛보기에 새지 않게.
+   · 아스키(2027)·전각(２０２７)·한자(二〇二七) 숫자와 '来年/내년/next year' 같은 연도 지칭까지 잡는다.
+   · 예전처럼 🔒를 문장 가운데 끼워 넣으면 "Don't. 🔒 is the real win year"처럼 문장이 깨지므로,
+     언어별 자연어 표현('the year ahead' / '近いうち' …)으로 바꿔 문장이 그대로 읽히게 한다. */
+const MASK_P1 = { ko: "머지않은 시기", en: "the year ahead", ja: "近いうち", zh: "今后" };
+const MASK_P2 = { ko: "그다음 시기", en: "a little later", ja: "その後", zh: "之后" };
+const KANJI_NUM = { "〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
+const YCH = "0-9０-９〇零一二三四五六七八九";
+const YTOK = "(?:20\\d{2}|[２][０][２][０-９]|[二][〇零][〇零一二三四五六七八九]{2})";
+const YWORDS = {
+  ko: /(?:내년|명년|이듬해)/g,
+  ja: /(?:再来年|さ来年|来年|明年|翌年)/g,
+  zh: /(?:后年|後年|明年|來年|来年)/g,
+  en: /\b(?:next\s+year(?:['’]s)?|the\s+coming\s+year)\b/gi,
+};
+function yearNum(tok) {
+  const a = String(tok).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/[〇零一二三四五六七八九]/g, (c) => String(KANJI_NUM[c]));
+  return /^\d{4}$/.test(a) ? Number(a) : NaN;
+}
+// opt.stream: 스트리밍 청크에 조각조각 적용될 때 — 이미 내보낸 글자를 줄이는 정리(목록 앞머리 등)는 건너뛴다
+function maskFutureYears(t, lang, opt) {
+  const y = thisYear();
+  const L = MASK_P1[lang] ? lang : "en";
+  const P1 = MASK_P1[L], P2 = MASK_P2[L];
+  const reParen = new RegExp(`[（(]\\s*(${YTOK})\\s*(?:년도|년|年度|年)?\\s*[）)]`, "g"); // (2027) / （二〇二七年）
+  const reYear = new RegExp(`(?<![${YCH}])(${YTOK})(?:\\s?(?:년도|년|年度|年))?(\\s?\\d{1,2}\\s?[월月])?`, "g");
+  const withMonth = (p, mon) => {
+    if (!mon) return p;
+    const mo = mon.trim();
+    if (L === "ja") return `${p}の${mo}`;
+    if (L === "zh") return `${p}的${mo}`;
+    return `${p} ${mo}`;
+  };
+  // 줄마다 처리 — 목록 앞머리(빈 연도 자리)까지 함께 정리한다
+  const out = String(t == null ? "" : t).split("\n").map((line) => {
+    let l = line;
+    const hits = []; // {a, b, s} — b는 end, s는 끼울 문구(a===b면 삭제)
+    // 1) 괄호 속 미래 연도는 통째로 지운다 — "来年（二〇二七年）" → "来年"
+    l.replace(reParen, (m, tok, off) => {
+      if (yearNum(tok) > y) hits.push({ a: off, b: off + m.length, s: "" });
+      return m;
+    });
+    const inParen = (i) => hits.some((h) => h.s === "" && i >= h.a && i < h.b);
+    // 2) 숫자 연도(아스키·전각·한자) — 뒤에 붙은 年/년/월도 자연스럽게 삼킨다
+    l.replace(reYear, (m, tok, mon, off) => {
+      if (yearNum(tok) > y && !inParen(off)) hits.push({ a: off, b: off + m.length, s: "\u0000MON:" + (mon || "") });
+      return m;
+    });
+    // 3) '来年/내년/next year' 같은 연도 지칭 (来年은 2027과 똑같은 누출)
+    if (YWORDS[L]) l.replace(YWORDS[L], (m, off) => {
+      if (!inParen(off)) hits.push({ a: off, b: off + m.length, s: "\u0000W" });
+      return m;
+    });
+    // 4) 문장 순서대로 P1·P2를 배정하고 뒤에서부터 끼워 넣는다
+    hits.sort((x, z) => x.a - z.a);
+    hits.forEach((h, i) => { h.s = h.s.indexOf("\u0000MON:") === 0 ? withMonth(i ? P2 : P1, h.s.slice(5)) : h.s === "" ? "" : (i ? P2 : P1); });
+    for (let i = hits.length - 1; i >= 0; i--) l = l.slice(0, hits[i].a) + hits[i].s + l.slice(hits[i].b);
+    // 5) 목록 앞머리에 구분자만 겹쳐 남는 경우 정리 (빈 연도 자리 방지)
+    if (!(opt && opt.stream)) {
+      l = l.replace(/^(\s*[-*•·])\s*(?:[·•:：]\s*)+/, "$1 ");
+      l = l.replace(/^(\s*[-*•·]\s*)[·•:：\-–—]\s*$/, "");
+    }
+    return l;
+  }).join("\n");
+  let res = out;
+  // 6) 문장 첫머리면 대문자로 (영어)
+  if (L === "en") {
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    res = res.replace(new RegExp(`(^|[.!?]\\s+|\\n\\s*(?:[-*•·]\\s*)?)(${P1}|${P2})`, "g"), (m, pre, w) => pre + cap(w));
+  }
+  // 7) 조사·표현 다듬기
+  if (L === "ko") res = res.replace(/(머지않은 시기|그다음 시기)([은이을])/g, (m, p, j) => p + (j === "은" ? "는" : j === "이" ? "가" : "를"));
+  if (L === "zh") res = res.replace(/从今后/g, "从今以后");
+  return res;
+}
+// 스트리밍: 문장이 끝난 곳까지만 확정해 내보낸다 —
+// 괄호 속 연도 삭제처럼 '이미 내보낸 글자를 되돌려 고치는' 처리가 청크 경계에서 어긋나지 않게.
+function maskFlushPoint(s) {
+  const str = String(s || "");
+  let cut = 0;
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    if ("。！？!?…\n".indexOf(c) >= 0) cut = i + 1;
+    else if (c === "." && /[\s"'”’)\]]/.test(str[i + 1] || "")) cut = i + 1; // 소수점(4.90)은 문장 끝이 아니다
+  }
+  return cut;
+}
+/* [MASK-END] */
 const TEASER = (persona, lang) => `${langRule(lang)}너는 동양 사주명리와 서양 점성술에 능한 운명 상담가다.
 ${personaVoice(persona, lang)}
 [목적] 유료 리포트 전에 보여줄 '무료 맛보기'를 쓴다. 결제 없이 이 부분만 보인다.
@@ -547,15 +634,18 @@ export default async function handler(req, res) {
         model: MODEL, max_tokens: maxTok, thinking: { type: "disabled" }, system, messages: msgs,
       });
       if (isTeaser) {
-        // 숫자가 청크 경계에서 잘릴 수 있으니 끝의 숫자 꼬리는 잡아뒀다가 다음 청크와 합쳐 마스킹
-        let pend = "";
-        s.on("text", (t) => {
-          pend += t; const m = /\d+$/.exec(pend); const cut = m ? pend.length - m[0].length : pend.length;
-          const out = pend.slice(0, cut); pend = pend.slice(cut);
-          if (out) { try { res.write(maskFutureYears(out)); } catch (_) {} }
-        });
+        // 연도·연도 지칭이 청크 경계에서 잘릴 수 있으니, 확정 못 하는 꼬리는 붙잡아뒀다가 다음 청크와 합쳐 가린다.
+        // 가림은 매번 '지금까지 받은 텍스트 전체'에 적용하고 새로 늘어난 부분만 내보낸다
+        // (문장 첫머리 대문자·괄호 속 연도 삭제가 청크 경계에서 어긋나지 않게).
+        let acc = "", written = 0;
+        const flushMasked = (final) => {
+          const safe = final ? acc : acc.slice(0, maskFlushPoint(acc));
+          const masked = maskFutureYears(safe, lang, { stream: true });
+          if (masked.length > written) { try { res.write(masked.slice(written)); } catch (_) {} written = masked.length; }
+        };
+        s.on("text", (t) => { acc += t; flushMasked(false); });
         try { await s.finalMessage(); } catch (e) {}
-        if (pend) { try { res.write(maskFutureYears(pend)); } catch (_) {} }
+        flushMasked(true);
         return res.end();
       }
       s.on("text", (t) => { try { res.write(t); } catch (_) {} });
@@ -571,7 +661,7 @@ export default async function handler(req, res) {
       messages: msgs,
     });
     let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-    if (isTeaser) text = maskFutureYears(text);
+    if (isTeaser) text = maskFutureYears(text, lang);
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
     return res.status(200).json({ reading: text });
   } catch (e) {
