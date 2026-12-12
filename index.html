@@ -3186,8 +3186,9 @@ function mdToHtml(md){
   // 외국어 화면 안전망 2: 문장 중간에 섞인 한글 — 별자리는 그 언어 이름으로(양자리 → 牡羊座), 나머지 한글은 지운다.
   //   (서버(api/_lang.js)가 이미 걷어내지만, 수정 전에 저장된 세션 리포트·오래된 캐시 화면도 같은 기준으로 보이게)
   if(typeof LANG!=='undefined'&&LANG!=='ko'&&/[가-힣]/.test(String(md||''))){
-    md=String(md).replace(/[가-힣]{2,6}자리/g,s=>signLoc(s,LANG));
+    md=String(md).replace(/[가-힣]{1,6}자리/g,s=>signLoc(s,LANG));
     md=md.replace(/[가-힣]+(?:[ \t]*[·ㆍ\/][ \t]*[가-힣]+)*/g,'');
+    md=md.replace(/[ \t]{2,}/g,' ').replace(/[ \t]+([,.;:!?、。])/g,'$1');
   }
   // 중국어 오역·용어 오기 교정(모델이 가끔 황소자리를 '黄牛座'로 쓴다)
   if(typeof LANG!=='undefined'&&LANG==='zh')md=String(md||'').replace(/黄牛座/g,'金牛座').replace(/射手月/g,'射手座').replace(/道化/g,'桃花').replace(/比见运/g,'比肩运');
