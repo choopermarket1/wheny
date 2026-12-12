@@ -4720,7 +4720,7 @@ const KPH_RX=[
   ['graph',/life graph|luck cycle|인생 그래프|대운|人生|大運|大运/i],
   ['year',/this year|month by month|올해|월별|今年|月別|月度|每月/i],
   ['people',/people|benefactor|health|귀인|건강|타이밍|人間関係|健康|贵人|貴人/i],
-  ['who',/who you are|당신이라는|성격|あなたという|性格|你是/i]
+  ['who',/who you are|당신이라는|성격|あなたという|性格|你是|这个人|样的人|关于你/i]
 ];
 function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
   return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
