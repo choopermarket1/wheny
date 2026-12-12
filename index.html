@@ -274,6 +274,14 @@
   .who .em{width:46px;height:40px;flex:none;border-radius:9px;overflow:hidden;border:1px solid var(--goldLine)}.who b{color:var(--tc);font-size:14px}
   .oneline{font-family:"Noto Serif KR",serif;font-size:23px;line-height:1.48;font-weight:700;text-wrap:balance}
   .oneline b{color:var(--hwang)}
+  .kph{margin:4px 0 14px;padding:7px;border:1px solid rgba(201,169,97,.42);border-radius:4px;background:linear-gradient(180deg,#1b1a22,#121218);box-shadow:0 14px 30px -20px rgba(0,0,0,.9);position:relative}
+  .kph:before{content:"";position:absolute;inset:3px;border:1px solid rgba(231,211,161,.14);border-radius:2px;pointer-events:none;z-index:2}
+  .kph-in{display:block;position:relative;overflow:hidden;border-radius:2px;aspect-ratio:16/9;background:#0a0a0d}
+  .kph-in img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--px) var(--py);transform:scale(var(--z));filter:brightness(var(--b)) contrast(1.15) saturate(.9) sepia(.16)}
+  .kph-in:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 75% at 50% 52%,rgba(10,10,13,0) 30%,rgba(10,10,13,calc(var(--lk)*.35)) 62%,rgba(10,10,13,var(--lk)) 100%)}
+  .ai-out .kph{margin-top:22px}
+  .kph-cr{margin:14px 0 0;text-align:center;font-size:11px}.kph-cr a{color:var(--paperdim);text-decoration:underline;text-underline-offset:2px}
+  @media print{.kph,.kph-cr{display:none!important}}
   .block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px}
   .block h3{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
     color:var(--tc);display:flex;align-items:center;gap:8px}
@@ -3931,7 +3939,7 @@ function pdfHead(t,n,noNum){const num=noNum?'':(++_pdfCh);const emo=emoFor(t);re
 function splitSent(s){return String(s||'').split(/(?<=[.。!?！？])\s+/).map(t=>t.trim()).filter(Boolean);}
 function bl(items){const lines=(items||[]).filter(Boolean).flatMap(splitSent);return `<ul style="list-style:none;padding:0;margin:7px 0 0">${lines.map(x=>`<li style="display:flex;gap:10px;font-size:15.5px;line-height:1.92;color:#332c22;margin:0 0 11px;word-break:keep-all;overflow-wrap:anywhere"><span style="color:#b08d57;flex:none;font-size:16px;line-height:1.6">▪</span><span>${mkHi(x)}</span></li>`).join('')}</ul>`;}
 function kv(rows){return `<table style="width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 0">${rows.filter(Boolean).map(r=>`<tr><td style="padding:8px 10px;border-bottom:1px solid #eee;width:110px;color:#7a6f5c;vertical-align:top">${r[0]}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;color:#2a2118">${r[1]}</td></tr>`).join('')}</table>`;}
-function grabAiHtml(){const el=document.querySelector('#ai-box .ai-out')||document.getElementById('foreignReport')||document.querySelector('#result .ai-out');return el?el.innerHTML:'';}
+function grabAiHtml(){const el=document.querySelector('#ai-box .ai-out')||document.getElementById('foreignReport')||document.querySelector('#result .ai-out');return el?el.innerHTML.replace(/<figure class="kph"[\s\S]*?<\/figure>/g,''):'';}
 // 격국 한줄 성격(4개국어) — PDF 요약페이지·격국페이지 공용
 const GYEOK_TRAIT={비견격:['홀로 서서 자기 판을 짜는','who stands alone and builds their own field','独りで自分の場を築く','独立自主、开创自己天地的'],겁재격:['추진력은 강하나 나눔·경쟁이 큰','driven, though with strong rivalry and sharing','推進力は強いが競争・分け合いが大きい','推动力强但竞争与分享大的'],월겁격:['경쟁 속에 제 몫을 지키는','who holds their share amid rivalry','競争の中で自分の分を守る','在竞争中守住本分的'],식신격:['표현·창작으로 풀어내는','who expresses and creates','表現・創作で解き放つ','以表达与创作抒发的'],상관격:['재능으로 튀고 틀을 깨는','who shines by talent and breaks the mould','才能で際立ち枠を破る','以才华出众、打破框架的'],정재격:['꾸준히 쌓아 안정으로 가는','who builds steadily toward stability','着実に積み安定へ向かう','稳步积累、走向安定的'],편재격:['큰 판·유동 자산을 굴리는','who works big and moves capital','大きな場・流動資産を回す','运筹大局与流动资产的'],정관격:['원칙과 자리를 지키는','who upholds principle and position','原則と立場を守る','恪守原则与本分的'],편관격:['결단·돌파로 밀어붙이는','who pushes through with decisive force','決断・突破で押し進める','以决断与突破推进的'],칠살격:['결단·돌파로 밀어붙이는','who pushes through with decisive force','決断・突破で押し進める','以决断与突破推进的'],정인격:['배우고 문서·귀인으로 크는','who grows through learning and mentors','学び・文書・貴人で伸びる','以学习、文书与贵人成长的'],편인격:['전환·자격으로 방향 트는','who pivots through skills and turning points','転換・資格で方向を切り替える','以转变与资历转向的'],건록격:['제 힘으로 자립하는','who stands on their own strength','自らの力で自立する','凭自身力量自立的'],양인격:['강한 기세로 밀어붙이는','who drives with strong momentum','強い勢いで押し進める','以强劲气势推进的']};
 function gTrait(g){const a=GYEOK_TRAIT[g]||[];return (LANG==='ja'?a[2]:LANG==='zh'?a[3]:LANG==='en'?a[1]:a[0])||'';}
@@ -4691,6 +4699,39 @@ const SAVE_L={
 function flash(msg){
   try{const d=document.createElement('div');d.className='flash';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>{try{d.remove();}catch(e){}},3400);}catch(e){}
 }
+/* 결과 페이지 실사 사진(한국·다크 금테 액자) — 12/12 사장님 승인. 원본: Wikimedia Commons(출처 img/kr/credits.html) */
+const KPH_SRC='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const KPH={
+  name:['b/b5/Imperial_Royal_Seal_of_the_Great_Han_Empire_01.jpg',50,55,1,.6,.9],
+  who:['a/ac/Korean.Folk.Village-Minsokchon-18.jpg',45,50,1,.72,.6],
+  love:['b/b2/Korean_tea_ceremony%2C_2012.jpg',50,55,1,.72,.6],
+  money:['8/84/Inkstone_Table._Joseon%2C_19th_c._Horim_Museum_Sillim.jpg',50,50,1,.6,.9],
+  year:['9/9e/Hanok_Roofs_at_Night%2C_Bukcheon_Village%2C_Seoul.jpg',50,55,1,.85,.45],
+  people:['0/08/Cheongsachorong.jpg',50,35,1,.8,.55],
+  five:['f/f5/White_Porcelain_Moon_Jar_%28National_Treasure_No._262%29_04.jpg',50,50,1,.95,.3],
+  graph:['c/c8/Gyeongbokgung_Palace_at_Night.jpg',50,62,1,.95,.35],
+  pillars:['f/f3/Gyeongbokgung_Night_08logo_%288052823243%29.jpg',55,42,1.25,1,.3]
+};
+const KPH_RX=[
+  ['love',/love|marriage|romance|연애|결혼|인연|恋|結婚|爱情|婚姻|感情/i],
+  ['money',/wealth|money|career|재물|직업|財|金運|仕事|财|事业|事業/i],
+  ['pillars',/four pillars|명식|命式|四柱/i],
+  ['five',/five elements|오행|五行/i],
+  ['graph',/life graph|luck cycle|인생 그래프|대운|人生|大運|大运/i],
+  ['year',/this year|month by month|올해|월별|今年|月別|月度|每月/i],
+  ['people',/people|benefactor|health|귀인|건강|타이밍|人間関係|健康|贵人|貴人/i],
+  ['who',/who you are|당신이라는|성격|あなたという|性格|你是/i]
+];
+function kphFig(k){const [p,x,y,z,b,lk]=KPH[k];const f=p.split('/').pop();
+  return `<figure class="kph" data-k="${k}" style="--px:${x}%;--py:${y}%;--z:${z};--b:${b};--lk:${lk}"><span class="kph-in"><img src="${KPH_SRC}${p}/960px-${f}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.kph').remove()"></span></figure>`;}
+function decorPhotos(){const R=document.getElementById('result');if(!R||!R.firstElementChild)return;
+  const used=new Set([...R.querySelectorAll('.kph')].map(e=>e.dataset.k));
+  const put=(k,el,where)=>{if(used.has(k))return;used.add(k);el.insertAdjacentHTML(where,kphFig(k));};
+  const kn=R.querySelector('.knm');if(kn)put('name',kn,'afterbegin');
+  R.querySelectorAll('.ai-out .ai-h, .block > h3').forEach(h=>{const t=h.textContent||'';for(const [k,rx] of KPH_RX){if(rx.test(t)){put(k,h,h.tagName==='H3'?'afterend':'beforebegin');break;}}});
+  if(used.size&&!R.querySelector('.kph-cr')){R.insertAdjacentHTML('beforeend',`<p class="kph-cr"><a href="/img/kr/credits.html" target="_blank" rel="noopener">${({ko:'사진 출처',en:'Photo credits',ja:'写真クレジット',zh:'图片来源'})[LANG]||'Photo credits'}</a></p>`);}
+}
+(function(){const R=document.getElementById('result');if(!R)return;let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(decorPhotos,150);}).observe(R,{childList:true,subtree:true});})();
 function saveReportHtml(){
   const S=lv(SAVE_L);
   if(isLocked()){flash(S.locked);const lc=document.querySelector('.lockcard')||document.querySelector('.locktop');if(lc){lc.scrollIntoView({behavior:'smooth',block:'center'});}return;}
