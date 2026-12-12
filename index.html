@@ -709,6 +709,32 @@
     color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;box-shadow:0 14px 30px -16px rgba(201,169,97,.8)}
   .sm-cta:hover,.sm-cta:focus-visible{filter:brightness(1.05);outline:none}
   .sm-note{margin:8px 0 0;text-align:center;font-size:10.5px;color:var(--dim);word-break:keep-all}
+  /* ── 모달 안: 실제 풀이 문장 발췌 · 리포트 전체 구성(스크롤해서 내려 읽는 부분) ── */
+  .sm-block{margin-top:20px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--gold) 26%,transparent)}
+  .sm-kick2{margin:0 0 4px;font-size:9px;letter-spacing:1.8px;font-weight:800;color:var(--gold);text-transform:uppercase}
+  .sm-h3{margin:0;font-family:"Noto Serif KR",serif;font-size:16px;font-weight:700;color:var(--paper);line-height:1.42;word-break:keep-all;letter-spacing:.01em}
+  .sm-quote{position:relative;margin:12px 0 0;padding:11px 13px 12px 14px;border-radius:13px;
+    background:color-mix(in srgb,var(--gold) 6%,var(--ink));border:1px solid color-mix(in srgb,var(--gold) 20%,transparent);
+    border-left:2px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+  .sm-quote-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .sm-quote-h b{font-size:11.5px;color:var(--gold2);font-weight:800;letter-spacing:.02em;word-break:keep-all}
+  .sm-quote-h span{flex:none;font-size:10px;color:var(--dim);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .sm-quote p{margin:0;font-size:12.5px;line-height:1.75;color:var(--paperdim);word-break:keep-all}
+  .sm-quote p b{color:var(--paper);font-weight:700}
+  /* 일본어는 keep-all을 켜 두면 문장부호에서만 끊겨 줄이 짧게 끊긴다 — 문절 단위로 자연스럽게 흘러가게 */
+  .sm-sheet[lang="ja"] .sm-quote p,.sm-sheet[lang="ja"] .sm-inci em,.sm-sheet[lang="ja"] .sm-h3{word-break:normal;line-break:strict}
+  .sm-incl{display:grid;gap:7px;margin-top:12px}
+  .sm-inci{display:flex;gap:10px;padding:9px 11px;border-radius:11px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 5%,var(--card)),transparent);
+    border:1px solid color-mix(in srgb,var(--gold) 17%,transparent)}
+  .sm-inci>i{flex:none;width:19px;height:19px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);
+    display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;color:var(--gold2);margin-top:1px}
+  .sm-inci>div{min-width:0}
+  .sm-inci b{display:block;font-size:12px;color:var(--paper);font-weight:700;line-height:1.45;word-break:keep-all}
+  .sm-inci em{display:block;margin-top:2px;font-size:11px;color:var(--dim);font-style:normal;line-height:1.55;word-break:keep-all}
+  /* CTA는 내용을 다 읽고 스크롤 끝에서도 바로 누를 수 있게 맨 아래 블록으로 둔다(고정하면 위 내용을 가린다) */
+  .sm-foot{margin-top:20px}
+  .sm-foot .sm-cta{margin-top:0}
   body.sm-lock{overflow:hidden}
   /* ⚙ 안 음력 체크박스 — OS 기본 체크박스는 다크 화면에서 흰 사각형으로 뜨므로 직접 그린다 */
   .lunaropt{display:none}
@@ -3590,6 +3616,18 @@ const SAMPLE_L={
       why:'사주에 <b>금(金)·수(水)</b> 기운이 비어 있어서, 그 두 기운으로 이름 글자를 골랐어요.',
       elH:'오행 밸런스',elCap:'비어 있던 금·수 자리를 이름으로 채웠어요',
       tmH:'인생 타이밍',tmCap:'<b>{yp}년</b>이 전환점이에요. 돈이 트이고 일이 풀리는 해. 다음 창은 <b>{next}년</b>.',
+      rdSub:'실제 문장 발췌',rdH:'실제 사주 풀이는 이렇게 나옵니다',
+      rd1T:'지나온 전환점 검증',rd1Y:'{p1}–{p2}년',
+      rd1:'<b>{p1}~{p2}년</b>에 하던 일이나 환경이 크게 흔들렸을 가능성이 높아요. 이직·이사·관계 정리처럼 겉으로 티가 나지 않았더라도, 안에서 방향을 바꿔야 했던 시기였어요. 그때 내린 결정이 지금의 자리를 만들었습니다.',
+      rd2T:'다가오는 재물·직업 시기',rd2Y:'{yp} 상반기',
+      rd2:'<b>{yp}년 상반기</b>부터 막혀 있던 계약·수입 흐름이 풀리는 시기예요. 3월에서 5월 사이에 들어오는 제안은 미루지 마세요. 그 전까지는 새로 벌이기보다 새는 돈부터 막는 쪽이 남습니다.',
+      incSub:'리포트 전체 구성',incH:'한 편에 이 여섯 가지가 다 들어갑니다',
+      inc:[{t:'사주 원국 & 오행 밸런스',d:'타고난 기질과, 비어 있거나 넘치는 기운까지.'},
+        {t:'과거 터닝포인트 적중 검증',d:'이미 지나온 전환점의 연도를 짚어 드립니다.'},
+        {t:'올해 & 향후 3년 흐름',d:'지금 움직여야 할 때와 버텨야 할 때를 갈라서.'},
+        {t:'연애 · 결혼 인연 시기',d:'만남과 배우자운이 들어오는 해·월.'},
+        {t:'재물 · 이직 · 사업 타이밍',d:'돈이 모이는 해, 새는 해, 크게 흔들리는 시기.'},
+        {t:'한자 이름 처방 + 10년 대운 지도',d:'이름 글자 처방, 10년 대운 지도, 그리고 추가 질문까지.'}],
       cta:'내 사주로 보기 →',note:'예시일 뿐, 아직 당신 사주는 아니에요'},
   en:{k:'Sample result · what you’ll get',tap:'Tap to preview ↗',nm:'韓 瑞 潤',rom:'Seo-yun',rom2:'Seo-yun',el:'Metal & Water · balanced harmony',
       foot:'Your turning point arrives in <b>{yp}</b>',
@@ -3597,6 +3635,18 @@ const SAMPLE_L={
       why:'Your chart is empty in <b>metal and water</b>, so both characters were chosen to carry those elements.',
       elH:'Five elements',elCap:'The two empty elements are filled by the name',
       tmH:'Life timing',tmCap:'<b>{yp}</b> is the turning point — the year money starts to move. The next window opens <b>{next}</b>.',
+      rdSub:'Excerpt from a real reading',rdH:'This is how an actual reading reads',
+      rd1T:'Past turning point, verified',rd1Y:'{p1}–{p2}',
+      rd1:'If work or your surroundings shifted hard around <b>{p1}–{p2}</b>, that wasn’t chance. A job change, a move, a relationship that had to be redrawn — even with nothing visible from outside, you were being pushed to change direction. The call you made back then built the ground you stand on now.',
+      rd2T:'Money and work, straight ahead',rd2Y:'H1 {yp}',
+      rd2:'From the <b>first half of {yp}</b>, the contracts and income that had stalled start to move again. Don’t sit on offers that land between March and May. Until then, plugging leaks beats starting something new.',
+      incSub:'Full report contents',incH:'Six chapters, all in one reading',
+      inc:[{t:'Birth chart & five elements',d:'The temperament you were born with, and what runs short or over.'},
+        {t:'Past turning points, verified',d:'The years that already bent your path, named back to you.'},
+        {t:'This year & the next three',d:'Split into when to move and when to hold.'},
+        {t:'Love & marriage timing',d:'The years and months your person and marriage luck arrive.'},
+        {t:'Money, job change, business',d:'The years money gathers, the years it leaks, the years it shakes.'},
+        {t:'Korean hanja name remedy + 10-year map',d:'The characters for your name, a ten-year luck map, and follow-up questions.'}],
       cta:'Get my own reading →',note:'A sample — not your chart yet'},
   ja:{k:'サンプル · 実際の鑑定イメージ',tap:'タップでプレビュー ↗',nm:'韓 瑞 潤',rom:'ソユン',el:'金・水で整えた名前',
       foot:'転機は<b>{yp}年</b> — お金が動き出す年',
@@ -3604,6 +3654,18 @@ const SAMPLE_L={
       why:'四柱に<b>金と水</b>の気がなかったため、その二字で名前を補いました。',
       elH:'五行バランス',elCap:'欠けていた金・水を名前で補いました',
       tmH:'人生のタイミング',tmCap:'<b>{yp}年</b>が転機です。お金が動き出し、流れが変わる年。次の窓は<b>{next}年</b>。',
+      rdSub:'実際の文章より抜粋',rdH:'実際の鑑定文はこんなふうに出ます',
+      rd1T:'過去の転機を検証',rd1Y:'{p1}年–{p2}年',
+      rd1:'<b>{p1}〜{p2}年</b>に、仕事や環境が大きく揺れた心当たりはありませんか。転職・引っ越し・人間関係の整理——表に出ていなくても、進む方向を変えざるを得ない時期でした。そのときの決断が、今の立ち位置をつくっています。',
+      rd2T:'これからの金運・仕事',rd2Y:'{yp}年 上半期',
+      rd2:'<b>{yp}年の上半期</b>から、止まっていた契約や収入の流れがほどけます。3月から5月に届いた話は、先延ばしにしないでください。それまでは新しく始めるより、漏れを塞ぐほうが残ります。',
+      incSub:'レポート全体の構成',incH:'6つの章がすべて入っています',
+      inc:[{t:'命式と五行バランス',d:'生まれ持った気質と、足りない気・強すぎる気。'},
+        {t:'過去の転機の的中検証',d:'すでに人生が曲がった年を、名指しで。'},
+        {t:'今年と今後3年の流れ',d:'動く時期と、耐える時期を分けて。'},
+        {t:'恋愛・結婚の縁の時期',d:'出会いと配偶者運が入る年・月。'},
+        {t:'金運・転職・事業のタイミング',d:'貯まる年、漏れる年、大きく揺れる時期。'},
+        {t:'韓国漢字の名前処方＋10年大運',d:'名前の字の処方、10年の大運マップ、追加の質問まで。'}],
       cta:'自分の鑑定を見る →',note:'サンプルです。まだあなたの命式ではありません'},
   zh:{k:'示例 · 实际报告预览',tap:'点击预览 ↗',nm:'韓 瑞 潤',rom:'Seo-yun',el:'金·水补足的名字',
       foot:'转折点在<b>{yp}年</b> — 财运开启之年',
@@ -3611,10 +3673,22 @@ const SAMPLE_L={
       why:'命盘里<b>金、水</b>之气空缺，所以用这两个字来补。',
       elH:'五行平衡',elCap:'用名字补上了缺的金、水',
       tmH:'人生时机',tmCap:'<b>{yp}年</b>是转折点，财运开始流动。下一个窗口在<b>{next}年</b>。',
+      rdSub:'真实报告摘录',rdH:'真实的解读文字长这样',
+      rd1T:'过往转折的验证',rd1Y:'{p1}–{p2}年',
+      rd1:'<b>{p1}–{p2}年</b>间，工作或环境是否大幅动荡过？换职、搬家、关系的整理——即使表面看不出变化，那也是不得不改变方向的时期。当时的选择，造就了今天的位置。',
+      rd2T:'即将到来的财运与事业',rd2Y:'{yp}年上半年',
+      rd2:'<b>{yp}年上半年</b>起，停滞的合约与收入重新流动。3月到5月来的机会，不要拖。在那之前，先堵住漏的地方，比扩张更划算。',
+      incSub:'报告完整构成',incH:'六个章节，全部包含在内',
+      inc:[{t:'命盘与五行平衡',d:'天生气质，以及欠缺或过旺的能量。'},
+        {t:'过往转折点的命中验证',d:'点名那些已经改写你人生的年份。'},
+        {t:'今年与未来三年走势',d:'该动的时候、该守的时候，分开讲。'},
+        {t:'恋爱·结婚的缘分时机',d:'遇见与配偶运到来的年月。'},
+        {t:'财运·换职·事业的时机',d:'聚财的年、漏财的年、大幅变动的时期。'},
+        {t:'汉字姓名处方＋十年大运图',d:'名字用字的处方、十年大运图，以及追加提问。'}],
       cta:'查看我自己的解读 →',note:'只是示例，还不是你的命盘'}
 };
 const SAMPLE_EL=[['木',2],['火',1],['土',2],['金',0],['水',0]];
-function sampleFill(str,yp,next){return String(str||'').replace(/\{yp\}/g,yp).replace(/\{next\}/g,next);}
+function sampleFill(str,yp,next){const p1=yp-6,p2=yp-5;return String(str||'').replace(/\{yp\}/g,yp).replace(/\{next\}/g,next).replace(/\{p1\}/g,p1).replace(/\{p2\}/g,p2);}
 function sampleChar(h){for(const k in KNAME_HANJA){const f=KNAME_HANJA[k].find(x=>x.h===h);if(f)return Object.assign({el:k},f);}return {h:h,el:'金',k:'',r:'',m:'',e:''};}
 function sampleMean(f){if(LANG==='ko')return f.m||'';const m=KNAME_MEAN[f.h]||{};return m[LANG]||f.e||'';}
 function sampleElWord(e){const m=(typeof KNAME_EL!=='undefined'&&KNAME_EL[e])||{};return m[LANG]||m.en||e;}
@@ -3634,6 +3708,7 @@ function renderSampleModal(s,yp,next){
   const sh=document.getElementById('smSheet');if(!sh)return;
   s=s||SAMPLE_L[LANG]||SAMPLE_L.en;
   if(!yp){yp=new Date().getFullYear()+1;next=yp+4;}
+  try{sh.setAttribute('lang',LANG||'ko');}catch(_){ }
   const c1=sampleChar('瑞'), c2=sampleChar('潤');
   const chRow=f=>`<div class="sm-chrow"><b>${f.h}</b><div><span>${(LANG==='ko'&&f.k)?f.k+' · '+f.r:f.r}</span><em>${sampleMean(f)}</em><i>${sampleElWord(f.el)}</i></div></div>`;
   const maxEl=Math.max.apply(null,SAMPLE_EL.map(x=>x[1]))||1;
@@ -3644,6 +3719,13 @@ function renderSampleModal(s,yp,next){
   const years=[yp-1,yp,yp+1,yp+2,yp+3], hts=[22,62,34,26,44], pkAt=1;
   const tmHtml=years.map((y,i)=>`<div class="sm-tmb${i===pkAt?' pk':''}">${i===pkAt?'<b>PEAK</b>':''}<i style="height:${hts[i]}px"></i></div>`).join('');
   const tmrHtml=years.map((y,i)=>`<span${i===pkAt?' class="pk"':''}>${y}</span>`).join('');
+  /* 실제 풀이 문장 발췌 2단 — 이름·오행·타이밍 아래에 '문장으로 이렇게 나온다'를 보여 준다 */
+  const readHtml=`<div class="sm-block"><p class="sm-kick2">${s.rdSub||''}</p><h3 class="sm-h3">${s.rdH||''}</h3>`+
+    `<div class="sm-quote"><div class="sm-quote-h"><b>${s.rd1T||''}</b><span>${sampleFill(s.rd1Y,yp,next)}</span></div><p>${sampleFill(s.rd1,yp,next)}</p></div>`+
+    `<div class="sm-quote"><div class="sm-quote-h"><b>${s.rd2T||''}</b><span>${sampleFill(s.rd2Y,yp,next)}</span></div><p>${sampleFill(s.rd2,yp,next)}</p></div></div>`;
+  /* 리포트 전체 구성 6항목 */
+  const incList=(s.inc||[]).map((it,i)=>`<div class="sm-inci"><i>${i+1}</i><div><b>${it.t}</b><em>${it.d}</em></div></div>`).join('');
+  const incHtml=incList?`<div class="sm-block"><p class="sm-kick2">${s.incSub||''}</p><h3 class="sm-h3">${s.incH||''}</h3><div class="sm-incl">${incList}</div></div>`:'';
   sh.innerHTML=`<div class="sm-head"><span class="sm-kick">${s.mKick}</span>`+
     `<button type="button" class="sm-x" id="smClose" aria-label="${s.close||'Close'}" onclick="closeSamplePreview()">✕</button></div>`+
     `<h2 class="sm-title" id="smTitle">${s.mTitle}</h2>`+
@@ -3653,8 +3735,9 @@ function renderSampleModal(s,yp,next){
       `<p class="sm-why">${s.why}</p></div>`+
     `<div class="sm-sec"><div class="sm-sec-h"><b>${s.elH}</b></div><div class="sm-el">${elHtml}</div><p class="sm-elcap">${s.elCap}</p></div>`+
     `<div class="sm-sec"><div class="sm-sec-h"><b>${s.tmH}</b></div><div class="sm-tm">${tmHtml}</div><div class="sm-tmr">${tmrHtml}</div><p class="sm-tmcap">${sampleFill(s.tmCap,yp,next)}</p></div>`+
-    `<button type="button" class="sm-cta" onclick="sampleStartMine()">${s.cta}</button>`+
-    `<p class="sm-note">${s.note}</p>`;
+    readHtml+incHtml+
+    `<div class="sm-foot"><button type="button" class="sm-cta" onclick="sampleStartMine()">${s.cta}</button>`+
+    `<p class="sm-note">${s.note}</p></div>`;
 }
 let _smPrevFocus=null;
 function openSamplePreview(){
