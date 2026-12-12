@@ -137,7 +137,7 @@
     background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;white-space:nowrap}
   @media(max-width:400px){.locktop{flex-direction:column;align-items:stretch}.locktop .lt-b{width:100%}}
   /* 결과를 보는 중에는 홈 소개·가격표·후기·입력폼을 다시 보여주지 않는다(중복 화면 제거) */
-  body.has-result #form,body.has-result #onboard,body.has-result #astraBadge,body.has-result #whyw,
+  body.has-result #sampleCard,body.has-result #form,body.has-result #onboard,body.has-result #astraBadge,body.has-result #whyw,
   body.has-result #pricing,body.has-result #reviews,body.has-result #disclaimer,
   body.has-result #wxShelf,body.has-result #wxPv{display:none!important}
   body.has-result .restore-banner{display:none!important}
@@ -607,6 +607,20 @@
   .kf-kick i{font-style:normal;letter-spacing:.4px;font-size:10.5px;color:var(--gold);opacity:.9}
   .kf-hero{margin:0 0 12px;font-size:10.5px;letter-spacing:2.2px;font-weight:800;color:var(--gold);text-align:center}
   @media(max-width:400px){.kf-kick{font-size:9.5px;letter-spacing:2px;padding:5px 11px}}
+  /* ── 첫 화면 결과 샘플 1컷(폼 위) — 무엇을 받는지 3초에. 아주 슬림하게(CTA를 첫 화면 아래로 밀지 않는다) ── */
+  .samp{margin:0 0 12px;padding:9px 13px 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+    background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 9%,var(--card)),var(--card) 64%);
+    box-shadow:inset 0 1px 0 rgba(231,211,161,.06)}
+  .samp-k{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.2;
+    font-size:9.5px;letter-spacing:1.5px;font-weight:800;color:var(--gold);text-transform:uppercase}
+  .samp-tag{font-size:10px;letter-spacing:.2px;color:var(--gold2);font-weight:800;white-space:nowrap;text-transform:none;
+    background:color-mix(in srgb,var(--gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:999px;padding:2px 8px}
+  .samp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px;line-height:1.25}
+  .samp-nm{font-family:"Noto Serif KR","Cormorant Garamond",serif;font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:.06em;white-space:nowrap}
+  .samp-rom{font-size:11px;color:var(--paperdim);margin-left:8px;white-space:nowrap}
+  .samp-rom::before{content:"·";margin-right:6px;color:var(--gold);opacity:.6}
+  .samp-dsc{font-size:10.5px;color:var(--dim);text-align:right;word-break:keep-all;flex:1;min-width:0}
+  @media(max-width:400px){.samp{padding:8px 11px 9px;margin-bottom:10px}.samp-nm{font-size:16px}.samp-dsc{font-size:10px}.samp-k{font-size:9px;letter-spacing:1.2px}}
   /* ── 사주 입문 안내(접힘 1줄) ── */
   .obx{margin:0 0 14px;border:1px solid rgba(201,169,97,.22);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,#14141b),#101015);overflow:hidden}
   .obx>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:12px 15px;font-size:12.5px;color:var(--paperdim);min-height:46px}
@@ -794,6 +808,12 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
   <!-- 틱톡(@wheny.owl) 유입 배지 — ?ref=tiktok 일 때만 한 줄 -->
   <div id="astraBadge"></div>
 
+  <!-- 첫 화면 결과 샘플 1컷 — 폼 위. 낯선 해외 유저가 '무엇을 받는지'를 3초에 알아보게. 아주 슬림(스크립트가 언어별로 그림) -->
+  <div class="samp" id="sampleCard">
+    <div class="samp-k"><span id="sampK"></span><span class="samp-tag" id="sampTag"></span></div>
+    <div class="samp-row"><span><span class="samp-nm" id="sampNm">韓 瑞 潤</span><span class="samp-rom" id="sampRom"></span></span><span class="samp-dsc" id="sampDsc"></span></div>
+  </div>
+
   <!-- 사주가 처음인 해외 유저용 안내 — 접힌 상태 1줄(필요할 때만 펼침). 첫 화면의 CTA를 가리지 않게 입력카드 뒤로 옮겼다 -->
 
   <div class="card" id="form">
@@ -802,7 +822,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <button role="tab" aria-pressed="false" id="m-compat" data-t="compat" onclick="setMode('compat')">궁합</button>
     </div>
     <div class="lblrow"><label id="dateLbl">생년월일 (양력)</label>
-      <div class="seg seg-cal" role="tablist" aria-label="Calendar">
+      <div class="seg seg-cal" id="calSeg" role="tablist" aria-label="Calendar">
         <button role="tab" aria-pressed="true" id="seg-sol" data-t="solar" onclick="setCal('sol')">양력</button>
         <button role="tab" aria-pressed="false" id="seg-lun" data-t="lunar" onclick="setCal('lun')">음력</button>
       </div></div>
@@ -867,6 +887,12 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <!-- 고급 설정: 한국어 이용자 외에는 기본값(양력·UTC+9)이 맞아 접어둔다 -->
     <details class="adv" id="advBox">
       <summary><span data-t="adv">음력·시간대 설정</span></summary>
+      <div class="lunaropt" id="lunarOpt" style="display:none">
+        <label for="lunarChk" style="display:flex;align-items:center;gap:9px;margin:12px 0 0;font-size:12.5px;color:var(--paperdim);font-weight:600;letter-spacing:0;cursor:pointer">
+          <input type="checkbox" id="lunarChk" onchange="setLunarFromOpt(this.checked)" style="width:18px;height:18px;flex:none;accent-color:#c9a961;padding:0" />
+          <span data-t="lunarOpt">음력(구력) 생년월일이에요</span>
+        </label>
+      </div>
       <label data-t="tz" style="margin-top:12px">기준 시간대</label>
       <select id="tz">
         <option value="9" selected>한국·일본 (UTC+9)</option>
@@ -1708,8 +1734,14 @@ function reorderByConcern(){
 function setCal(c){cal=c;
   document.getElementById("seg-sol").setAttribute("aria-pressed",c==="sol");
   document.getElementById("seg-lun").setAttribute("aria-pressed",c==="lun");
+  const lc=document.getElementById("lunarChk");if(lc)lc.checked=(c==="lun"); // ⚙ 안의 음력 체크박스와 상태 동기화(영문)
   applyLang(LANG);
   document.getElementById("leapWrap").style.display=c==="lun"?"flex":"none";}
+/* 영문: 기본 폼의 탭 대신 ⚙ 안 체크박스로 양/음력 전환 */
+function setLunarFromOpt(on){cal=on?'lun':'sol';
+  const a=document.getElementById('seg-sol'),b=document.getElementById('seg-lun');
+  if(a)a.setAttribute('aria-pressed',String(!on));if(b)b.setAttribute('aria-pressed',String(on));
+  document.getElementById('leapWrap').style.display=on?'flex':'none';}
 
 /* ===== 소름 리포트(규칙형) ===== */
 const ELEM_TRAIT={木:"뻗어나가려는 기질",火:"드러내고 타오르는 기질",土:"버티고 품는 기질",金:"끊고 매듭짓는 기질",水:"흐르고 스며드는 기질"};
@@ -3292,8 +3324,29 @@ function fillTime(id){const s=document.getElementById(id);if(!s)return;const cur
   let o=`<option value="none">${T.unknown}</option>`;
   HOURS.forEach(([v,nm,ko])=>{o+=`<option value="${v}">${LANG==='ko'?`${nm} (${ko})`:HCLOCK[v]}</option>`;});
   s.innerHTML=o;s.value=cur;}
-function fillTz(){const s=document.getElementById('tz');if(!s)return;const cur=s.value||'9';let o='';
-  TZLABEL.forEach(([v,names])=>{o+=`<option value="${v}">${names[LANG]||names.ko}</option>`;});s.innerHTML=o;s.value=cur;}
+/* 기준 시간대 기본값 — '한국·일본(UTC+9)' 고정 금지. 방문자 브라우저 시간대에 맞춘다.
+   ① 대표 존은 이름으로 매핑(서머타임에 흔들리지 않게) ② 그 밖은 현재 UTC 오프셋(30분 단위)
+   ③ 사용자가 한 번 고른 값은 이 기기에 기억(localStorage) */
+const TZ_NAMED={'Asia/Seoul':9,'Asia/Tokyo':9,'Asia/Pyongyang':9,'Asia/Shanghai':8,'Asia/Taipei':8,'Asia/Hong_Kong':8,'Asia/Macau':8,'Asia/Singapore':8,'Asia/Kuala_Lumpur':8,'Asia/Manila':8,'Europe/London':0,'America/New_York':-5,'America/Toronto':-5,'America/Detroit':-5,'America/Los_Angeles':-8,'America/Vancouver':-8};
+function autoTz(){
+  try{const tz=String((Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||'');if(TZ_NAMED[tz]!=null)return TZ_NAMED[tz];}catch(e){}
+  let off=9;try{const o=-new Date().getTimezoneOffset()/60;if(Number.isFinite(o))off=Math.round(o*2)/2;}catch(e){}
+  return off;}
+function savedTz(){try{const v=localStorage.getItem('wheny_tz');if(v!=null&&v!==''){const n=Number(v);if(Number.isFinite(n))return n;}}catch(e){}return null;}
+function tzLocalLabel(v){const a=Math.abs(v),h=Math.floor(a),m=Math.round((a-h)*60);
+  const tz='UTC'+(v>=0?'+':'-')+h+(m?':'+String(m).padStart(2,'0'):'');
+  return {ko:`내 시간대 (${tz})`,en:`My time zone (${tz})`,ja:`自分のタイムゾーン (${tz})`,zh:`我的时区 (${tz})`};}
+let _tzInit=false;
+function fillTz(){
+  const s=document.getElementById('tz');if(!s)return;
+  let want;
+  if(_tzInit&&s.value!=='')want=Number(s.value); // 이미 정해진 값(사용자 선택·저장된 설문복원)은 언어를 바꿔도 유지
+  else{const sv=savedTz();want=(sv!=null?sv:autoTz());} // 첫 로드에만 브라우저 시간대로 기본값
+  const rows=TZLABEL.map(([v,names])=>[v,names]);
+  if(!rows.some(([v])=>v===want)){rows.push([want,tzLocalLabel(want)]);rows.sort((a,b)=>b[0]-a[0]);} // 목록에 없는 오프셋(유럽·호주 등)은 '내 시간대'로 추가
+  let o='';rows.forEach(([v,names])=>{o+=`<option value="${v}">${names[LANG]||names.ko}</option>`;});
+  s.innerHTML=o;s.value=String(want);_tzInit=true;}
+(function(){const s=document.getElementById('tz');if(!s)return;s.addEventListener('change',()=>{try{localStorage.setItem('wheny_tz',s.value);}catch(e){}});})();
 fillDob('dY','dM','dD','date');
 fillDob('pY','pM','pD','pdate');
 showRestoreBanner();
@@ -3306,10 +3359,10 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
-  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:"Don't know",gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Time zone',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
+  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング'},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机'}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -3429,6 +3482,19 @@ const ASTRA_L={
   ja:{hd:'@wheny.owl より',tx:'ふくろう案内役<b>Astra</b>から来ましたね。あなたの命式が<b>「いつ」</b>かを年と月で教えます。'},
   zh:{hd:'来自 @wheny.owl',tx:'由猫头鹰向导<b>Astra</b>介绍而来吧？你的命盘会告诉你<b>「何时」</b>，精确到年和月。'}
 };
+/* 첫 화면 결과 샘플 1컷 — 언어별 문구(예시 카드). 실제 리포트의 한국 이름 카드·타이밍 한 줄을 그대로 축소한 형태 */
+const SAMPLE_L={
+  ko:{k:'이렇게 나와요',nm:'韓 瑞 潤',rom:'서윤',tag:'2026 · 전환점',dsc:'돈이 트이는 해'},
+  en:{k:'Sample · what you get',nm:'韓 瑞 潤',rom:'Seo-yun',tag:'2026 · Turning point',dsc:'Money starts to flow'},
+  ja:{k:'サンプル · こんな鑑定です',nm:'韓 瑞 潤',rom:'ソユン',tag:'2026 · 転機',dsc:'金運が開ける年'},
+  zh:{k:'示例 · 报告长这样',nm:'韓 瑞 潤',rom:'Seo-yun',tag:'2026 · 转折点',dsc:'财运开启之年'}
+};
+function renderSample(){
+  const el=document.getElementById('sampleCard');if(!el)return;
+  const s=SAMPLE_L[LANG]||SAMPLE_L.en;
+  const set=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v;};
+  set('sampK',s.k);set('sampNm',s.nm);set('sampRom',s.rom);set('sampTag',s.tag);set('sampDsc',s.dsc);
+}
 function renderAstraBadge(){
   const el=document.getElementById('astraBadge');if(!el)return;
   if(!FROM_TIKTOK){el.innerHTML='';el.hidden=true;return;} // 틱톡 유입에만 노출(그 외는 입문 안내 1줄로 대체)
@@ -3450,6 +3516,13 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   if(kf)kf.innerHTML=l==='ko'?'':`<span class="kf-kick">${T.kf||'K-FORTUNE'} <i>· ${T.kfKr||''}</i></span>`;
   fillDob('dY','dM','dD','date');fillDob('pY','pM','pD','pdate');
   fillTime('time');fillTime('ptime');fillTz();
+  renderSample();
+  /* 영문(/en)은 기본 폼에서 양/음력 탭을 숨기고 양력 고정 — 음력은 ⚙ 안의 체크박스로만(탭 노출은 다른 언어 그대로) */
+  const cs=document.getElementById('calSeg');
+  if(cs){const hide=(l==='en');cs.style.display=hide?'none':'flex';
+    const lc=document.getElementById('lunarChk'),explicit=!!(lc&&lc.checked);
+    if(hide&&cal!=='sol'&&!explicit){cal='sol';if(lc)lc.checked=false;const lw=document.getElementById('leapWrap');if(lw)lw.style.display='none';}}
+  const lo=document.getElementById('lunarOpt');if(lo)lo.style.display=(l==='en')?'block':'none';
   const _g=document.querySelector('.go');if(_g&&typeof mode!=='undefined'&&mode==='compat'&&T.goCompat)_g.textContent=T.goCompat; // 궁합모드면 궁합버튼 텍스트 유지
   if(typeof renderTeachers==='function')renderTeachers();
   if(typeof renderConcern==='function')renderConcern();
