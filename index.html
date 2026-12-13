@@ -1718,6 +1718,13 @@ async function fetchDodoSession(){
     return (d&&d.checkout_url)||'';
   }catch(e){return '';}
 }
+let _dodoSessionP=null,_dodoSessionTs=0;
+function prefetchDodoSession(){ // 결제벽이 그려질 때 미리 세션을 만듭니다(클릭 후 대기 제거)
+  if(_dodoSessionP&&Date.now()-_dodoSessionTs<8*60*1000)return _dodoSessionP;
+  _dodoSessionTs=Date.now();
+  _dodoSessionP=fetchDodoSession();
+  return _dodoSessionP;
+}
 function openDodo(){
   const fallback=dodoCheckoutUrl();
   if(!fallback){alert(pl('preparing'));return false;}
@@ -1730,13 +1737,15 @@ function openDodo(){
     if(w){try{w.opener=null;w.location.replace(u);return true;}catch(e){try{w.location.href=u;return true;}catch(_){}}}
     return false;
   };
+  // 세션 응답을 3.5초까지만 기다리고, 늦으면 정적 결제 링크로 즉시 폴백(결제창이 빈 탭으로 남지 않게)
+  const wait=Promise.race([prefetchDodoSession(),new Promise(r=>setTimeout(()=>r(''),3500))]);
   if(!w){ // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
     dodoNotice(dodoTxt('popup'));
-    fetchDodoSession().then(u=>{location.href=u||fallback;});
+    wait.then(u=>{location.href=u||fallback;});
     return false;
   }
   dodoNotice(dodoTxt('opening'));
-  fetchDodoSession().then(u=>{ if(!go(u||fallback)){ try{w.close();}catch(e){} dodoNotice(dodoTxt('failed')); } });
+  wait.then(u=>{ if(!go(u||fallback)){ try{w.close();}catch(e){} dodoNotice(dodoTxt('failed')); } });
   return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
 }
 // 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
