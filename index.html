@@ -90,6 +90,8 @@
   @media(max-width:430px){header{padding:12px 0 8px}.brand{font-size:46px}.tagline{font-size:16px;margin:15px 0 2px}.mun{width:38px;height:38px;margin-bottom:9px}}
   .tagline b{color:var(--gold);font-weight:700}
   .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  /* 영문 히어로 부제 — 광고 문구와 이어지는 한 줄(한국어·일본어·중국어 화면에는 없음) */
+  .hero-sub{color:#d6cfbe;font-size:13px;line-height:1.55;margin:9px auto 0;max-width:330px;word-break:keep-all;padding:0 4px}
 
   /* ── 카드 ── */
   .card{background:linear-gradient(180deg,var(--card),var(--ink2));
@@ -230,6 +232,16 @@
   .t[aria-pressed="true"] .tds{color:var(--paperdim)}
   .t:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
   @media(min-width:520px){.t{flex:1 0 148px;max-width:none}} /* 넓은 화면에선 3장이 다 들어가되 6장은 스크롤 */
+  /* 외국어 화면의 선생님 선택(접힌 ⚙ 안) — 작은 칩 한 줄, 첫 화면을 차지하지 않게 */
+  .mini-reader{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .mr-h{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:9px}
+  .mr-list{display:flex;gap:7px;flex-wrap:wrap}
+  .mr-b{display:inline-flex;align-items:center;gap:7px;background:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;color:var(--paper);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.2}
+  .mr-b[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--ink));color:var(--gold2)}
+  .mr-b:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+  .mr-em{width:26px;height:26px;border-radius:50%;overflow:hidden;flex:none;display:block;background:#1b1b22}
+  .mr-em img,.mr-em svg{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  .mr-sub{color:var(--dim);font-size:11.5px;line-height:1.55;margin:9px 2px 0;word-break:keep-all}
   /* 런칭가 한 줄 */
   .priceline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-size:12.5px;color:var(--paperdim)}
   .priceline .pl-was{color:var(--dim);text-decoration:line-through}
@@ -856,6 +868,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
     <div class="brand">When<span class="y">y</span></div>
     <div id="kfKick"></div>
     <div class="tagline"><b>언제</b>인지까지 말해주는 사주</div>
+    <div class="hero-sub" id="heroSub" hidden></div>
     <div class="tagsub">사주와 별자리로 함께 읽는 내 타이밍</div>
   </header>
 
@@ -936,6 +949,12 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <div id="nameField">
         <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
         <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
+      </div>
+      <!-- 외국어 화면: 선생님 선택은 기본값(Grandma Eunhee)으로 두고 여기서만 바꾼다 — 첫 화면은 생년월일·CTA에 집중 -->
+      <div class="mini-reader" id="miniReader" hidden>
+        <div class="mr-h" data-t="pickTeacher">✨ Choose your reader</div>
+        <div class="mr-list" id="miniReaderList" role="radiogroup" aria-label="Choose your reader"></div>
+        <div class="mr-sub" data-t="pickSub"></div>
       </div>
     </details>
 
@@ -1941,7 +1960,16 @@ function tStep(d){
   b.scrollBy({left:d*step,behavior:'smooth'});
   setTimeout(tSync,420);
 }
-function pick(k){picked=k;renderTeachers();if(typeof trackEvent==='function')trackEvent('teacher_select',{teacher:k});}
+function pick(k){picked=k;renderTeachers();renderMiniReader();if(typeof trackEvent==='function')trackEvent('teacher_select',{teacher:k});}
+/* 외국어 화면의 선생님 선택 — 접힌 ⚙ 안 작은 칩. 기본값 도크설(Grandma Eunhee)을 그대로 쓰고, 원할 때만 바꾼다. */
+function renderMiniReader(){
+  const box=document.getElementById('miniReaderList');if(!box)return;
+  const list=(LANG==='ko'?Object.entries(TEACHERS):Object.entries(TEACHERS).filter(([k])=>['dokseol','wiro','dosa'].includes(k)));
+  box.innerHTML=list.map(([k,t])=>{const T=TT(k);
+    return `<button type="button" class="mr-b" role="radio" aria-checked="${k===picked}" aria-pressed="${k===picked}" title="${T.ds}" onclick="pick('${k}')"><span class="mr-em">${avatar(k)}</span><span>${T.nm}</span></button>`;}).join('');
+  const grp=document.getElementById('miniReader');
+  if(grp)grp.querySelectorAll('[role="radiogroup"]').forEach(g=>g.setAttribute('aria-label',(I18N[LANG]||I18N.en).pickTeacher||'Choose your reader'));
+}
 /* ===== 고민 주제 선택(결과 표시 순서에만 반영, 계산 불변) ===== */
 const CONCERN_L={
  ko:{t:'관심 주제 (선택)',all:'전체 운세',love:'연애·결혼',money:'재물',job:'직장·이직',biz:'사업',rel:'인간관계'},
@@ -3780,7 +3808,7 @@ const TEACH_I18N={
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
   ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
-  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my reading',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Get your real <b>Korean name</b> — and your timing',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
+  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
   ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング'},
   zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机'}
 };
@@ -3831,7 +3859,7 @@ function renderStatic(){
   const chk='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8fbf86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M3 8.5l3.5 3.5 6.5-8"/></svg>';
   /* 런칭가 한 줄(폼 CTA 아래) */
   const pl=document.getElementById('priceLine');
-  if(pl)pl.innerHTML=`<span class="pl-free">${({ko:'무료로 먼저 확인 · 결제는 선택',en:'Free to see first · paying is optional',ja:'まずは無料で確認 · 支払いは任意',zh:'先免费查看 · 付费可选'})[LANG]||'Free to see first · paying is optional'}</span>`; // 무료 결과 전엔 가격 노출 안 함
+  if(pl)pl.innerHTML=`<span class="pl-free">${({ko:'무료로 먼저 확인 · 결제는 선택',en:'Free to see first · no sign-up',ja:'まずは無料で確認 · 支払いは任意',zh:'先免费查看 · 付费可选'})[LANG]||'Free to see first · paying is optional'}</span>`; // 무료 결과 전엔 가격 노출 안 함
   const ob=document.getElementById('onboard');
   const obSum={ko:'사주가 처음이세요? 30초 요약',en:'New to Korean fortune? A 30-second intro',ja:'四柱推命が初めての方へ・30秒',zh:'第一次接触八字？30秒简介'}[LANG]||'New to Korean fortune? A 30-second intro';
   if(ob)ob.innerHTML=s.obTitle?`<details class="obx"><summary><span class="obx-q">${s.obEyebrow}</span><span class="obx-t">${obSum}</span></summary>
@@ -3916,9 +3944,10 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   document.querySelectorAll('[data-tp]').forEach(e=>{const k=e.getAttribute('data-tp');if(T[k]!=null)e.setAttribute('placeholder',T[k]);});
   const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
+  const hs=document.getElementById('heroSub');if(hs){const _hs=T.heroSub||'';hs.innerHTML=_hs;hs.hidden=!_hs;}
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
-  const psub=document.getElementById('pickSub');if(psub){const _s=T.pickSub||'';psub.textContent=_s;psub.hidden=!_s;}
+  const psub=document.getElementById('pickSub');if(psub){const _s=T.pickSub||'';psub.textContent=_s;psub.hidden=(!(_s)||l!=='ko');}
   const rg=document.getElementById('teachers');if(rg&&T.pickTeacher)rg.setAttribute('aria-label',T.pickTeacher); // 스크린리더도 해당 언어로 // 리더 섹션 부제(한국어는 생략 — '할머니' 캐릭터가 이미 드러남)
   const kf=document.getElementById('kfKick'); // 글로벌 모드에만 K-FORTUNE 컨셉 락업
   if(kf)kf.innerHTML=l==='ko'?'':`<span class="kf-kick">${T.kf||'K-FORTUNE'} <i>· ${T.kfKr||''}</i></span>`;
@@ -3932,6 +3961,11 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const lo=document.getElementById('lunarOpt');if(lo)lo.style.display=(l==='en')?'block':'none';
   const _g=document.querySelector('.go');if(_g&&typeof mode!=='undefined'&&mode==='compat'&&T.goCompat)_g.textContent=T.goCompat; // 궁합모드면 궁합버튼 텍스트 유지
   if(typeof renderTeachers==='function')renderTeachers();
+  if(typeof renderMiniReader==='function')renderMiniReader();
+  /* 외국어 화면은 선생님 카드 섹션을 첫 화면에서 빼고 ⚙ 안 칩으로 옮긴다(한국어는 그대로) */
+  const _pl=document.querySelector('.pickline');if(_pl)_pl.style.display=(l==='ko')?'':'none';
+  const _tw=document.querySelector('.twrap');if(_tw)_tw.style.display=(l==='ko')?'':'none';
+  const _mr=document.getElementById('miniReader');if(_mr)_mr.hidden=(l==='ko');
   if(typeof renderConcern==='function')renderConcern();
   renderStatic();
   renderAstraBadge();
