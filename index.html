@@ -1471,7 +1471,9 @@ function metaTrack(name,params,guardKey){
     fbq('track',name,params||{});
   }catch(e){}
 }
+let _fbVCdone=false; // ViewContent는 화면당 1회만(결과 DOM 감시 폼링으로 중복 발화되던 문제 방지)
 function fbViewContent(){
+  if(_fbVCdone)return; _fbVCdone=true;
   const m=metaMoney();
   metaTrack('ViewContent',{content_name:'Wheny K-Saju Reading',content_category:LANG,content_ids:['wheny-reading'],content_type:'product',value:m.value,currency:m.currency});
 }
