@@ -1676,10 +1676,10 @@ function openLemonsqueezy(){
 }
 // ── Dodo Payments(해외 기본) — 안전결제창을 새 탭으로 열어 현재 화면(리포트)은 그대로 둔다 ──
 const DODOTXT={
-  ko:{opened:'결제 화면을 새 탭으로 열었어요. 결제를 마치면 이 화면이 자동으로 열려요.',popup:'결제 화면으로 이동해요. 결제를 마치면 이 페이지로 돌아오면 잠금이 풀려 있어요.',checking:'결제 내역을 확인하고 있어요…',paid:'결제가 확인됐어요! 이제 전체 리딩이 열려 있어요. 사주를 다시 열면 잠금 없이 바로 보입니다.',canceled:'결제가 취소됐거나 실패했어요. 다시 시도하시려면 아래 버튼을 눌러주세요.',failed:'결제를 확인하지 못했어요. 결제가 빠져나갔다면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',unavailable:'결제 확인 서버가 잠시 응답하지 않아요. 1분 뒤 다시 시도하시거나 choopermarket1@gmail.com 으로 알려주세요.'},
-  en:{opened:'Checkout opened in a new tab. Once you pay, this screen unlocks automatically.',popup:'Taking you to the secure checkout. After paying, come back to this page and the reading is unlocked.',checking:'Checking your payment…',paid:'Payment confirmed! Your full reading is unlocked — reopen it and everything shows.',canceled:'The payment was canceled or failed. Try again with the button below.',failed:'We couldn’t confirm the payment. If you were charged, email choopermarket1@gmail.com and we’ll unlock it right away.',unavailable:'Our payment check is briefly unavailable. Try again in a minute, or email choopermarket1@gmail.com.'},
-  ja:{opened:'決済画面を新しいタブで開きました。お支払いが済むとこの画面が自動で開きます。',popup:'決済画面に移動します。お支払い後このページに戻ると、ロックが解除されています。',checking:'お支払いを確認しています…',paid:'お支払いを確認しました。完全版が開いています。もう一度開くとロックなしで見られます。',canceled:'決済がキャンセルされたか失敗しました。下のボタンからもう一度お試しください。',failed:'お支払いを確認できませんでした。請求済みの場合は choopermarket1@gmail.com までご連絡ください。',unavailable:'決済確認が一時的に利用できません。1分後にもう一度お試しください。'},
-  zh:{opened:'已在新标签页打开结算。付款完成后此页面会自动解锁。',popup:'正在前往安全收银台。付款后回到此页面即可解锁。',checking:'正在核对付款…',paid:'付款已确认，完整解读已解锁。重新打开即可查看。',canceled:'付款已取消或失败，请点击下方按钮重试。',failed:'未能确认付款。若已扣款，请发邮件到 choopermarket1@gmail.com，我们会立即解锁。',unavailable:'付款核对暂时不可用，请稍后一分钟再试。'}
+  ko:{opened:'결제 화면을 새 탭으로 열었어요. 결제를 마치면 이 화면이 자동으로 열려요.',opening:'결제 화면을 준비하고 있어요…',popup:'결제 화면으로 이동해요. 결제를 마치면 이 페이지로 돌아오면 잠금이 풀려 있어요.',checking:'결제 내역을 확인하고 있어요…',paid:'결제가 확인됐어요! 이제 전체 리딩이 열려 있어요. 사주를 다시 열면 잠금 없이 바로 보입니다.',canceled:'결제가 취소됐거나 실패했어요. 다시 시도하시려면 아래 버튼을 눌러주세요.',failed:'결제를 확인하지 못했어요. 결제가 빠져나갔다면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',unavailable:'결제 확인 서버가 잠시 응답하지 않아요. 1분 뒤 다시 시도하시거나 choopermarket1@gmail.com 으로 알려주세요.'},
+  en:{opened:'Checkout opened in a new tab. Once you pay, this screen unlocks automatically.',opening:'Preparing your secure checkout…',popup:'Taking you to the secure checkout. After paying, come back to this page and the reading is unlocked.',checking:'Checking your payment…',paid:'Payment confirmed! Your full reading is unlocked — reopen it and everything shows.',canceled:'The payment was canceled or failed. Try again with the button below.',failed:'We couldn’t confirm the payment. If you were charged, email choopermarket1@gmail.com and we’ll unlock it right away.',unavailable:'Our payment check is briefly unavailable. Try again in a minute, or email choopermarket1@gmail.com.'},
+  ja:{opened:'決済画面を新しいタブで開きました。お支払いが済むとこの画面が自動で開きます。',opening:'決済画面を準備しています…',popup:'決済画面に移動します。お支払い後このページに戻ると、ロックが解除されています。',checking:'お支払いを確認しています…',paid:'お支払いを確認しました。完全版が開いています。もう一度開くとロックなしで見られます。',canceled:'決済がキャンセルされたか失敗しました。下のボタンからもう一度お試しください。',failed:'お支払いを確認できませんでした。請求済みの場合は choopermarket1@gmail.com までご連絡ください。',unavailable:'決済確認が一時的に利用できません。1分後にもう一度お試しください。'},
+  zh:{opened:'已在新标签页打开结算。付款完成后此页面会自动解锁。',opening:'正在准备安全收银台…',popup:'正在前往安全收银台。付款后回到此页面即可解锁。',checking:'正在核对付款…',paid:'付款已确认，完整解读已解锁。重新打开即可查看。',canceled:'付款已取消或失败，请点击下方按钮重试。',failed:'未能确认付款。若已扣款，请发邮件到 choopermarket1@gmail.com，我们会立即解锁。',unavailable:'付款核对暂时不可用，请稍后一分钟再试。'}
 };
 function dodoTxt(k){const m=DODOTXT[LANG]||DODOTXT.en;return m[k]||m.failed;}
 function dodoBanner(msg){
@@ -1707,22 +1707,36 @@ async function verifyDodoPayment(pid){
     return await r.json();
   }catch(e){return {valid:false,reason:'error'};}
 }
+async function fetchDodoSession(){
+  // 결제창 언어를 화면 언어로 고정하려면 서버에서 체크아웃 세션을 만들어야 한다(정적 링크는 언어 강제 불가)
+  try{
+    const r=await fetch('/api/dodo-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:LANG})});
+    if(!r.ok)return '';
+    const d=await r.json();
+    return (d&&d.checkout_url)||'';
+  }catch(e){return '';}
+}
 function openDodo(){
-  const url=dodoCheckoutUrl();
-  if(!url){alert(pl('preparing'));return false;}
+  const fallback=dodoCheckoutUrl();
+  if(!fallback){alert(pl('preparing'));return false;}
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'dodo'});}catch(e){}}
   try{fbInitiateCheckout('dodo');}catch(e){}
   let w=null;
   try{w=window.open('about:blank','_blank');}catch(e){}
-  if(w){ // 팝업 허용 → 새 탭에 결제창을 띄우고 현재 화면(리포트)은 그대로 둔다
-    try{w.opener=null;w.location.replace(url);}catch(e){try{w.location.href=url;}catch(_){}}
-    dodoNotice(dodoTxt('opened'));
+  const go=(u)=>{
+    if(!u)return false;
+    if(w){try{w.opener=null;w.location.replace(u);return true;}catch(e){try{w.location.href=u;return true;}catch(_){}}}
+    return false;
+  };
+  if(!w){ // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
+    dodoNotice(dodoTxt('popup'));
+    fetchDodoSession().then(u=>{location.href=u||fallback;});
     return false;
   }
-  // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
-  dodoNotice(dodoTxt('popup'));
-  location.href=url;
-  return false;
+  dodoNotice(dodoTxt('opening'));
+  fetchDodoSession().then(u=>{ if(!go(u||fallback)){ try{w.close();}catch(e){} dodoNotice(dodoTxt('failed')); } });
+  return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
+}
 }
 // 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
 async function initDodoReturn(){
@@ -3471,16 +3485,19 @@ function buildNameStory(){
   x.fillStyle='#e6cf9a';x.font=_fSerif(hanja.length>=4?60:68,600);x.fillText(hanja,540,714);
   x.fillStyle='#f6dfa4';x.font=_fDisp(52,500);x.fillText(k.roman,540,790);
   x.fillStyle='rgba(201,169,97,.28)';x.fillRect(300,864,480,1);
-  // 글자별 풀이 — 성씨 행을 맨 위에 함께(이름 2글자와 같은 형식)
+  // 글자별 풀이 — 성씨 행을 맨 위에 함께(이름 2글자와 같은 형식). 뜻은 그 나라 언어로
   let cy=922;
   const rolePfx=({ko:'성 · ',en:'Surname · ',ja:'姓 · ',zh:'姓 · '})[LANG]||'Surname · ';
-  const rows=[{h:k.sur.h,k:k.sur.k,r:k.sur.r||'',m:(ko?(k.sur.m||''):(k.sur.e||'')),el:k.sur.el||'',sur:true},{h:k.c1.h,k:k.c1.k,r:k.c1.r,m:(ko?k.c1.m:k.c1.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c1.h))||''},{h:k.c2.h,k:k.c2.k,r:k.c2.r,m:(ko?k.c2.m:k.c2.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c2.h))||''}];
+  const meanOf=(h,fallbackKo,fallbackEn)=>{ if(ko)return fallbackKo||''; const M=(typeof KNAME_MEAN!=='undefined'&&KNAME_MEAN[h])||{}; return M[LANG]||fallbackEn||''; };
+  const surMean=(()=>{const S=k.sur||{}; if(ko)return S.m||''; if(LANG==='ja')return S.ja||S.e||''; if(LANG==='zh')return S.zh||S.e||''; return S.e||'';})();
+  const elWord=(el)=>{const E=(typeof KNAME_EL!=='undefined'&&KNAME_EL[el])||{}; return E[ko?'ko':LANG]||E.en||el||'';};
+  const rows=[{h:k.sur.h,k:k.sur.k,r:k.sur.r||'',m:surMean,el:k.sur.el||'',sur:true},{h:k.c1.h,k:k.c1.k,r:k.c1.r,m:meanOf(k.c1.h,k.c1.m,k.c1.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c1.h))||''},{h:k.c2.h,k:k.c2.k,r:k.c2.r,m:meanOf(k.c2.h,k.c2.m,k.c2.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c2.h))||''}];
   rows.forEach(ch=>{
     x.textAlign='left';
     x.fillStyle='#fff1cc';x.font=_fSerif(66,700);x.fillText(ch.k,200,cy+20);
     x.fillStyle='#f2ecdd';x.font=_fSans(34,700);x.fillText((ch.sur?rolePfx:'')+ch.h+' · '+ch.r,320,cy-8);
     x.fillStyle='#d0ccc2';x.font=_fSans(26,400);
-    x.fillText((ch.m||'')+'  ·  '+(((KNAME_EL[ch.el]||{})[ko?'ko':'en'])||''),330,cy+34);
+    x.fillText((ch.m||'')+'  ·  '+elWord(ch.el),330,cy+34);
     x.textAlign='center';
     cy+=140;
   });
@@ -3493,7 +3510,7 @@ function buildNameStory(){
     x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.dm,540,1400);
     x.fillStyle='#f2ecdd';x.font=_fSerif(54,700);x.fillText(dm.h+'  '+dm.k,540,1460);
     x.fillStyle='#cfc9bb';x.font=_fSans(27,400);
-    x.fillText(((KNAME_EL[dm.el]||{})[ko?'ko':'en'])||dm.el,540,1498);
+    x.fillText(elWord(dm.el),540,1498);
   }
   _storyFooter(x);
   return c;
