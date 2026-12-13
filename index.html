@@ -6,6 +6,9 @@
 <title>Wheny · 언제인지까지 말해주는 사주</title>
 <meta name="description" content="사주와 별자리로 함께 읽어 연애, 결혼, 재물, 이직의 중요한 시기를 연도와 월로 알려주는 맞춤 운세 서비스." />
 <meta name="robots" content="index,follow" />
+<!-- Meta Pixel (Wheny US 광고계정 전용 데이터세트 ID 2467642287371410). 개인정보 없음: 페이지뷰와 단계 이벤트만 전송, 생년월일 미수집 원칙 그대로 -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2467642287371410');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2467642287371410&ev=PageView&noscript=1"/></noscript>
 <!-- Microsoft Clarity(세션 녹화·히트맵, 무료). 프로젝트 마스킹 Strict: 입력값·본문 텍스트는 가려지고 스크롤·클릭·이탈만 보임(생년월일 미수집 원칙 유지). 대시보드: clarity.microsoft.com/projects/view/zrsdhntu29 -->
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zrsdhntu29");</script>
 <link rel="canonical" href="https://wheny.vercel.app/" />
@@ -736,12 +739,15 @@
       r=!h||h===location.hostname?'direct':/tiktok/.test(h)?'tiktok':/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/threads/.test(h)?'threads':/t\.co$|twitter|x\.com/.test(h)?'x':/youtu/.test(h)?'youtube':/google|bing|yahoo|naver|duckduckgo/.test(h)?'search':'other';}
     S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
   var STG={form_start:'form',form_done:'form_done',teaser_view:'teaser',result_view:'result',paywall_view:'paywall',checkout_open:'checkout',paid_unlock:'paid'};
+  /* Meta 픽셀 표준 이벤트 매핑 (값·개인정보 없이 이벤트명만) */
+  var FBQ={form_done:['track','Lead'],result_view:['track','ViewContent'],paywall_view:['trackCustom','PaywallView'],checkout_open:['track','InitiateCheckout'],paid_unlock:['track','Purchase']};
   function bucket(){var s=(Date.now()-T0)/1e3;return s<5?'0-5s':s<15?'5-15s':s<30?'15-30s':s<60?'30-60s':s<180?'1-3m':'3m+';}
   function lang(){return String((typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'').slice(0,2);}
   window.trackEvent=function(ev,meta){try{
     meta=meta||{};var x=String(meta.x||'').replace(/[^a-z0-9_.+-]/gi,'').slice(0,24);
     if(STG[ev])STAGE=STG[ev];
     if(!meta.every){var k='wt:'+D+':'+ev+(x?':'+x:'');if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}
+    if(FBQ[ev]&&typeof fbq==='function'){try{fbq(FBQ[ev][0],FBQ[ev][1]);}catch(e){}}
     var b=JSON.stringify({e:ev,l:lang(),s:S,v:(meta&&meta.via)||'',x:x});
     if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));
     else fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});
