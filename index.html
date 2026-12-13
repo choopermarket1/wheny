@@ -1713,14 +1713,16 @@ function openDodo(){
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'dodo'});}catch(e){}}
   try{fbInitiateCheckout('dodo');}catch(e){}
   let w=null;
-  try{w=window.open(url,'_blank','noopener');}catch(e){}
-  if(!w){ // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
-    dodoNotice(dodoTxt('popup'));
-    location.href=url;
+  try{w=window.open('about:blank','_blank');}catch(e){}
+  if(w){ // 팝업 허용 → 새 탭에 결제창을 띄우고 현재 화면(리포트)은 그대로 둔다
+    try{w.opener=null;w.location.replace(url);}catch(e){try{w.location.href=url;}catch(_){}}
+    dodoNotice(dodoTxt('opened'));
     return false;
   }
-  dodoNotice(dodoTxt('opened'));
-  return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
+  // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
+  dodoNotice(dodoTxt('popup'));
+  location.href=url;
+  return false;
 }
 // 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
 async function initDodoReturn(){
