@@ -983,7 +983,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900원</span><div style="color:#cfc9bb;font-size:12px;margin-top:2px">부가세 포함 · 1회 결제 · 카드/PayPal</div></div>
     </div>
     <div style="color:#cfc9bb;font-size:12.5px;line-height:1.7">
-      · 결제수단: 신용·체크카드 · PayPal (Gumroad 안전결제 · 5,900원 부가세 포함)<br>
+      · 결제수단: 신용·체크카드 · PayPal (Dodo Payments 안전결제 · 5,900원 부가세 포함)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
     </div>
@@ -3793,6 +3793,7 @@ function payMethodText(s){
   const p=payProviderId();
   if(p==='portone')return ({ko:'결제수단: 신용·체크카드 등 (전자결제대행 PortOne · 5,900원)',en:'Payment: credit/debit card (PortOne secure checkout, ₩5,900)',ja:'決済手段: クレジットカード（PortOne 安全決済 · ₩5,900）',zh:'支付方式: 信用卡（PortOne 安全结算 · ₩5,900）'})[LANG]||'';
   if(p==='lemonsqueezy')return ({ko:'결제수단: 신용·체크카드 · PayPal (Lemon Squeezy 안전 결제 · $4.90)',en:'Payment: card or PayPal via Lemon Squeezy ($4.90)',ja:'決済手段: クレジットカード・PayPal（Lemon Squeezy 安全決済 · $4.90）',zh:'支付方式: 信用卡·PayPal（Lemon Squeezy 安全结算 · $4.90）'})[LANG]||'';
+  if(p==='dodo')return ({ko:'결제수단: 신용·체크카드 · PayPal (Dodo Payments 안전 결제 · 5,900원 부가세 포함)',en:'Payment: card or PayPal via Dodo Payments (secure checkout, $4.90)',ja:'決済手段: クレジットカード・PayPal（Dodo Payments 安全決済 · ¥790）',zh:'支付方式: 信用卡·PayPal（Dodo Payments 安全结算 · $4.90）'})[LANG]||'Payment: card or PayPal via Dodo Payments (secure checkout, $4.90)';
   return ({ko:'결제수단: 신용·체크카드 · PayPal (Gumroad 안전 결제 · 5,900원 부가세 포함)',en:s.pay,ja:s.pay,zh:s.pay})[LANG]||s.pay;
 }
 function renderStatic(){
