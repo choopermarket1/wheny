@@ -112,7 +112,9 @@
   .drow{display:flex;gap:8px}.drow select{flex:1;min-width:0}
   @media(max-width:430px){.drow{gap:6px}.drow select{padding-left:9px;padding-right:6px;font-size:15px}}
   .drow #dM,.drow #pM{flex:1.08}
-  .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#cfc9bb;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.pl-free{color:#8fbf86;font-weight:700}
+  .gbtn{display:flex;gap:6px}.gbtn button{flex:1;min-height:46px;padding:12px 6px;background:var(--ink);border:1px solid var(--line);border-radius:12px;color:inherit;font:inherit;font-weight:700;cursor:pointer}.gbtn button.on{border-color:var(--gold,#c9a961);color:#0a0a0d;background:linear-gradient(180deg,#e7d3a1,#c9a961)}.gbtn.need button{border-color:#c0705f}.gmsg{color:#e08a76;font-size:12.5px;line-height:1.5;margin-top:4px}.gmsg:empty{display:none}.lc-pay-note{color:#cfc9bb;font-size:12px;text-align:center;margin-top:8px;line-height:1.5}.lc-fb{margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--dim,#8b8577);line-height:1.6}.lc-fb-btn{font:inherit;font-size:11.5px;font-weight:700;color:var(--gold2,#e7d3a1);background:none;border:0;border-bottom:1px solid rgba(201,169,97,.45);padding:0 0 1px;cursor:pointer}.lc-fb-btn:hover{color:#fff1cc;border-color:#e7d3a1}.lc-dodo-status{margin:10px 0 0;padding:9px 12px;border-radius:9px;background:rgba(201,169,97,.10);border:1px solid var(--goldLine,rgba(201,169,97,.28));color:#efe7d4;font-size:12px;line-height:1.55;text-align:center}
+  .dodo-banner{position:fixed;left:12px;right:12px;top:12px;z-index:9999;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#171512;border:1px solid #c9a961;box-shadow:0 18px 48px -18px rgba(0,0,0,.8);color:#f3ead6;font-size:12.5px;line-height:1.5}
+  .dodo-banner span{flex:1;min-width:0}.dodo-banner button{flex:none;background:none;border:0;color:#c9a961;font-size:15px;cursor:pointer;font-family:inherit}.pl-free{color:#8fbf86;font-weight:700}
   .langbar{display:flex;justify-content:flex-end;margin:8px 0 -8px;position:relative}
   .langwrap{position:relative}
   .langbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:999px;background:var(--ink2);color:var(--gold2);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.06em}
@@ -566,26 +568,29 @@
   .knm-sub{margin:0 0 16px;font-size:12.5px;color:var(--paperdim);line-height:1.6}
   .knm-from{color:var(--gold2);font-weight:600;margin-right:4px}
   .knm-name{text-align:center;padding:16px 0 18px;border-top:1px solid var(--goldLine);border-bottom:1px solid var(--goldLine)}
-  .knm-hanja{font-family:"Noto Serif KR",serif;font-size:44px;font-weight:700;letter-spacing:6px;
-    color:#fff1cc; /* 밝은 골드 — 모바일 다크 화면에서도 또렷하게 */
-    background:linear-gradient(180deg,#fff8e2 0%,#fff1cc 38%,#f6dfa4 78%,#eecf8c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15;
-    filter:drop-shadow(0 1px 10px rgba(246,223,164,.22))}
-  @media print{.knm-hanja{background:none;-webkit-text-fill-color:#8a6d2f;color:#8a6d2f!important;filter:none}}
-  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.knm-hanja{-webkit-text-fill-color:#fff1cc;color:#fff1cc}}
-  .knm-hangul{margin-top:4px;font-family:"Noto Serif KR",serif;font-size:21px;color:var(--paper);letter-spacing:2px}
+  /* 메인은 '한글 이름' — 가로로 크게, 금박 그라데이션. 한자는 보조(작게)로 내린다 */
+  .knm-hangul{font-family:"Noto Serif KR",serif;font-size:clamp(38px,11vw,54px);font-weight:700;letter-spacing:.06em;line-height:1.18;
+    color:#fff1cc;
+    background:linear-gradient(180deg,#fff8e2 0%,#fff1cc 38%,#f6dfa4 78%,#eecf8c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 1px 12px rgba(246,223,164,.24));white-space:nowrap}
+  @media print{.knm-hangul{background:none;-webkit-text-fill-color:#8a6d2f;color:#8a6d2f!important;filter:none}}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.knm-hangul{-webkit-text-fill-color:#fff1cc;color:#fff1cc}}
+  .knm-hanja{margin-top:5px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:600;letter-spacing:5px;color:var(--gold2);line-height:1.3}
   .knm-roman{margin-top:5px;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:1.5px;color:var(--gold)}
-  .knm-chars{display:flex;flex-direction:column;gap:11px;margin:16px 0 4px}
-  .knm-c{display:flex;align-items:center;gap:13px}
-  .knm-c>b{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--goldHi);flex:none;width:40px;text-align:center;line-height:1;text-shadow:0 1px 12px rgba(246,223,164,.20)}
-  .knm-c>div{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .knm-c span{font-size:13px;color:var(--paper);font-weight:600}
-  .knm-c em{font-size:12px;color:var(--paperdim);font-style:normal}
-  .knm-c i{font-size:10.5px;color:var(--gold);font-style:normal;letter-spacing:.3px}
-  /* 성씨 행 — 이름 두 글자와 구분되게, '성(Surname)' 라벨을 붙인다 */
-  .knm-c.knm-sur{padding-bottom:11px;margin-bottom:1px;border-bottom:1px dashed var(--goldLine)}
-  .knm-c.knm-sur>b{font-size:32px}
-  .knm-role{margin-left:auto;align-self:flex-start;margin-top:2px;flex:none;font-size:10px;font-weight:800;letter-spacing:.08em;
-    color:#fff1cc;background:rgba(246,223,164,.20);border:1px solid rgba(246,223,164,.46);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  /* 글자별 풀이 — 성·이름1·이름2를 가로 3열로 안정하게 */
+  .knm-chars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0 4px}
+  .knm-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;padding:11px 5px 10px;border-radius:12px;
+    background:rgba(255,255,255,.025);border:1px solid rgba(201,169,97,.20)}
+  .knm-c>b{font-family:"Noto Serif KR",serif;font-size:clamp(26px,8vw,32px);font-weight:700;color:#fff1cc;line-height:1.1;letter-spacing:.02em;text-shadow:0 1px 12px rgba(246,223,164,.22);word-break:keep-all}
+  .knm-c>div{display:flex;flex-direction:column;gap:1px;min-width:0;width:100%}
+  .knm-c span{font-size:12px;color:var(--paper);font-weight:700;letter-spacing:.02em}
+  .knm-c em{font-size:11px;color:var(--paperdim);font-style:normal;line-height:1.35;word-break:keep-all}
+  .knm-c i{font-size:9.5px;color:var(--gold);font-style:normal;letter-spacing:.3px}
+  /* 성씨 칸 — 이름 두 칸과 같은 모양, 라벨만 살짝 */
+  .knm-c.knm-sur{background:rgba(246,223,164,.07);border-color:rgba(246,223,164,.34)}
+  .knm-c.knm-sur>b{font-size:clamp(26px,8vw,32px)}
+  .knm-role{align-self:center;margin-top:1px;flex:none;font-size:9.5px;font-weight:800;letter-spacing:.08em;
+    color:#fff1cc;background:rgba(246,223,164,.20);border:1px solid rgba(246,223,164,.46);border-radius:999px;padding:2px 8px;white-space:nowrap}
   .knm-why{margin:16px 0 0;padding:12px 14px;border-radius:11px;background:rgba(201,169,97,.07);border:1px solid var(--goldLine);font-size:12.5px;line-height:1.6;color:var(--paperdim)}
   .knm-sns{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
   .knm-sns button{flex:1;min-width:64px;padding:9px 6px;border-radius:9px;border:1px solid var(--goldLine);background:rgba(255,255,255,.02);color:var(--paperdim);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer}
@@ -696,7 +701,8 @@
     background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.85}
   .knm.knm-top .knm-kick{font-size:10px;letter-spacing:2.2px;color:var(--gold);font-weight:700;text-align:center;margin:0 0 9px}
   .knm.knm-top h3{justify-content:center;color:var(--gold2);font-size:11.5px;letter-spacing:.14em}
-  .knm.knm-top .knm-hanja{font-size:clamp(34px,10.5vw,46px)}
+  .knm.knm-top .knm-hangul{font-size:clamp(38px,11.5vw,56px)}
+  .knm.knm-top .knm-hanja{font-size:19px}
   .knm-story{margin-top:14px;width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#1a1408!important;
     border:0!important;font-weight:800!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
   .knm-story .ic{color:#1a1408;margin-right:0}
@@ -740,7 +746,7 @@
     S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
   var STG={form_start:'form',form_done:'form_done',teaser_view:'teaser',result_view:'result',paywall_view:'paywall',checkout_open:'checkout',paid_unlock:'paid'};
   /* Meta 픽셀 표준 이벤트 매핑 (값·개인정보 없이 이벤트명만) */
-  var FBQ={form_done:['track','Lead'],result_view:['track','ViewContent'],paywall_view:['trackCustom','PaywallView'],checkout_open:['track','InitiateCheckout'],paid_unlock:['track','Purchase']};
+  var FBQ={form_done:['track','Lead'],paywall_view:['trackCustom','PaywallView']}; /* ViewContent·InitiateCheckout·Purchase는 값·통화를 실어 보내야 해서 fbViewContent()·fbInitiateCheckout()·fbPurchase()가 직접 쏜다 */
   function bucket(){var s=(Date.now()-T0)/1e3;return s<5?'0-5s':s<15?'5-15s':s<30?'15-30s':s<60?'30-60s':s<180?'1-3m':'3m+';}
   function lang(){return String((typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'').slice(0,2);}
   window.trackEvent=function(ev,meta){try{
@@ -806,7 +812,7 @@
     var SC=false;window.addEventListener('scroll',function(){if(SC)return;var h=document.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>=.5){SC=true;trackEvent('scroll_50',{x:bucket()});}},{passive:true});
     /* 결과·결제벽 감지 + 설문 타이밍 */
     var n=0,seenR=0,seenP=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
-      if(r&&r.children.length){trackEvent('result_view');if(!seenR)seenR=Date.now();}
+      if(r&&r.children.length){trackEvent('result_view');if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}}if(!seenR)seenR=Date.now();}
       if(lc){trackEvent('paywall_view');if(!seenP)seenP=Date.now();}
       /* 결과 본 지 10초: 맞았나요? */
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
@@ -1294,7 +1300,21 @@ const GUMROAD_URL_KO='https://choopermarket.gumroad.com/l/wheny-ko'; // 한국�
 function gumroadUrlFor(){return LANG==='ja'?GUMROAD_URL_JA:LANG==='ko'?GUMROAD_URL_KO:GUMROAD_URL;}
 const GUMROAD_PRODUCT_ID='cv20_dCvKpv37pBeh0GDWQ=='; // Gumroad 상품 id(URL 슬러그 cbbokz 아님)
 const LEMON_URL_FALLBACK=''; // 비워두면 Gumroad 사용. (기존 Lemon 링크: https://whenysaju.lemonsqueezy.com/checkout/buy/c5c428f1-6883-428d-9bd0-faa3f57ae3b7)
-let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'gumroad',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
+/* ===== 해외 실결제(기본) = Dodo Payments (Merchant of Record) =====
+   · 상품: Wheny — K-Saju Full Reading (pdt_0Ntxxt6KoTPRzCPkOVQ0n) — USD $4.90 / JPY ¥790 / KRW ₩5,900 통화별 가격
+   · 결제창: https://checkout.dodopayments.com/buy/<상품ID> — 결제 후 ?dodo_payment=success&payment_id=pay_... 로 복귀
+   · 잠금 해제: /api/dodo-verify 가 서버에서 Dodo API로 결제 상태를 확인 → 'dodo:<payment_id>' 증표를 저장(클라 우회 불가)
+   · Gumroad는 폴백(결제가 막힐 때만). 기존 라이선스 키 경로(?gumroad_key=...)는 그대로 유지한다 */
+const DODO_PRODUCT_ID='pdt_0Ntxxt6KoTPRzCPkOVQ0n';
+const DODO_BUY_BASE='https://checkout.dodopayments.com/buy/'+DODO_PRODUCT_ID;
+function dodoCurrency(l){return l==='ko'?'KRW':l==='ja'?'JPY':'USD';}
+function dodoCheckoutUrl(){
+  // 복귀 URL: 화면 언어를 유지한 채 success 로 돌아온다(같은 탭으로 redirected 되면 세션 복원 → 자동 잠금해제)
+  const ret=location.origin+location.pathname+'?dodo_payment=success&lang='+LANG;
+  const q=['redirect_url='+encodeURIComponent(ret),'paymentCurrency='+dodoCurrency(LANG),'showCurrencySelector=false','theme=dark','metadata_lang='+LANG];
+  return DODO_BUY_BASE+'?'+q.join('&');
+}
+let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'dodo',gumroad:GUMROAD_URL,lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
 let _UI_MODE=''; // 화면 가격·결제문구를 마지막으로 그린 결제 경로(portone/gumroad/lemonsqueezy)
 (async function initPay(){
   try{const r=await fetch('/api/reading');
@@ -1357,10 +1377,11 @@ function disclaimerTxt(){return lv(DISCLAIM);}
    · 무료 공개(국내) 또는 이미 결제(PAID_ID)면 어느 provider도 열지 않음. */
 const PG={
   portone:{id:'portone',ready:()=>!!(PAY.on&&PAY.storeId&&PAY.channelKey&&window.PortOne),pay:()=>openPortone()},
-  gumroad:{id:'gumroad',ready:()=>!!checkoutUrl('gumroad'),pay:()=>openGumroad()},
+  dodo:{id:'dodo',ready:()=>!!dodoCheckoutUrl(),pay:()=>openDodo()},
+  gumroad:{id:'gumroad',ready:()=>!!checkoutUrl('gumroad'),pay:()=>openGumroad()}, // 폴백 전용
   lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!checkoutUrl('lemonsqueezy')&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
 };
-function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'gumroad';}
+function checkoutProvider(){const c=PAY.checkout||{};return (c.provider==='lemonsqueezy'&&c.lemonsqueezy)?'lemonsqueezy':'dodo';} // 해외 기본=Dodo, Gumroad는 폴백
 function checkoutUrl(id){const c=PAY.checkout||{};return ((id==='lemonsqueezy'?(c.lemonsqueezy||LEMON_URL_FALLBACK):(LANG==='ja'?GUMROAD_URL_JA:LANG==='ko'?GUMROAD_URL_KO:(c.gumroad||GUMROAD_URL)))||'').trim();}
 function payProviderId(){return (LANG==='ko'&&payReadyKR())?'portone':checkoutProvider();} // 국내 원화 준비됨=PortOne, 그 외(포트원 키 미설정·해외)=Gumroad(또는 Lemon)
 function payProvider(){const p=PG[payProviderId()];return (p&&p.ready())?p:null;}
@@ -1434,9 +1455,39 @@ const LIC_L={
    · localStorage(wheny_access) 보관 → 새로고침·재방문에도 유지 */
 const ACCESS_KEY='wheny_access';
 function providerName(){return payProviderId();}
+/* ===== Meta 픽셀 표준 이벤트 — 값·통화 동봉, 중복 발화 금지 =====
+   · ViewContent: 결과 화면 렌더 시
+   · InitiateCheckout: 결제창이 실제로 열릴 때
+   · Purchase: 결제가 서버에서 확인돼 markPaid() 된 시점, PAID_ID당 1회만(localStorage 가드) */
+function metaMoney(){
+  if(typeof PRICE_KRW==='number'&&LANG==='ko')return {value:PRICE_KRW,currency:'KRW'};
+  if(LANG==='ja')return {value:PRICE_JPY,currency:'JPY'};
+  return {value:PRICE_USD,currency:'USD'};
+}
+function metaTrack(name,params,guardKey){
+  try{
+    if(typeof fbq!=='function')return;
+    if(guardKey){try{if(localStorage.getItem(guardKey))return;localStorage.setItem(guardKey,'1');}catch(e){}}
+    fbq('track',name,params||{});
+  }catch(e){}
+}
+function fbViewContent(){
+  const m=metaMoney();
+  metaTrack('ViewContent',{content_name:'Wheny K-Saju Reading',content_category:LANG,content_ids:['wheny-reading'],content_type:'product',value:m.value,currency:m.currency});
+}
+function fbInitiateCheckout(via){
+  const m=metaMoney();
+  metaTrack('InitiateCheckout',{content_name:'Wheny — K-Saju Full Reading',content_category:LANG,content_ids:[(via==='gumroad'?'wheny-reading-gumroad':'wheny-reading')],content_type:'product',num_items:1,value:m.value,currency:m.currency});
+}
+function fbPurchase(){
+  if(!PAID_ID)return;
+  const m=metaMoney();
+  metaTrack('Purchase',{content_name:'Wheny — K-Saju Full Reading',content_category:LANG,content_ids:['wheny-reading'],content_type:'product',num_items:1,value:m.value,currency:m.currency},'meta_purchased_'+PAID_ID);
+}
 function markPaid(id,info){
   if(!id)return;PAID_ID=id;
   try{localStorage.setItem(ACCESS_KEY,JSON.stringify({id,via:(info&&info.via)||providerName(),email:(info&&info.email)||'',ts:Date.now()}));}catch(e){}
+  if(typeof fbPurchase==='function'){try{fbPurchase();}catch(e){}}
   if((info&&info.via)==='gumroad')gumroadOverlayClose(); // 키 검증 성공 → 열려 있던 결제 오버레이 정리
   document.querySelectorAll('.lockcard').forEach(e=>e.remove());
   document.querySelectorAll('.lockblur').forEach(e=>e.classList.remove('lockblur'));
@@ -1446,8 +1497,27 @@ function clearPaid(){PAID_ID=null;try{localStorage.removeItem(ACCESS_KEY);}catch
 function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)||'null');if(a&&a.id){PAID_ID=a.id;return a;}}catch(e){}return null;}
 function payNote(){
   if(payProviderId()==='portone')return ''; // 국내 원화(PortOne) — 결제창이 원화·한국어라 안내 불필요
+  if(payProviderId()==='dodo'){
+    const d={ko:'Dodo Payments 안전 결제창에서 카드·PayPal로 결제해요. 결제가 끝나면 자동으로 돌아와 잠금이 풀려요.',en:'Secure checkout by Dodo Payments — card or PayPal, one-time payment. You come back here automatically and the reading unlocks.',ja:'Dodo Paymentsの安全な決済画面でカードまたはPayPalでお支払いください。決済後は自動で戻り、ロックが解除されます。',zh:'在 Dodo Payments 安全收银台用银行卡或 PayPal 付款，完成后自动返回并解锁。'}[LANG]||'Secure checkout by Dodo Payments — card or PayPal, one-time payment.';
+    return `<div class="lc-pay-note">${d}</div>`;
+  }
   const t=({ko:'다음 화면은 Gumroad 결제예요 — 카드나 PayPal로 5,900원을 결제하면 라이선스 키가 나옵니다. 아래에 키를 붙여넣으면 바로 열립니다.',ja:'次は決済画面です。メールとカードを入力するだけ（価格は日本円で表示されます）',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card · price shown in your local currency'})[LANG]||'Secure checkout by Gumroad — just your email and card · price shown in your local currency';
   return `<div class="lc-pay-note">${t}</div>`;
+}
+/* 결제가 안 될 때만 보이는 Gumroad 폴백 링크(기본 결제는 Dodo) */
+const FB_L={
+  ko:{q:'결제가 안 되나요?',b:'Gumroad로 결제'},
+  en:{q:'Having trouble paying?',b:'Pay via Gumroad'},
+  ja:{q:'決済がうまくいかない方は',b:'Gumroadで決済'},
+  zh:{q:'付款遇到问题？',b:'用 Gumroad 付款'}
+};
+function paySecureLabel(){
+  return payProviderId()==='dodo'?({ko:'안전 결제 · Dodo Payments',en:'Secure checkout · Dodo Payments',ja:'安全決済 · Dodo Payments',zh:'安全支付 · Dodo Payments'}[LANG]||'Secure checkout · Dodo Payments'):lv(LIC_L).secure;
+}
+function gumroadFallbackHTML(){
+  if(payProviderId()==='portone')return '';
+  const T=FB_L[LANG]||FB_L.en;
+  return `<p class="lc-fb"><span>${T.q}</span> <button type="button" class="lc-fb-btn" onclick="openGumroad()">${T.b} · ${({ko:won(PRICE_KRW),ja:'¥'+PRICE_JPY.toLocaleString('ja-JP')}[LANG])||('$'+PRICE_USD.toFixed(2))} →</button></p>`;
 }
 function pickG(b){const s=document.getElementById('gender');if(!s)return;s.value=b.getAttribute('data-g');s.dispatchEvent(new Event('change',{bubbles:true}));const g=document.getElementById('gbtn');if(g){g.classList.remove('need');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});}const m=document.getElementById('gmsg');if(m)m.textContent='';}
 function gumroadCheckoutUrl(){const u=checkoutUrl('gumroad');if(!u)return '';return u+(u.includes('?')?'&':'?')+'wanted=true';}
@@ -1531,6 +1601,7 @@ function openGumroad(){
     openLicenseBox(T.overlayFallback);                          // 클릭 자체가 실패한 경우만 대체 안내
   }
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'gumroad',overlay:tried});}catch(e){}}
+  try{fbInitiateCheckout('gumroad');}catch(e){}
   return false; // 결제 완료(라이선스 키 검증) 전에는 잠금 유지
 }
 async function verifyLicense(src){
@@ -1603,9 +1674,84 @@ function openLemonsqueezy(){
     try{window.LemonSqueezy.Url.Open(u+(u.includes('?')?'&':'?')+'embed=1');}
     catch(e){resolve(false);} });
 }
+// ── Dodo Payments(해외 기본) — 안전결제창을 새 탭으로 열어 현재 화면(리포트)은 그대로 둔다 ──
+const DODOTXT={
+  ko:{opened:'결제 화면을 새 탭으로 열었어요. 결제를 마치면 이 화면이 자동으로 열려요.',popup:'결제 화면으로 이동해요. 결제를 마치면 이 페이지로 돌아오면 잠금이 풀려 있어요.',checking:'결제 내역을 확인하고 있어요…',paid:'결제가 확인됐어요! 이제 전체 리딩이 열려 있어요. 사주를 다시 열면 잠금 없이 바로 보입니다.',canceled:'결제가 취소됐거나 실패했어요. 다시 시도하시려면 아래 버튼을 눌러주세요.',failed:'결제를 확인하지 못했어요. 결제가 빠져나갔다면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',unavailable:'결제 확인 서버가 잠시 응답하지 않아요. 1분 뒤 다시 시도하시거나 choopermarket1@gmail.com 으로 알려주세요.'},
+  en:{opened:'Checkout opened in a new tab. Once you pay, this screen unlocks automatically.',popup:'Taking you to the secure checkout. After paying, come back to this page and the reading is unlocked.',checking:'Checking your payment…',paid:'Payment confirmed! Your full reading is unlocked — reopen it and everything shows.',canceled:'The payment was canceled or failed. Try again with the button below.',failed:'We couldn’t confirm the payment. If you were charged, email choopermarket1@gmail.com and we’ll unlock it right away.',unavailable:'Our payment check is briefly unavailable. Try again in a minute, or email choopermarket1@gmail.com.'},
+  ja:{opened:'決済画面を新しいタブで開きました。お支払いが済むとこの画面が自動で開きます。',popup:'決済画面に移動します。お支払い後このページに戻ると、ロックが解除されています。',checking:'お支払いを確認しています…',paid:'お支払いを確認しました。完全版が開いています。もう一度開くとロックなしで見られます。',canceled:'決済がキャンセルされたか失敗しました。下のボタンからもう一度お試しください。',failed:'お支払いを確認できませんでした。請求済みの場合は choopermarket1@gmail.com までご連絡ください。',unavailable:'決済確認が一時的に利用できません。1分後にもう一度お試しください。'},
+  zh:{opened:'已在新标签页打开结算。付款完成后此页面会自动解锁。',popup:'正在前往安全收银台。付款后回到此页面即可解锁。',checking:'正在核对付款…',paid:'付款已确认，完整解读已解锁。重新打开即可查看。',canceled:'付款已取消或失败，请点击下方按钮重试。',failed:'未能确认付款。若已扣款，请发邮件到 choopermarket1@gmail.com，我们会立即解锁。',unavailable:'付款核对暂时不可用，请稍后一分钟再试。'}
+};
+function dodoTxt(k){const m=DODOTXT[LANG]||DODOTXT.en;return m[k]||m.failed;}
+function dodoBanner(msg){
+  if(!msg)return;
+  let el=document.getElementById('dodoBanner');
+  if(!el){el=document.createElement('div');el.id='dodoBanner';el.className='dodo-banner';
+    el.innerHTML='<span></span><button type="button" aria-label="close">✕</button>';
+    el.querySelector('button').onclick=function(){el.remove();};
+    document.body.appendChild(el);}
+  el.querySelector('span').textContent=msg;
+}
+function dodoNotice(msg){
+  const card=document.querySelector('.lockcard');
+  if(!card){if(msg)dodoBanner(msg);return;}
+  let el=document.getElementById('dodoNotice');
+  if(!el){el=document.createElement('p');el.id='dodoNotice';el.className='lc-dodo-status';
+    const b=card.querySelector('.lockcard-btn');
+    if(b&&b.parentNode)b.parentNode.insertBefore(el,b.nextSibling);else card.appendChild(el);}
+  el.textContent=msg||'';el.style.display=msg?'block':'none';
+}
+async function verifyDodoPayment(pid){
+  try{
+    const r=await fetch('/api/dodo-verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payment_id:pid})});
+    if(!r.ok)return {valid:false,reason:'unavailable'};
+    return await r.json();
+  }catch(e){return {valid:false,reason:'error'};}
+}
+function openDodo(){
+  const url=dodoCheckoutUrl();
+  if(!url){alert(pl('preparing'));return false;}
+  if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'dodo'});}catch(e){}}
+  try{fbInitiateCheckout('dodo');}catch(e){}
+  let w=null;
+  try{w=window.open(url,'_blank','noopener');}catch(e){}
+  if(!w){ // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
+    dodoNotice(dodoTxt('popup'));
+    location.href=url;
+    return false;
+  }
+  dodoNotice(dodoTxt('opened'));
+  return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
+}
+// 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
+async function initDodoReturn(){
+  const pid=(QS.get('payment_id')||'').trim();
+  const st=(QS.get('dodo_payment')||QS.get('status')||'').toLowerCase();
+  if(!pid&&!st)return;
+  try{const u=new URL(location.href);['dodo_payment','payment_id','status','email','license_key'].forEach(p=>u.searchParams.delete(p));history.replaceState({},'',u.pathname+u.search+(u.hash||''));}catch(e){}
+  if(!pid){dodoBanner(dodoTxt('canceled'));return;}
+  dodoNotice(dodoTxt('checking'));
+  const v=await verifyDodoPayment(pid);
+  if(v&&v.valid){
+    markPaid('dodo:'+pid,{via:'dodo',email:v.email||''});
+    dodoNotice('');
+    let restored=false;
+    try{if(localStorage.getItem(SESS_KEY)){restoreSession();restored=true;}}catch(e){}
+    if(restored){afterUnlock();}else{dodoBanner(dodoTxt('paid'));}
+    return;
+  }
+  const soft=v&&(v.reason==='unavailable'||v.reason==='error'||v.reason==='unconfigured');
+  dodoBanner(soft?dodoTxt('unavailable'):dodoTxt('failed'));
+}
+// 다른 탭(결제 탭)에서 잠금해제 증표가 저장되면 이 탭도 자동으로 열린다
+window.addEventListener('storage',function(e){
+  if(!e||e.key!==ACCESS_KEY||!e.newValue)return;
+  try{const a=JSON.parse(e.newValue);if(a&&a.id){PAID_ID=a.id;afterUnlock();}}catch(_){}
+});
 // ── PortOne 카드결제(국내) ──
 async function openPortone(){
   if(!window.PortOne||!PAY.storeId||!PAY.channelKey){alert(pl('preparing'));return false;}
+  if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'portone'});}catch(e){}}
+  try{fbInitiateCheckout('portone');}catch(e){}
   try{
     const pid='wheny-'+Date.now()+'-'+Math.random().toString(36).slice(2,9);
     const r=await PortOne.requestPayment({
@@ -1676,8 +1822,9 @@ function lockCTA(){
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
   <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>${payNote()}
+  ${gumroadFallbackHTML()}
   ${licenseBoxHTML()}
-  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${payProviderId()==='portone'?'':`<span>✓ ${lv(LIC_L).secure}</span>`}</div>
+  <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${payProviderId()==='portone'?'':`<span>✓ ${paySecureLabel()}</span>`}</div>
   <p class="lockcard-disc">${disclaimerTxt()}</p>
 </div>`;
 }
@@ -2585,16 +2732,16 @@ function koreanName(d,chart,해석){
     const surRow=(()=>{
       const mS=_surMean(), elw=sur.el?L.elword(sur.el):'';
       const rom=sur.k?(LANG==='ja'?koToKata(sur.k):(sur.r||'')):'';
-      return `<div class="knm-c knm-sur"><b>${sur.h}</b><div><span>${[sur.k,rom].filter(Boolean).join(' · ')}</span>${mS?`<em>${mS}</em>`:''}${elw?`<i>${elw}</i>`:''}</div><span class="knm-role">${roleL}</span></div>`;
+      return `<div class="knm-c knm-sur"><b>${sur.k}</b><div><span>${sur.h}${rom?` · ${rom}`:''}</span>${mS?`<em>${mS}</em>`:''}${elw?`<i>${elw}</i>`:''}</div><span class="knm-role">${roleL}</span></div>`;
     })();
     const charHtml=[c1,c2].map(c=>{
       const el=Object.keys(KNAME_HANJA).find(k=>KNAME_HANJA[k].some(x=>x.h===c.h));
       const mean=ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e); // JA·ZH는 현지어 뜻(영어 뜻풀이가 남지 않게)
-      return `<div class="knm-c"><b>${c.h}</b><div><span>${c.k} · ${LANG==='ja'?koToKata(c.k):c.r}</span><em>${mean}</em><i>${L.elword(el)}</i></div></div>`;
+      return `<div class="knm-c"><b>${c.k}</b><div><span>${c.h} · ${LANG==='ja'?koToKata(c.k):c.r}</span><em>${mean}</em><i>${L.elword(el)}</i></div></div>`;
     }).join('');
     return `<div class="block knm knm-top" id="sec-name" style="--tc:var(--gold)"><div class="knm-kick">${kickL}</div><h3>${L.title}</h3>
       <p class="knm-sub">${src}${L.sub}</p>
-      <div class="knm-name"><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-roman">${LANG==='ja'?kata:(LANG==='zh'?`韩语读音 · ${roman}`:roman)}</div></div>
+      <div class="knm-name"><div class="knm-hangul">${sur.k}${gk}</div><div class="knm-hanja">${sur.h}${gh}</div><div class="knm-roman">${LANG==='ja'?kata:(LANG==='zh'?`韩语读音 · ${roman}`:roman)}</div></div>
       <div class="knm-chars">${surRow}${charHtml}</div>
       <p class="knm-why"><b>${L.why}</b> ${whyTxt}</p>
       <button class="share knm-story" onclick="storyShare('name')">${IC.cam}${shareL}</button>
@@ -3305,21 +3452,22 @@ function buildNameStory(){
   const {c,x}=_storyBase();
   x.fillStyle='#f6dfa4';x.font=_fSans(30,700);x.fillText(S.kick,540,214);
   x.fillStyle='#d0ccc2';x.font=_fSans(28,400);x.fillText(S.sub,540,264);
-  // 한자 이름 — 큰 금박 (글자별 배치: 폰트 폭이 달라도 절대 겹치지 않게)
-  const han=k.sur.h+k.gh, hc=[...han];
-  const fs=hc.length>=4?172:(hc.length===3?206:236);
+  // 한글 이름 — 큰 금박 메인 (글자별 배치: 폰트 폭이 달라도 절대 겹치지 않게). 한자는 아래 보조 크기로 내린다
+  const han=k.sur.k+k.gk, hc=[...han];
+  const fs=hc.length>=4?148:(hc.length===3?180:206);
   x.font=_fSerif(fs,700);
-  const gg=x.createLinearGradient(0,380,0,620);
+  const gg=x.createLinearGradient(0,400,0,640);
   gg.addColorStop(0,'#fff8e2');gg.addColorStop(.55,'#fff1cc');gg.addColorStop(1,'#f6dfa4');
   x.fillStyle=gg;
   x.textAlign='left'; // 중앙정렬 대신 직접 가운데로 — CJK 폴백에서 글자가 몰리는 현상 방지
-  const ws=hc.map(ch=>x.measureText(ch).width), g=fs*0.14;
+  const ws=hc.map(ch=>x.measureText(ch).width), g=fs*0.10;
   const tot=ws.reduce((a,b)=>a+b,0)+g*(hc.length-1);
   let hx=540-tot/2;
-  hc.forEach((ch,i)=>{x.fillText(ch,hx,600);hx+=ws[i]+g;});
+  hc.forEach((ch,i)=>{x.fillText(ch,hx,614);hx+=ws[i]+g;});
   x.textAlign='center';
-  x.fillStyle='#ece4d3';x.font=_fSerif(94,500);x.fillText(k.sur.k+k.gk,540,724);
-  x.fillStyle='#f6dfa4';x.font=_fDisp(58,500);x.fillText(k.roman,540,806);
+  const hanja=k.sur.h+k.gh;
+  x.fillStyle='#e6cf9a';x.font=_fSerif(hanja.length>=4?60:68,600);x.fillText(hanja,540,714);
+  x.fillStyle='#f6dfa4';x.font=_fDisp(52,500);x.fillText(k.roman,540,790);
   x.fillStyle='rgba(201,169,97,.28)';x.fillRect(300,864,480,1);
   // 글자별 풀이 — 성씨 행을 맨 위에 함께(이름 2글자와 같은 형식)
   let cy=922;
@@ -3327,8 +3475,8 @@ function buildNameStory(){
   const rows=[{h:k.sur.h,k:k.sur.k,r:k.sur.r||'',m:(ko?(k.sur.m||''):(k.sur.e||'')),el:k.sur.el||'',sur:true},{h:k.c1.h,k:k.c1.k,r:k.c1.r,m:(ko?k.c1.m:k.c1.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c1.h))||''},{h:k.c2.h,k:k.c2.k,r:k.c2.r,m:(ko?k.c2.m:k.c2.e),el:Object.keys(KNAME_HANJA).find(kk=>KNAME_HANJA[kk].some(z=>z.h===k.c2.h))||''}];
   rows.forEach(ch=>{
     x.textAlign='left';
-    x.fillStyle='#fff1cc';x.font=_fSerif(76,700);x.fillText(ch.h,200,cy+20);
-    x.fillStyle='#f2ecdd';x.font=_fSans(38,700);x.fillText((ch.sur?rolePfx:'')+ch.k+' · '+ch.r,330,cy-8);
+    x.fillStyle='#fff1cc';x.font=_fSerif(66,700);x.fillText(ch.k,200,cy+20);
+    x.fillStyle='#f2ecdd';x.font=_fSans(34,700);x.fillText((ch.sur?rolePfx:'')+ch.h+' · '+ch.r,320,cy-8);
     x.fillStyle='#d0ccc2';x.font=_fSans(26,400);
     x.fillText((ch.m||'')+'  ·  '+(((KNAME_EL[ch.el]||{})[ko?'ko':'en'])||''),330,cy+34);
     x.textAlign='center';
@@ -3840,6 +3988,7 @@ applyLang(LANG);markLang(LANG);
 _UI_MODE=payProviderId(); // 첫 렌더에 쓰인 결제 경로 기록(포트원 키가 도착하면 syncPayUI가 다시 그린다)
 restoreAccess();      // 이 기기에서 이미 잠금해제한 기록(localStorage) 복원 — 첫 렌더 전에 적용
 initLicenseFromUrl(); // ?gumroad_key=... 로 돌아온 경우 자동 검증·잠금해제
+initDodoReturn();      // Dodo 결제 후 ?payment_id=pay_... 로 돌아온 경우 서버 검증·잠금해제
 initPortoneReturn();  // PortOne 모바일 결제 후 ?paymentId=... 로 돌아온 경우 잠금해제 저장
 </script>
 <style>
@@ -5059,9 +5208,10 @@ function spScene(i){
     var hanja=kn.sur&&kn.gh?(kn.sur.h+kn.gh):'';
     var hangul=kn.sur&&kn.gk?(kn.sur.k+kn.gk):'';
     var romL=(LANG==='ja'&&kn.kata)?kn.kata:(kn.roman||'');
-    var sub=[(ko||LANG==='en')?hangul:'',romL].filter(Boolean).join(' · ');
+    var mainName=hangul||hanja; // 메인은 한글 이름(한자는 보조)
+    var sub=[(hangul&&hanja?hanja:''),romL].filter(Boolean).join(' · ');
     sb.innerHTML='<div class="sp-scene"><div class="sp-badge">'+(L.n||'YOUR KOREAN NAME')+'</div>'+
-      (hanja?'<div class="sp-hanja">'+hanja+'</div>':'')+
+      (mainName?'<div class="sp-hanja">'+spEsc(mainName)+'</div>':'')+
       (sub?'<div class="sp-rom">'+spEsc(sub)+'</div>':'')+
       (msg?'<p class="sp-msg" id="spText">'+msg+'</p>':'<p class="sp-msg" id="spText">'+(kn.els||'')+'</p>')+'</div>';
   }else{

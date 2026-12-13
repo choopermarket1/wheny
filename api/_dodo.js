@@ -1,0 +1,78 @@
+// _dodo.js — 해외 실결제(Dodo Payments) 검증 공용 모듈
+// 쓰는 곳: api/reading.js(유료 콘텐츠 잠금 확인) · api/dodo-verify.js(결제 복귀 검증)
+//
+// Dodo Payments는 Merchant of Record라 결제 상태의 기준은 Dodo API다.
+//   GET https://live.dodopayments.com/payments/{payment_id}
+//   Authorization: Bearer <DODO_API_KEY>   (라이브 키는 dodo_live_... 로 시작)
+// → { payment_id, status, total_amount, currency, customer:{email}, product_cart:[{product_id}], refund_status, metadata }
+//
+// 환경변수
+//   DODO_API_KEY      (필수) 라이브 결제 읽기 권한 키 — Vercel 프로젝트 환경변수에 넣는다
+//   DODO_PRODUCT_ID   (선택) 기본 pdt_0Ntxxt6KoTPRzCPkOVQ0n (Wheny — K-Saju Full Reading)
+//   DODO_API_BASE     (선택) 기본 https://live.dodopayments.com (테스트는 https://test.dodopayments.com)
+//
+// ⚠ 키가 없으면 reason:'unconfigured' → 프론트는 "결제 확인 서버 준비 중" 안내를 띄우고,
+//   서버(reading.js)는 503을 돌려 유료 콘텐츠를 열지 않는다(무료 개방 사고 방지).
+
+export const DODO_PRODUCT_ID = process.env.DODO_PRODUCT_ID || "pdt_0Ntxxt6KoTPRzCPkOVQ0n";
+const BASE = process.env.DODO_API_BASE || "https://live.dodopayments.com";
+
+const TTL_OK = 10 * 60 * 1000; // 성공은 10분 캐시(같은 결제로 매 요청 Dodo를 때리지 않게)
+const TTL_NG = 60 * 1000;      // 실패·미확정은 1분만 캐시(결제 완료 직후 재시도 가능)
+const CACHE = new Map();
+const MAX_CACHE = 3000;
+
+function cacheGet(id) {
+  const hit = CACHE.get(id);
+  if (!hit) return null;
+  if (Date.now() - hit.ts > (hit.res.valid ? TTL_OK : TTL_NG)) { CACHE.delete(id); return null; }
+  return hit.res;
+}
+function cacheSet(id, res) {
+  if (CACHE.size > MAX_CACHE) CACHE.clear();
+  CACHE.set(id, { ts: Date.now(), res });
+}
+
+/**
+ * Dodo 결제 1건 검증.
+ * @returns {Promise<{valid:boolean, reason:string, email?:string, amount?:number, currency?:string, product?:string}>}
+ *   reason: ok | empty | malformed | unconfigured | not_found | unpaid | refunded | other_product | unavailable | error
+ */
+export async function verifyDodoPayment(paymentId) {
+  const id = String(paymentId || "").trim();
+  if (!id) return { valid: false, reason: "empty" };
+  if (!/^pay_[A-Za-z0-9]{6,64}$/.test(id)) return { valid: false, reason: "malformed" };
+  const cached = cacheGet(id);
+  if (cached) return cached;
+
+  const key = process.env.DODO_API_KEY;
+  if (!key) return { valid: false, reason: "unconfigured" };
+
+  let res;
+  try {
+    const r = await fetch(BASE + "/payments/" + encodeURIComponent(id), {
+      headers: { Authorization: "Bearer " + key, Accept: "application/json" },
+    });
+    if (r.status === 404) res = { valid: false, reason: "not_found" };
+    else if (r.status === 401 || r.status === 403) res = { valid: false, reason: "unconfigured" };
+    else if (!r.ok) res = { valid: false, reason: "unavailable" };
+    else {
+      const p = await r.json();
+      const status = String(p && p.status || "");
+      const email = (p && p.customer && p.customer.email) || "";
+      const amount = Number(p && p.total_amount) || 0;
+      const currency = (p && p.currency) || "";
+      const cart = Array.isArray(p && p.product_cart) ? p.product_cart : [];
+      const products = cart.map((x) => x && x.product_id).filter(Boolean);
+      if (status !== "succeeded") res = { valid: false, reason: "unpaid", status };
+      else if (p && p.refund_status === "full") res = { valid: false, reason: "refunded" };
+      else if (products.length && !products.includes(DODO_PRODUCT_ID)) res = { valid: false, reason: "other_product" };
+      else if (amount <= 0) res = { valid: false, reason: "unpaid", status };
+      else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "" };
+    }
+  } catch (e) {
+    return { valid: false, reason: "unavailable" }; // 네트워크 오류는 캐시하지 않는다
+  }
+  cacheSet(id, res);
+  return res;
+}

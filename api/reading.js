@@ -9,6 +9,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { verifyGumroadKey, GUMROAD_PRODUCT_ID } from "./_gumroad.js";
+import { verifyDodoPayment } from "./_dodo.js";
 import { createHash } from "crypto";
 // 외국어 리포트 한글 혼입 차단 — ① 넘기기 전 명식 현지화 ② 나온 글의 한글 사전 치환·제거
 // (2026-12-12 18:52 /ja "양자리の太陽と물고기자리の月" 사고의 원인 제거)
@@ -73,6 +74,18 @@ async function verifyPayment(paymentId, lang, country) {
     if (v.reason === "refunded" || v.reason === "chargebacked" || v.reason === "cancelled")
       return { ok: false, code: 402, msg: ko ? "환불·취소된 결제예요. 다시 결제해주세요." : "This purchase was refunded or cancelled — please purchase again." };
     return { ok: false, code: 402, msg: ko ? "라이선스 키가 유효하지 않아요. 영수증의 키를 확인해주세요." : "That license key is not valid. Please check the key on your Gumroad receipt." };
+  }
+  // 1-b) 해외 기본 결제: 'dodo:<payment_id>' → Dodo API로 결제 상태 실검증(클라 우회 불가). Dodo가 MoR이라 Dodo만이 기준.
+  const d = /^dodo:(.+)$/.exec(String(paymentId || "").trim());
+  if (d) {
+    const ko = !lang || lang === "ko";
+    const v = await verifyDodoPayment(d[1]);
+    if (v.valid) return { ok: true, via: "dodo" };
+    if (v.reason === "unconfigured" || v.reason === "unavailable")
+      return { ok: false, code: 503, msg: ko ? "결제 확인이 잠시 안 돼요. 잠시 후 다시 시도해주세요." : "Payment check is temporarily unavailable. Please try again in a minute." };
+    if (v.reason === "refunded")
+      return { ok: false, code: 402, msg: ko ? "환불된 결제예요. 다시 결제해주세요." : "This payment was refunded — please purchase again." };
+    return { ok: false, code: 402, msg: ko ? "결제가 아직 확인되지 않았어요. 결제를 마친 뒤 다시 열어주세요." : "We couldn’t confirm that payment. Please finish the payment and reopen this page." };
   }
   // 2) 해외 접속인데 라이선스 키가 없음 → $4.90 잠금 (언어 무관. 단 국내 포트원 결제가 켜져 있고 결제건이 오면 3)에서 검증)
   if (!isKR(country, lang) && !GUMROAD_FREE && !(process.env.PORTONE_API_SECRET && paymentId))
