@@ -1737,7 +1737,6 @@ function openDodo(){
   fetchDodoSession().then(u=>{ if(!go(u||fallback)){ try{w.close();}catch(e){} dodoNotice(dodoTxt('failed')); } });
   return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
 }
-}
 // 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
 async function initDodoReturn(){
   const pid=(QS.get('payment_id')||'').trim();
