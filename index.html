@@ -92,6 +92,40 @@
   .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
   /* 영문 히어로 부제 — 광고 문구와 이어지는 한 줄(한국어·일본어·중국어 화면에는 없음) */
   .hero-sub{color:#d6cfbe;font-size:13px;line-height:1.55;margin:9px auto 0;max-width:330px;word-break:keep-all;padding:0 4px}
+  /* ── 첫 화면 결과 예시(샘플) 카드 — 폼보다 먼저 "내가 뭘 받는지"를 보여준다(광고 유입 96%가 폼 앞에서 이탈) ── */
+  .smp{position:relative;margin:15px 0 13px;padding:13px 15px 11px;border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:18px;overflow:hidden;
+    background:radial-gradient(120% 130% at 84% -25%, rgba(231,211,161,.17), transparent 58%),linear-gradient(180deg,#191820,#101015);
+    box-shadow:0 18px 44px -32px rgba(0,0,0,.95), inset 0 1px 0 rgba(231,211,161,.08)}
+  .smp-kick{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .smp-kick i{font-style:normal;letter-spacing:.04em;color:#8f897b;font-weight:700;text-transform:none}
+  .smp-main{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+  .smp-nm{font-family:"Noto Serif KR",serif;font-size:25px;font-weight:900;color:#fff1cc;line-height:1.1;letter-spacing:.03em}
+  .smp-hz{font-size:10.5px;color:var(--gold2);letter-spacing:.3em;margin-top:4px}
+  .smp-rm{font-size:10.5px;color:#a8a296;margin-top:3px;line-height:1.3}
+  .smp-badge{flex:none;margin-left:auto;text-align:right;font-size:9.5px;color:#8f897b;line-height:1.3}
+  .smp-badge b{display:block;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.04em}
+  .smp-rows{display:grid;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(201,169,97,.16)}
+  .smp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;color:#cfc9bb}
+  .smp-row b{font-weight:800;color:#f6dfa4;letter-spacing:.02em}
+  .smp-row.lk b{color:#8f897b;font-weight:600}
+  .smp-fog{filter:blur(3.6px);opacity:.75}
+  .smp-cap{margin:8px 0 0;font-size:10.5px;color:#8f897b;line-height:1.45}
+  @media(max-width:430px){.smp{padding:12px 14px 10px}.smp-nm{font-size:23px}}
+  /* ── 결과 화면 하단 고정 CTA(스티키 바) — 결과가 길어 결제버튼을 못 보는 문제(결제벽 24명→클릭 0명) ── */
+  .cta-bar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:890;display:none;justify-content:center;pointer-events:none;transition:transform .25s,opacity .25s}
+  .cta-bar.on{display:flex}
+  .cta-in{pointer-events:auto;width:min(600px,100%);margin:0 10px;display:flex;align-items:center;gap:10px;padding:9px 9px 9px 15px;border-radius:15px;
+    background:rgba(17,17,22,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--gold) 46%,transparent);box-shadow:0 16px 38px -14px rgba(0,0,0,.9)}
+  .cta-t{flex:1;min-width:0}
+  .cta-t b{display:block;font-size:13px;color:#fff1cc;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cta-t span{display:block;margin-top:2px;font-size:10.5px;color:#a8a296;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cta-b{flex:none;border:0;border-radius:11px;padding:11px 15px;min-height:44px;font:inherit;font-weight:800;font-size:13.5px;color:#1a1408;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 20px -10px rgba(231,211,161,.8)}
+  .cta-b[disabled]{opacity:.72;cursor:default}
+  body.cta-on{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+  body.wx-has-bar.cta-on{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  body.wx-has-bar.wx-nobar.cta-on{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+  body.cta-on .flash{bottom:calc(152px + env(safe-area-inset-bottom))!important}
 
   /* ── 카드 ── */
   .card{background:linear-gradient(180deg,var(--card),var(--ink2));
@@ -758,7 +792,7 @@
     S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
   var STG={form_start:'form',form_done:'form_done',teaser_view:'teaser',result_view:'result',paywall_view:'paywall',checkout_open:'checkout',paid_unlock:'paid'};
   /* Meta 픽셀 표준 이벤트 매핑 (값·개인정보 없이 이벤트명만) */
-  var FBQ={form_done:['track','Lead'],paywall_view:['trackCustom','PaywallView']}; /* ViewContent·InitiateCheckout·Purchase는 값·통화를 실어 보내야 해서 fbViewContent()·fbInitiateCheckout()·fbPurchase()가 직접 쏜다 */
+  var FBQ={paywall_view:['trackCustom','PaywallView']}; /* Lead·ViewContent·InitiateCheckout·Purchase는 값·통화를 실어 보내야 해서 아래 fbLead()·fbViewContent()·fbInitiateCheckout()·fbPurchase()가 직접 쏩니다 */
   function bucket(){var s=(Date.now()-T0)/1e3;return s<5?'0-5s':s<15?'5-15s':s<30?'15-30s':s<60?'30-60s':s<180?'1-3m':'3m+';}
   function lang(){return String((typeof LANG!=='undefined'&&LANG)||document.documentElement.lang||'').slice(0,2);}
   window.trackEvent=function(ev,meta){try{
@@ -766,6 +800,8 @@
     if(STG[ev])STAGE=STG[ev];
     if(!meta.every){var k='wt:'+D+':'+ev+(x?':'+x:'');if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}
     if(FBQ[ev]&&typeof fbq==='function'){try{fbq(FBQ[ev][0],FBQ[ev][1]);}catch(e){}}
+    /* 폼 완료 = Lead. 아래 매핑표 대신 직접 쏜다(값·통화 동봉 + 하루 1회 dedupe 방해 없이) */
+    if(ev==='form_done'&&typeof fbLead==='function'){try{fbLead();}catch(e){}}
     var b=JSON.stringify({e:ev,l:lang(),s:S,v:(meta&&meta.via)||'',x:x});
     if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));
     else fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});
@@ -808,6 +844,7 @@
     if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
   }catch(e){}}
   window.addEventListener('load',function(){trackEvent('visit');
+    if(typeof watchCta==='function'){try{watchCta();}catch(e){}}
     /* 언어 전환 시 아직 안 누른 설문 문구를 현재 언어로 다시 그림(영어 설문이 한국어 화면에 남던 문제) */
     window.refreshSurveyLang=function(){try{var L2=SV[lang()]||SV.en;(window._SVQ||[]).forEach(function(r){
       var d=r.node;if(!d||!d.isConnected||d.dataset.answered==='1')return;
@@ -830,6 +867,7 @@
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
       /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
       if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false,payReact);
+      if(typeof updateCta==='function'){try{updateCta();}catch(e){}} // 결과/잠금 상태가 바뀌면 하단 고정 CTA도 따라온다
       /* 30초 지나도 입력 시작 안 함: 뭐가 걸렸어요? */
       if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false);
       if(++n>400)clearInterval(t);},1500);});
@@ -874,6 +912,9 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
 
   <!-- 틱톡(@wheny.owl) 유입 배지 — ?ref=tiktok 일 때만 한 줄 -->
   <div id="astraBadge"></div>
+
+  <!-- 결과 예시 카드: H1 아래·입력폼 위. "생년월일부터 넣어라"보다 "이런 걸 받는다"를 먼저 보여준다(applyLang이 언어별로 채움) -->
+  <div id="sampleCard"></div>
 
   <!-- 사주가 처음인 해외 유저용 안내 — 접힌 상태 1줄(필요할 때만 펼침). 첫 화면의 CTA를 가리지 않게 입력카드 뒤로 옮겼다 -->
 
@@ -982,6 +1023,13 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
 
   <div id="result"></div>
 
+  <!-- 결과 화면에만 뜨는 하단 고정 결제 CTA(텍스트는 updateCta()가 언어별로 채움) -->
+  <div id="ctaBar" class="cta-bar" role="region" aria-label="Unlock full reading">
+    <div class="cta-in">
+      <div class="cta-t"><b id="ctaTitle"></b><span id="ctaSub"></span></div>
+      <button type="button" class="cta-b" id="ctaBtn" onclick="unlock()"></button>
+    </div>
+  </div>
   <div class="note" id="disclaimer">
     명식·대운·별자리는 실제 <b>만세력·천문 계산값</b>입니다.<br>
     음력은 근사 변환(윤달 경계년은 공식 절기 데이터로 보정).<br>
@@ -999,10 +1047,10 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
         <div style="font-size:18px;font-weight:800">Wheny 정밀 사주 리포트</div>
         <div style="color:#cfc9bb;font-size:13.5px;margin-top:6px;line-height:1.6">선생님이 명식(사주)과 서양 점성술을 선택한 캐릭터의 말투로 해석해 <b style="color:#c7bfa9">연애·결혼·재물·직업·건강·타이밍</b>을 상세히 짚어드립니다. 후속 질문·궁합 포함, 결제 즉시 온라인 제공되는 디지털 콘텐츠입니다.</div>
       </div>
-      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900원</span><div style="color:#cfc9bb;font-size:12px;margin-top:2px">부가세 포함 · 1회 결제 · 카드/PayPal</div></div>
+      <div style="text-align:right;white-space:nowrap"><span style="font-size:33px;font-weight:800;color:#e7d3a1;letter-spacing:-.01em;font-variant-numeric:tabular-nums">5,900원</span><div style="color:#cfc9bb;font-size:12px;margin-top:2px">부가세 포함 · 1회 결제 · 카드/Apple Pay</div></div>
     </div>
     <div style="color:#cfc9bb;font-size:12.5px;line-height:1.7">
-      · 결제수단: 신용·체크카드 · PayPal (Dodo Payments 안전결제 · 5,900원 부가세 포함)<br>
+      · 결제수단: 신용·체크카드 · Apple Pay · Google Pay (Dodo Payments 안전결제 · 5,900원 부가세 포함)<br>
       · 제공방식: 결제 완료 즉시 화면에서 온라인 제공<br>
       · 환불: <a href="./policy.html#refund" style="color:#c9a961">환불·청약철회 정책</a>에 따름 (콘텐츠 생성 전 취소 시 전액 환불)
     </div>
@@ -1483,12 +1531,21 @@ function metaMoney(){
   if(LANG==='ja')return {value:PRICE_JPY,currency:'JPY'};
   return {value:PRICE_USD,currency:'USD'};
 }
-function metaTrack(name,params,guardKey){
+function metaTrack(name,params,guardKey,eventID){
   try{
     if(typeof fbq!=='function')return;
     if(guardKey){try{if(localStorage.getItem(guardKey))return;localStorage.setItem(guardKey,'1');}catch(e){}}
+    if(eventID){try{fbq('track',name,params||{},{eventID:String(eventID)});return;}catch(e){}}
     fbq('track',name,params||{});
   }catch(e){}
+}
+/* Lead(폼 완료) — 한 페이지에서 1회만. 폼 필드 변경 시점과 '리포트 보기' 제출 시점 두 곳에서 불리므로
+   화면단 1회 가드로 중복을 막고, 하루 1회 localStorage dedupe(여러 번 방문 시 재발화 차단)에 막히지 않게 별도로 쏜다. */
+let _fbLeadDone=false;
+function fbLead(){
+  if(_fbLeadDone)return; _fbLeadDone=true;
+  const m=metaMoney();
+  metaTrack('Lead',{content_name:'Wheny K-Saju Reading',content_category:LANG,content_ids:['wheny-reading'],content_type:'product',value:m.value,currency:m.currency},null,'lead_'+(LANG||'en')+'_'+Date.now());
 }
 let _fbVCdone=false; // ViewContent는 화면당 1회만(결과 DOM 감시 폼링으로 중복 발화되던 문제 방지)
 function fbViewContent(){
@@ -1519,7 +1576,7 @@ function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)
 function payNote(){
   if(payProviderId()==='portone')return ''; // 국내 원화(PortOne) — 결제창이 원화·한국어라 안내 불필요
   if(payProviderId()==='dodo'){
-    const d={ko:'Dodo Payments 안전 결제창에서 카드·PayPal로 결제해요. 결제가 끝나면 자동으로 돌아와 잠금이 풀려요.',en:'Secure checkout by Dodo Payments — card or PayPal, one-time payment. You come back here automatically and the reading unlocks.',ja:'Dodo Paymentsの安全な決済画面でカードまたはPayPalでお支払いください。決済後は自動で戻り、ロックが解除されます。',zh:'在 Dodo Payments 安全收银台用银行卡或 PayPal 付款，完成后自动返回并解锁。'}[LANG]||'Secure checkout by Dodo Payments — card or PayPal, one-time payment.';
+    const d={ko:'Dodo Payments 안전 결제창에서 카드·Apple Pay·Google Pay로 결제해요. 결제가 끝나면 자동으로 돌아와 잠금이 풀려요.',en:'Secure checkout by Dodo Payments — card, Apple Pay or Google Pay. You come back here automatically and the reading unlocks.',ja:'Dodo Paymentsの安全な決済画面でカード・Apple Pay・Google Payでお支払いください。決済後は自動で戻り、ロックが解除されます。',zh:'在 Dodo Payments 安全收银台用银行卡、Apple Pay 或 Google Pay 付款，完成后自动返回并解锁。'}[LANG]||'Secure checkout by Dodo Payments — card, Apple Pay or Google Pay. You come back here automatically and the reading unlocks.';
     return `<div class="lc-pay-note">${d}</div>`;
   }
   const t=({ko:'다음 화면은 Gumroad 결제예요 — 카드나 PayPal로 5,900원을 결제하면 라이선스 키가 나옵니다. 아래에 키를 붙여넣으면 바로 열립니다.',ja:'次は決済画面です。メールとカードを入力するだけ（価格は日本円で表示されます）',zh:'接下来是英文付款页面，只需填写邮箱和银行卡',en:'Secure checkout by Gumroad — just your email and card · price shown in your local currency'})[LANG]||'Secure checkout by Gumroad — just your email and card · price shown in your local currency';
@@ -1649,6 +1706,7 @@ async function verifyLicense(src){
 function afterUnlock(){
   document.querySelectorAll('.lockcard').forEach(e=>e.remove());
   document.querySelectorAll('.lockblur').forEach(e=>e.classList.remove('lockblur'));
+  if(typeof updateCta==='function'){try{updateCta();}catch(e){}} // 잠금 해제 → 하단 고정 CTA는 즉시 사라진다
   if(!CTX)return;
   if(mode==='compat')runCompat();else run();
 }
@@ -1737,34 +1795,45 @@ async function fetchDodoSession(){
     return (d&&d.checkout_url)||'';
   }catch(e){return '';}
 }
-let _dodoSessionP=null,_dodoSessionTs=0;
-function prefetchDodoSession(){ // 결제벽이 그려질 때 미리 세션을 만듭니다(클릭 후 대기 제거)
+let _dodoSessionP=null,_dodoSessionTs=0,_dodoUrl='';
+function prefetchDodoSession(){ // 결제벽이 그려질 때 미리 세션을 만들어 둡니다(클릭 후 대기 제거)
   if(_dodoSessionP&&Date.now()-_dodoSessionTs<8*60*1000)return _dodoSessionP;
   _dodoSessionTs=Date.now();
-  _dodoSessionP=fetchDodoSession();
+  _dodoSessionP=fetchDodoSession().then(u=>{if(u)_dodoUrl=u;return u;});
   return _dodoSessionP;
+}
+/* 새 탭이 about:blank 빈 화면으로 몇 초 떠 있던 문제 → 준비 중에도 안내 화면을 그려 넣고,
+   URL이 이미 준비된 경우엔 곧바로 그 URL로 연다(빈 탭 없음). */
+function dodoWaitHTML(){
+  const t=String(dodoTxt('opening')||'').replace(/[<>&]/g,'');
+  return '<!doctype html><meta charset="utf-8"><title>Wheny</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0a0d;color:#f2ecdd;font-family:-apple-system,system-ui,sans-serif">'
+    +'<div style="text-align:center;padding:0 24px"><div style="font-size:16px;font-weight:700;color:#e8c97a;letter-spacing:.02em">Wheny</div>'
+    +'<div style="margin-top:10px;font-size:13.5px;color:#d0ccc2;line-height:1.5">'+t+'</div>'
+    +'<div style="margin:18px auto 0;width:120px;height:2px;background:rgba(232,201,122,.22);border-radius:2px;overflow:hidden">'
+    +'<div style="width:45%;height:100%;background:#e8c97a;animation:wl 1s ease-in-out infinite alternate"></div></div>'
+    +'<style>@keyframes wl{from{transform:translateX(-70%)}to{transform:translateX(170%)}}</style></div>';
 }
 function openDodo(){
   const fallback=dodoCheckoutUrl();
   if(!fallback){alert(pl('preparing'));return false;}
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'dodo'});}catch(e){}}
   try{fbInitiateCheckout('dodo');}catch(e){}
+  if(typeof ctaBusy==='function')ctaBusy(true);
+  const goNewTab=(u)=>{let w=null;try{w=window.open(u,'_blank');}catch(e){}if(!w){try{location.href=u;}catch(e){}}return w;};
+  /* ① 세션이 이미 준비됨 → 빈 탭 없이 바로 결제창 */
+  if(_dodoUrl){const w=goNewTab(_dodoUrl);if(typeof ctaBusy==='function')ctaBusy(false);if(!w)dodoNotice(dodoTxt('popup'));return false;}
+  /* ② 아직 준비 중 → 안내 화면을 먼저 띄우고, 준비되는 즉시 그 탭을 이동(최대 4초) */
   let w=null;
   try{w=window.open('about:blank','_blank');}catch(e){}
-  const go=(u)=>{
-    if(!u)return false;
-    if(w){try{w.opener=null;w.location.replace(u);return true;}catch(e){try{w.location.href=u;return true;}catch(_){}}}
-    return false;
-  };
-  // 세션 응답을 3.5초까지만 기다리고, 늦으면 정적 결제 링크로 즉시 폴백(결제창이 빈 탭으로 남지 않게)
-  const wait=Promise.race([prefetchDodoSession(),new Promise(r=>setTimeout(()=>r(''),3500))]);
-  if(!w){ // 팝업 차단 → 같은 창 이동(복귀 시 세션 복원으로 자동 해제)
-    dodoNotice(dodoTxt('popup'));
-    wait.then(u=>{location.href=u||fallback;});
-    return false;
-  }
-  dodoNotice(dodoTxt('opening'));
-  wait.then(u=>{ if(!go(u||fallback)){ try{w.close();}catch(e){} dodoNotice(dodoTxt('failed')); } });
+  if(w){try{w.document.open();w.document.write(dodoWaitHTML());w.document.close();}catch(e){}}
+  dodoNotice(w?dodoTxt('opening'):dodoTxt('popup'));
+  const wait=Promise.race([prefetchDodoSession(),new Promise(r=>setTimeout(()=>r(''),4000))]);
+  wait.then(u=>{
+    const url=u||fallback;
+    if(typeof ctaBusy==='function')ctaBusy(false);
+    if(w){let moved=false;try{w.opener=null;w.location.replace(url);moved=true;}catch(e){try{w.location.href=url;moved=true;}catch(_){}}if(moved)return;try{w.close();}catch(e){}}
+    try{location.href=url;}catch(e){} // 팝업 차단 → 같은 탭(복귀 시 세션 복원으로 자동 해제)
+  });
   return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
 }
 // 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
@@ -1825,7 +1894,7 @@ async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();el
 const LOCK_L={
   ko:{title:'미래의 ‘언제’와 전체 풀이가 잠겨 있어요',
     desc:`정밀 사주 전체를 <b>${won(PRICE_KRW)}</b>(1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.`,
-    descG:'정밀 사주 전체를 <b>5,900원</b>(부가세 포함 · 카드/PayPal, 1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.',
+    descG:'정밀 사주 전체를 <b>5,900원</b>(부가세 포함 · 카드/Apple Pay, 1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.',
     items:['미래 골든타임 — 몇 년 몇 월인지','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
     btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
     kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
@@ -1860,6 +1929,7 @@ function redoForm(){
 function lockCTA(){
   if(!isLocked())return '';
   const L=lv(LOCK_L);
+  /* 결제벽이 그려지는 순간 Dodo 세션을 미리 만든다 → 클릭하면 빈 탭 없이 곧바로 결제창 */  if(payProviderId()==='dodo'&&typeof prefetchDodoSession==='function'){try{prefetchDodoSession();}catch(e){}}
   return `<div class="lockcard" id="lockCard">
   <div class="lockcard-h">${IC.lock}<span>${L.title}</span></div>
   <div class="lc-price">${priceWas()?`<span class="lc-was">${L.was} ${priceWas()}</span>`:''}<span class="lc-now">${priceMain()}</span><span class="lc-badge">${priceBadge()}</span></div>
@@ -1874,6 +1944,50 @@ function lockCTA(){
 </div>`;
 }
 function unlockOrForm(){const r=document.getElementById('result');if(isLocked()&&r&&r.innerHTML.trim()){unlock();return;}const f=document.getElementById('form');if(f)f.scrollIntoView({behavior:'smooth'});}
+/* ===== 결과 화면 하단 고정 CTA(스티키 바) =====
+   · 결과(#result)가 그려졌고 아직 잠겨 있을 때만 노출 → 입력 전 첫 화면에는 절대 뜨지 않는다
+   · 결과가 모바일 8~10화면이라 맨 아래 결제버튼을 못 보고 나가는 사람을 직접 겨냥(12/13 결제벽 24명→클릭 0명) */
+const CTA_L={
+  ko:{t:'미래의 ‘언제’가 잠겨 있어요',s:'{p} · 1회 결제 · 생성 전 취소 시 100% 환불',b:'잠금 해제',o:'여는 중…'},
+  en:{t:'Your future “when” is locked',s:'{p} · one-time · 100% refund before generation',b:'Unlock now',o:'Opening…'},
+  ja:{t:'未来の「いつ」はロック中',s:'{p} · 1回払い · 生成前なら全額返金',b:'ロック解除',o:'開いています…'},
+  zh:{t:'未来的「何时」仍锁定中',s:'{p} · 一次性 · 生成前可全额退款',b:'立即解锁',o:'正在打开…'}
+};
+function ctaBusy(on){
+  try{
+    document.querySelectorAll('.lockcard-btn,#ctaBar .cta-b').forEach(b=>{
+      if(on){if(!b.dataset.lbl)b.dataset.lbl=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');
+        if(b.id==='ctaBtn')b.textContent=(CTA_L[LANG]||CTA_L.en).o;}
+      else{if(b.dataset.lbl){b.innerHTML=b.dataset.lbl;delete b.dataset.lbl;}b.disabled=false;b.removeAttribute('aria-busy');}
+    });
+  }catch(e){}
+}
+function updateCta(){
+  try{
+    const bar=document.getElementById('ctaBar');if(!bar)return;
+    const r=document.getElementById('result');
+    const has=!!(r&&r.children.length);
+    const locked=(typeof isLocked==='function')?isLocked():!PAID_ID;
+    const show=has&&locked&&!PAID_ID;
+    bar.classList.toggle('on',show);
+    document.body.classList.toggle('cta-on',show);
+    if(!show)return;
+    const L=CTA_L[LANG]||CTA_L.en;
+    const t=document.getElementById('ctaTitle'),s=document.getElementById('ctaSub'),b=document.getElementById('ctaBtn');
+    if(t)t.textContent=L.t;
+    if(s)s.textContent=L.s.replace('{p}',priceMain());
+    if(b&&!b.dataset.lbl)b.innerHTML=L.b+' · '+priceMain()+' →';
+    bar.style.bottom=(document.getElementById('wxTabs')?'calc(60px + env(safe-area-inset-bottom))':'env(safe-area-inset-bottom)');
+  }catch(e){}
+}
+function watchCta(){
+  try{
+    const r=document.getElementById('result');
+    if(r&&'MutationObserver'in window&&!r.dataset.ctaWatched){r.dataset.ctaWatched='1';
+      new MutationObserver(()=>updateCta()).observe(r,{childList:true});}
+    updateCta();
+  }catch(e){}
+}
 /* ===== Share-to-unlock (결제 없이 공유로 '언제' 잠금해제 — 바이럴 게이트) ===== */
 const SHARE_UNLOCK_L={
  ko:{title:"'언제'가 잠겨 있어요",desc:'친구에게 공유하면 연애·재물·타이밍의 정확한 <b>연·월</b>이 바로 열려요.',btn:'공유하고 전부 열기 🔓',share:'내 인생의 전환점은 언제일까? Wheny 사주로 봤어 🌙',copy:'링크 복사',done:'열렸어요! ✨'},
@@ -2842,6 +2956,8 @@ function run(){
   const dv=document.getElementById("date").value;
   if(!dv){alert(AL('needDob'));return;}
   if(!document.getElementById("gender").value){const gb=document.getElementById('gbtn'),gm=document.getElementById('gmsg');if(gb){gb.classList.add('need');try{gb.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}if(gm)gm.textContent=AL('needGender');else alert(AL('needGender'));return;}
+  /* 폼 완료(필수값 통과) = Meta Lead — 변경 이벤트 감지가 놓쳐도 제출 시점에 반드시 1회 발화 */
+  if(typeof fbLead==='function'){try{fbLead();}catch(e){}}
   let [Y,M,D]=dv.split("-").map(Number);const h=noTime?12:Number(tsel),mi=0;
   const tz=Number(document.getElementById("tz").value),gender=document.getElementById("gender").value;
   let conv="";
@@ -3031,6 +3147,7 @@ function renderForeign(t,d,w,noTime,conv){
     ${isLocked()?lockCTA():''}
     <div class="note">${F.note}</div>`;
   saveSession();
+  if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}} // 결과 화면이 그려진 즉시 ViewContent(1.5초 폴링을 기다리지 않음)
   renderTopics(t.cv); // 외국어에도 주제 버튼(한국어와 동일)
   document.body.classList.add('has-result');
   if(typeof initStoryPlayer==='function')initStoryPlayer();
@@ -3807,10 +3924,14 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍'},
-  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing'},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング'},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机'}
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍',
+  sample:`<div class="smp"><div class="smp-kick"><span>예시 결과</span><i>1990.05.15 · 여</i></div><div class="smp-main"><div><div class="smp-nm">편지윤</div><div class="smp-hz">便 支 潤</div><div class="smp-rm">Pyeon Jiyun · 부족한 목(木) 기운을 채운 이름</div></div><div class="smp-badge"><b>이름</b>무료</div></div><div class="smp-rows"><div class="smp-row"><span>가장 강한 해</span><b>2027 · 3월</b></div><div class="smp-row lk"><span>사랑의 달</span><b><span class="smp-fog">2026 · 9월</span></b></div><div class="smp-row lk"><span>재물이 들어오는 달</span><b><span class="smp-fog">2027 · 7월</span></b></div></div><p class="smp-cap">1990.05.15 여성의 실제 풀이 예시입니다 — 내 생년월일로 바꾸면 20초.</p></div>`},
+  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
+  sample:`<div class="smp"><div class="smp-kick"><span>Sample reading</span><i>1990.05.15 · F</i></div><div class="smp-main"><div><div class="smp-nm">편지윤</div><div class="smp-hz">便 支 潤</div><div class="smp-rm">Pyeon Jiyun · the Wood your chart was missing</div></div><div class="smp-badge"><b>Name</b>free</div></div><div class="smp-rows"><div class="smp-row"><span>Strongest year</span><b>2027 · March</b></div><div class="smp-row lk"><span>Love window</span><b><span class="smp-fog">Sep 2026</span></b></div><div class="smp-row lk"><span>Money window</span><b><span class="smp-fog">Jul 2027</span></b></div></div><p class="smp-cap">A real reading for 1990-05-15 — yours takes 20 seconds.</p></div>`},
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
+  sample:`<div class="smp"><div class="smp-kick"><span>鑑定例</span><i>1990.05.15 · 女性</i></div><div class="smp-main"><div><div class="smp-nm">편지윤</div><div class="smp-hz">便 支 潤</div><div class="smp-rm">ピョン・ジユン · 欠けた木の気を補う名前</div></div><div class="smp-badge"><b>名前</b>無料</div></div><div class="smp-rows"><div class="smp-row"><span>最も強い年</span><b>2027 · 3月</b></div><div class="smp-row lk"><span>恋の月</span><b><span class="smp-fog">2026 · 9月</span></b></div><div class="smp-row lk"><span>金運の月</span><b><span class="smp-fog">2027 · 7月</span></b></div></div><p class="smp-cap">1990.05.15 女性の実際の鑑定例です — あなたのは20秒。</p></div>`},
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机',
+  sample:`<div class="smp"><div class="smp-kick"><span>示例解读</span><i>1990.05.15 · 女</i></div><div class="smp-main"><div><div class="smp-nm">편지윤</div><div class="smp-hz">便 支 潤</div><div class="smp-rm">Pyeon Jiyun · 补足你所缺木气的名字</div></div><div class="smp-badge"><b>名字</b>免费</div></div><div class="smp-rows"><div class="smp-row"><span>最强的一年</span><b>2027 · 3月</b></div><div class="smp-row lk"><span>爱情之月</span><b><span class="smp-fog">2026 · 9月</span></b></div><div class="smp-row lk"><span>财运之月</span><b><span class="smp-fog">2027 · 7月</span></b></div></div><p class="smp-cap">1990.05.15 女性的真实解读示例 — 你的只要20秒。</p></div>`}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
 const STATIC_I18N={
@@ -3850,7 +3971,7 @@ function payMethodText(s){
   const p=payProviderId();
   if(p==='portone')return ({ko:'결제수단: 신용·체크카드 등 (전자결제대행 PortOne · 5,900원)',en:'Payment: credit/debit card (PortOne secure checkout, ₩5,900)',ja:'決済手段: クレジットカード（PortOne 安全決済 · ₩5,900）',zh:'支付方式: 信用卡（PortOne 安全结算 · ₩5,900）'})[LANG]||'';
   if(p==='lemonsqueezy')return ({ko:'결제수단: 신용·체크카드 · PayPal (Lemon Squeezy 안전 결제 · $4.90)',en:'Payment: card or PayPal via Lemon Squeezy ($4.90)',ja:'決済手段: クレジットカード・PayPal（Lemon Squeezy 安全決済 · $4.90）',zh:'支付方式: 信用卡·PayPal（Lemon Squeezy 安全结算 · $4.90）'})[LANG]||'';
-  if(p==='dodo')return ({ko:'결제수단: 신용·체크카드 · PayPal (Dodo Payments 안전 결제 · 5,900원 부가세 포함)',en:'Payment: card or PayPal via Dodo Payments (secure checkout, $4.90)',ja:'決済手段: クレジットカード・PayPal（Dodo Payments 安全決済 · ¥790）',zh:'支付方式: 信用卡·PayPal（Dodo Payments 安全结算 · $4.90）'})[LANG]||'Payment: card or PayPal via Dodo Payments (secure checkout, $4.90)';
+  if(p==='dodo')return ({ko:'결제수단: 신용·체크카드 · Apple Pay · Google Pay (Dodo Payments 안전 결제 · 5,900원 부가세 포함)',en:'Payment: card, Apple Pay or Google Pay via Dodo Payments (secure checkout, $4.90)',ja:'決済手段: クレジットカード・Apple Pay・Google Pay（Dodo Payments 安全決済 · ¥790）',zh:'支付方式: 信用卡·Apple Pay·Google Pay（Dodo Payments 安全结算 · $4.90）'})[LANG]||'Payment: card, Apple Pay or Google Pay via Dodo Payments (secure checkout, $4.90)';
   return ({ko:'결제수단: 신용·체크카드 · PayPal (Gumroad 안전 결제 · 5,900원 부가세 포함)',en:s.pay,ja:s.pay,zh:s.pay})[LANG]||s.pay;
 }
 function renderStatic(){
@@ -3945,6 +4066,8 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const hs=document.getElementById('heroSub');if(hs){const _hs=T.heroSub||'';hs.innerHTML=_hs;hs.hidden=!_hs;}
+  const sc=document.getElementById('sampleCard');if(sc){sc.innerHTML=T.sample||'';sc.hidden=!T.sample;}
+  if(typeof updateCta==='function'){try{updateCta();}catch(e){}}
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
   const psub=document.getElementById('pickSub');if(psub){const _s=T.pickSub||'';psub.textContent=_s;psub.hidden=(!(_s)||l!=='ko');}
