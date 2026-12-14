@@ -67,6 +67,14 @@ export default async function handler(req, res) {
   const out = { op, base: BASE, product: PRODUCT };
 
   try {
+    if (op === "raw") {
+      out.product = await call(key, `/products/${PRODUCT}`);
+      out.rules = await call(key, `/products/${PRODUCT}/localized-prices`);
+      out.payments_probe = await call(key, `/payments/pay_000000000000000000000000`);
+      res.status(200).json(out);
+      return;
+    }
+
     if (op === "state") {
       out.product = summarizeProduct(await call(key, `/products/${PRODUCT}`));
       out.rules = summarizeRules(await call(key, `/products/${PRODUCT}/localized-prices`));
