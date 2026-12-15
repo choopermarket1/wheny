@@ -3258,7 +3258,8 @@ function saveSession(){
   }catch(e){}
 }
 const SESS_TTL=30*86400e3; // 브라우저에 남는 사주 기록은 30일 지나면 자동 삭제(공용 PC 노출 방지)
-const SESS_TTL_PAID=3650*86400e3; // 결제한 리포트는 삭제하지 않는다(사고·환불 방지) — 사실상 10년 보관
+const SESS_TTL_PAID=365*86400e3; // 결제한 리포트는 1년 보관(사고·환불 방지) — 개인정보처리방침의 '30일' 문구와의 차이를 최소화
+// 1년이 지나도 결제번호(pay_…)만 있으면 /api/dodo-verify로 잠금을 다시 풀 수 있으므로 '산 리포트가 사라졌다'가 되지 않는다
 function sessExpired(s){return !s||!s.ts||(Date.now()-s.ts)>(s.paid?SESS_TTL_PAID:SESS_TTL);}
 function restoreSession(){
   try{
