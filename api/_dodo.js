@@ -17,6 +17,26 @@
 export const DODO_PRODUCT_ID = process.env.DODO_PRODUCT_ID || "pdt_0Ntxxt6KoTPRzCPkOVQ0n";
 const BASE = process.env.DODO_API_BASE || "https://live.dodopayments.com";
 
+// 웹훅(api/dodo-webhook.js)이 남긴 결제 기록(KV) — Dodo API가 잠시 응답하지 않을 때의 안전망.
+//   기록은 웹훅에서 Dodo API로 재검증한 성공 결제만 저장되므로 그대로 믿을 수 있다.
+const KV_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
+const KV_TOK = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+async function kvPayment(id) {
+  if (!KV_URL || !KV_TOK) return null;
+  try {
+    const r = await fetch(KV_URL + "/get/wheny:pay:" + encodeURIComponent(id), {
+      headers: { Authorization: "Bearer " + KV_TOK, Accept: "application/json" },
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    const raw = d && d.result;
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    if (!rec || !rec.payment_id) return null;
+    return { valid: true, reason: "ok", email: rec.email || "", amount: Number(rec.amount) || 1, currency: rec.currency || "", product: "", via: "kv" };
+  } catch (_) { return null; }
+}
+
 const TTL_OK = 10 * 60 * 1000; // 성공은 10분 캐시(같은 결제로 매 요청 Dodo를 때리지 않게)
 const TTL_NG = 60 * 1000;      // 실패·미확정은 1분만 캐시(결제 완료 직후 재시도 가능)
 const CACHE = new Map();
@@ -46,7 +66,7 @@ export async function verifyDodoPayment(paymentId) {
   if (cached) return cached;
 
   const key = process.env.DODO_API_KEY;
-  if (!key) return { valid: false, reason: "unconfigured" };
+  if (!key) { const kv = await kvPayment(id); return kv || { valid: false, reason: "unconfigured" }; }
 
   let res;
   try {
@@ -55,7 +75,7 @@ export async function verifyDodoPayment(paymentId) {
     });
     if (r.status === 404) res = { valid: false, reason: "not_found" };
     else if (r.status === 401 || r.status === 403) res = { valid: false, reason: "unconfigured" };
-    else if (!r.ok) res = { valid: false, reason: "unavailable" };
+    else if (!r.ok) res = (await kvPayment(id)) || { valid: false, reason: "unavailable" };
     else {
       const p = await r.json();
       const status = String(p && p.status || "");
@@ -71,7 +91,8 @@ export async function verifyDodoPayment(paymentId) {
       else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "" };
     }
   } catch (e) {
-    return { valid: false, reason: "unavailable" }; // 네트워크 오류는 캐시하지 않는다
+    const kv = await kvPayment(id); // 네트워크 오류 → 웹훅 기록으로 확인(캐시는 하지 않는다)
+    return kv || { valid: false, reason: "unavailable" };
   }
   cacheSet(id, res);
   return res;

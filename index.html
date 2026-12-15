@@ -1461,61 +1461,65 @@ const PAY_L={
 function pl(k){const m=PAY_L[k]||{};return m[LANG]||m.ko;}
 /* ===== 해외 라이선스 키 잠금해제 문구 ===== */
 const LIC_L={
-  ko:{toggle:'이미 결제했어요 · 라이선스 키 입력',
-    hint:'Gumroad 결제 후 받은 라이선스 키(영수증·메일)를 붙여넣으면 이 화면에서 바로 열립니다.',
-    ph:'라이선스 키 붙여넣기',btn:'확인하고 잠금 해제',checking:'키를 확인하는 중…',ok:'확인됐어요 — 잠금을 풀어요…',
-    need:'영수증에 있는 라이선스 키를 붙여넣어 주세요.',
-    invalid:'키가 맞지 않아요. Gumroad 영수증의 키를 확인해 주세요. 영수증에 키가 없다면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',
+  ko:{toggle:'이미 결제했어요 · 결제번호/라이선스 키 입력',
+    hint:'결제 영수증의 <b>결제번호(pay_…)</b> 또는 Gumroad 라이선스 키를 붙여넣으면 이 화면에서 바로 열립니다.',
+    ph:'결제번호 또는 라이선스 키',btn:'확인하고 잠금 해제',checking:'결제를 확인하는 중…',ok:'확인됐어요 — 잠금을 풀어요…',
+    need:'영수증에 있는 결제번호(pay_…) 또는 라이선스 키를 붙여넣어 주세요.',
+    invalid:'확인되지 않았어요. 영수증의 결제번호(pay_…) 또는 Gumroad 라이선스 키를 확인해 주세요. 계속 안 되면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',
+    invalidDodo:'그 결제번호로는 확인되지 않았어요. 영수증의 결제번호(pay_…)를 다시 확인해 주세요. 결제가 맞는데도 안 열리면 choopermarket1@gmail.com 으로 알려주시면 바로 열어드립니다.',
     unavailable:'지금은 키 확인이 잠시 안 돼요. 1분 뒤 다시 시도해 주세요.',
     error:'확인 중 문제가 생겼어요. 다시 시도해 주세요.',
     opened:'새 창에서 결제를 마친 뒤, 영수증에 있는 라이선스 키를 여기에 붙여넣으면 바로 열립니다.',
-    blocked:'브라우저가 결제 창을 막았어요. 아래 “결제 창 열기”로 5,900원 결제를 마치고 라이선스 키를 붙여넣어 주세요.',
-    overlayFallback:'결제 화면이 바로 보이지 않으면 아래 “결제 창 열기”로 5,900원 결제를 진행해 주세요. 결제가 끝나면 영수증의 라이선스 키를 여기에 붙여넣으면 열립니다.',
-    reopen:'결제 창 열기 · 5,900원',secure:'안전 결제 · Gumroad',
+    blocked:'브라우저가 결제 창을 막았어요. 아래 “결제 창 열기”로 결제를 마치고 라이선스 키를 붙여넣어 주세요.',
+    overlayFallback:'결제 화면이 바로 보이지 않으면 아래 “결제 창 열기”로 결제를 진행해 주세요. 결제가 끝나면 영수증의 라이선스 키를 여기에 붙여넣으면 열립니다.',
+    reopen:'결제 창 열기',secure:'안전 결제 · Gumroad',
     paste:'클립보드에서 붙여넣기',overlayOpening:'결제 창을 여는 중…',
-    overlayOpened:'위 결제 화면에서 5,900원 결제를 끝내면 라이선스 키가 보입니다. 키를 아래에 붙여넣으면 바로 열립니다.',
+    overlayOpened:'위 결제 화면에서 결제를 끝내면 라이선스 키가 보입니다. 키를 아래에 붙여넣으면 바로 열립니다.',
     first:'먼저 사주 리포트를 만든 뒤 저장할 수 있어요.'},
-  en:{toggle:'Already purchased? Enter your license key',
-    hint:'Right after checkout, Gumroad shows your license key on the receipt page and emails it to you. Paste it here to unlock this screen immediately.',
-    ph:'Paste your license key',btn:'Verify & unlock',checking:'Checking your key…',ok:'Verified — unlocking…',
-    need:'Please paste the license key from your Gumroad receipt.',
-    invalid:'That key didn’t work. Check the license key on your Gumroad receipt. If your receipt shows no license key, email choopermarket1@gmail.com and we’ll unlock it for you.',
+  en:{toggle:'Already purchased? Enter your payment number or license key',
+    hint:'Paste the <b>payment number (pay_…)</b> from your receipt, or your Gumroad license key, to unlock this screen immediately.',
+    ph:'Payment number or license key',btn:'Verify & unlock',checking:'Checking your payment…',ok:'Verified — unlocking…',
+    need:'Please paste the payment number (pay_…) or license key from your receipt.',
+    invalid:'That didn’t verify. Check the payment number (pay_…) or Gumroad license key on your receipt. If you were charged and it still won’t open, email choopermarket1@gmail.com and we’ll unlock it right away.',
+    invalidDodo:'We couldn’t match that payment number. Please check the pay_… number on your receipt. If you were charged and it still won’t open, email choopermarket1@gmail.com and we’ll unlock it right away.',
     unavailable:'Key verification is temporarily unavailable. Please try again in a minute.',
     error:'Something went wrong while checking. Please try again.',
     opened:'Checkout opened in a new tab. When your $4.90 payment is done, paste the license key from your receipt here — this screen unlocks right away.',
-    blocked:'Your browser blocked the checkout window. Tap “Open checkout” below, finish the $4.90 payment, then paste your license key here.',
-    overlayFallback:'If the checkout doesn’t appear, use “Open checkout” below for the $4.90 payment. When you’re done, paste the license key from your receipt here.',
-    reopen:'Open checkout · $4.90',secure:'Secure checkout · Gumroad',
+    blocked:'Your browser blocked the checkout window. Tap “Open checkout” below, finish the payment, then paste your license key here.',
+    overlayFallback:'If the checkout doesn’t appear, use “Open checkout” below to finish the payment. When you’re done, paste the license key from your receipt here.',
+    reopen:'Open checkout',secure:'Secure checkout · Gumroad',
     paste:'Paste from clipboard',overlayOpening:'Opening secure checkout…',
-    overlayOpened:'Finish the $4.90 payment above and your license key appears there. Paste it below and this screen unlocks instantly.',
+    overlayOpened:'Finish the payment above and your license key appears there. Paste it below and this screen unlocks instantly.',
     first:'Please generate your reading first, then save it.'},
-  ja:{toggle:'購入済みの方 · ライセンスキーを入力',
-    hint:'Gumroadの決済後、レシートページとメールにライセンスキーが表示されます。ここに貼り付けると、この画面がすぐに開きます。',
-    ph:'ライセンスキーを貼り付け',btn:'確認してロック解除',checking:'キーを確認中…',ok:'確認できました — ロックを解除します…',
-    need:'レシートに記載のライセンスキーを貼り付けてください。',
-    invalid:'キーが合いません。Gumroadのレシートのキーをご確認ください。レシートにキーが無い場合は choopermarket1@gmail.com までご連絡いただければすぐに解除します。',
+  ja:{toggle:'購入済みの方 · 決済番号／ライセンスキーを入力',
+    hint:'レシートの<b>決済番号(pay_…)</b>またはGumroadのライセンスキーを貼り付けると、この画面がすぐに開きます。',
+    ph:'決済番号またはライセンスキー',btn:'確認してロック解除',checking:'決済を確認中…',ok:'確認できました — ロックを解除します…',
+    need:'レシートの決済番号(pay_…)またはライセンスキーを貼り付けてください。',
+    invalid:'確認できませんでした。レシートの決済番号(pay_…)またはGumroadのライセンスキーをご確認ください。お支払い済みで開かない場合は choopermarket1@gmail.com までご連絡いただければすぐに解除します。',
+    invalidDodo:'その決済番号では確認できませんでした。レシートの決済番号(pay_…)をもう一度ご確認ください。お支払い済みで開かない場合は choopermarket1@gmail.com までご連絡いただければすぐに解除します。',
     unavailable:'現在キーの確認ができません。1分後にもう一度お試しください。',
     error:'確認中に問題が発生しました。もう一度お試しください。',
     opened:'新しいタブで決済を済ませたら、レシートのライセンスキーをここに貼り付けてください。すぐにこの画面が開きます。',
-    blocked:'ブラウザが決済ウィンドウをブロックしました。下の「決済画面を開く」で¥790を決済し、ライセンスキーを貼り付けてください。',
-    overlayFallback:'決済画面がすぐに表示されない場合は、下の「決済画面を開く」から ¥790 をお支払いください。終わったらレシートのライセンスキーをここに貼り付けてください。',
-    reopen:'決済画面を開く · ¥790',secure:'安全決済 · Gumroad',
+    blocked:'ブラウザが決済ウィンドウをブロックしました。下の「決済画面を開く」で決済を済ませ、ライセンスキーを貼り付けてください。',
+    overlayFallback:'決済画面がすぐに表示されない場合は、下の「決済画面を開く」からお支払いください。終わったらレシートのライセンスキーをここに貼り付けてください。',
+    reopen:'決済画面を開く',secure:'安全決済 · Gumroad',
     paste:'クリップボードから貼り付け',overlayOpening:'決済画面を開いています…',
-    overlayOpened:'上の決済画面で ¥790 を支払うとライセンスキーが表示されます。下に貼り付けるとすぐに開きます。',
+    overlayOpened:'上の決済画面でお支払いを済ませるとライセンスキーが表示されます。下に貼り付けるとすぐに開きます。',
     first:'先に鑑定を生成してから保存できます。'},
-  zh:{toggle:'已购买？输入许可证密钥',
-    hint:'付款后，Gumroad 会在收据页面显示许可证密钥并发送到你的邮箱。粘贴到这里即可立即解锁本页。',
-    ph:'粘贴许可证密钥',btn:'验证并解锁',checking:'正在验证密钥…',ok:'验证成功 — 正在解锁…',
-    need:'请粘贴 Gumroad 收据上的许可证密钥。',
-    invalid:'密钥不正确。请核对 Gumroad 收据上的密钥。若收据上没有密钥，请发邮件到 choopermarket1@gmail.com，我们会立即为你解锁。',
+  zh:{toggle:'已购买？输入付款编号或许可证密钥',
+    hint:'粘贴收据上的<b>付款编号(pay_…)</b>或 Gumroad 许可证密钥，本页会立即解锁。',
+    ph:'付款编号或许可证密钥',btn:'验证并解锁',checking:'正在核对付款…',ok:'验证成功 — 正在解锁…',
+    need:'请粘贴收据上的付款编号(pay_…)或许可证密钥。',
+    invalid:'未能确认。请核对收据上的付款编号(pay_…)或 Gumroad 许可证密钥。若已付款仍打不开，请发邮件到 choopermarket1@gmail.com，我们会立即为你解锁。',
+    invalidDodo:'未能确认该付款编号。请再次核对收据上的 pay_… 编号。若已付款仍打不开，请发邮件到 choopermarket1@gmail.com，我们会立即为你解锁。',
     unavailable:'暂时无法验证密钥，请稍等一分钟再试。',
     error:'验证时出现问题，请重试。',
     opened:'已在新标签页打开结算。完成 $4.90 付款后，把收据上的许可证密钥粘贴到这里，本页会立即解锁。',
-    blocked:'浏览器拦截了结算窗口。请点击下方「打开结算」，完成 $4.90 付款后粘贴许可证密钥。',
-    overlayFallback:'如果结算画面没有立即出现，请点下方「打开结算」完成 $4.90 付款。付款后把收据上的许可证密钥粘贴到这里即可。',
-    reopen:'打开结算 · $4.90',secure:'安全支付 · Gumroad',
+    blocked:'浏览器拦截了结算窗口。请点击下方「打开结算」，完成付款后粘贴许可证密钥。',
+    overlayFallback:'如果结算画面没有立即出现，请点下方「打开结算」完成付款。付款后把收据上的许可证密钥粘贴到这里即可。',
+    reopen:'打开结算',secure:'安全支付 · Gumroad',
     paste:'从剪贴板粘贴',overlayOpening:'正在打开结算…',
-    overlayOpened:'在上方结算中完成 $4.90 付款后，会显示许可证密钥。粘贴到下方即可立即解锁。',
+    overlayOpened:'在上方结算中完成付款后，会显示许可证密钥。粘贴到下方即可立即解锁。',
     first:'请先生成解读，再保存文件。'}
 };
 /* ===== 유료 잠금해제 상태 영속화(Gumroad 라이선스·PortOne 테스트 공통) =====
@@ -1566,6 +1570,12 @@ function fbPurchase(){
 function markPaid(id,info){
   if(!id)return;PAID_ID=id;
   try{localStorage.setItem(ACCESS_KEY,JSON.stringify({id,via:(info&&info.via)||providerName(),email:(info&&info.email)||'',ts:Date.now()}));}catch(e){}
+  /* 결제 확인 직후 상단 "결제 내역을 확인하고 있어요…" 배너가 남아 있던 버그 — 여기서 확실히 지운다.
+     (dodoNotice('')는 잠금카드가 이미 사라진 뒤엔 조기 반환되어 배너를 지우지 못했음) */
+  try{const b=document.getElementById('dodoBanner');if(b)b.remove();}catch(e){}
+  try{const n=document.getElementById('dodoNotice');if(n)n.remove();}catch(e){}
+  // 이미 저장된 리포트에 '결제됨'을 찍어 30일 만료 삭제 대상에서 빠지게 한다
+  try{const raw=localStorage.getItem(SESS_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.ts&&!o.paid){o.paid=id;localStorage.setItem(SESS_KEY,JSON.stringify(o));}}}catch(e){}
   if(typeof fbPurchase==='function'){try{fbPurchase();}catch(e){}}
   if((info&&info.via)==='gumroad')gumroadOverlayClose(); // 키 검증 성공 → 열려 있던 결제 오버레이 정리
   document.querySelectorAll('.lockcard').forEach(e=>e.remove());
@@ -1596,7 +1606,8 @@ function paySecureLabel(){
 function gumroadFallbackHTML(){
   if(payProviderId()==='portone')return '';
   const T=FB_L[LANG]||FB_L.en;
-  return `<p class="lc-fb"><span>${T.q}</span> <button type="button" class="lc-fb-btn" onclick="openGumroad()">${T.b} · ${({ko:won(PRICE_KRW),ja:'¥'+PRICE_JPY.toLocaleString('ja-JP')}[LANG])||('$'+PRICE_USD.toFixed(2))} →</button></p>`;
+  // 금액은 빼둔다 — Gumroad 상품가는 Dodo 실결제액(5,900원·¥790·$4.90)과 달라 표시가와 어긋나는 문의를 만든다
+  return `<p class="lc-fb"><span>${T.q}</span> <button type="button" class="lc-fb-btn" onclick="openGumroad()">${T.b} →</button></p>`;
 }
 function pickG(b){const s=document.getElementById('gender');if(!s)return;s.value=b.getAttribute('data-g');s.dispatchEvent(new Event('change',{bubbles:true}));const g=document.getElementById('gbtn');if(g){g.classList.remove('need');g.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});}const m=document.getElementById('gmsg');if(m)m.textContent='';}
 function gumroadCheckoutUrl(){const u=checkoutUrl('gumroad');if(!u)return '';return u+(u.includes('?')?'&':'?')+'wanted=true';}
@@ -1693,15 +1704,19 @@ async function verifyLicense(src){
   if(!k){if(msg)msg.textContent=T.need;if(input)input.focus();return;}
   if(msg)msg.textContent=T.checking;
   if(btn)btn.disabled=true;
-  const v=await verifyLicenseKey(k);
+  /* Dodo 결제번호(pay_…)는 /api/dodo-verify 로, 그 밖의 값은 Gumroad 라이선스 키로 확인한다.
+     → 복귀가 실패해도 고객이 영수증의 결제번호만으로 스스로 잠금을 풀 수 있다. */
+  const isDodo=/^pay_[A-Za-z0-9]{6,64}$/.test(k);
+  const v=isDodo?await verifyDodoPayment(k):await verifyLicenseKey(k);
   if(btn)btn.disabled=false;
   if(v&&v.valid){
     if(msg)msg.textContent=T.ok;
-    markPaid('gumroad:'+k,{via:'gumroad',email:v.email||''});
+    if(isDodo)markPaid('dodo:'+k,{via:'dodo',email:v.email||''});
+    else markPaid('gumroad:'+k,{via:'gumroad',email:v.email||''});
     afterUnlock();
     return;
   }
-  if(msg)msg.textContent=(v&&(v.reason==='unavailable'||v.reason==='error'))?T.unavailable:T.invalid;
+  if(msg)msg.textContent=(v&&(v.reason==='unavailable'||v.reason==='error'||v.reason==='unconfigured'))?T.unavailable:(isDodo?(T.invalidDodo||T.invalid):T.invalid);
 }
 // 결제 완료 후: 잠금 카드 제거 + 유료 콘텐츠 재생성(한 번의 결제로 이 화면 전체가 열림)
 function afterUnlock(){
@@ -1773,6 +1788,7 @@ function dodoBanner(msg){
 }
 function dodoNotice(msg){
   const card=document.querySelector('.lockcard');
+  if(!msg){const b=document.getElementById('dodoBanner');if(b)b.remove();} // 빈 메시지 = 배너까지 정리
   if(!card){if(msg)dodoBanner(msg);return;}
   let el=document.getElementById('dodoNotice');
   if(!el){el=document.createElement('p');el.id='dodoNotice';el.className='lc-dodo-status';
@@ -1837,21 +1853,37 @@ function openDodo(){
   });
   return false; // 확인은 복귀(?dodo_payment=success) 또는 다른 탭의 storage 이벤트에서
 }
-// 결제 완료 후 Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 — 서버 검증 후 잠금 해제
+// 결제 복귀 처리 — Dodo가 붙여주는 ?payment_id=pay_... 로 돌아온 경우 서버 검증 후 잠금 해제
+//   · return_url에 미리 쿼리를 넣지 않으므로 보통 '?payment_id=…&status=…' 형태로 온다.
+//   · ?dodo_payment=cancel 은 결제창에서 뒤로/취소하고 돌아온 경우(cancel_url).
+function dodoReturnPid(){
+  const q=(QS.get('payment_id')||'').trim();
+  if(/^pay_[A-Za-z0-9]{6,64}$/.test(q))return q;
+  // 쿼리 결합이 어긋나 'dodo_payment=success?payment_id=pay_…' 처럼 한 값에 붙어 온 경우까지 줍는다
+  const m=/pay_[A-Za-z0-9]{6,64}/.exec(String(location.search||'')+String(location.hash||''));
+  return m?m[0]:'';
+}
 async function initDodoReturn(){
-  const pid=(QS.get('payment_id')||'').trim();
-  const st=(QS.get('dodo_payment')||QS.get('status')||'').toLowerCase();
-  if(!pid&&!st)return;
+  const pid=dodoReturnPid();
+  const st=(QS.get('dodo_payment')||'').toLowerCase();
+  const status=(QS.get('status')||'').toLowerCase();
+  if(!pid&&!st&&!status)return;
   try{const u=new URL(location.href);['dodo_payment','payment_id','status','email','license_key'].forEach(p=>u.searchParams.delete(p));history.replaceState({},'',u.pathname+u.search+(u.hash||''));}catch(e){}
+  if(/cancel/.test(st+status)&&!/succeed/.test(st+status)){dodoBanner(dodoTxt('canceled'));return;} // 취소·뒤로가기 복귀
   if(!pid){dodoBanner(dodoTxt('canceled'));return;}
   dodoNotice(dodoTxt('checking'));
   const v=await verifyDodoPayment(pid);
   if(v&&v.valid){
     markPaid('dodo:'+pid,{via:'dodo',email:v.email||''});
-    dodoNotice('');
+    dodoNotice(''); // 잠금카드와 배너를 함께 정리
     let restored=false;
     try{if(localStorage.getItem(SESS_KEY)){restoreSession();restored=true;}}catch(e){}
-    if(restored){afterUnlock();}else{dodoBanner(dodoTxt('paid'));}
+    if(!restored){
+      // 저장된 리포트가 없거나 복원이 막혔다 해도, 결제는 확인됐으므로 안내 배너만 남기지 않는다
+      try{saveSession();}catch(e){}
+      dodoBanner(dodoTxt('paid'));
+    }
+    afterUnlock();
     return;
   }
   const soft=v&&(v.reason==='unavailable'||v.reason==='error'||v.reason==='unconfigured');
@@ -2223,6 +2255,32 @@ const CLOSER={
   shin:["먼저 마음을 열게.","욕심을 덜게.","마음을 비우게.","기운을 아끼게.","때를 기다리게."],
   dosa:["길게 말 안 하마.","그거면 된다.","산은 급히 오르는 게 아니다.","미루면 그때는 없다.","묵묵히 가라."],
   doryeong:["제가 응원할게요.","좋은 날 곧 와요.","오늘도 잘하고 있어요.","마음 가는 쪽이 답이에요.","그날엔 예쁜 옷 입고 나가요."]};
+/* ===== 일간(日干) 표기 헬퍼 =====
+   2026-12-15 이전에는 d.dm[0](한자)+d.dm[1](한글)를 이어 붙여 '乙을木陰', '을木 일간', '일간 乙을'처럼
+   한자와 한글이 뒤섞여 찍혔다(외국어 화면엔 한글 '을'이 그대로 노출). 표기는 여기서만 만든다.
+     /ko → 을목(乙木)   /ja·/zh → 乙木   /en → 乙 Wood (Eul) */
+const DM_EL_KO={木:'목',火:'화',土:'토',金:'금',水:'수'};
+const DM_EL_EN={木:'Wood',火:'Fire',土:'Earth',金:'Metal',水:'Water'};
+const DM_STEM_RM={甲:'Gap',乙:'Eul',丙:'Byeong',丁:'Jeong',戊:'Mu',己:'Gi',庚:'Gyeong',辛:'Sin',壬:'Im',癸:'Gye'};
+function dmParts(d){const a=(d&&d.dm)||[];return{han:a[0]||'',ko:a[1]||'',el:a[2]||'',yy:a[3]||''};}
+function dmFull(d){ // 문장·칩·카드·PDF·AI에 넘기는 명식
+  const p=dmParts(d);
+  if(LANG==='ko')return `${p.ko}${DM_EL_KO[p.el]||p.el}(${p.han}${p.el})`;
+  if(LANG==='en')return `${p.han} ${DM_EL_EN[p.el]||p.el} (${DM_STEM_RM[p.han]||p.han})`;
+  return `${p.han}${p.el}`;
+}
+function dmYin(d){ // 음양까지: 을목(乙木·陰) / 乙木
+  const p=dmParts(d);
+  if(LANG==='ko')return `${p.ko}${DM_EL_KO[p.el]||p.el}(${p.han}${p.el}·${p.yy})`;
+  if(LANG==='en')return `${p.han} ${DM_EL_EN[p.el]||p.el} (${DM_STEM_RM[p.han]||p.han} · ${p.yy==='陰'?'Yin':'Yang'})`;
+  return `${p.han}${p.el}`;
+}
+function dmTxt(dm){ // 공유 카드에서 쓰는 {h,k,el} 형태
+  if(!dm)return '';
+  if(LANG==='ko')return `${dm.h}  ${dm.k}`;
+  if(LANG==='en')return `${dm.h}  ${DM_STEM_RM[dm.h]||dm.h}`;
+  return dm.h; // ja·zh — 오행은 바로 아래 줄에 현지어로 나온다
+}
 function pastPivot(d,age){let best=null;for(const x of d.dw)if(x.age>=15&&x.age<=age-1)best=x;return best||d.dw.find(x=>x.age<=age)||d.dw[0];}
 function curDaewoon(d,age){let c=d.dw[0];for(const x of d.dw)if(age>=x.age)c=x;return c;}
 function nextDaewoon(d,age){for(const x of d.dw)if(x.age>age)return x;return null;}
@@ -2261,7 +2319,7 @@ function report(persona,d,w,age,gender){
   const 상대형={木:'차분히 키워주는 성장형',火:'밝게 이끌어주는 열정형',土:'듬직하게 품는 안정형',金:'분명하고 곧은 원칙형',水:'유연하고 지혜로운 소통형'};
   const 용신상대=용신L.length?용신L.map(e=>상대형[e]||e):[];
   const _gapTxt=missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려요`:`큰 편중 없이 고른 편이에요`;
-  const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${missing.map(m=>MISSING_JAB[m]).join('·')}${_jag(missing.map(m=>MISSING_JAB[m]).join('·'))} 비어서 그래요. `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]} 쪽이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
+  const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${missing.map(m=>MISSING_JAB[m]).join('·')}${_jag(missing.map(m=>MISSING_JAB[m]).join('·'))} 비어서 그래요. `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]} 쪽이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
   const love=`감정은 <b>달별자리</b>(<b>${w.moon[1]}</b>)가 말해줘요 — 생일로 정해지는 <b>태양별자리(${w.sun[1]})</b>가 겉으로 보이는 나라면, 달별자리는 <b>태어난 시각</b>으로 정해지는 속마음이에요. ${mt} 편이에요. ${도화기질?'타고난 <b>매력(도화)</b>이 있어 이성 눈에 잘 띄고, ':''}${gwan?"<b>인연 자리(관성)</b>를 갖춰 좋은 상대를 알아보는 눈이 있어요":"인연 자리(관성)가 뚜렷하진 않아 좋은 인연도 스쳐 지나가기 쉬우니, 재보기보다 표현이 답이에요"}. 밀당보다 <b>먼저 마음을 여는 쪽</b>이 훨씬 잘 풀려요. ${용신상대.length?`잘 맞는 상대는 너를 살리는 <b>${용신L.map(elName).join('·')}</b> 기운 — <b>${용신상대.join('·')}</b>이 곁에 있으면 흐름이 안정돼요. `:''}지금 <b>${cur.k} 대운</b>에선 ${gwan?'관계가 한 단계 진전되기 좋아, 미루던 관계면 지금이 매듭지을 때':'혼자 애태우기보다 움직여야 결과가 나는 시기'}예요. ${cl[1]}`;
   const money=`${jae?"재물 그릇(재성)을 갖춰 버는 힘 자체는 있어요":"큰 재성이 뚜렷하진 않아 한 방보다 꾸준히 쌓는 방식이 맞아요"}. ${warnYr?`다만 <b>${warnYr.연도}년(${warnYr.십신})</b>은 <b>${warnYr.조언||'지출·손실 조심'}</b> — 큰 지출·보증·동업은 이 해를 피하세요.`:missing.length?`다만 결정적 순간 돈이 새기 쉬우니 매듭짓는 힘을 사람·시스템으로 보완하세요.`:"오행이 고루 있어 큰 기복 없이 모으는 안정형이에요."} ${goodYr?`반대로 <b>${goodYr.연도}년(${goodYr.십신}${goodYr.특수&&goodYr.특수.length?'·'+goodYr.특수.join('·'):''})</b>엔 ${goodYr.조언||'버는 문이 크게 열려요'} — 투자·큰 결정은 이때로 몰아요.`:`투자·큰 지출은 <b>${cur.k} 대운</b>의 결을 보고 타이밍을 잡으세요.`} ${cl[2]}`;
   const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>예요. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
@@ -2274,22 +2332,22 @@ function report(persona,d,w,age,gender){
   const advice=`지금 <b>${cur.k} 대운</b>은 힘을 모으는 구간이에요. ${goodYr?`<b>${goodYr.연도}년(${goodYr.십신})을 노려요</b> — ${goodYr.조언||'흐름이 크게 열리는 해'}.`:''}${warnYr?` 단 <b>${warnYr.연도}년</b>은 지키고,`:' 큰 결정은'} ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년) 대운 전환</b> 전에 이직·계약·결혼 같은 큰 결정을 몰아서 하세요.`:'이 대운 안에서 결판을 보세요.'}`;
   const P={
     dokseol:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음 대운이 갈렸어. 관계든 일이든 판이 한 번 크게 바뀌는 시기였고, 너도 느꼈을 거야. 그 흐름이 지금까지 이어져.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려. ${missTxt}${_jag(missTxt)} 비어서 그래. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어. 어디서든 큰 흠 없이 굴러가.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이야.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려. ${missTxt}${_jag(missTxt)} 비어서 그래. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어. 어디서든 큰 흠 없이 굴러가.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이야.`,
       when:`지금 <b>${cur.k}</b> 대운이야. ${nxt?`판이 바뀌는 건 <b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터니까 그전에 정리할 건 정리해 두면 좋아.`:`이 흐름 안에서 결판나. 한눈팔지 말고 여기에 집중해.`}`},
     wiro:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵 삶의 결이 한 번 바뀌었어요. 크고 작은 변화가 많았을 텐데, 그게 지금의 당신을 만든 거예요. 잘 지나왔어요.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 마음이 자주 상했을 거예요. ${missTxt}${_jag(missTxt)} 조금 비어서요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어서 속이 단단한 편이에요.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 마음이 자주 상했을 거예요. ${missTxt}${_jag(missTxt)} 조금 비어서요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어서 속이 단단한 편이에요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운 안에 있어요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 결이 달라져요. 그때까지 너무 조급해하지 말아요.`:`이 시기 안에서 당신 자리를 찾게 돼요.`}`},
     coach:{head:`<b>${pastAge}살(${pastYear}년)</b>에 대운이 바뀌며 방향이 한 번 꺾였습니다. 지금 흐름의 출발점이 그 시기예요.`,
-      me:`${missing.length?`약점은 하나입니다. ${MISSING_SCENE[missing[0]]} 자리 — ${missTxt}${_jag(missTxt)} 비어 결정이 늦어집니다. 사람과 시스템으로 메우세요.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편입니다.`,
+      me:`${missing.length?`약점은 하나입니다. ${MISSING_SCENE[missing[0]]} 자리 — ${missTxt}${_jag(missTxt)} 비어 결정이 늦어집니다. 사람과 시스템으로 메우세요.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편입니다.`,
       when:`현재 <b>${cur.k}</b> 대운. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>이 다음 분기점입니다. 큰 결정(이직·계약·이사)은 <b>그 전후로 타이밍</b>을 잡으세요.`:`이 대운 안에서 승부를 봐야 합니다.`}`},
     shin:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음, 큰 물이 한 번 바뀌었네. 인연도 일도 그때 결이 갈렸어.`,
-      me:`${missing.length?`${missTxt}의 기운이 비었네. ${MISSING_SCENE[missing[0]]} 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`} ${d.dm[1]}${dmEl}의 기운을 타고나 ${ELEM_ACT[dmEl]} 편일세.`,
+      me:`${missing.length?`${missTxt}의 기운이 비었네. ${MISSING_SCENE[missing[0]]} 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`} ${dmFull(d)}의 기운을 타고나 ${ELEM_ACT[dmEl]} 편일세.`,
       when:`지금은 <b>${cur.k}</b> 대운 자리. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 문이 하나 열려. 그 전엔 무리 말고 몸을 낮추게.`:`이 자리에서 매듭이 지어질 게야.`}`},
     dosa:{head:`<b>${pastAge}살(${pastYear}년)</b>. 거기서 한 번 꺾였다. 길게 말 안 하마 — 그때부터가 지금 흐름이다.`,
-      me:`${missing.length?`${missTxt}가 비었다. ${MISSING_SCENE[missing[0]]} 자리에서 샌다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`} ${d.dm[1]}${dmEl} 일간. ${ELEM_ACT[dmEl]} 편이다.`,
+      me:`${missing.length?`${missTxt}가 비었다. ${MISSING_SCENE[missing[0]]} 자리에서 샌다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`} ${dmFull(d)} 일간. ${ELEM_ACT[dmEl]} 편이다.`,
       when:`지금은 <b>${cur.k}</b> 대운이다. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 판이 바뀐다. 그 전까지는 벌이지 말고 다져라. 그거면 된다.`:`이 안에서 결판난다. 한눈팔지 마라.`}`},
     doryeong:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵에 흐름이 한 번 크게 바뀌었죠. 그 시간 지나오느라 애썼어요 — 그게 지금의 당신을 만들었어요.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리가 조금 비어 있는데, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`} ${d.dm[1]}${dmEl} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리가 조금 비어 있는데, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운이에요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 새 문이 열려요. 그때까지 준비해두면 그 해가 진짜 당신 해가 돼요. 좋은 날 곧 와요.`:`이 흐름 안에서 당신 자리가 만들어져요. 제가 응원할게요.`}`},
   }[persona];
   return{P,pct,cur,missing,charDetail,love,loveTime,money,year,future3,strength,health,advice};
@@ -2346,7 +2404,7 @@ function interpret(d,w,age,gender){
     타이밍,
     도메인:{연애:goodOf('연애'),재물:goodOf('재물'),직업:goodOf('직업'),문서:goodOf('문서'),주의해:sig.filter(s=>s.연도<=NOW+12&&s.등급<=-1).slice(0,3).map(s=>s.연도)},
     대운흐름:dwSig, 현재대운:{나이:Math.round(cur.age),연도:cur.startYear,간지:cur.k,십신:cur.ss,순역:feel(K2EL(cur.k[0]))}, 다음대운:nxt?{나이:Math.round(nxt.age),연도:nxt.startYear,간지:nxt.k}:null, 과거변곡:{나이:Math.round(past.age),연도:past.startYear},
-    요약:{정체성:`${d.dm[1]}${dmEl} 일간·${yong.신강약}·${gk}`, 강점오행:strongEls, 약점오행:missing}
+    요약:{정체성:`${dmFull(d)} 일간·${yong.신강약}·${gk}`, 강점오행:strongEls, 약점오행:missing}
   };
 }
 
@@ -2572,7 +2630,7 @@ function chartOf(Y,M,D,h,mi,tz,gender,noTime){
   if(noTime){el={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{el[STEMS[p.s][2]]++;el[BRANCHES[p.b][2]]++;});d.el=el;}
   const c={성별:gender==='female'?'여':'남',나이:age,
     명식:{시주:noTime?"미상(시간 모름)":d.P.hour.h,일주:d.P.day.h,월주:d.P.month.h,년주:d.P.year.h},
-    일간:`${d.dm[0]}${d.dm[1]}(${d.dm[2]})`,띠:d.zodiac,오행분포:el,
+    일간:dmFull(d),띠:d.zodiac,오행분포:el,
     없는오행:Object.keys(el).filter(k=>el[k]===0),태양별자리:w.sun[1],달별자리:w.moon[1],
     대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss,평가:((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)>=1?'기회':((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)<=-.8?'주의':'무난'))})),현재대운:curDaewoon(d,age).k,
     명리:myeongni(d,noTime),
@@ -2702,7 +2760,7 @@ function summaryCard(d,r,w,t,chart,age){
     const nxt=(typeof nextDaewoon==='function')?nextDaewoon(d,age):null;
     const cur=(typeof curDaewoon==='function')?curDaewoon(d,age):null;
     const tiles=[
-      ['일간 · 나', `${d.dm[0]}${d.dm[1]}${dmEl}`],
+      ['일간 · 나', dmFull(d)],
       ['띠', d.zodiac],
       ['태양 · 달', `${w.sun[1]} · ${w.moon[1]}`],
       ['오행', miss.length?`${miss.join('·')} 비어있음`:'고르게 갖춤'],
@@ -2978,7 +3036,7 @@ function run(){
   const worun=[];{const base=NOW*12+new Date().getMonth();for(let i=0;i<12;i++){const t=base+i,Y=Math.floor(t/12),M=(t%12)+1;let mp;try{mp=computeSaju({year:Y,month:M,day:15,hour:12,minute:0,tz:9}).P.month;}catch(e){continue;}worun.push({연월:`${Y}-${String(M).padStart(2,'0')}`,간지:mp.k,십신:sipsin(d.dStem,mp.s)});}}
   const chart={생년월일:cal==='lun'?conv:`${Y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}`,성별:gender==='female'?'여':'남',나이:age,
     명식:{시주:noTime?"미상(시간 모름)":d.P.hour.h,일주:d.P.day.h,월주:d.P.month.h,년주:d.P.year.h},
-    일간:`${d.dm[0]}${d.dm[1]}(${d.dm[2]}·${d.dm[3]})`,띠:d.zodiac,오행분포:d.el,없는오행:missing,
+    일간:dmYin(d),띠:d.zodiac,오행분포:d.el,없는오행:missing,
     태양별자리:w.sun[1],달별자리:w.moon[1],
     대운:d.dw.map(x=>({나이:x.age,시작연도:x.startYear,간지:x.k,십신:x.ss,평가:((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)>=1?'기회':((typeof SS_SCORE!=='undefined'?(SS_SCORE[x.ss]??0):0)<=-.8?'주의':'무난'))})),
     현재대운:r.cur.k,올해:NOW,
@@ -3005,7 +3063,7 @@ function run(){
     ${coreSummary(r)}
     ${koreanName(d,chart,chart.해석)}<!-- 바이럴 핵심: 결과 상단(요약 바로 아래)에서 반드시 보이게 -->
     <div class="block" data-concern="rel" style="--tc:var(${t.cv})"><h3>당신이라는 사람</h3><p>${r.P.me}</p>
-      <div class="chips"><span class="chip">일간 <b>${d.dm[0]}${d.dm[1]}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${missing.length?`<span class="chip warn">없는 오행 <b>${missing.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
+      <div class="chips"><span class="chip">일간 <b>${dmFull(d)}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${missing.length?`<span class="chip warn">없는 오행 <b>${missing.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
       ${ohaengRadar(d.el)}
       <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
@@ -3093,12 +3151,12 @@ function renderForeign(t,d,w,noTime,conv){
       })[picked]||`${kname} · ${kels}`;
       const dmRaw=(d.dm||[])[0]||'';
       const dmEn=({甲:'Wood (Gap)',乙:'Wood (Eul)',丙:'Fire (Byeong)',丁:'Fire (Jeong)',戊:'Earth (Mu)',己:'Earth (Gi)',庚:'Metal (Gyeong)',辛:'Metal (Sin)',壬:'Water (Im)',癸:'Water (Gye)'})[dmRaw]||dmRaw;
-      const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${LANG==='en'?dmEn:(d.dm||[]).join('')}`;
+      const chartFb=`${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾ · ${LANG==='en'?dmEn:((d.dm||[])[0]||'')+((d.dm||[])[2]||'')}`;
       /* 2컷(이름)·3컷(사주)은 전용 세로 배경 영상(cover/name-bg.mp4·chart-bg.mp4)을 재생하며 그 위에 이름·4기둥·풀이를 올린다 */
       const STW={甲:{en:'Wood',ja:'木',zh:'木',ko:'목(木)'},乙:{en:'Wood',ja:'木',zh:'木',ko:'목(木)'},丙:{en:'Fire',ja:'火',zh:'火',ko:'화(火)'},丁:{en:'Fire',ja:'火',zh:'火',ko:'화(火)'},戊:{en:'Earth',ja:'土',zh:'土',ko:'토(土)'},己:{en:'Earth',ja:'土',zh:'土',ko:'토(土)'},庚:{en:'Metal',ja:'金',zh:'金',ko:'금(金)'},辛:{en:'Metal',ja:'金',zh:'金',ko:'금(金)'},壬:{en:'Water',ja:'水',zh:'水',ko:'수(水)'},癸:{en:'Water',ja:'水',zh:'水',ko:'수(水)'}};
       const LB=({ko:['년','월','일','시'],en:['Year','Month','Day','Hour'],ja:['年','月','日','時'],zh:['年','月','日','时']})[LANG]||['Year','Month','Day','Hour'];
       const pilData=[d.P.year.h,d.P.month.h,d.P.day.h,(noTime?'—':d.P.hour.h)].map((h,i)=>({l:LB[i],h:h,e:((STW[(h||'-')[0]]||{})[LANG])||((STW[(h||'-')[0]]||{}).en||'')}));
-      const dmStr=dmRaw+((STW[dmRaw]||{})[LANG]?(' '+(STW[dmRaw]||{})[LANG]):'');
+      const dmStr=dmFull(d);
       const dmLbl=({ko:'일간',en:'Day master',ja:'日干',zh:'日干'})[LANG]||'Day master';
       return `<div id="storyPlayer" data-vf="/cover/${vf}" data-vf2="/cover/name-bg.mp4" data-vf3="/cover/chart-bg.mp4" data-p0="" data-p2="/cover/name-poster.jpg" data-p3="/cover/chart-poster.jpg" data-reader="${picked}" data-kn="${(nameMsg||'').replace(/"/g,'&quot;')}" data-fb="${(chartFb).replace(/"/g,'&quot;')}" data-pil="${JSON.stringify(pilData).replace(/"/g,'&quot;')}" data-dm="${dmLbl}:${dmStr.replace(/"/g,'&quot;')}" data-c2l="${c2Lbl.replace(/"/g,'&quot;')}" data-c3l="${c3Lbl.replace(/"/g,'&quot;')}" data-snd="${capSnd}" data-on="${capMute}" style="position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:#08080c">
         <div style="display:flex;gap:5px;padding:8px 10px;background:rgba(0,0,0,.55);position:relative;z-index:4">
@@ -3200,7 +3258,8 @@ function saveSession(){
   }catch(e){}
 }
 const SESS_TTL=30*86400e3; // 브라우저에 남는 사주 기록은 30일 지나면 자동 삭제(공용 PC 노출 방지)
-function sessExpired(s){return !s||!s.ts||(Date.now()-s.ts)>SESS_TTL;}
+const SESS_TTL_PAID=3650*86400e3; // 결제한 리포트는 삭제하지 않는다(사고·환불 방지) — 사실상 10년 보관
+function sessExpired(s){return !s||!s.ts||(Date.now()-s.ts)>(s.paid?SESS_TTL_PAID:SESS_TTL);}
 function restoreSession(){
   try{
     const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');if(!s)return;
@@ -3664,7 +3723,7 @@ function buildNameStory(){
   // 일간
   if(dm){
     x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.dm,540,1400);
-    x.fillStyle='#f2ecdd';x.font=_fSerif(54,700);x.fillText(dm.h+'  '+dm.k,540,1460);
+    x.fillStyle='#f2ecdd';x.font=_fSerif(54,700);x.fillText(dmTxt(dm),540,1460);
     x.fillStyle='#cfc9bb';x.font=_fSans(27,400);
     x.fillText(elWord(dm.el),540,1498);
   }
@@ -3689,7 +3748,8 @@ function buildTimingStory(){
   const {c,x}=_storyBase();
   x.fillStyle='#f6dfa4';x.font=_fSans(30,700);x.fillText(S.tkick,540,214);
   x.fillStyle='#d0ccc2';x.font=_fSans(28,400);
-  x.fillText(NOW+(dm?('  ·  '+dm.h+' '+dm.k):''),540,264);
+  x.fillText(NOW+(dm?('  ·  '+dm.h+(LANG==='ko'?' '+dm.k:'')):''),540,264); // 공유 카드 날짜줄 — 한자는 그대로, 한글 독음은 한국어 화면에서만
+
   // 큰 월
   const big=_storyMonth(b.M);
   const bfs=big.length>7?150:(big.length>5?176:206);
@@ -3735,7 +3795,7 @@ function buildTimingStory(){
   });
   if(dm){
     x.fillStyle='#b3ada0';x.font=_fSans(24,700);x.fillText(S.dm,540,1420);
-    x.fillStyle='#ece4d3';x.font=_fSerif(46,700);x.fillText(dm.h+'  '+dm.k,540,1480);
+    x.fillStyle='#ece4d3';x.font=_fSerif(46,700);x.fillText(dmTxt(dm),540,1480);
   }
   _storyFooter(x);
   return c;

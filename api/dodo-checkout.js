@@ -35,10 +35,17 @@ export default async function handler(req, res) {
 
   const payload = {
     product_cart: [{ product_id: DODO_PRODUCT_ID, quantity: 1 }],
-    return_url: `https://wheny.vercel.app/?dodo_payment=success&lang=${lang}`,
+    // 복귀 주소에 쿼리스트링을 미리 넣지 않는다 — Dodo가 payment_id·status·email을 덧붙일 때
+    // '?payment_id='와 겹쳐 결제번호를 못 읽던 위험(2026-12-15 점검 C)을 없앤다. 언어는 경로로 전달.
+    return_url: `https://wheny.vercel.app/${lang}`,
+    // 결제창에서 뒤로/취소해도 우리 사이트로 돌아오게(기존엔 뒤로가기 버튼 자체가 없었다)
+    cancel_url: `https://wheny.vercel.app/${lang}?dodo_payment=cancel`,
     billing_currency: CURRENCY[lang] || "USD",
     metadata: { lang, src: "wheny-" + lang },
     customization: { force_language: lang, theme: "dark", show_order_details: true },
+    // 결제 완료 후 Dodo의 '결제 완료' 화면을 건너뛰고 곧바로 우리 사이트로 복귀
+    // (그 화면에서 탭을 닫으면 잠금이 안 풀리던 '돈 냈는데 안 열린다' 경로 제거)
+    feature_flags: { redirect_immediately: true },
   };
 
   try {
