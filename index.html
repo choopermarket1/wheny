@@ -3191,7 +3191,7 @@ function renderForeign(t,d,w,noTime,conv){
       })()}</tr></table>
       <p style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--dim)">${(()=>{
         const ST={甲:'Wood (甲 Gap)',乙:'Wood (乙 Eul)',丙:'Fire (丙 Byeong)',丁:'Fire (丁 Jeong)',戊:'Earth (戊 Mu)',己:'Earth (己 Gi)',庚:'Metal (庚 Gyeong)',辛:'Metal (辛 Sin)',壬:'Water (壬 Im)',癸:'Water (癸 Gye)'};
-        return LANG==='en'?(ST[d.dm[0]]||d.dm[0]):d.dm[0];
+        return LANG==='en'?(ST[d.dm[0]]||d.dm[0]):((d.dm[0]||'')+(d.dm[2]||''));
       })()} · ${signLoc(w.sun[1],LANG)} ☉ · ${signLoc(w.moon[1],LANG)} ☾</p></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chat}${TT(picked).nm} · ${F.ask}</h3>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--paperdim)">${F.askDesc}</p>
