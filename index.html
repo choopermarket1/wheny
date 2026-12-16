@@ -186,6 +186,9 @@
   body.has-result{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .block.dp>p{margin:0 0 10px}.block.dp>p .lk,.block.dp>p .lk .ic{margin-right:0;padding-right:0}.block.dp .lt{margin:14px 0}
   .tm-more{margin:2px 0 0;font-size:12.5px;color:var(--gold2);display:flex;align-items:center;gap:6px}
+  .nm-hint{margin:7px 0 0;font-size:12px;color:var(--paperdim)}.nm-hint b{color:var(--gold2)}
+  .nm-row{display:flex;gap:8px;margin-top:12px}.nm-row input{flex:1;min-width:0}.nm-row button{flex:none;border:0;border-radius:11px;padding:0 16px;min-height:46px;font:inherit;font-size:14px;font-weight:800;color:#1a1408;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer}
+  .nm-nick{margin:12px 0 0;font-size:12.5px;color:var(--paperdim)}
   .pv-sk{display:grid;gap:9px;margin:14px 0 0;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
   .pv-sk i{display:block;height:11px;border-radius:6px;background:rgba(201,169,97,.2)}.pv-sk i:nth-child(2){width:92%}.pv-sk i:nth-child(3){width:70%}
   .pv-more{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:12px;border-radius:11px;border:1px solid var(--goldLine);background:rgba(201,169,97,.08);color:var(--gold2);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
@@ -997,6 +1000,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </select></div>
       <div><label data-t="gender">성별</label><select id="gender" style="display:none"><option value="" selected data-t="pickGender">성별 선택</option><option value="female" data-t="female">여자</option><option value="male" data-t="male">남자</option></select><div class="gbtn" id="gbtn" role="radiogroup"><button type="button" data-g="female" data-t="female" onclick="pickG(this)">여자</button><button type="button" data-g="male" data-t="male" onclick="pickG(this)">남자</button></div><div class="gmsg" id="gmsg" aria-live="polite"></div><!-- ⚠ 기본값 금지: 성별로 대운 순행/역행이 바뀌어 타이밍이 전부 달라짐 --></div>
     </div>
+    <div id="nameSlotKo"></div>
     <div id="partnerBox" style="display:none">
       <div class="lbl-t" style="color:var(--hong)" data-t="pTitle">💞 상대방 (양력 기준)</div>
       <label data-t="pBirth">상대 생년월일</label>
@@ -1036,6 +1040,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       <div id="nameField">
         <label data-t="name">이름 (선택 — 넣으면 이름 풀이까지)</label>
         <input id="hanja" data-tp="namePH" placeholder="한자 또는 한글 이름 · 비워둬도 돼요 (예: 秀賢 / 홍길동)" maxlength="10" autocomplete="off" />
+        <p class="nm-hint">이름을 적으면 <b>이름까지 감정</b>해드려요</p>
       </div>
       <!-- 외국어 화면: 선생님 선택은 기본값(Grandma Eunhee)으로 두고 여기서만 바꾼다 — 첫 화면은 생년월일·CTA에 집중 -->
       <div class="mini-reader" id="miniReader" hidden>
@@ -1973,7 +1978,7 @@ const LOCK_L={
   ko:{title:'미래의 ‘언제’와 전체 풀이가 잠겨 있어요',
     desc:`정밀 사주 전체를 <b>${won(PRICE_KRW)}</b>(1회 결제)에 지금 바로 엽니다. 타고난 기질과 지나온 흐름은 이미 무료로 보셨어요.`,
     descG:'정밀 사주 전체를 <b>5,900원</b>(부가세 포함 · 카드/Apple Pay, 1회 결제)에 지금 바로 엽니다. 타고난 기질과 지나온 흐름은 이미 무료로 보셨어요.',
-    items:['연애·결혼·재물이 풀리는 해 — 몇 년 몇 월인지','잘 맞는 상대와 조심할 해','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
+    items:['연애·결혼·재물이 풀리는 해 — 몇 년 몇 월인지','잘 맞는 상대와 조심할 해','이름 풀이 — 획수·오행·뜻 (이름을 적은 경우)','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
     btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
     kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
   en:{title:'Your future “when” and the full reading are locked',
@@ -2965,6 +2970,37 @@ function koToKata(s){
   }
   return out;
 }
+/* 한국어 이름 감정 — 소리오행(발음오행)만 계산으로 보여준다. 획수·한자 뜻은 유료 정밀 풀이에서 */
+const SND_EL=['木','木','火','火','火','火','水','水','水','金','金','土','金','金','金','木','火','水','土'];
+const EL_GEN={木:'火',火:'土',土:'金',金:'水',水:'木'};
+function setNameAndRun(){
+  const i=document.getElementById('nmLate'),h=document.getElementById('hanja');if(!i||!h)return;
+  const v=i.value.trim();if(!v){i.focus();return;}
+  h.value=v;run();
+  setTimeout(()=>{const e=document.getElementById('sec-nick');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},700);
+}
+function nameReading(d,chart,missing,need,gk,gh){
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const raw=String((chart&&chart.이름)||'').trim(),nm=raw.replace(/\s+/g,'');
+  if(!nm)return `<div class="block nm-ask" id="sec-nick" style="--tc:var(--gold)"><h3>${IC.spark}이름도 봐드릴까요?</h3>
+    <p>이름을 적으면 내 사주와 이름이 잘 맞는지까지 감정해드려요. 안 적어도 괜찮아요.</p>
+    <div class="nm-row"><input id="nmLate" placeholder="예: 홍길동" maxlength="10" autocomplete="off" aria-label="이름" onkeydown="if(event.key==='Enter'){setNameAndRun();return false}"><button type="button" onclick="setNameAndRun()">이름 감정</button></div></div>`;
+  const locked=isLocked(),W=OHWORD.ko,el=e=>KNAME_EL[e].ko;
+  const ch=[...nm].filter(c=>c>='가'&&c<='힣').map(c=>({c,e:SND_EL[Math.floor((c.charCodeAt(0)-0xAC00)/588)]}));
+  const more=locked?`<button type="button" class="pv-more" onclick="unlock()">${IC.lock}<span>획수·뜻까지 이름 풀이 전부 보기</span></button>`:'';
+  const nick=`<p class="nm-nick">별명이나 닉네임이 필요하면 <b>${gk}</b>(${gh})도 잘 어울려요.</p>`;
+  const head=`<div class="block knm" id="sec-nick" style="--tc:var(--gold)"><h3>${IC.spark}이름 감정</h3><div class="knm-name"><div class="knm-hangul">${esc(raw)}</div></div>`;
+  if(ch.length<2||ch.length!==[...nm].length)return head+`<p>한자 이름은 획수와 뜻으로 봐야 해서, 정밀 풀이에서 감정해드려요.</p>${nick}${more}</div>`;
+  const want=missing.length?missing:need.slice(0,2),hit=ch.filter(x=>want.includes(x.e));
+  const fill=hit.length
+    ?`사주에 ${missing.length?'없는':'약한'} <b>${[...new Set(hit.map(x=>x.e))].map(el).join('·')}</b> 기운을 이름의 <b>‘${[...new Set(hit.map(x=>x.c))].join('·')}’</b> 소리가 채워줘요. 사주와 잘 맞는 이름이에요.`
+    :`사주에 ${missing.length?'없는':'약한'} <b>${want.map(el).join('·')}</b> 기운은 이름 소리에는 들어 있지 않아요. 이름이 나쁘다는 뜻은 아니고, 한자 뜻이나 별명으로 채울 수 있는 자리예요.`;
+  const flow=ch.slice(1).map((x,i)=>{const p=ch[i];
+    const t=p.e===x.e?'같은 기운이 겹쳐 색이 또렷해요':(EL_GEN[p.e]===x.e||EL_GEN[x.e]===p.e)?'서로 살려주는 사이예요':'서로 부딪혀 긴장감이 있어요';
+    return `${p.c}와 ${x.c}는 ${t}`.replace(/^(.)와 (.)는/,(_,m,n)=>`<b>${m}</b>${hasJong(m)?'과':'와'} <b>${n}</b>${hasJong(n)?'은':'는'}`);}).join('. ')+'.';
+  return head+`<div class="knm-chars" style="grid-template-columns:repeat(${Math.min(ch.length,4)},1fr)">${ch.map(x=>`<div class="knm-c"><b>${x.c}</b><div><span>${el(x.e)}</span><em>${W[x.e]}</em></div></div>`).join('')}</div>
+    <p>${fill}</p>${locked?'':`<p>${flow}</p>`}${nick}${more}</div>`;
+}
 function koreanName(d,chart,해석){
   try{
     if(!d||!d.el) return '';
@@ -2996,13 +3032,7 @@ function koreanName(d,chart,해석){
       if(c2.h===sur.h||c2.h===c1.h||c2.k===c1.k||KN_BAD.includes(c1.k+c2.k)){const a2=pool(e2,2).filter(z=>z.h!==sur.h&&z.h!==c1.h&&z.k!==c1.k&&!KN_BAD.includes(c1.k+z.k));if(a2.length)c2=a2[(seed+2)%a2.length];}
     }
     const gh=c1.h+c2.h, gk=c1.k+c2.k;
-    if(ko){ // 한국인은 본명이 있다 — 성은 절대 붙이지 않고 두 글자 '별명'으로만 가볍게 추천
-      window._KN=null;
-      const elK=[...new Set([e1,e2])].map(L.elword).join('·');
-      return `<div class="block knm" id="sec-nick" style="--tc:var(--gold)"><h3>${IC.spark}별명으로 쓰면 좋은 이름</h3>
-      <div class="knm-name"><div class="knm-hangul">${gk}</div><div class="knm-hanja">${gh}</div></div>
-      <p class="knm-why">${c1.h}(${c1.m}) · ${c2.h}(${c2.m})<br>사주에 ${missing.length?'없는':'약한'} <b>${elK}</b> 기운을 담은 이름이에요. 본명은 그대로 두고, 별명이나 닉네임으로 가볍게 써보세요.</p></div>`;
-    }
+    if(ko){window._KN=null;return nameReading(d,chart,missing,need,gk,gh);} // 한국인은 본명이 있다 — 새 이름을 지어 앞세우지 않고, 적어준 이름을 감정한다
     const roman=[sur.r,`${c1.r}${c2.r.toLowerCase()}`].filter(Boolean).join(' ');
     const kata=LANG==='ja'?[koToKata(sur.k),koToKata(gk)].filter(Boolean).join('・'):'';
     const src=chart&&chart.이름?`<span class="knm-from">${chart.이름} →</span>`:'';
@@ -3137,8 +3167,7 @@ function run(){
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
       ${ohaengRadar(d.el)}
       <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
-    ${koreanName(d,chart,chart.해석)}<!-- 한국어: 별명 추천(오행 밸런스 바로 아래) -->
-    ${chart.이름?`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}이름 풀이</h3><p>입력하신 이름 <b>${chart.이름}</b> — 이 이름이 사주의 ${missing.length?`부족한 <b style="color:#e0655a">${missing.join('·')}</b> 기운을 보완하는지`:'오행 균형에 어떻게 작용하는지'}, <b>${t.nm}</b>${josa(t.nm,"이/가")} <b>획수·오행·뜻</b>으로 풀어드려요.</p><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">정밀 해석·대화에서 이름까지 깊게 봐드려요.</p></div>`:''}
+    ${koreanName(d,chart,chart.해석)}<!-- 한국어: 입력한 이름 감정(오행 밸런스 바로 아래) -->
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
     <div class="block" data-paid="1" data-prev="3" data-cta="나와 잘 맞는 상대 보기" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
     ${shareUnlockCard()}
@@ -4113,8 +4142,8 @@ const TEACH_I18N={
 };
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
-  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍',
-  sample:`<div class="smp"><div class="smp-kick"><span>예시 결과</span><i>1990.05.15 · 여</i></div><div class="smp-row1"><div class="smp-nm">지윤</div><div class="smp-meta"><div class="smp-hz">芝 潤</div><div class="smp-rm">별명으로 쓰면 좋은 이름 · 목(木) 기운</div></div></div><div class="smp-grid"><div class="smp-cell"><span>가장 강한 해</span><b>2027 · 3월</b></div><div class="smp-cell is-locked"><span>사랑의 달</span><b><span class="smp-fog">2026 · 9월</span></b></div><div class="smp-cell is-locked"><span>재물의 달</span><b><span class="smp-fog">2027 · 7월</span></b></div></div><p class="smp-cap">1990.05.15 여성의 실제 풀이 예시 — 내 생년월일로 바꾸면 20초.</p></div>`},
+  ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'예: 홍길동',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍',
+  sample:`<div class="smp"><div class="smp-kick"><span>예시 결과</span><i>1990.05.15 · 여</i></div><div class="smp-grid"><div class="smp-cell"><span>가장 강한 해</span><b>2027 · 3월</b></div><div class="smp-cell is-locked"><span>사랑의 달</span><b><span class="smp-fog">2026 · 9월</span></b></div><div class="smp-cell is-locked"><span>재물의 달</span><b><span class="smp-fog">2027 · 7월</span></b></div></div><p class="smp-cap">1990.05.15 여성의 실제 풀이 예시 — 내 생년월일로 바꾸면 20초.</p></div>`},
   en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
   sample:`<div class="smp"><div class="smp-kick"><span>Sample reading</span><i>1990.05.15 · F</i></div><div class="smp-row1"><div class="smp-nm">편지윤</div><div class="smp-meta"><div class="smp-hz">片 芝 潤 · Pyeon Jiyun</div><div class="smp-rm">the Wood your chart was missing</div></div></div><div class="smp-grid"><div class="smp-cell"><span>Strongest year</span><b>2027 · March</b></div><div class="smp-cell is-locked"><span>Love window</span><b><span class="smp-fog">Sep 2026</span></b></div><div class="smp-cell is-locked"><span>Money window</span><b><span class="smp-fog">Jul 2027</span></b></div></div><p class="smp-cap">A real reading for 1990-05-15 — yours takes 20 seconds.</p></div>`},
   ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
@@ -4258,7 +4287,10 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const sc=document.getElementById('sampleCard');if(sc){sc.innerHTML=T.sample||'';sc.hidden=!T.sample;}
   if(typeof updateCta==='function'){try{updateCta();}catch(e){}}
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
-  const nf=document.getElementById('nameField');if(nf)nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
+  const nf=document.getElementById('nameField');if(nf){nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
+    const _sl=document.getElementById('nameSlotKo'),_ex=document.getElementById('extraOpts');
+    if(l==='ko'&&_sl)_sl.appendChild(nf);
+    if(_ex)_ex.style.display=(l==='ko')?'none':'';} // 한국어는 이름 칸을 밖으로 꺼내서 접힌 메뉴가 빈다
   const psub=document.getElementById('pickSub');if(psub){const _s=T.pickSub||'';psub.textContent=_s;psub.hidden=(!(_s)||l!=='ko');}
   const rg=document.getElementById('teachers');if(rg&&T.pickTeacher)rg.setAttribute('aria-label',T.pickTeacher); // 스크린리더도 해당 언어로 // 리더 섹션 부제(한국어는 생략 — '할머니' 캐릭터가 이미 드러남)
   const kf=document.getElementById('kfKick'); // 글로벌 모드에만 K-FORTUNE 컨셉 락업
