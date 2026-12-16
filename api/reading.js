@@ -385,21 +385,37 @@ function birthsInText(text) {
   run(/\bborn\s+in\s+(\d{4})\b/gi, (x) => add(x.index, x[0].length, +x[1]));
   return out.sort((a, b) => a.i - b.i).slice(0, 4);
 }
+// 두 띠의 관계는 표로 정해져 있다 → AI가 판단하지 않는다 (2026-12 실제 답변에서 원숭이·용 삼합을 '충돌'이라고 한 오답 확인)
+const relKind = (a, b) => { if (a === b) return "same"; const m = zodMatches(a); return m.sam.includes(b) ? "sam" : m.yuk.includes(b) ? "yuk" : m.chung.includes(b) ? "chung" : m.won.includes(b) ? "won" : "none"; };
+const relGroup = (k) => (k === "sam" || k === "yuk" ? "good" : k === "chung" || k === "won" ? "bad" : "mid");
+const REL_TXT = {
+  ko: { sam: "삼합이라 잘 맞는 조합", yuk: "육합이라 잘 맞는 조합", chung: "충이라 부딪히기 쉬운 조합", won: "원진이라 서운함이 쌓이기 쉬운 조합", same: "같은 띠라 비슷한 사이", none: "합도 충도 아닌 무난한 사이" },
+  en: { sam: "a three-harmony match, one of the easy pairings", yuk: "a six-harmony match, one of the easy pairings", chung: "a clash pairing, so friction comes easily", won: "a resentment pairing, where small hurts can pile up", same: "the same sign, so alike by nature", none: "a neutral pairing, neither a harmony nor a clash" },
+  ja: { sam: "三合で、相性のいい組み合わせ", yuk: "支合で、相性のいい組み合わせ", chung: "冲で、ぶつかりやすい組み合わせ", won: "怨嗔で、すれ違いがたまりやすい組み合わせ", same: "同じ干支で、似た者同士", none: "合でも冲でもない、ふつうの組み合わせ" },
+  zh: { sam: "三合，是相合的组合", yuk: "六合，是相合的组合", chung: "相冲，是容易起摩擦的组合", won: "怨嗔，是容易积累委屈的组合", same: "同属相，性情相近", none: "既不相合也不相冲，属于平常的组合" },
+};
+function relSentence(a, b, lang) {
+  const L = REL_TXT[lang] ? lang : "en", N = ZOD_NAME[L], x = REL_TXT[L][relKind(a, b)];
+  return L === "ko" ? `계산으로 보면 ${N[a]}띠와 ${N[b]}띠는 ${x}${/사이$/.test(x) ? "예요" : "이에요"}.` : L === "ja" ? `計算では、${N[a]}と${N[b]}は${x}です。` : L === "zh" ? `按计算，${N[a]}和${N[b]}是${x}。`.replace("是既", "既") : `By the calculated chart, ${N[a]} and ${N[b]} are ${x}.`;
+}
+// 생일 하나 → 확실할 때만 띠 번호(경계일·음력·연도만 있으면 null)
+const sureZod = (b, lunar) => { const md = (b.m || 0) * 100 + (b.d || 0); return !b.m || lunar || (md >= 203 && md <= 205) ? null : (((b.y - (md < 203 ? 1 : 0) - 4) % 12) + 12) % 12; };
 function otherBlock(text, lang, chart) {
   const N = ZOD_NAME[lang] || ZOD_NAME.en, lunar = /음력|lunar|旧暦|农历|農曆|阴历/i.test(String(text || ""));
   const zod = (y) => { const k = (((y - 4) % 12) + 12) % 12; return `${N[k]}(${STEM_HANJA[(((y - 4) % 10) + 10) % 10]}${ZOD_HANJA[k]})`; };
+  const meZ = ZOD_NAME.ko.indexOf(chart && chart.띠), EL = "木木火火土土金金水水";
   const rows = birthsInText(text).map((b) => {
     if (b.m === undefined) return `- ${b.y}: ${zod(b.y)} (1월~2월 초 생이면 ${zod(b.y - 1)})`;
     if (lunar) return `- ${b.y}-${b.m}-${b.d} (음력/양력 확인 필요): 음력이면 ${zod(b.y)}. 일간은 말하지 마라`;
     const md = b.m * 100 + b.d;
     const z = md < 203 ? zod(b.y - 1) : md <= 205 ? `${zod(b.y - 1)} 또는 ${zod(b.y)} (입춘 경계라 태어난 시각에 따라 다름)` : zod(b.y);
     const j = Math.floor(Date.UTC(b.y, b.m - 1, b.d) / 864e5) + 2440588, k = (((j + 49) % 60) + 60) % 60; // 2000-01-01 = 戊午
-    return `- ${b.y}-${b.m}-${b.d}: ${z}, 일주 ${STEM_HANJA[k % 10]}${ZOD_HANJA[k % 12]}`;
+    return `- ${b.y}-${b.m}-${b.d}: ${z}, 일주 ${STEM_HANJA[k % 10]}${ZOD_HANJA[k % 12]}(일간 오행 ${EL[k % 10]})` + (meZ >= 0 && sureZod(b, lunar) !== null ? `\n  → 본인과의 띠 관계(이 판정 그대로 말할 것): ${relSentence(meZ, sureZod(b, lunar), lang)}` : "");
   });
   const ok = ZOD_NAME.ko.indexOf(chart && chart.띠), nm = (a) => a.map((k) => N[k]).join("·");
   const mine = ok < 0 ? "" : ((m) => `\n\n[본인 띠 — 서버 계산값]\n- 본인: ${N[ok]}\n- 잘 맞는 띠: 삼합 ${nm(m.sam)}, 육합 ${nm(m.yuk)}\n- 부딪히는 띠: 충 ${nm(m.chung)}, 원진 ${nm(m.won)}`)(zodMatches(ok));
   return mine + "\n\n[질문에 나온 생일 — 서버 계산값]\n" + (rows.length ? rows.join("\n") : "- 없음") +
-    "\n※ 다른 사람의 띠·일주는 위 값만 그대로 써라. 위에 없는 띠·사주 글자·나이는 짐작해서 말하지 말고, 필요하면 생년월일을 물어라. 자세한 궁합은 '궁합' 메뉴에서 두 사람 생일을 넣으면 정확하다고 안내하라. 입춘(2월 4일경) 기준이라 1월~2월 초 생은 흔히 아는 띠와 다를 수 있다고 한마디 덧붙여라.";
+    "\n※ 띠끼리 맞는지 안 맞는지는 네가 판단하지 말고 위 '띠 관계'·'본인 띠' 값만 그대로 써라. 거기에 없는 띠와의 관계는 '합도 충도 아닌 무난한 사이'로만 말하라. 다른 사람의 오행은 '일간 오행' 하나만 말할 수 있고, 성격·미래·시기는 생일만으로 단정하지 마라.\n※ 다른 사람의 띠·일주는 위 값만 그대로 써라. 위에 없는 띠·사주 글자·나이는 짐작해서 말하지 말고, 필요하면 생년월일을 물어라. 자세한 궁합은 '궁합' 메뉴에서 두 사람 생일을 넣으면 정확하다고 안내하라. 입춘(2월 4일경) 기준이라 1월~2월 초 생은 흔히 아는 띠와 다를 수 있다고 한마디 덧붙여라.";
 }
 
 /* 답이 나가기 전에 문장마다 계산값과 대조한다. 지시문만으로는 AI가 지어내는 걸 못 막는다(2026-07 채팅 연도 오답, 2026-12 띠 오답).
@@ -427,6 +443,25 @@ function zodTalk(s, lang) { // 문장에서 '누구의 띠' 이야기만 뽑는�
   if (lang === "zh") for (const x of s.matchAll(/(?<!金)(?:属相?|生肖)(?:是|为)?([鼠牛虎兔龙蛇马羊猴鸡狗猪])/g)) push(ZOD_NAME.zh.indexOf(x[1]), false);
   return out;
 }
+function animalsIn(s, lang) {
+  const out = []; const add = (k) => { if (k >= 0 && !out.includes(k)) out.push(k); };
+  if (lang === "en") for (const x of s.matchAll(new RegExp(`\\b(${ZOD_NAME.en.join("|")})s?\\b`, "g"))) add(ZOD_NAME.en.indexOf(x[1]));
+  else if (lang === "zh") for (const x of s.matchAll(/[鼠牛虎兔龙蛇马羊猴鸡狗猪]/g)) add(ZOD_NAME.zh.indexOf(x[0]));
+  else if (lang === "ja") for (const x of s.matchAll(new RegExp(`([${ZOD_HANJA}])(?:年|どし|\\(|（|さん)|(ねずみ|うし|とら|うさぎ|たつ|へび|うま|ひつじ|さる|とり|いぬ|いのしし)(?:年|どし|\\)|）)`, "g"))) add(x[1] ? ZOD_HANJA.indexOf(x[1]) : "ねずみ|うし|とら|うさぎ|たつ|へび|うま|ひつじ|さる|とり|いぬ|いのしし".split("|").indexOf(x[2]));
+  else for (const x of s.matchAll(new RegExp(`(?<![가-힣])(${ZK})(?:띠|(?=[,·\\-\\s과와랑이은는하의]))`, "g"))) add(x[1] === "말" && !/말띠|말(?:도|은|이랑|과)\s*(?:너|본인|원숭이|상사|띠)/.test(s) ? -1 : zkIdx(x[1]));
+  return out;
+}
+const REL_RE = {
+  ko: { neg: /(?:정면|직접|서로)\s*충돌|충돌하는\s*(?:조합|사이|띠|관계)|상충|상극|원진|(?:궁합|조합|띠)[^.]{0,14}(?:안\s*맞|나쁘|별로|어긋|부딪)|충(?:이야|이라|이다|하는|인\s)/, pos: /삼합|육합|천생연분|찰떡|(?:궁합|조합|띠|둘)[^.]{0,14}(?:잘\s*맞|좋은\s*편|좋아|최고)|잘\s*맞는\s*(?:조합|짝|사이|띠)/ },
+  en: { neg: /\bclash(?:es|ing)?\b|\bincompatible\b|\bmismatch|not\s+(?:in\s+|quite\s+|exactly\s+)?(?:the\s+|an?\s+)?(?:easy|easiest|natural|smooth|good|great|ideal|obvious)\b[^.]*\b(?:match|alignment|fit|pair\w*|combination)|(?:does|do)n['’]t (?:naturally )?(?:sync|match|align|click)|opposing (?:signs|animals)|(?:tough|difficult|hard|tricky) (?:match|pair\w*|combination)/i, pos: /\btrine\b|\bharmon(?:y|ious)\b|(?<!in)\bcompatible\b|(?:great|good|natural|strong|easy|excellent|solid|best) (?:match|pair\w*|fit|combination|alignment)|naturally (?:click|sync|align)/i },
+  ja: { neg: /冲|対冲|相性[^。]{0,10}(?:悪|良くな|よくな|いまいち|合わな)|(?:ぶつか|衝突)[^。]{0,6}(?:組み合わせ|関係|相性|干支)/, pos: /三合|支合|六合|相性[^。]{0,8}(?:いい|良い|よい|ぴったり|抜群)|よく(?:合|調和)|相性のいい/ },
+  zh: { neg: /相冲|犯冲|相克|相害|不(?:是)?(?:特别|太|很|那么)?(?:合拍|相合|合适|顺|搭|配)|有点(?:卡|拧|冲)|不合/, pos: /三合|六合|(?:很|挺|比较|非常)(?:合|配|搭)|相合|合得来|绝配|天生一对/ },
+};
+function relWords(s, lang) { // '충은 아니야'처럼 부정하면 그 말은 세지 않는다
+  const R = REL_RE[lang] || REL_RE.en, NO = { ko: /^[^.,]{0,10}(?:아니|아닌|않|없)/, en: /^\b/, ja: /^[^。、]{0,8}(?:ではな|じゃな|でもな|はな)/, zh: /^$/ }[lang] || /^$/;
+  const hit = (re) => { for (const m of s.matchAll(new RegExp(re.source, re.flags.replace("g", "") + "g"))) { const pre = s.slice(Math.max(0, m.index - 22), m.index), post = s.slice(m.index + m[0].length); if (lang === "en" ? /\b(?:not|no|isn['’]t|aren['’]t|neither|nor|without|never)\b[^.,]*$/i.test(pre) : lang === "zh" ? /(?:不是|并非|没有|不算|既不|也不|不)$/.test(pre) : NO.test(post)) continue; return true; } return false; };
+  return { neg: hit(R.neg), pos: hit(R.pos) };
+}
 function makeFactGuard(chart, chartB, userText, lang) {
   const own = ZOD_NAME.ko.indexOf(chart && chart.띠), b = chartB ? ZOD_NAME.ko.indexOf(chartB.띠) : -1;
   const births = birthsInText(userText), ident = new Set([own, b].filter((k) => k >= 0)), stems = new Set(), by = [birthYearOf(chart), chartB ? birthYearOf(chartB) : 0].filter(Boolean);
@@ -440,6 +475,19 @@ function makeFactGuard(chart, chartB, userText, lang) {
   const rel = new Set(ident); if (own >= 0) { const m = zodMatches(own); [...m.sam, ...m.yuk, ...m.chung, ...m.won].forEach((k) => rel.add(k)); }
   for (const c of [chart, chartB]) { const d = c && c.명식 && String(c.명식.일주 || ""); if (d) { const i = STEM_HANJA.indexOf(d[0]); if (i >= 0) stems.add(i); } }
   const multi = by.length > 1;
+  // 띠 관계: 질문에 나온 상대(생일로 확정되거나 손님이 말한 띠)와 본인의 판정이 하나로 모일 때만 대조
+  const others = own < 0 ? [] : [...new Set([b, ...births.map((x) => sureZod(x, lunar)), ...zodTalk(userText, lang).map((z) => z.k)].filter((k) => k !== null && k >= 0 && k !== own))];
+  const unsure = births.some((x) => sureZod(x, lunar) === null), groups = new Set(others.map((k) => relGroup(relKind(own, k))));
+  const verdict = !unsure && groups.size === 1 ? [...groups][0] : "";
+  const badRel = (s) => {
+    if (!verdict) return false;
+    const seen = animalsIn(s, lang); if (seen.some((k) => k !== own && !others.includes(k))) return false; // 다른 띠 설명
+    const named = seen.some((k) => others.includes(k));
+    if (!named && /(?:19|20)\d{2}/.test(s)) return false; // 해의 운 이야기
+    if (!named && chartB) return false; // 궁합 풀이는 일간·일지 합충도 다루므로 띠를 말한 문장만 본다
+    const { neg, pos } = relWords(s, lang);
+    return verdict === "good" ? neg : verdict === "bad" ? pos : neg || pos;
+  };
   const bad = (s) => {
     if (own >= 0 && zodTalk(s, lang).some((z) => !(z.rel ? rel : ident).has(z.k))) return true;
     if (own >= 0 && lang === "ko") { const m = s.match(new RegExp(`(?:너는|넌|네가|당신은|본인은)\\s*(?:[가-힣]{1,6}\\s+)?(${ZK})띠`)); if (m && zkIdx(m[1]) !== own) return true; }
@@ -450,11 +498,14 @@ function makeFactGuard(chart, chartB, userText, lang) {
   const fixGz = (s) => s
     .replace(new RegExp(`((?:19|20)\\d{2})(년\\s*\\(?|년은\\s*)([${G10}])([${J12}])(?=년|\\)|\\()`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + G10[g] + J12[j]; })
     .replace(new RegExp(`((?:19|20)\\d{2})(年?\\s*[（(]?|年は)([${STEM_HANJA}])([${ZOD_HANJA}])(?!\\s*[月월日일])`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + STEM_HANJA[g] + ZOD_HANJA[j]; });
-  let buf = "", sent = 0, cut = 0;
+  let buf = "", sent = 0, cut = 0, relSaid = false, odd = false;
   const run = (part) => part.split(/(?<=[.!?。！？\n])/).map((s) => {
     const f = fixGz(multi ? s : fixAgePairs(s, by[0] || 0));
-    if (bad(f)) { cut++; return /\n$/.test(s) ? "\n" : ""; }
-    sent += f.trim().length; return f;
+    const drop = (o) => { if ((f.match(/\*\*/g) || []).length % 2) odd = !odd; return o + (/\n$/.test(s) ? "\n" : ""); }; // 굵은 글씨 표시가 반쪽만 남지 않게
+    if (bad(f)) { cut++; return drop(""); }
+    if (badRel(f)) { if (relSaid) return drop(""); relSaid = true; const o = others.map((k) => relSentence(own, k, lang)).join(" "); sent += o.length; return drop((/^\s*/.exec(f)[0] || "") + o + (lang === "ja" || lang === "zh" ? "" : " ")); }
+    let g = f; if (odd && g.includes("**")) { g = g.replace("**", ""); odd = false; }
+    sent += g.trim().length; return g;
   }).join("");
   return {
     push(x) { buf += x; const c = maskFlushPoint(buf); if (!c) return ""; const o = run(buf.slice(0, c)); buf = buf.slice(c); return o; },
