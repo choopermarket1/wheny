@@ -10,12 +10,12 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
 
   // Vercel에는 KV_REST_API_* 이름으로 들어 있음(track.js와 동일하게 둘 다 읽는다) — 예전엔 UPSTASH_* 만 읽어 저장이 안 됐음
-  const URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const RURL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL; // 이름을 URL로 두면 위의 new URL()이 TDZ에 걸려 CORS가 전부 거부됨
   const TOK = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (!URL || !TOK) return res.status(200).json({ ok: false, needSetup: true });
+  if (!RURL || !TOK) return res.status(200).json({ ok: false, needSetup: true });
 
   const cmd = (arr) =>
-    fetch(URL, {
+    fetch(RURL, {
       method: "POST",
       headers: { Authorization: "Bearer " + TOK, "Content-Type": "application/json" },
       body: JSON.stringify(arr),
