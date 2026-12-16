@@ -33,8 +33,18 @@ async function kvPayment(id) {
     if (!raw) return null;
     const rec = JSON.parse(raw);
     if (!rec || !rec.payment_id) return null;
-    return { valid: true, reason: "ok", email: rec.email || "", amount: Number(rec.amount) || 1, currency: rec.currency || "", product: "", via: "kv" };
+    const amt = Number(rec.amount) || 0;
+    if (amt <= 0 && freeExpired(rec.created_at)) return { valid: false, reason: "expired" };
+    return { valid: true, reason: "ok", email: rec.email || "", amount: amt || (amt <= 0 ? 0 : 1), currency: rec.currency || "", product: "", via: "kv", free: amt <= 0 };
   } catch (_) { return null; }
+}
+
+// 이벤트(100% 할인코드) 결제: 금액 0이라도 Dodo가 "할인 적용된 성공 결제"라고 하면 유효.
+//   단 발급 후 FREE_DAYS 지나면 만료(무료 코드 영구 재사용 방지). 돈 낸 결제는 영향 없음.
+const FREE_DAYS = Number(process.env.DODO_FREE_DAYS) || 30;
+function freeExpired(createdAt) {
+  const t = createdAt ? Date.parse(createdAt) : 0;
+  return !!t && (Date.now() - t) > FREE_DAYS * 86400000;
 }
 
 const TTL_OK = 10 * 60 * 1000; // 성공은 10분 캐시(같은 결제로 매 요청 Dodo를 때리지 않게)
@@ -84,11 +94,14 @@ export async function verifyDodoPayment(paymentId) {
       const currency = (p && p.currency) || "";
       const cart = Array.isArray(p && p.product_cart) ? p.product_cart : [];
       const products = cart.map((x) => x && x.product_id).filter(Boolean);
+      // 할인코드가 적용된 결제인가(100% 코드면 total_amount가 0으로 온다)
+      const discounted = !!(p && (p.discount_id || (Array.isArray(p.discounts) && p.discounts.length)));
       if (status !== "succeeded") res = { valid: false, reason: "unpaid", status };
       else if (p && p.refund_status === "full") res = { valid: false, reason: "refunded" };
       else if (products.length && !products.includes(DODO_PRODUCT_ID)) res = { valid: false, reason: "other_product" };
-      else if (amount <= 0) res = { valid: false, reason: "unpaid", status };
-      else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "" };
+      else if (amount <= 0 && !discounted) res = { valid: false, reason: "unpaid", status };
+      else if (amount <= 0 && freeExpired(p && p.created_at)) res = { valid: false, reason: "expired" };
+      else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "", free: amount <= 0 };
     }
   } catch (e) {
     const kv = await kvPayment(id); // 네트워크 오류 → 웹훅 기록으로 확인(캐시는 하지 않는다)
