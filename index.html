@@ -178,9 +178,9 @@
   .locktop .lt-b{flex:none;border:0;border-radius:10px;padding:10px 13px;min-height:42px;font:inherit;font-size:13px;font-weight:800;color:#1a1408;
     background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer;white-space:nowrap}
   @media(max-width:400px){.locktop{flex-direction:column;align-items:stretch}.locktop .lt-b{width:100%}}
-  /* 결과를 보는 중에는 홈 소개·가격표·후기·입력폼을 다시 보여주지 않는다(중복 화면 제거) */
+  /* 결과를 보는 중에는 홈 소개·가격표·입력폼을 다시 보여주지 않는다(중복 화면 제거). 후기 칸은 결과를 본 뒤에 써야 하므로 남긴다 */
   body.has-result #form,body.has-result #onboard,body.has-result #astraBadge,body.has-result #whyw,
-  body.has-result #pricing,body.has-result #reviews,body.has-result #disclaimer,
+  body.has-result #pricing,body.has-result #disclaimer,
   body.has-result #wxShelf,body.has-result #wxPv{display:none!important}
   body.has-result .restore-banner{display:none!important}
   body.has-result{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -676,6 +676,16 @@
   .rv-star{color:var(--line);cursor:pointer}.rv-star.on{color:var(--gold)}
   #rvform input,#rvform textarea{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:10px;color:var(--paper);font-family:inherit;font-size:14px;padding:10px 12px;margin-bottom:9px;box-sizing:border-box}
   #rvform textarea{min-height:74px;resize:vertical}
+  .rv-media{margin:2px 0 10px;text-align:left}
+  .rv-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;background:rgba(201,169,97,.06);border:1px dashed var(--goldLine);border-radius:10px;color:var(--gold2);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .rv-add:disabled{opacity:.45;cursor:default}
+  .rv-media-sub{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.5}
+  .rv-thumbs{display:flex;gap:8px;flex-wrap:wrap}
+  .rv-thumbs:not(:empty){margin-bottom:8px}
+  .rv-th{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--goldLine);background:var(--ink2)}
+  .rv-th img,.rv-th video{width:100%;height:100%;object-fit:cover;display:block}
+  .rv-th b{position:absolute;left:5px;bottom:4px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.6);border-radius:5px;padding:1px 5px}
+  .rv-th button{position:absolute;top:0;right:0;width:30px;height:30px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1;border-radius:0 0 0 10px;cursor:pointer}
   .rv-btns{display:flex;gap:9px;justify-content:flex-end}
   .rv-cancel{background:transparent;border:1px solid var(--line);color:var(--paperdim);border-radius:10px;padding:9px 15px;font-family:inherit;font-size:13px;cursor:pointer}
   .rv-submit{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border:0;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
@@ -1233,7 +1243,7 @@ function computeSajuLocal(b){
   const k=Math.floor(((((lon-315)%360)+360)%360)/30);
   const prev=findCross((315+k*30)%360,jdU-15),next=findCross((315+(k+1)*30)%360,jdU+15);
   const startAge=Math.max(0,(fwd?next-jdU:jdU-prev)/3),dw=[];
-  for(let i=1;i<=8;i++){const g=gz(fwd?mIdx+i:mIdx-i),age=Math.round((startAge+(i-1)*10)*10)/10;dw.push({age,startYear:b.year+Math.floor(age),h:g.h,k:g.k,ss:sipsin(dStem,g.s)});}
+  for(let i=1;i<=8;i++){const g=gz(fwd?mIdx+i:mIdx-i),age=Math.round(startAge)+(i-1)*10;dw.push({age,startYear:b.year+age,h:g.h,k:g.k,ss:sipsin(dStem,g.s)});}
   return{P,dStem,el,fwd,dw,zodiac:BRANCHES[P.year.b][3],dm:STEMS[dStem]};
 }
 /* ===== 서양 점성술 ===== */
@@ -4325,6 +4335,72 @@ const REVIEW_L={
   zh:{title:'真实评价',write:'写评价',none:'成为第一个评价的人吧 ✨',ph:'分享你的真实想法',nameph:'昵称(可选)',submit:'发布',thanks:'感谢你的评价! 💛',cancel:'取消',count:n=>n+'条',setup:'评价存储未连接',fail:'发布失败 — 请重试'},
 };
 let _rvStar=5;
+/* ── 후기 사진·영상 첨부(비공개) ── 사진은 브라우저에서 1600px JPG로 줄여 보낸다(위치정보도 함께 제거됨) */
+const RVM_L={
+ ko:{add:'사진·영상 추가 (선택)',sub:'사진 3장, 30초 이하 영상 1개까지',long:'영상은 30초 이하만 올릴 수 있어요',big:'영상이 너무 커요. 40MB 이하로 올려주세요',bad:'이 파일은 올릴 수 없어요',max:'사진은 3장, 영상은 1개까지예요',up:p=>'올리는 중 '+p+'%',fail:'사진·영상을 올리지 못했어요. 잠시 후 다시 눌러주세요',rm:'첨부 삭제'},
+ en:{add:'Add photos or video (optional)',sub:'Up to 3 photos and 1 video under 30 seconds',long:'Videos must be 30 seconds or less',big:'That video is too large. 40MB max',bad:"This file can't be uploaded",max:'Up to 3 photos and 1 video',up:p=>'Uploading '+p+'%',fail:"Couldn't upload. Please try again in a moment",rm:'Remove attachment'},
+ ja:{add:'写真・動画を追加（任意）',sub:'写真3枚、30秒以内の動画1本まで',long:'動画は30秒以内でお願いします',big:'動画が大きすぎます。40MB以内でお願いします',bad:'このファイルは追加できません',max:'写真は3枚、動画は1本までです',up:p=>'アップロード中 '+p+'%',fail:'アップロードできませんでした。少し待ってもう一度お試しください',rm:'添付を削除'},
+ zh:{add:'添加照片或视频（可选）',sub:'最多3张照片和1个30秒以内的视频',long:'视频需在30秒以内',big:'视频过大，请控制在40MB以内',bad:'无法上传此文件',max:'最多3张照片和1个视频',up:p=>'上传中 '+p+'%',fail:'上传失败，请稍后重试',rm:'删除附件'}
+};
+let _rvm=[],_rvmOn=null;
+const rvmL=()=>RVM_L[LANG]||RVM_L.en;
+function rvmInit(){
+  _rvm.forEach(m=>URL.revokeObjectURL(m.url));_rvm=[];
+  const show=()=>{const b=document.getElementById('rvMedia');if(b&&_rvmOn){b.hidden=false;rvmDraw();}};
+  if(_rvmOn!==null)return show();
+  fetch('/api/review-media').then(r=>r.json()).then(d=>{_rvmOn=!!(d&&d.enabled);show();}).catch(()=>{});
+}
+function rvmDraw(){
+  const L=rvmL(),t=document.getElementById('rvThumbs'),a=document.getElementById('rvAdd');if(!t||!a)return;
+  t.innerHTML=_rvm.map((m,i)=>`<div class="rv-th">${m.v?`<video src="${m.url}#t=0.1" muted playsinline preload="metadata"></video><b>${Math.max(1,Math.round(m.sec))}s</b>`:`<img src="${m.url}" alt="">`}<button type="button" aria-label="${L.rm}" onclick="rvmDel(${i})">×</button></div>`).join('');
+  a.disabled=_rvm.filter(m=>!m.v).length>=3&&_rvm.some(m=>m.v);
+}
+function rvmDel(i){const m=_rvm.splice(i,1)[0];if(m)URL.revokeObjectURL(m.url);rvmDraw();}
+async function rvmPhoto(f){
+  const u=URL.createObjectURL(f);
+  try{
+    const im=new Image();im.src=u;await im.decode();
+    const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!b)throw 0;return b;
+  }finally{URL.revokeObjectURL(u);}
+}
+function rvmSec(u){return new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>isFinite(v.duration)?ok(v.duration):no();v.onerror=no;setTimeout(no,8000);v.src=u;});}
+async function rvmPick(inp){
+  const L=rvmL(),files=[...inp.files];inp.value='';let msg='';
+  for(const f of files){
+    const ext={'video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'}[f.type];
+    if(ext){
+      if(_rvm.some(m=>m.v)){msg=L.max;continue;}
+      if(f.size>40*1024*1024){msg=L.big;continue;}
+      const url=URL.createObjectURL(f);let sec=0;
+      try{sec=await rvmSec(url);}catch(e){URL.revokeObjectURL(url);msg=L.bad;continue;}
+      if(sec>30.9){URL.revokeObjectURL(url);msg=L.long;continue;}
+      _rvm.push({v:1,blob:f,ext,type:f.type,sec,url});
+    }else{
+      if(_rvm.filter(m=>!m.v).length>=3){msg=L.max;continue;}
+      try{const b=await rvmPhoto(f);_rvm.push({v:0,blob:b,ext:'jpg',type:'image/jpeg',url:URL.createObjectURL(b)});}catch(e){msg=L.bad;}
+    }
+  }
+  rvmDraw();if(msg)alert(msg);
+}
+async function rvmUpload(onP){
+  if(!_rvm.length)return [];
+  const {upload}=await import('/blob-upload.js');
+  const dir='reviews/'+(((window.rvSid?window.rvSid():'')||'').replace(/[^a-z0-9]/g,'').slice(0,24)||'').padEnd(8,'0')+'/';
+  const tot=_rvm.reduce((a,m)=>a+m.blob.size,0);let done=0;
+  for(const m of _rvm){
+    if(!m.path){
+      // 25초 동안 진행이 없으면 중단(네트워크가 끊긴 채 '올리는 중'에 멈춰 있지 않게)
+      const ac=new AbortController();let w;const kick=()=>{clearTimeout(w);w=setTimeout(()=>ac.abort(),25000);};kick();
+      let r;try{r=await Promise.race([upload(dir+(m.v?'v':'p')+Date.now().toString(36)+'.'+m.ext,m.blob,{access:'private',handleUploadUrl:'/api/review-media',contentType:m.type,abortSignal:ac.signal,onUploadProgress:p=>{kick();onP(Math.min(99,Math.round((done+p.loaded)/tot*100)));}}),new Promise((_,no)=>ac.signal.addEventListener('abort',()=>no(new Error('stalled'))))]);}finally{clearTimeout(w);}
+      m.path=r.pathname;
+    }
+    done+=m.blob.size;
+  }
+  return _rvm.map(m=>m.path);
+}
 const SAT={
  ko:{q:'이 결과, 얼마나 맞았나요?',sub:'가볍게 별점만 눌러도 돼요',c:'운영자만 읽어요 · 공개되지 않아요',thx:'별점 저장됐어요 💛 한 줄 더 남겨주시면 큰 도움이 돼요 (선택)'},
  en:{q:'How accurate was this reading?',sub:'A quick star rating is enough',c:'Only the team reads this · never public',thx:'Saved 💛 One more line would help a lot (optional)'},
@@ -4355,16 +4431,21 @@ function openReview(preset){
   const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko, f=document.getElementById('rvform'); if(!f)return; _rvStar=(preset>=1&&preset<=5)?preset:5;
   f.innerHTML=`<div class="rv-formbox"><div class="rv-starrow">${[1,2,3,4,5].map(i=>`<span class="rv-star${i<=_rvStar?' on':''}" onclick="starPick(${i})">★</span>`).join('')}</div>`+
     `<input id="rvName" maxlength="20" placeholder="${L.nameph}"><textarea id="rvText" maxlength="300" placeholder="${L.ph}"></textarea>`+
+    `<div class="rv-media" id="rvMedia" hidden><div class="rv-thumbs" id="rvThumbs"></div><button type="button" class="rv-add" id="rvAdd" onclick="document.getElementById('rvFile').click()">📷 ${rvmL().add}</button><input type="file" id="rvFile" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden onchange="rvmPick(this)"><div class="rv-media-sub">${rvmL().sub}</div></div>`+
     `<div class="rv-consent"><span>${s.c}</span></div>`+
     `<div class="rv-btns"><button class="rv-cancel" onclick="document.getElementById('rvform').innerHTML=''">${L.cancel}</button><button class="rv-submit" onclick="submitReview()">${L.submit}</button></div></div>`;
+  rvmInit();
   f.scrollIntoView({behavior:'smooth',block:'center'});
 }
-function submitReview(){
+async function submitReview(){
   const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko;
   const name=(document.getElementById('rvName')||{}).value||'', text=(document.getElementById('rvText')||{}).value||'';
-  if(text.trim().length<5){alert(L.ph);return;}
+  if(text.trim().length<5&&!_rvm.length){alert(L.ph);return;}
   const btn=document.querySelector('#rvform .rv-submit'); if(btn){btn.disabled=true;btn.textContent='…';}
-  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:_rvStar,name,text,lang:LANG,sid:window.rvSid?window.rvSid():''})})
+  let media=[];
+  try{media=await rvmUpload(p=>{if(btn)btn.textContent=rvmL().up(p);});}
+  catch(e){alert(rvmL().fail);if(btn){btn.disabled=false;btn.textContent=L.submit;}return;}
+  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:_rvStar,name,text,media,lang:LANG,sid:window.rvSid?window.rvSid():''})})
     .then(r=>r.json()).then(d=>{ if(d&&d.ok){const f=document.getElementById('rvform');if(f)f.innerHTML=`<div class="rv-sat-sub" style="margin-top:12px">${L.thanks}</div>`;} else {alert(d&&d.needSetup?L.setup:L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;}} })
     .catch(()=>{ alert(L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;} });
 }
