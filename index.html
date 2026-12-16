@@ -4296,7 +4296,10 @@ function renderAstraBadge(){
   el.innerHTML=`<div class="astra"><span class="ow">${ASTRA_OWL}</span><div class="ax">${a.tx} <span class="hd">${a.hd}</span></div></div>`;
 }
 /* 첫 화면 후기 — 본인이 공개에 동의한 실제 후기만 넣을 것(지어내기·수정 금지, 줄일 땐 원문 일부만 인용) */
-var TOP_REVIEWS=[];
+var TOP_REVIEWS=[
+ {n:{ja:'ミカゲ',ko:'미카게',en:'Mikage'},r:5,o:'ja',t:{ja:'想像以上に当たっていて本当に驚きました！',ko:'상상 이상으로 잘 맞아서 정말 놀랐어요!',en:'It was so much more accurate than I imagined, I was truly surprised!',zh:'比想象中还要准，真的很惊讶！'}},
+ {n:{ko:'단무지',ja:'ダンムジ',en:'Danmuji'},r:5,o:'ko',t:{ko:'헐~~ 완전 소름!!! 이거 진짜 대박이네요~ 정확도가 장난이 아닌데요!',ja:'えっ〜〜 完全に鳥肌!!! これ本当にすごいですね〜 精度が半端ないです！',en:'Whoa~~ total goosebumps!!! This is seriously amazing~ the accuracy is no joke!',zh:'天呐~~ 完全起鸡皮疙瘩!!! 这个真的太厉害了~ 准确度不是开玩笑的！'}}
+];
 var TOP_RV_L={ko:{h:'먼저 본 분들의 후기',tr:{ja:'일본어 후기 번역'}},ja:{h:'実際に見た方の声',tr:{ko:'韓国語の口コミを翻訳'}},en:{h:'From people who tried it',tr:{ja:'Translated from Japanese',ko:'Translated from Korean'}},zh:{h:'真实用户评价',tr:{ja:'译自日语',ko:'译自韩语'}}};
 function topReviewHTML(){
   var L=TOP_RV_L[LANG]||TOP_RV_L.en;
