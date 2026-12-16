@@ -781,6 +781,15 @@
   .wt-a button{background:#1e1d24;color:#ece4d3;border:1px solid #3a3744;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
   .wt-a button:hover{border-color:#c9a961}
   .wt-r{margin-top:6px;color:#ece4d3;line-height:1.55}.wt-r b{color:#e7d3a1}.wt-r a{color:#c9a961}
+  .wt-fb{margin-top:10px}.wt-fb textarea{width:100%;box-sizing:border-box;min-height:64px;background:#121117;border:1px solid #3a3744;border-radius:10px;color:#ece4d3;font-family:inherit;font-size:13.5px;padding:9px 11px;resize:vertical}
+  .wt-fbrow{display:flex;align-items:center;gap:8px;margin-top:7px}.wt-priv{flex:1;font-size:11px;color:#8b8577;line-height:1.4}
+  .wt-fbrow button{font-family:inherit;font-size:12.5px;border-radius:999px;padding:7px 13px;cursor:pointer}
+  .wt-skip{background:transparent;border:1px solid #3a3744;color:#a9a397}.wt-send{background:linear-gradient(180deg,#e7d3a1,#c9a961);border:0;color:#1a1408;font-weight:800}
+  .wt-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+  .wt-modal .wt-sv{position:relative;width:100%;max-width:520px;margin:0;padding:20px 16px 14px;background:#15131a;border-color:#c9a961;box-shadow:0 18px 48px -18px rgba(0,0,0,.9);font-size:13.5px}
+  .wt-modal .wt-lv{font-size:15px;font-weight:800;color:#e7d3a1;line-height:1.5;margin:0 28px 10px 0}
+  .wt-modal .wt-a button{padding:9px 14px;font-size:13.5px}.wt-modal .wt-priv{margin-top:10px}
+  .wt-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#8b8577;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
 </style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>/* 결제 흐름 카운터 + 이탈 지점·머문 시간 + 한 문항 설문. 개인정보 없음(이벤트·언어·유입경로·국가·선택값만) */
@@ -812,11 +821,25 @@
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave();else LEFT=false;});
   window.addEventListener('pagehide',leave);
   /* 한 문항 설문 (버튼 1개 클릭이면 끝) */
-  var SV={ko:{q1:'뭐가 걸렸어요? 하나만 눌러주세요',a1:['생일 넣기 싫어요','뭔지 모르겠어요','가격이요','그냥 구경 중'],q2:'안 사신 이유, 하나만요',a2:['비싸요','미리보기로 충분','못 믿겠어요','나중에요'],q3:'결과, 맞았나요?',a3:['맞아요','애매해요','틀려요'],thx:'고마워요 🙏'},
-          en:{q1:'What held you back? Tap one',a1:["Don't want to enter birthday","Not sure what this is",'Price','Just browsing'],q2:'Why not today? Tap one',a2:['Too expensive','Preview was enough',"Don't trust it",'Maybe later'],q3:'Was it accurate?',a3:['Yes','Kind of','No'],thx:'Thanks 🙏'},
-          ja:{q1:'何が引っかかりましたか？1つ押してください',a1:['生年月日を入れたくない','何のサービスか分からない','価格','見ているだけ'],q2:'購入しなかった理由は？',a2:['高い','無料部分で十分','信じられない','あとで'],q3:'当たっていましたか？',a3:['当たってた','微妙','違う'],thx:'ありがとう 🙏'},
-          zh:{q1:'哪里让你犹豫了？点一个',a1:['不想输入生日','不清楚这是什么','价格','随便看看'],q2:'没有购买的原因？',a2:['太贵','免费部分够了','不太信','以后再说'],q3:'准吗？',a3:['准','一般','不准'],thx:'谢谢 🙏'}};
-  var V1=['no_birth','unclear','price','browsing'],V2=['expensive','enough','trust','later'],V3=['fit','soso','miss'];
+  var SV={ko:{q1:'뭐가 걸렸어요? 하나만 눌러주세요',a1:['생일 넣기 싫어요','뭔지 모르겠어요','가격이요','그냥 구경 중','기타'],q2:'안 사신 이유, 하나만요',a2:['비싸요','미리보기로 충분','못 믿겠어요','나중에요','기타'],q3:'결과, 맞았나요?',a3:['맞아요','애매해요','틀려요'],thx:'고마워요 🙏',lv:'혹시 이유를 알려주시면 더 큰 도움이 될 것 같아요 🙏',more:'한 줄만 더 적어주시면 더 큰 도움이 돼요 (선택)',otherph:'자유롭게 적어주세요',send:'보내기',skip:'건너뛰기',priv:'운영자만 읽어요 · 공개되지 않아요'},
+          en:{q1:'What held you back? Tap one',a1:["Don't want to enter birthday","Not sure what this is",'Price','Just browsing','Other'],q2:'Why not today? Tap one',a2:['Too expensive','Preview was enough',"Don't trust it",'Maybe later','Other'],q3:'Was it accurate?',a3:['Yes','Kind of','No'],thx:'Thanks 🙏',lv:"If you don't mind, telling us why would help us a lot 🙏",more:'One more line would help even more (optional)',otherph:'Tell us in your own words',send:'Send',skip:'Skip',priv:'Only the team reads this · never public'},
+          ja:{q1:'何が引っかかりましたか？1つ押してください',a1:['生年月日を入れたくない','何のサービスか分からない','価格','見ているだけ','その他'],q2:'購入しなかった理由は？',a2:['高い','無料部分で十分','信じられない','あとで','その他'],q3:'当たっていましたか？',a3:['当たってた','微妙','違う'],thx:'ありがとう 🙏',lv:'もしよければ、理由を教えてください。大きな助けになります🙏',more:'一言添えていただけると、さらに助かります（任意）',otherph:'自由にどうぞ',send:'送信',skip:'スキップ',priv:'運営だけが読みます・公開されません'},
+          zh:{q1:'哪里让你犹豫了？点一个',a1:['不想输入生日','不清楚这是什么','价格','随便看看','其他'],q2:'没有购买的原因？',a2:['太贵','免费部分够了','不太信','以后再说','其他'],q3:'准吗？',a3:['准','一般','不准'],thx:'谢谢 🙏',lv:'如果方便，告诉我们原因会帮大忙 🙏',more:'再写一句会更有帮助（可选）',otherph:'随便写写',send:'发送',skip:'跳过',priv:'只有运营团队会看 · 不会公开'}};
+  var V1=['no_birth','unclear','price','browsing','other'],V2=['expensive','enough','trust','later','other'],V3=['fit','soso','miss'];
+  /* 브라우저별 무작위 id(개인정보 아님): 별점만 누른 뒤 글을 더 쓰면 서버에서 하나로 합치기 위해 */
+  window.rvSid=function(){try{var k='wheny_sid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem(k,v);}return v;}catch(e){return '';}};
+  window.wtDay=D;
+  /* 이탈 이유 비공개 저장(객관식 선택 + 자유 입력) */
+  window.sendFeedback=function(choice,text,stage){try{fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'feedback',choice:choice||'',text:text||'',stage:stage||'',lang:lang(),sid:window.rvSid()}),keepalive:true});}catch(e){}};
+  /* 선택 뒤 '한 줄 더' 입력칸. '기타'면 자유 입력이 본문 */
+  function fbBox(d,L,v,stage,onDone){
+    var box=document.createElement('div');box.className='wt-fb';
+    box.innerHTML='<div class="wt-q">'+(v==='other'?L.lv:L.more)+'</div><textarea maxlength="300" placeholder="'+L.otherph+'"></textarea><div class="wt-fbrow"><span class="wt-priv">'+L.priv+'</span><button type="button" class="wt-skip">'+L.skip+'</button><button type="button" class="wt-send">'+L.send+'</button></div>';
+    var ta=box.querySelector('textarea'),done=function(sent){if(sent){box.innerHTML='<div class="wt-q">'+L.thx+'</div>';}else{box.remove();}if(onDone)onDone(sent);};
+    box.querySelector('.wt-send').addEventListener('click',function(){var t=(ta.value||'').trim();if(v==='other'&&t.length<2){ta.focus();return;}window.sendFeedback(v,t,stage);done(true);});
+    box.querySelector('.wt-skip').addEventListener('click',function(){if(v&&v!=='other')window.sendFeedback(v,'',stage);done(false);});
+    d.appendChild(box);setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},50);
+  }
   /* 결제벽 설문 답별 반응: 비싸요→할인코드(env에 있을 때만) / 못 믿겠어요→환불 보장 / 충분→잠긴 내용 안내 / 나중에→저장 안내 */
   var RX={ko:{expensive_c:'지금 결제창에서 코드 <b>{c}</b> 입력하면 <b>{p}% 할인</b>이에요.',expensive_n:'무료 미리보기는 그대로 볼 수 있어요. 잠긴 건 미래 연·월과 전체 풀이 소장본이에요.',trust:'리포트가 안 나오면 <b>100% 환불</b>이에요. 명식 계산은 KASI 천문 데이터 기준이고, 생년월일은 서버에 저장하지 않아요.',enough:'잠긴 부분은 <b>미래 연도·월별 골든타임, 궁합 심층, 추가 질문 5회, 전체 풀이 소장본</b>예요. 미리보기엔 없는 "언제"가 거기 있어요.',later:'이 기기에 <b>30일간 저장</b>돼요. 아래 보관함(Saved)에서 언제든 다시 열 수 있어요.',pay:'할인 적용해서 결제하기',refundLink:'환불 정책 보기'},
           en:{expensive_c:'Enter code <b>{c}</b> at checkout for <b>{p}% off</b>.',expensive_n:'The free preview stays free. What\'s locked: your future years & months and the full reading report.',trust:'<b>100% refund</b> if your report isn\'t generated. Charts use KASI ephemeris data, and your birth date is never stored on our server.',enough:'Locked: <b>your future years, month-by-month timing, deep compatibility, 5 follow-up questions, full reading report</b>. The "when" lives there.',later:'Saved on this device for <b>30 days</b>. Reopen anytime from Saved below.',pay:'Pay with discount',refundLink:'Refund policy'},
@@ -839,11 +862,28 @@
     d.innerHTML='<div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div>';
     /* 언어를 바꿨을 때 아직 누르지 않은 설문 문구도 함께 바꿔주기 위해 기록해 둔다 */
     (window._SVQ=window._SVQ||[]).push({id:id,qk:qk,ak:ak,vals:vals,node:d});
-    d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});d.dataset.answered='1';
-      var r=react?react(v):'';if(r){d.innerHTML='<div class="wt-q">'+L.thx+'</div><div class="wt-r">'+r+'</div>';}
-      else{d.innerHTML='<div class="wt-q">'+L.thx+'</div>';setTimeout(function(){d.remove();},1500);}});
+    d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});d.dataset.answered='1';try{localStorage.setItem('wt:sv:'+D+':ans','1');}catch(e2){}
+      var r=react?react(v):'';d.innerHTML='<div class="wt-q">'+L.thx+'</div>'+(r?'<div class="wt-r">'+r+'</div>':'');
+      if(ev==='exit_why')fbBox(d,L,v,id==='wtForm'?'form':'paywall',function(sent){if(!r&&!sent)setTimeout(function(){d.remove();},300);});
+      else if(!r)setTimeout(function(){d.remove();},1500);});
     if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
   }catch(e){}}
+  /* 떠나려는 순간(뒤로가기) / 결제창에서 돌아온 순간: 이유 1탭 + 자유 입력 모달. 브라우저당 하루 1회, 인라인 설문에 이미 답했으면 생략 */
+  var PUSHED=false,FROMCO=false;try{var rh=new URL(document.referrer).hostname;FROMCO=/dodopayments|gumroad|lemonsqueezy|portone|tosspayments/.test(rh)&&!/payment_id|gumroad_key|paymentId/.test(location.search);}catch(e){}
+  function exitModal(stage){try{
+    if(document.getElementById('wtExit'))return;var k='wt:sv:'+D+':wtExit';if(localStorage.getItem(k)||localStorage.getItem('wt:sv:'+D+':ans'))return;localStorage.setItem(k,'1');
+    var L=SV[lang()]||SV.en,isForm=stage==='form_back',qk=isForm?'q1':'q2',ak=isForm?'a1':'a2',vals=isForm?V1:V2;
+    var m=document.createElement('div');m.id='wtExit';m.className='wt-modal';
+    m.innerHTML='<div class="wt-sv" role="dialog" aria-modal="true"><button type="button" class="wt-x" aria-label="close">×</button><div class="wt-lv">'+L.lv+'</div><div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div><div class="wt-priv">'+L.priv+'</div></div>';
+    var close=function(){m.remove();};m.querySelector('.wt-x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close();});
+    m.querySelector('.wt-sv').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent('exit_why',{x:stage+'.'+v});
+      var d=m.querySelector('.wt-sv');d.innerHTML='<button type="button" class="wt-x" aria-label="close">×</button><div class="wt-q">'+L.thx+'</div>';d.querySelector('.wt-x').addEventListener('click',close);
+      fbBox(d,L,v,stage,function(){setTimeout(close,900);});});
+    document.body.appendChild(m);
+  }catch(e){}}
+  window.wtExitModal=exitModal; /* 수동 확인용 */
+  window.addEventListener('popstate',function(){if(PUSHED){PUSHED=false;if(STAGE!=='paid')exitModal(STAGE==='checkout'?'checkout_back':'paywall_back');}});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&STAGE==='checkout'){setTimeout(function(){if(STAGE==='checkout')exitModal('checkout_back');},1500);}});
   window.addEventListener('load',function(){trackEvent('visit');
     if(typeof watchCta==='function'){try{watchCta();}catch(e){}}
     /* 언어 전환 시 아직 안 누른 설문 문구를 현재 언어로 다시 그림(영어 설문이 한국어 화면에 남던 문제) */
@@ -863,7 +903,7 @@
     /* 결과·결제벽 감지 + 설문 타이밍 */
     var n=0,seenR=0,seenP=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
       if(r&&r.children.length){trackEvent('result_view');if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}}if(!seenR)seenR=Date.now();}
-      if(lc){trackEvent('paywall_view');if(!seenP)seenP=Date.now();}
+      if(lc){trackEvent('paywall_view');if(!seenP){seenP=Date.now();if(STAGE!=='paid'){try{history.pushState({wtGuard:1},'');PUSHED=true;}catch(e){}if(FROMCO){FROMCO=false;setTimeout(function(){exitModal('checkout_back');},1200);}}}}
       /* 결과 본 지 10초: 맞았나요? */
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
       /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
@@ -4167,49 +4207,46 @@ const REVIEW_L={
 };
 let _rvStar=5;
 const SAT={
- ko:{q:'이 결과, 얼마나 맞았나요?',sub:'가볍게 별점만 눌러도 돼요',c:'공개 후기로 등록에 동의합니다',nc:'공개 등록 동의를 체크해주세요'},
- en:{q:'How accurate was this reading?',sub:'A quick star rating is enough',c:'I agree to post this publicly',nc:'Please check the consent box'},
- ja:{q:'この鑑定、どのくらい当たってましたか？',sub:'星の評価だけでもOK',c:'公開の口コミ投稿に同意します',nc:'公開同意にチェックしてください'},
- zh:{q:'这次解读准吗？',sub:'点个星级也可以',c:'我同意公开发布此评价',nc:'请勾选公开同意'}
+ ko:{q:'이 결과, 얼마나 맞았나요?',sub:'가볍게 별점만 눌러도 돼요',c:'운영자만 읽어요 · 공개되지 않아요',thx:'별점 저장됐어요 💛 한 줄 더 남겨주시면 큰 도움이 돼요 (선택)'},
+ en:{q:'How accurate was this reading?',sub:'A quick star rating is enough',c:'Only the team reads this · never public',thx:'Saved 💛 One more line would help a lot (optional)'},
+ ja:{q:'この鑑定、どのくらい当たってましたか？',sub:'星の評価だけでもOK',c:'運営だけが読みます・公開されません',thx:'保存しました 💛 一言添えていただけると助かります（任意）'},
+ zh:{q:'这次解读准吗？',sub:'点个星级也可以',c:'只有运营团队会看 · 不会公开',thx:'已保存 💛 再写一句会帮大忙（可选）'}
 };
+/* 별 클릭 = 즉시 비공개 저장(브라우저당 하루 1회), 그 뒤 한 줄 입력은 선택 */
+function rateStar(n){
+  try{var k='wheny_rv_star:'+(window.wtDay||''),first=!localStorage.getItem(k);if(first){localStorage.setItem(k,'1');fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:n,text:'',lang:LANG,sid:window.rvSid?window.rvSid():''})}).catch(function(){});}}catch(e){}
+  var s=SAT[LANG]||SAT.en||SAT.ko,sub=document.querySelector('.rv-sat-sub');if(sub)sub.textContent=s.thx;
+  document.querySelectorAll('.rv-sat-star').forEach(function(b,i){b.style.color=i<n?'var(--gold)':'';});
+  openReview(n);
+}
 // 후기 0개일 때: "실제 후기" 섹션 대신 만족도 평가 UI (TODO: 저장은 /api/review + UPSTASH 키 필요)
 function satisfyCard(){
   const s=SAT[LANG]||SAT.en||SAT.ko;
   return `<div class="rvcard rv-sat"><div class="rv-sat-q">${s.q}</div><div class="rv-sat-sub">${s.sub}</div>`+
-    `<div class="rv-sat-stars" role="group" aria-label="${s.q}">${[1,2,3,4,5].map(n=>`<button type="button" class="rv-sat-star" aria-label="${n}" onclick="openReview(${n})">★</button>`).join('')}</div>`+
+    `<div class="rv-sat-stars" role="group" aria-label="${s.q}">${[1,2,3,4,5].map(n=>`<button type="button" class="rv-sat-star" aria-label="${n}" onclick="rateStar(${n})">★</button>`).join('')}</div>`+
     `<div id="rvform"></div></div>`;
 }
 function loadReviews(){
+  // 후기는 비공개(운영자만 /api/review?key= 로 조회). 화면엔 별점 카드만.
   const box=document.getElementById('reviews'); if(!box) return;
-  const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko;
-  const shell=(inner,extra)=>`<div class="rvcard"><div class="rv-head"><div><span class="rv-t">${L.title}</span>${extra||''}</div><button class="rv-write" onclick="openReview()">${L.write}</button></div><div class="rv-list">${inner}</div><div id="rvform"></div></div>`;
-  fetch('/api/review').then(r=>r.json()).then(d=>{
-    const revs=(d&&d.reviews)||[], avg=(d&&d.avg)||0, cnt=(d&&d.count)||0;
-    if(cnt===0){ box.innerHTML=satisfyCard(); return; } // 후기 0개 → 만족도 평가 UI
-    const extra=`<span class="rv-avg">★ ${avg} · ${L.count(cnt)}</span>`;
-    const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); // 후기는 남이 쓴 글 → 무조건 텍스트로
-    const list=revs.slice(0,15).map(v=>`<div class="rv-item"><div class="rv-s">${'★'.repeat(Math.max(1,Math.min(5,Number(v.r)||5)))}<span class="rv-n">${esc(v.n)}</span></div><div class="rv-x">${esc(v.t)}</div></div>`).join('');
-    box.innerHTML=shell(list,extra);
-  }).catch(()=>{ box.innerHTML=satisfyCard(); });
+  box.innerHTML=satisfyCard();
 }
 function starPick(n){_rvStar=n;document.querySelectorAll('#rvform .rv-star').forEach((s,i)=>s.classList.toggle('on',i<n));}
 function openReview(preset){
   const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko, f=document.getElementById('rvform'); if(!f)return; _rvStar=(preset>=1&&preset<=5)?preset:5;
   f.innerHTML=`<div class="rv-formbox"><div class="rv-starrow">${[1,2,3,4,5].map(i=>`<span class="rv-star${i<=_rvStar?' on':''}" onclick="starPick(${i})">★</span>`).join('')}</div>`+
     `<input id="rvName" maxlength="20" placeholder="${L.nameph}"><textarea id="rvText" maxlength="300" placeholder="${L.ph}"></textarea>`+
-    `<label class="rv-consent"><input type="checkbox" id="rvConsent"><span>${s.c}</span></label>`+
+    `<div class="rv-consent"><span>${s.c}</span></div>`+
     `<div class="rv-btns"><button class="rv-cancel" onclick="document.getElementById('rvform').innerHTML=''">${L.cancel}</button><button class="rv-submit" onclick="submitReview()">${L.submit}</button></div></div>`;
   f.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function submitReview(){
   const L=REVIEW_L[LANG]||REVIEW_L.en||REVIEW_L.ko, s=SAT[LANG]||SAT.en||SAT.ko;
-  const consent=document.getElementById('rvConsent');
-  if(consent&&!consent.checked){alert(s.nc);return;} // 공개 동의 필수(개인정보 자유입력 보호)
   const name=(document.getElementById('rvName')||{}).value||'', text=(document.getElementById('rvText')||{}).value||'';
   if(text.trim().length<5){alert(L.ph);return;}
   const btn=document.querySelector('#rvform .rv-submit'); if(btn){btn.disabled=true;btn.textContent='…';}
-  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:_rvStar,name,text,lang:LANG})})
-    .then(r=>r.json()).then(d=>{ if(d&&d.ok){alert(L.thanks);loadReviews();} else {alert(d&&d.needSetup?L.setup:L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;}} })
+  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:_rvStar,name,text,lang:LANG,sid:window.rvSid?window.rvSid():''})})
+    .then(r=>r.json()).then(d=>{ if(d&&d.ok){const f=document.getElementById('rvform');if(f)f.innerHTML=`<div class="rv-sat-sub" style="margin-top:12px">${L.thanks}</div>`;} else {alert(d&&d.needSetup?L.setup:L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;}} })
     .catch(()=>{ alert(L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;} });
 }
 /* 언어 선택기: LANG_META 하나로 버튼·메뉴·URL이 함께 늘어난다(새 언어는 LANG_META에 한 줄 추가) */
