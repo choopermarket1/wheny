@@ -57,7 +57,13 @@ export default async function handler(req, res) {
       if (!rating) return res.status(400).json({ ok: false, error: "no_rating" });
       const name = clean(b.name, 20);
       const text = clean(b.text, 300);
-      const item = JSON.stringify({ r: rating, n: name, t: text, l: lang, s: sid, d: Date.now() });
+      // 첨부(사진 최대 3 · 영상 최대 1) — 비공개 저장소 경로만 받는다
+      const media = (Array.isArray(b.media) ? b.media : []).map(String)
+        .filter((p) => /^reviews\/[a-z0-9]{8,24}\/[a-z0-9]{1,20}(-[A-Za-z0-9]+)?\.(jpg|mp4|mov|webm)$/.test(p)).slice(0, 4);
+      const rec = { r: rating, n: name, t: text, l: lang, s: sid, d: Date.now() };
+      if (media.length) rec.m = media;
+      const g = String(req.headers["x-vercel-ip-country"] || "").toUpperCase(); if (/^[A-Z]{2}$/.test(g)) rec.g = g; // 어느 나라에서 남겼는지(국가 코드만)
+      const item = JSON.stringify(rec);
       await cmd(["LPUSH", "wheny:reviews", item]);
       await cmd(["LTRIM", "wheny:reviews", "0", "499"]);
       return res.status(200).json({ ok: true });
