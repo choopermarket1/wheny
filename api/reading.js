@@ -325,6 +325,7 @@ ${personaVoice(persona, lang)}
 - [명식]에 '이름'(한자 또는 한글)이 있으면, 맨 끝에 '## ${NAMESEC[lang] || NAMESEC.ko}' 항목을 추가하라: 그 이름 한자의 획수·오행·뜻을 성명학으로 읽고, 특히 사주에 <b>부족한 오행을 이름이 보완하는지</b>를 콕 짚어라(보완하면 "이름 잘 지었다", 아니면 보완법 제안). 이름이 없으면 이 항목을 넣지 마라.
 ${MYEONGNI_RULE}
 ${FACT_RULE}
+${STRENGTH_RULE}
 ${HAESEOK_RULE}
 ${CONSISTENCY_RULE}
 ${lang&&lang!=='ko'?NO_HANGUL_RULE:''}
@@ -345,6 +346,7 @@ ${personaVoice(persona, lang)}
 - [명식]에 '이름'(한자 또는 한글)이 있으면 필요 시 성명학(획수·오행·뜻, 부족한 오행 보완 여부)으로도 근거를 보태라.
 ${MYEONGNI_RULE}
 ${FACT_RULE}
+${STRENGTH_RULE}
 ${HAESEOK_RULE}
 ${CONSISTENCY_RULE}
 ${lang&&lang!=='ko'?NO_HANGUL_RULE:''}
@@ -364,6 +366,7 @@ ${personaVoice(persona, lang)}
 - [명식]에 '이름'(한자 또는 한글)이 있으면 성명학(획수·오행·뜻, 부족한 오행 보완 여부)으로도 엮어 상담하라.
 ${MYEONGNI_RULE}
 ${FACT_RULE}
+${STRENGTH_RULE}
 ${HAESEOK_RULE}
 ${CONSISTENCY_RULE}
 ${lang&&lang!=='ko'?NO_HANGUL_RULE:''}
@@ -508,6 +511,99 @@ function maskFlushPoint(s) {
   return cut;
 }
 /* [MASK-END] */
+/* [FACT-BEGIN] 나이·연도는 AI가 쓰지 않고 서버가 계산값으로 찍는다.
+   · 무료 맛보기(Haiku)가 '2020년, 41세'(실제 35세)처럼 연도와 나이를 잘못 짝짓고, 명리 용어 '신약'을 '몸이 약하다'로 옮겼다(2026-12 확인).
+   · 프롬프트만으로는 막히지 않으므로: ① 계산값으로 문장을 직접 넣고 ② 명식은 필요한 것만 넘기고 ③ 틀린 숫자·표현이 든 문장은 내보내지 않는다. */
+function birthYearOf(chart) {
+  const now = Number(chart && chart["올해"]), age = Number(chart && chart["나이"]);
+  return Number.isInteger(now) && Number.isInteger(age) && now > 2000 && now < 2100 && age >= 0 && age < 120 ? now - age : 0;
+}
+function luckTurns(chart) { // 대운이 바뀐 해 = [{y, a}] (나이는 연도에서 빼서 구해 화면 표기와 항상 일치)
+  const by = birthYearOf(chart), list = chart && Array.isArray(chart["대운"]) ? chart["대운"] : [];
+  return by ? list.map((x) => Number(x && x["시작연도"])).filter((y) => Number.isInteger(y) && y >= by && y < by + 120).map((y) => ({ y, a: y - by })) : [];
+}
+function pastTurns(chart) { return luckTurns(chart).filter((t) => t.y <= thisYear() && t.a >= 8).slice(-2); }
+function turnLine(chart, lang) {
+  const t = pastTurns(chart); if (!t.length) return "";
+  const L = { ko: (x) => `**${x.y}년(${x.a}세)**`, en: (x) => `**${x.y} (age ${x.a})**`, ja: (x) => `**${x.y}年（${x.a}歳）**`, zh: (x) => `**${x.y}年（${x.a}岁）**` };
+  const f = L[lang] || L.en, one = t.length === 1;
+  if (lang === "ko") return `${t.map(f).join(", ")}. 10년마다 바뀌는 운이 넘어간 해예요.`;
+  if (lang === "ja") return `${t.map(f).join("と")}。10年ごとの運が切り替わった年です。`;
+  if (lang === "zh") return `${t.map(f).join("和")}，是你十年大运转换的年份。`;
+  return `${t.map(f).join(" and ")}: ${one ? "the year" : "the years"} your 10-year luck cycle changed.`;
+}
+// 신강·신약은 기운의 세기를 말하는 용어일 뿐 건강과 무관 — 모델이 오해하지 않게 뜻으로 바꿔 넘긴다
+const STRENGTH_WORD = { "신약": "기운이 섬세해 주변의 도움을 받을 때 힘이 나는 편(건강과 무관)", "신강": "주관과 추진력이 뚜렷한 편(건강과 무관)" };
+const STRENGTH_EN = { "신약": "thrives with support from others (not about health)", "신강": "self-driven, pushes ahead alone (not about health)" };
+function plainStrength(v, en) {
+  if (typeof v === "string") return v.replace(/신약|신강/g, (m) => (en ? STRENGTH_EN : STRENGTH_WORD)[m]);
+  if (Array.isArray(v)) return v.map((x) => plainStrength(x, en));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k === "신강약" || k === "강약" ? (en ? "energyStyle" : "기운세기") : k, plainStrength(x, en)]));
+  return v;
+}
+function teaserChart(chart) { // 맛보기에 필요한 값만. 연도표·미래 대운·점수(등급)는 아예 넘기지 않는다
+  const y = thisYear(), o = {};
+  ["성별", "명식", "일간", "띠", "오행분포", "없는오행", "태양별자리", "달별자리", "시각정보"].forEach((k) => { if (chart[k] !== undefined) o[k] = chart[k]; });
+  const strip = (x) => x && { 간지: x["간지"], 십신: x["십신"], 평가: x["평가"] };
+  const dw = (Array.isArray(chart["대운"]) ? chart["대운"] : []).filter((x) => Number(x && x["시작연도"]) <= y).slice(-3);
+  if (dw.length) o.luck10_now = strip(dw[dw.length - 1]);
+  if (dw.length > 1) o.luck10_before = strip(dw[dw.length - 2]);
+  if (dw.length > 2) o.luck10_earlier = strip(dw[dw.length - 3]);
+  const se = (Array.isArray(chart["세운(연도별)"]) ? chart["세운(연도별)"] : []).find((x) => Number(x && x["연도"]) === y);
+  if (se) o.luck_thisYear = { 간지: se["간지"], 십신: se["십신"], 테마: se["테마"] };
+  const yo = chart["명리"] && chart["명리"]["용신"], st = yo && yo["신강약"];
+  if (STRENGTH_EN[st]) o.energyStyle = STRENGTH_EN[st];
+  return o;
+}
+// 명리 용어를 건강 이야기로 옮긴 표현 / 내부 채점 용어
+const BODY_WEAK = /(?:身体|体|からだ|カラダ)(?:が|は|も|の方が)?\s*(?:少し|やや|元々|もともと)?\s*弱|病弱|虚弱|身弱|身(?:が|は|も)\s*弱|身体(?:比较|较|有点|偏|很|也|本来就)*\s*弱|身子(?:比较|较|有点|偏|很)*弱|体质(?:比较|较|有点|偏|很)*弱|体弱|身弱|몸이\s*(?:좀\s*|조금\s*|원래\s*)?약|신약|\b(?:weak|frail|fragile|sickly)\s+(?:body|constitution|health|self|day\s*master)\b|\b(?:body|constitution|health)\s+(?:is|runs|isn['’]t)\s+(?:\w+\s+)?(?:weak|frail|fragile|strong)\b|\bphysically\s+(?:weak|frail)\b|\bweak\s+in\s+your\s+chart\b|\bchart\s+(?:runs|is)\s+(?:\w+\s+)?(?:weak|lean|thin)\b/i;
+const ENGINE_WORD = /等級|等级|规则引擎|規則引擎|ルールエンジン|규칙\s*엔진|등급|\brule\s+engine\b|\bgrade\s+(?:is\s+)?[-−+]?\d/i;
+const KNUM = "〇零一二三四五六七八九十";
+function badSentence(s, chart) {
+  if (BODY_WEAK.test(s) || ENGINE_WORD.test(s)) return true;
+  const by = birthYearOf(chart), now = thisYear(); if (!by) return false;
+  const turns = pastTurns(chart), okY = new Set([now, by, ...turns.map((t) => t.y)]), okA = new Set([now - by, ...turns.map((t) => t.a)]);
+  const t = s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  if (new RegExp(`[二一][${KNUM}]{3}\\s*年|[${KNUM}]+\\s*(?:歳|才|岁|歲)`).test(t)) return true; // 한자 숫자 연도·나이는 검산이 안 되므로 내보내지 않는다
+  if (/去年|昨年|一昨年|おととし|前年|作年|작년|재작년|\blast\s+year\b|\b(?:two|three|four|five|\d+)\s+years\s+ago\b|\d+\s*年前|\d+\s*년\s*전/i.test(t)) return true;
+  const ys = [...t.matchAll(/(?<!\d)((?:19|20)\d{2})(?!\d)/g)].map((m) => +m[1]);
+  const as = [...t.matchAll(/(?<!\d)(\d{1,3})\s*(?:歳|才|岁|歲|세|살)|\b(?:age|aged|turned|turning|at(?=\s+\d{1,2}(?:\s*[,;.]|\s+in\s+(?:19|20)\d\d)))\s+(\d{1,2})\b(?!\s*(?:am|pm|%|:))|\b(\d{1,2})[-\s]years?[-\s]old\b/gi)].map((m) => +(m[1] || m[2] || m[3]));
+  if (ys.some((y) => !okY.has(y)) || as.some((a) => !okA.has(a))) return true;
+  if (ys.length && as.length && as.some((a) => !ys.some((y) => y - by === a))) return true;
+  return false;
+}
+// 문장 단위로 거르고, 둘째 소제목 바로 아래에 서버가 계산한 연도·나이 문장을 넣는다. 앞부분이 같으면 결과도 같아 스트리밍에 안전하다.
+function guardTeaser(text, lang, chart) {
+  const head = "## " + (TEASER_SECS[lang] || TEASER_SECS.en)[1], line = turnLine(chart, lang);
+  const parts = String(text || "").match(/[^\n]*\n|[^\n]+$/g) || [];
+  return parts.map((ln) => {
+    if (/^\s*#/.test(ln)) return line && ln.trim().replace(/^#+\s*/, "## ") === head && /\n$/.test(ln) ? ln + line + "\n\n" : ln;
+    const nl = /\n$/.test(ln) ? "\n" : "", body = nl ? ln.slice(0, -1) : ln;
+    const sents = body.match(/[^。！？!?.]*(?:[。！？!?]+|\.(?=[\s"'”’)\]]|$)|\.(?=\S))+["'”’」』）)]*\s*|[^。！？!?.]+$/g) || [body];
+    return sents.filter((x) => !badSentence(x, chart)).join("") + nl;
+  }).join("");
+}
+// 유료 풀이·상담: '연도(나이)'가 붙어 나오는 곳만 계산값으로 바로잡는다(만 나이 표기 1살 차이는 그대로 둔다)
+function fixAgePairs(text, by) {
+  if (!by) return text;
+  const fx = (m, p, y, mid, a, tail) => { const real = +y - by; return real >= 0 && real < 110 && Math.abs(real - +a) > 1 ? p + y + mid + real + tail : m; };
+  return String(text || "")
+    .replace(/(^|[^\d])((?:19|20)\d{2})(\s*(?:年|년)?\*{0,2}\s*[（(、,]?\s*)(\d{1,2})(\s*(?:歳|岁|歲|세|살))/g, fx)
+    .replace(/(^|[^\d])((?:19|20)\d{2})(\*{0,2}\s*[(,]\s*(?:at\s+)?(?:age\s+)?)(\d{1,2})(\s*\))/g, fx);
+}
+function makeAgeFixer(by) { // 스트리밍용: 문장이 끝난 곳까지만 확정
+  let buf = "";
+  return { push(t) { buf += t; const c = maskFlushPoint(buf); if (!c) return ""; const o = fixAgePairs(buf.slice(0, c), by); buf = buf.slice(c); return o; }, end() { const o = fixAgePairs(buf, by); buf = ""; return o; } };
+}
+function factBlock(chart, who) { // 모든 유료 모드에 붙이는 연도↔나이 대조표
+  const by = birthYearOf(chart); if (!by) return "";
+  const y = thisYear();
+  return `\n\n[${who || "본인"} 연도·나이 대조표 — 계산 금지, 이 값만 사용]\n- 나이 = 연도 - ${by} (올해 ${y}년 = ${y - by}세)\n- 대운이 바뀌는 해: ${luckTurns(chart).map((t) => `${t.y}년=${t.a}세`).join(", ")}`;
+}
+const STRENGTH_RULE = `- 【용어 오해 금지】 '신약/신강/身弱/身強/기운세기'는 사주 기운의 세기를 가리키는 말이지 건강·체력·체질과 아무 관련이 없다. 이걸 근거로 "몸이 약하다 / 身体が弱い / 身体弱 / weak body" 같은 말을 절대 쓰지 마라. 주변 도움을 받을 때 힘이 나는 사람인지, 혼자 밀고 나가는 사람인지로만 풀어라. '등급', '규칙엔진', '-1' 같은 내부 채점 용어도 쓰지 마라.
+- 【나이 계산 금지】 연도와 나이를 같이 쓸 때는 입력 끝의 '연도·나이 대조표'대로만 써라. 직접 계산하거나 다른 나이를 쓰지 마라.`;
+/* [FACT-END] */
+
 const TEASER = (persona, lang) => `${langRule(lang)}너는 동양 사주명리와 서양 점성술에 능한 운명 상담가다.
 ${personaVoice(persona, lang)}
 [목적] 유료 리포트 전에 보여줄 '무료 맛보기'를 쓴다. 결제 없이 이 부분만 보인다.
@@ -516,9 +612,12 @@ ${personaVoice(persona, lang)}
 ${(TEASER_SECS[lang] || TEASER_SECS.en).map((s) => '  ## ' + s).join('\n')}
 - 세 항목의 길이와 모양을 다르게 써라: 가장 중요한 항목은 4~5문장으로 길게, 나머지는 2~3문장으로 짧게. '문단 하나 + 불릿 1~2개'를 세 항목에 똑같이 찍어내지 마라 — 불릿은 연·시기가 셋 이상 나열될 때만. 전체 220~320 단어.
 - 첫 항목: 일간·오행·태양/달 별자리 근거로 이 사람의 성격을 구체적으로. '너는 ~한 사람이야'로 시작하지 말고, 그 사람의 하루 장면으로 시작해라.
-- 둘째 항목: 대운 전환 나이/연도로 '과거에 흐름이 꺾인 시기'를 짚는다(맞히는지 보는 맛보기).
+- 둘째 항목: 흐름이 꺾인 해와 나이는 시스템이 소제목 바로 아래에 이미 찍어 준다. 너는 그 앞과 뒤에 생활이 어떻게 달라졌을지(일·사람·돈·마음)만 'luck10_before → luck10_now' 순서로 써라. '그 무렵', '그 전에는', '그 뒤로는'처럼 이어서 말하고, 겪었을 법한 장면을 2가지 이상 넣어라.
+- ⛔ 숫자 금지: 첫째·둘째 항목에는 연도·나이·'몇 년 전'·'작년'을 한 번도 쓰지 마라(한자 숫자·전각 숫자 포함). 셋째 항목에서만 올해 연도를 한 번 쓸 수 있다. 숫자를 쓴 문장은 시스템이 통째로 지운다.
+- 본인 나이를 추측하거나 언급하지 마라. 없는 오행은 '없는오행' 값 그대로만 말하고, 있는 것을 없다고 하지 마라.
 - 셋째 항목: 올해의 큰 주제 하나만. 특정 월·골든타임·결혼/재물 시점은 쓰지 마라.
 - ⛔ 올해(${thisYear()}년)보다 뒤의 연도는 절대 쓰지 마라(예: ${thisYear() + 2}, ${thisYear() + 4} 금지). '몇 살에', '다음 대운' 처럼 미래 시점을 가리키는 나이·대운도 금지. 연도는 과거와 올해만.
+${STRENGTH_RULE}
 - 마지막 줄은 잠금 안내 한 문장: 잠금을 풀면 '몇 년 몇 월'인지 나온다는 뜻을 그 언어로.
 ${FACT_RULE}
 ${HAESEOK_RULE}
@@ -534,6 +633,7 @@ ${personaVoice(persona, lang)}
 - 오행 상생·상극, 일간 관계(십신), 태양/달 궁합, 대운 흐름으로 해석하되, 사람이 말하듯 자연스럽게:
   · 항목마다 길이와 모양을 달리해라(한 항목은 길게, 한 항목은 두 문장). '문단 하나 + 불릿 1~3개'를 일곱 항목에 똑같이 찍어내지 마라. 불릿은 연도·할 일을 셋 이상 나열할 때만. 핵심·연도는 **굵게**.
   · 점수는 화면 다이얼과 근거 표가 이미 보여준다. 본문에 "87점" 같은 숫자를 쓰지 말고, 대신 두 사람이 실제로 부딪히는 장면과 그 장면이 흔들리는 해를 말해라.
+${STRENGTH_RULE}
 - 겁주는 단정("헤어진다" 등) 금지 — 강점과 조심할 점 균형. 시기 항목에는 연도(가능하면 나이)를 하나 넣어라.
 - A·B 각자의 '명리'(격국·용신·신살·십이운성·공망)가 있으면 궁합에 적극 활용하라: 두 사람 용신이 서로를 채워주는지(찰떡) 아니면 부딪히는지, 매력·바람기·장거리·충돌 신호를 장면으로 풀어라. 신살 이름은 맨 뒤에 한 번만, 또는 빼고 장면만 쓴다. 겁주지 말고 특성으로.
 - 소제목은 아래 목록 순서·표기 그대로 써라(번역·변경 금지 — 이미 ${langName(lang)}로 되어 있다):
@@ -597,8 +697,8 @@ export default async function handler(req, res) {
     const keepNames = [chart && chart["이름"], chartB && chartB["이름"]]
       .filter((n) => typeof n === "string" && n.trim())
       .map((n) => n.trim());
-    const chartIn = foreign ? localizeChart(chart, lang) : chart;
-    const chartBIn = foreign && chartB ? localizeChart(chartB, lang) : chartB;
+    const chartIn = foreign ? localizeChart(plainStrength(chart, true), lang) : plainStrength(chart);
+    const chartBIn = foreign && chartB ? localizeChart(plainStrength(chartB, true), lang) : plainStrength(chartB);
 
     // --- 채팅 질문 5회 제한 (서버 강제) ---
     //   프론트(index.html)는 UX용으로 먼저 막지만, localStorage 조작·직접 fetch 호출로는 우회되지 않도록
@@ -633,7 +733,7 @@ export default async function handler(req, res) {
     let system, userContent, maxTok, msgs;
     if (isTeaser) {
       system = TEASER(persona, lang);
-      userContent = "다음은 내 사주·점성술 계산 결과다. 이 명식으로 '무료 맛보기' 3개 항목만 써줘.\n\n" + JSON.stringify(chartIn, null, 2);
+      userContent = "다음은 내 사주·점성술 계산 결과다. 이 명식으로 '무료 맛보기' 3개 항목만 써줘.\n\n" + JSON.stringify(foreign ? localizeChart(teaserChart(chart), lang) : teaserChart(chart), null, 2);
       maxTok = 1500;
       msgs = [{ role: "user", content: userContent }];
     } else if (chat) {
@@ -643,26 +743,26 @@ export default async function handler(req, res) {
         .map((m) => ({ role: m.role, content: String(m.content).slice(0, 2000) }));
       if (!hist.length || hist[hist.length - 1].role !== "user")
         return res.status(400).json({ error: "대화 형식 오류(마지막은 user)" });
-      system = CHAT(persona, lang, chartIn);
-      if (chartBIn) system += "\n\n[상대방 명식 B]\n" + JSON.stringify(chartBIn, null, 2) +
+      system = CHAT(persona, lang, chartIn) + factBlock(chart);
+      if (chartBIn) system += "\n\n[상대방 명식 B]\n" + JSON.stringify(chartBIn, null, 2) + factBlock(chartB, "상대") +
         "\n※ 지금은 두 사람의 '궁합·관계' 상담이다. A=본인, B=상대. 재회·결혼·이별·속마음·궁합 관련 질문에 두 명식(오행 상생상극·일간 관계·대운)을 함께 근거로 답하라.";
       msgs = hist;
       maxTok = 2400;
     } else if (compat) {
       system = COMPAT(persona, lang);
       userContent =
-        "두 사람의 궁합을 봐줘.\n\n[A · 본인]\n" + JSON.stringify(chartIn, null, 2) +
-        "\n\n[B · 상대]\n" + JSON.stringify(chartBIn, null, 2);
+        "두 사람의 궁합을 봐줘.\n\n[A · 본인]\n" + JSON.stringify(chartIn, null, 2) + factBlock(chart, "A") +
+        "\n\n[B · 상대]\n" + JSON.stringify(chartBIn, null, 2) + factBlock(chartB, "B");
       maxTok = 3800;
       msgs = [{ role: "user", content: userContent }];
     } else if (focused) {
       system = FOCUS(persona, lang, question);
-      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chartIn, null, 2);
+      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chartIn, null, 2) + factBlock(chart);
       maxTok = 4200;
       msgs = [{ role: "user", content: userContent }];
     } else {
       system = SYSTEM(persona, lang);
-      userContent = "다음은 내 사주·점성술 계산 결과다. 이 페르소나로 나만을 위한 해석을 써줘.\n\n" + JSON.stringify(chartIn, null, 2);
+      userContent = "다음은 내 사주·점성술 계산 결과다. 이 페르소나로 나만을 위한 해석을 써줘.\n\n" + JSON.stringify(chartIn, null, 2) + factBlock(chart);
       maxTok = 6800;
       msgs = [{ role: "user", content: userContent }];
     }
@@ -707,7 +807,7 @@ export default async function handler(req, res) {
         let acc = "", written = 0;
         const flushMasked = (final) => {
           const safe = final ? acc : acc.slice(0, maskFlushPoint(acc));
-          const masked = scrubForeignText(maskFutureYears(safe, lang, { stream: true }), lang, { keep: keepNames, partial: true });
+          const masked = scrubForeignText(maskFutureYears(guardTeaser(safe, lang, chart), lang, { stream: true }), lang, { keep: keepNames, partial: true });
           if (masked.length > written) { try { res.write(masked.slice(written)); } catch (_) {} written = masked.length; }
         };
         s.on("text", (t) => { acc += t; flushMasked(false); });
@@ -717,11 +817,14 @@ export default async function handler(req, res) {
       }
       // 본문 스트리밍: 외국어는 문장 단위로 확정해 한글을 걷어낸 뒤 내보낸다(청크 경계에서 글자가 깨지지 않게).
       const guard = makeScrubber(lang, { keep: keepNames });
-      s.on("text", (t) => {
+      const ages = makeAgeFixer(chartB ? 0 : birthYearOf(chart)); // 궁합은 두 사람 나이가 섞이므로 건드리지 않는다
+      s.on("text", (t0) => {
+        const t = ages.push(t0); if (!t) return;
         const out = guard ? guard.push(t) : t;
         if (out) { try { res.write(out); } catch (_) {} }
       });
       try { await s.finalMessage(); } catch (e) { /* 부분 전송 상태로 종료 */ }
+      const rest = ages.end(); if (rest) { const o = guard ? guard.push(rest) : rest; if (o) { try { res.write(o); } catch (_) {} } }
       if (guard) { const tail = guard.end(); if (tail) { try { res.write(tail); } catch (_) {} } }
       return res.end();
     }
@@ -734,7 +837,7 @@ export default async function handler(req, res) {
       messages: msgs,
     });
     let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-    if (isTeaser) text = maskFutureYears(text, lang);
+    text = isTeaser ? maskFutureYears(guardTeaser(text, lang, chart), lang) : fixAgePairs(text, chartB ? 0 : birthYearOf(chart));
     text = scrubForeignText(text, lang, { keep: keepNames }); // 외국어 본문에 한글 0글자
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
     return res.status(200).json({ reading: text });
