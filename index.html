@@ -184,6 +184,11 @@
   body.has-result #wxShelf,body.has-result #wxPv{display:none!important}
   body.has-result .restore-banner{display:none!important}
   body.has-result{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .block.dp>p{margin:0 0 10px}.block.dp>p .lk,.block.dp>p .lk .ic{margin-right:0;padding-right:0}.block.dp .lt{margin:14px 0}
+  .tm-more{margin:2px 0 0;font-size:12.5px;color:var(--gold2);display:flex;align-items:center;gap:6px}
+  .pv-sk{display:grid;gap:9px;margin:14px 0 0;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+  .pv-sk i{display:block;height:11px;border-radius:6px;background:rgba(201,169,97,.2)}.pv-sk i:nth-child(2){width:92%}.pv-sk i:nth-child(3){width:70%}
+  .pv-more{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:12px;border-radius:11px;border:1px solid var(--goldLine);background:rgba(201,169,97,.08);color:var(--gold2);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
   .lockcard{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card));border:1px solid var(--gold);border-radius:18px;padding:22px 20px;margin:18px 0 0;text-align:center;box-shadow:0 24px 60px -30px rgba(201,169,97,.5)}
   .lockcard-h{font-size:16.5px;font-weight:800;color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;line-height:1.45}
   .lockcard-h .ic svg{width:19px;height:19px}
@@ -1966,24 +1971,24 @@ async function unlock(){if(await ensurePaid()){if(mode==='compat')runCompat();el
 /* ===== 잠금 카드 문구 — 실제 청구액만 표시(가짜 정가·할인 없음) ===== */
 const LOCK_L={
   ko:{title:'미래의 ‘언제’와 전체 풀이가 잠겨 있어요',
-    desc:`정밀 사주 전체를 <b>${won(PRICE_KRW)}</b>(1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.`,
-    descG:'정밀 사주 전체를 <b>5,900원</b>(부가세 포함 · 카드/Apple Pay, 1회 결제)에 지금 바로 엽니다. 과거·한국 이름·타고난 기질은 이미 무료로 보셨어요.',
-    items:['미래 골든타임 — 몇 년 몇 월인지','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
+    desc:`정밀 사주 전체를 <b>${won(PRICE_KRW)}</b>(1회 결제)에 지금 바로 엽니다. 타고난 기질과 지나온 흐름은 이미 무료로 보셨어요.`,
+    descG:'정밀 사주 전체를 <b>5,900원</b>(부가세 포함 · 카드/Apple Pay, 1회 결제)에 지금 바로 엽니다. 타고난 기질과 지나온 흐름은 이미 무료로 보셨어요.',
+    items:['연애·결혼·재물이 풀리는 해 — 몇 년 몇 월인지','잘 맞는 상대와 조심할 해','올해 12개월 운세 전체 + 향후 3년','궁합 심층(상대 명식까지)','추가 질문 5회','전체 풀이 소장본'],
     btn:'바로 열기',listCap:'잠금 해제되는 것',was:'정가',
     kasi:'KASI 절기·음력 데이터 기반',refund:'생성 전 취소 시 100% 환불'},
   en:{title:'Your future “when” and the full reading are locked',
     desc:'The full precision reading for <b>$4.90</b> — one-time, no subscription. You’ve already seen the past, your Korean name and your natural temperament for free.',
-    items:['Your future golden windows — the exact year & month','All 12 months of this year + the next 3 years','Deep compatibility (both charts)','5 follow-up questions','Full reading report, printable'],
+    items:['Love, marriage and money — the exact year & month','Who suits you, and the years to be careful','All 12 months of this year + the next 3 years','Deep compatibility (both charts)','5 follow-up questions','Full reading report, printable'],
     btn:'Unlock now',listCap:'What unlocks',was:'List price',
     kasi:'Based on KASI ephemeris data',refund:'100% refund before generation'},
   ja:{title:'未来の「いつ」と鑑定書の完全版はロック中',
     desc:'精密鑑定の完全版を<b>¥590</b>（1回払い・サブスクなし）で。過去・韓国名・生まれ持った気質はすでに無料でご覧いただけます。',
-    items:['未来のゴールデンタイム — 何年何月か','今年12か月の運勢すべて＋今後3年','相性の深掘り(お相手の命式も)','追加質問5回まで','鑑定書の完全版'],
+    items:['恋愛・結婚・お金が動く時期 — 何年何月か','相性のいい相手と、気をつけたい年','今年12か月の運勢すべて＋今後3年','相性の深掘り(お相手の命式も)','追加質問5回まで','鑑定書の完全版'],
     btn:'今すぐ開く',listCap:'解放される内容',was:'定価',
     kasi:'KASI暦データに基づく',refund:'生成前のキャンセルは100%返金'},
   zh:{title:'未来的「何时」与完整解读仍锁定中',
     desc:'完整精准解读，一次性 <b>$4.90</b> 即可解锁（无订阅）。过去·韩国名·天生的性格已免费看过。',
-    items:['未来黄金时机 — 哪年哪月','今年12个月运势全部＋未来3年','合婚深读(含对方命盘)','追加提问5次','完整命理报告'],
+    items:['爱情·婚姻·财运何时到来 — 哪年哪月','适合你的人，以及需要留意的年份','今年12个月运势全部＋未来3年','合婚深读(含对方命盘)','追加提问5次','完整命理报告'],
     btn:'立即解锁',listCap:'解锁内容',was:'原价',
     kasi:'基于KASI节气·农历数据',refund:'内容生成前取消可100%退款'}
 };
@@ -2099,7 +2104,7 @@ function coreSummary(r){
     const locked=gated();
     const ans={love:r.loveTime,money:r.money,job:r.money,biz:r.money,rel:r.P.me,all:r.P.when}[concern]||r.P.when;
     const l1=locked?_firstSent(r.charDetail||r.P.me):_firstSent(ans), l2=_firstSent(r.P.when), l3=locked?(L.lockedTip||''):_firstSent(r.advice||r.P.when);
-    const toc=locked?'':`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],['name',L.toc.name],['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
+    const toc=locked?'':`<div class="sc-toc">`+[['love',L.toc.love],['money',L.toc.money],...(LANG==='ko'?[]:[['name',L.toc.name]]),['when',L.toc.when],['chart',L.toc.chart]].map(([id,tx])=>`<button type="button" onclick="jumpSec('${id}')">${tx}</button>`).join('')+`</div>`;
     return `<div class="summary-card" id="summaryCard"><div class="sc-label">${L.core}</div>`+
       `<p class="sc-line"><span class="sc-n">1</span><span>${l1}</span></p>`+
       `<p class="sc-line sc-when"><span class="sc-n">2</span><span><b>${L.timing}</b> · ${gated()?`<span class="lk">${IC.lock}</span> ${L.locked}`:l2}</span></p>`+
@@ -2108,14 +2113,32 @@ function coreSummary(r){
 }
 function jumpSec(id){const el=document.getElementById('sec-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});if(typeof trackEvent==='function')trackEvent('result_section_open',{section:id});}
 /* ===== 한국어 무료 맛보기 다이어트 =====
-   무료 상태에서는 기질·명식·한국 이름까지만 보여주고, '언제'·연애·재물·직업 등 본 풀이는 걷어내 잠금 카드 하나로 모은다.
+   무료 상태에서는 기질·명식 전체 + 연애·재물·올해·타이밍의 앞부분(미래 연도 가림)을 보여주고, 나머지는 걷어내 잠금 카드로 모은다.
    (DOM에서 걷어내는 방식 — 유료·무료공개 상태의 렌더는 그대로고, 결제하면 unlock()→run()이 전체를 다시 그린다) */
 function trimFreeKo(){
   const res=document.getElementById('result');if(!res)return;
-  res.querySelectorAll('[data-paid]').forEach(el=>el.remove());
+  const lk=`<span class="lk">${IC.lock}</span>`;
+  // 실제 내 풀이의 앞부분을 보여주되, 미래 연도·나이는 자물쇠로 가린다
+  const mask=h=>h.replace(/(?:\d{1,3}살\()?(20\d\d)((?:·20\d\d)*)년(\([^)<]*\))?\)?/g,(m,y,more)=>{
+    const ys=[y].concat((more||'').split('·').filter(Boolean)).map(Number);
+    return ys.every(v=>v<=NOW)?m:lk+'년';});
+  res.querySelectorAll('[data-paid]').forEach(el=>{
+    if(!el.hasAttribute('data-prev')){el.remove();return;}
+    const n=Number(el.dataset.prev);
+    if(n>0){
+      const p=el.querySelector('h3~p');
+      if(p){
+        const all=p.innerHTML.split(/(?<=[.!?])\s+/),cut=all.slice(0,n);
+        p.classList.remove('lockblur');
+        p.innerHTML=mask(cut.join(' ')).replace(/→ <b>(20\d\d)<\/b>[^→.]*/g,(m,y)=>`→ <b>${y}</b> ${lk} `);
+      }
+      el.querySelectorAll('.dwrap').forEach(x=>x.remove()); // 대운 연도표는 유료
+      el.insertAdjacentHTML('beforeend',`<div class="pv-sk" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="pv-more" onclick="unlock()">${IC.lock}<span>${el.dataset.cta||'이어지는 풀이 보기'}</span></button>`);
+    }
+  });
   const lc=res.querySelector('#lockCard');if(!lc)return;
   const actions=res.querySelector('.actions');
-  if(actions)res.insertBefore(lc,actions);else res.appendChild(lc); // 맛보기 끝, 버튼들 앞에 잠금 카드 하나만
+  if(actions)res.insertBefore(lc,actions);else res.appendChild(lc); // 미리보기 끝, 버튼들 앞에 잠금 카드 하나만
 }
 function setMode(m){mode=m;
   document.getElementById("m-solo").setAttribute("aria-pressed",m==="solo");
@@ -2362,7 +2385,7 @@ function report(persona,d,w,age,gender){
   const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${missing.map(m=>MISSING_JAB[m]).join('·')}${_jag(missing.map(m=>MISSING_JAB[m]).join('·'))} 비어서 그래요. `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]} 쪽이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
   const love=`감정은 <b>달별자리</b>(<b>${w.moon[1]}</b>)가 말해줘요 — 생일로 정해지는 <b>태양별자리(${w.sun[1]})</b>가 겉으로 보이는 나라면, 달별자리는 <b>태어난 시각</b>으로 정해지는 속마음이에요. ${mt} 편이에요. ${도화기질?'타고난 <b>매력(도화)</b>이 있어 이성 눈에 잘 띄고, ':''}${gwan?"<b>인연 자리(관성)</b>를 갖춰 좋은 상대를 알아보는 눈이 있어요":"인연 자리(관성)가 뚜렷하진 않아 좋은 인연도 스쳐 지나가기 쉬우니, 재보기보다 표현이 답이에요"}. 밀당보다 <b>먼저 마음을 여는 쪽</b>이 훨씬 잘 풀려요. ${용신상대.length?`잘 맞는 상대는 너를 살리는 <b>${용신L.map(elName).join('·')}</b> 기운 — <b>${용신상대.join('·')}</b>이 곁에 있으면 흐름이 안정돼요. `:''}지금 <b>${cur.k} 대운</b>에선 ${gwan?'관계가 한 단계 진전되기 좋아, 미루던 관계면 지금이 매듭지을 때':'혼자 애태우기보다 움직여야 결과가 나는 시기'}예요. ${cl[1]}`;
   const money=`${jae?"재물 그릇(재성)을 갖춰 버는 힘 자체는 있어요":"큰 재성이 뚜렷하진 않아 한 방보다 꾸준히 쌓는 방식이 맞아요"}. ${warnYr?`다만 <b>${warnYr.연도}년(${warnYr.십신})</b>은 <b>${warnYr.조언||'지출·손실 조심'}</b> — 큰 지출·보증·동업은 이 해를 피하세요.`:missing.length?`다만 결정적 순간 돈이 새기 쉬우니 매듭짓는 힘을 사람·시스템으로 보완하세요.`:"오행이 고루 있어 큰 기복 없이 모으는 안정형이에요."} ${goodYr?`반대로 <b>${goodYr.연도}년(${goodYr.십신}${goodYr.특수&&goodYr.특수.length?'·'+goodYr.특수.join('·'):''})</b>엔 ${goodYr.조언||'버는 문이 크게 열려요'} — 투자·큰 결정은 이때로 몰아요.`:`투자·큰 지출은 <b>${cur.k} 대운</b>의 결을 보고 타이밍을 잡으세요.`} ${cl[2]}`;
-  const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>예요. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
+  const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>${josa(yt,'이에요/예요')}. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
   const _lt=(연애Yr.length?연애Yr:loveTiming(d.dStem,gender||"female")).slice().sort((a,b)=>a-b);
   const loveTime=_lt.length?`<b>인연운이 강해지는 해</b>는 <b>${_lt.join('·')}년</b> 즈음이에요. ${gender==='male'?'재성(인연운)이 들어오는 때라 새 인연이 활발해요.':'관성(배우자운)이 들어오는 때라 좋은 인연·결혼 얘기가 나오기 쉬워요.'}${도화Yr.length?` 특히 <b>${도화Yr.join('·')}년</b>은 <b>도화</b>가 겹쳐 끌림·만남이 활발하니 소개·모임을 늘려두면 확률이 올라가요.`:' 이때 소개·모임 자리를 늘려두면 확률이 올라가요.'}${주의Yr.length?` 반대로 <b>${주의Yr.join('·')}년</b>은 흐름이 눌리는 해라, 관계는 서두르지 말고 정리·재고에 무게를 두세요.`:''}`:`가까운 10년 안에 인연운이 특별히 몰리는 해는 뚜렷하진 않아요. 대신 <b>${cur.k} 대운</b> 흐름에서 스스로 움직일 때 인연이 생겨요.${도화Yr.length?` 그래도 <b>${도화Yr.join('·')}년</b>엔 도화가 떠 만남이 늘 수 있어요.`:''}`;
   const y27=YEAR_THEME[sipsin(d.dStem,yearGZ(NOW+1).s)],y28=YEAR_THEME[sipsin(d.dStem,yearGZ(NOW+2).s)];
@@ -2973,6 +2996,13 @@ function koreanName(d,chart,해석){
       if(c2.h===sur.h||c2.h===c1.h||c2.k===c1.k||KN_BAD.includes(c1.k+c2.k)){const a2=pool(e2,2).filter(z=>z.h!==sur.h&&z.h!==c1.h&&z.k!==c1.k&&!KN_BAD.includes(c1.k+z.k));if(a2.length)c2=a2[(seed+2)%a2.length];}
     }
     const gh=c1.h+c2.h, gk=c1.k+c2.k;
+    if(ko){ // 한국인은 본명이 있다 — 성은 절대 붙이지 않고 두 글자 '별명'으로만 가볍게 추천
+      window._KN=null;
+      const elK=[...new Set([e1,e2])].map(L.elword).join('·');
+      return `<div class="block knm" id="sec-nick" style="--tc:var(--gold)"><h3>${IC.spark}별명으로 쓰면 좋은 이름</h3>
+      <div class="knm-name"><div class="knm-hangul">${gk}</div><div class="knm-hanja">${gh}</div></div>
+      <p class="knm-why">${c1.h}(${c1.m}) · ${c2.h}(${c2.m})<br>사주에 ${missing.length?'없는':'약한'} <b>${elK}</b> 기운을 담은 이름이에요. 본명은 그대로 두고, 별명이나 닉네임으로 가볍게 써보세요.</p></div>`;
+    }
     const roman=[sur.r,`${c1.r}${c2.r.toLowerCase()}`].filter(Boolean).join(' ');
     const kata=LANG==='ja'?[koToKata(sur.k),koToKata(gk)].filter(Boolean).join('・'):'';
     const src=chart&&chart.이름?`<span class="knm-from">${chart.이름} →</span>`:'';
@@ -3033,11 +3063,12 @@ function timingMap(해석){
       rows.push({year:nx.연도, age:nx.나이, label:'인생 전환점', grade:2, note:`${nx.간지} 대운 — 판이 바뀌는 시기`, star:true});
     }
     rows.sort((a,b)=>a.year-b.year);
+    let hid=0;if(isLocked()){let n=0;rows=rows.filter(x=>x.year<=NOW||++n<=3||(hid++,false));}
     const body=rows.map(r=>{
       const miss=isLocked()&&r.year>NOW; // 미래 연도만 잠금(과거 변곡점은 무료 공개)
       const cls=r.star?'tm-star':(r.grade<0?'tm-cau':'tm-good');
       if(miss)return `<div class="tm-row tm-locked"><span class="tm-dot"></span>`+
-        `<div class="tm-yr"><span class="lk">${IC.lock}</span><i>· ${r.age}세</i></div>`+
+        `<div class="tm-yr"><span class="lk">${IC.lock}</span></div>`+
         `<div class="tm-mid"><span class="tm-badge">${r.label}</span><span class="tm-note">—</span></div></div>`;
       return `<div class="tm-row ${cls}"><span class="tm-dot"></span>`+
         `<div class="tm-yr">${r.year}<i>· ${r.age}세</i></div>`+
@@ -3046,7 +3077,7 @@ function timingMap(해석){
     const lockNote=isLocked()?`<p style="margin:12px 0 0;font-size:12px;color:var(--dim)">${({ko:'흐린 연도는 미래 타이밍입니다 — 잠금 해제하면 몇 년 몇 월인지 나옵니다.',en:'Dimmed years are your future timing — unlock to see the exact year & month.',ja:'薄い年は未来のタイミングです。解放すると年・月まで表示されます。',zh:'灰显年份为未来时机 — 解锁后显示到年月。'})[LANG]||''}</p>`:'';
     return `<div class="block tmap" style="--tc:var(--gold)"><h3>내 인생 타이밍 지도</h3>
       <p class="tm-lead"><b>${NOW}~${NOW+14}년</b>, 사주가 가리키는 <b>핵심 타이밍</b>이에요. <span class="tm-lg"><i class="d-g"></i>기회</span> <span class="tm-lg"><i class="d-c"></i>조심</span> <span class="tm-lg"><i class="d-s"></i>전환점</span></p>
-      <div class="tm-list"><div class="tm-now">지금 · ${NOW}</div>${body}</div>${lockNote}</div>`;
+      <div class="tm-list"><div class="tm-now">지금 · ${NOW}</div>${body}</div>${hid?`<p class="tm-more">${IC.lock} 이 뒤로 중요한 해가 ${hid}번 더 있어요</p>`:''}${lockNote}</div>`;
   }catch(_){return '';}
 }
 function run(){
@@ -3101,19 +3132,19 @@ function run(){
     </div>
     ${lockTopBar()}
     ${coreSummary(r)}
-    ${koreanName(d,chart,chart.해석)}<!-- 바이럴 핵심: 결과 상단(요약 바로 아래)에서 반드시 보이게 -->
     <div class="block" data-concern="rel" style="--tc:var(${t.cv})"><h3>당신이라는 사람</h3><p>${r.P.me}</p>
       <div class="chips"><span class="chip">일간 <b>${dmFull(d)}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${missing.length?`<span class="chip warn">없는 오행 <b>${missing.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
       ${ohaengRadar(d.el)}
       <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
+    ${koreanName(d,chart,chart.해석)}<!-- 한국어: 별명 추천(오행 밸런스 바로 아래) -->
     ${chart.이름?`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.spark}이름 풀이</h3><p>입력하신 이름 <b>${chart.이름}</b> — 이 이름이 사주의 ${missing.length?`부족한 <b style="color:#e0655a">${missing.join('·')}</b> 기운을 보완하는지`:'오행 균형에 어떻게 작용하는지'}, <b>${t.nm}</b>${josa(t.nm,"이/가")} <b>획수·오행·뜻</b>으로 풀어드려요.</p><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">정밀 해석·대화에서 이름까지 깊게 봐드려요.</p></div>`:''}
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
-    <div class="block" data-paid="1" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
+    <div class="block" data-paid="1" data-prev="3" data-cta="나와 잘 맞는 상대 보기" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
     ${shareUnlockCard()}
-    <div class="block" data-paid="1" id="sec-love" data-concern="love" style="--tc:var(${t.cv})"><h3>${IC.heart}연애 · 결혼 타이밍</h3>${loveTimeline(d.dStem,gender)}<p class="${gated()?'lockblur':''}">${r.loveTime}</p></div>
-    <div class="block" data-paid="1" id="sec-money" data-concern="work" style="--tc:var(${t.cv})"><h3>재물 · 일</h3><p>${r.money}</p></div>
-    <div class="block" data-paid="1" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} 올해 월별 흐름</h3><p>${r.year}</p>${monthHeatmap(d.dStem)}
+    <div class="block" data-paid="1" data-prev="1" data-cta="그게 몇 년인지 보기" id="sec-love" data-concern="love" style="--tc:var(${t.cv})"><h3>${IC.heart}연애 · 결혼 타이밍</h3>${loveTimeline(d.dStem,gender)}<p class="${gated()?'lockblur':''}">${r.loveTime}</p></div>
+    <div class="block" data-paid="1" data-prev="2" data-cta="돈 들어오는 해 보기" id="sec-money" data-concern="work" style="--tc:var(${t.cv})"><h3>재물 · 일</h3><p>${r.money}</p></div>
+    <div class="block" data-paid="1" data-prev="1" data-cta="나머지 달 전부 보기" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} 올해 월별 흐름</h3><p>${r.year}</p>${monthHeatmap(d.dStem)}
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)"><b style="color:var(--gold)">월을 누르면</b> 자세히 봐요 · <span class="dot g"></span>좋음 <span class="dot r"></span>주의 — 사주 월운은 <b>절기 기준</b>(양력 그 달 대표)</p></div>
     <div class="block" data-paid="1" style="--tc:var(${t.cv})"><h3>향후 3년 · ${NOW}~${NOW+2}</h3><p class="${gated()?'lockblur':''}">${r.future3}</p></div>
     <div class="block" id="sec-chart" style="--tc:var(${t.cv})"><h3>명식 · 사주 원판</h3>
@@ -3123,8 +3154,8 @@ function run(){
       ${noTime?'<p style="margin:10px 0 0;font-size:12px;color:var(--dim)">⚠ 시간 미상 — 년·월·일주 3기둥+대운 기준. 같은 날 태어난 분과 큰 틀은 비슷하고, <b style="color:var(--paperdim)">시간을 넣으면 훨씬 정확</b>해져요.</p>':''}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>별자리로 한 번 더</h3>
       <p>같은 사람을 사주로 한 번, 별자리로 한 번 읽으면 서로 다른 말로 같은 이야기를 해요. 태양 <b>${w.sun[1]}</b> · 달 <b>${w.moon[1]}</b> — 두 관점이 같은 결을 가리킬 때, 그게 당신의 진짜 결이에요.</p></div>
-    <div class="block" data-paid="1" id="sec-when" style="--tc:var(${t.cv})"><h3>언제 · 당신의 타이밍</h3><p class="${gated()?'lockblur':''}">${r.P.when}</p><div class="dwrap ${gated()?'lockblur':''}">${dwRows}</div></div>
-    <div data-paid="1">${timingMap(chart.해석)}</div>
+    <div class="block" data-paid="1" data-prev="2" data-cta="판이 바뀌는 해 보기" id="sec-when" style="--tc:var(${t.cv})"><h3>언제 · 당신의 타이밍</h3><p class="${gated()?'lockblur':''}">${r.P.when}</p><div class="dwrap ${gated()?'lockblur':''}">${dwRows}</div></div>
+    <div data-paid="1" data-prev="0">${timingMap(chart.해석)}</div>
     ${lockCTA()}
     <div class="block" data-paid="1" style="--tc:var(${t.cv})"><h3>${IC.chart}인생 그래프 · 대운 흐름</h3>
       <p style="margin:0 0 14px">10년 단위 <b>대운</b>의 기운을 곡선으로 봤어요. <b style="color:#8fbf86">기회</b>엔 밀고 <b style="color:#e0655a">주의</b>엔 지키세요.</p>
@@ -3166,6 +3197,60 @@ const FI18N={
   ja:{reads:'があなたを占います',kfHero:'韓国式 占い · 韓国名とタイミング',aiReading:'あなたの鑑定',ohaeng:'五行（5つの気）',lifegraph:'人生グラフ · 大運の流れ',myeongsik:'あなたの四柱',ask:'もっと聞く',askDesc:'何でも質問してください — あなたの言語で答えます。',ph:'質問を入力…',send:'質問する',note:'命式・大運・星座は実際の計算値。鑑定はAIが作成します。',compat:'相性',me:'あなた',partner:'お相手',readingCompat:'が二人の相性を占っています',askCompat:'相性についてもっと聞く',askCompatDesc:'復縁・結婚・本音まで <b style="color:var(--gold)">タップor直接</b> 質問を — 二人の命式を一緒に見ます。',phCompat:'相性について質問…',shareCompat:'相性をシェア',redo:'もう一度見る',chatCue:'<b style="color:var(--paper)">何でも直接聞いてOK。</b>前の会話を覚えて続けて答えます — <b style="color:var(--gold)">無料</b>。',phEx:'気になることをここで聞いてね · 例) 今年転職してもいい？'},
   zh:{reads:'为你解读',kfHero:'韩国算命 · 韩国名与时机',aiReading:'你的解读',ohaeng:'五行（五种能量）',lifegraph:'人生曲线 · 大运走势',myeongsik:'你的四柱',ask:'继续提问',askDesc:'输入任何问题 — 用你的语言回答。',ph:'输入问题…',send:'提问',note:'命盘·大运·星座为真实推算。解读由AI生成。',compat:'合婚',me:'我',partner:'对方',readingCompat:'正在为两人合婚',askCompat:'继续询问合婚',askCompatDesc:'复合·结婚·对方心意都可 <b style="color:var(--gold)">点击或直接</b> 提问 — 一起看两人命盘。',phCompat:'询问合婚…',shareCompat:'分享合婚',redo:'重新查看',chatCue:'<b style="color:var(--paper)">什么都可以直接问。</b>老师会记住对话继续回答 — <b style="color:var(--gold)">免费</b>。',phEx:'有什么想问的，在这里问吧 · 例) 我今年适合跳槽吗？'}
 };
+const DP_L={
+  en:{love:'Love & Relationships',moon:{불:'You fall fast and you show it. When you like someone, waiting feels like lying.',흙:'You take your time. But once you let someone in, you stay long after others would have left.',공기:'You need air in a relationship. Good conversation pulls you in; pressure pushes you out.',물:'You notice the small shifts other people miss, and you usually carry them home without saying so.'},
+    star:'Your chart has a clear partner star, so you can usually tell early whether someone is serious.',noStar:'The partner star in your chart is quiet. Good people can pass by before you realize they were good.',peach:'You also carry the Peach Blossom star. People notice you, even on days you feel invisible.',
+    cap:'Years your love luck rises',loveN:n=>n>1?`<b>${n} love years</b> are coming up in your chart. The first one is ${'{Y}'}.`:`<b>One love year</b> stands out ahead of you. It is ${'{Y}'}.`,loveNow:'This year is already one of them.',loveNo:'No single year dominates. In your chart, love starts when you move first.',who:'The type who suits you best is ',btnLove:'See the year, and who suits you',
+    money:'Money & Work',jae:'You have the wealth star. Earning is not your problem; keeping it is.',noJae:'You are not built for one lucky strike. Your money grows by stacking, and it grows steadily.',
+    good:'Your strongest year ahead is ${Y}. Its theme: <b>${T}</b>.',bad:'The year to protect your wallet is ${Y}. Its theme: <b>${T}</b>.',btnMoney:'See which years they are',
+    map:'Your Timing Map',lead:(g,c)=>`<b>${g}</b> good ${g===1?'year':'years'} and <b>${c}</b> careful ${c===1?'year':'years'} stand out in your next 12 years.`,now:'Now',turn:'Turning point',turnN:'Your 10-year cycle changes here',age:a=>`age ${a}`,op:'Good',ca:'Careful',hid:n=>`${n} more key ${n===1?'year':'years'} after these`,btnMap:'Open every year'},
+  ja:{love:'恋愛・結婚',moon:{불:'好きになるのが早く、気持ちが顔に出るタイプ。待つより先に動いてしまいます。',흙:'心を開くまでは慎重。でも一度決めた相手には、誰よりも長く寄り添います。',공기:'ほどよい距離が必要な人。会話が合うと一気に惹かれ、束縛されると冷めてしまいます。',물:'相手の小さな変化に気づいてしまう人。気づいても言わずに、ひとりで抱えがちです。'},
+    star:'命式に伴侶の星がはっきり出ているので、相手の本気度を早めに見抜けます。',noStar:'伴侶の星は控えめ。いいご縁に、あとから気づくことが多いかもしれません。',peach:'さらに「桃花」の星も持っています。自分が思うより、人の目を引いています。',
+    cap:'ご縁が強まる年',loveN:n=>`この先、<b>ご縁の年が${n}回</b>めぐってきます。最初は${'{Y}'}。`,loveNow:'今年もそのひとつです。',loveNo:'特定の年に偏らない命式です。自分から動いたときにご縁が始まります。',who:'いちばん相性がいいのは、',btnLove:'その年と、相性のいい相手を見る',
+    money:'お金・仕事',jae:'財の星を持っています。稼ぐ力はあるので、課題は「残すこと」。',noJae:'一発当てるより、コツコツ積み上げて増えていくタイプです。',
+    good:'この先いちばん強い年は${Y}。テーマは<b>${T}</b>。',bad:'お金を守りたい年は${Y}。テーマは<b>${T}</b>。',btnMoney:'それが何年かを見る',
+    map:'人生のタイミング地図',lead:(g,c)=>`これから12年で、<b>追い風の年が${g}回</b>、<b>気をつけたい年が${c}回</b>あります。`,now:'今',turn:'転機',turnN:'10年ごとの運気が切り替わる年',age:a=>`${a}歳`,op:'追い風',ca:'注意',hid:n=>`この先、大事な年があと${n}回あります`,btnMap:'すべての年を見る'},
+  zh:{love:'爱情与婚姻',moon:{불:'你动心快，也藏不住。喜欢上一个人，等待对你来说最难。',흙:'你慢热。但一旦认定，就会比谁都陪得久。',공기:'你在感情里需要空间。聊得来就会被吸引，被管束就想离开。',물:'对方一点点变化你都察觉得到，却常常不说，自己消化。'},
+    star:'命盘里伴侣星清晰，对方是不是认真的，你很早就看得出来。',noStar:'伴侣星不太明显，好的缘分有时要等错过了才发现。',peach:'你还带着桃花星。你比自己以为的更引人注意。',
+    cap:'姻缘增强的年份',loveN:n=>`接下来命盘里有<b>${n}个姻缘年</b>。第一个是${'{Y}'}。`,loveNow:'今年就是其中之一。',loveNo:'没有特别集中的年份。你主动的时候，缘分才会开始。',who:'最适合你的人是',btnLove:'看是哪一年，以及谁适合你',
+    money:'财运与事业',jae:'你命带财星，赚钱不是问题，难的是留住。',noJae:'你不是靠一次好运发财的人，钱是一点点积累起来的。',
+    good:'接下来最强的一年是${Y}，主题是<b>${T}</b>。',bad:'需要守住钱包的一年是${Y}，主题是<b>${T}</b>。',btnMoney:'看是哪几年',
+    map:'人生时机地图',lead:(g,c)=>`未来12年里，有<b>${g}个顺风年</b>和<b>${c}个需要留意的年份</b>。`,now:'现在',turn:'转折点',turnN:'十年大运在这一年切换',age:a=>`${a}岁`,op:'顺风',ca:'留意',hid:n=>`之后还有${n}个关键年份`,btnMap:'查看所有年份'}
+};
+const DP_WHO={en:{木:'the patient one who helps you grow',火:'the warm one who pulls you out of your head',土:'the steady one who does not flinch',金:'the clear one who says what they mean',水:'the easy one who reads you without asking'},
+  ja:{木:'じっくり育ててくれる人',火:'明るく引っぱってくれる人',土:'どっしり受けとめてくれる人',金:'まっすぐで裏表のない人',水:'言わなくても察してくれる人'},
+  zh:{木:'耐心陪你成长的人',火:'热情带动你的人',土:'稳重包容你的人',金:'直率坦诚的人',水:'不用说也懂你的人'}};
+function depthBlocks(d,w,gender,해석,cv){
+  try{
+    const L=DP_L[LANG];if(!L||!해석)return '';
+    const locked=isLocked(),lk=`<span class="lk">${IC.lock}</span>`,yU=LANG==='en'?'':'年';
+    const Y=y=>`<b>${locked&&y>NOW?lk:y+yU}</b>`;
+    const more=txt=>locked?`<div class="pv-sk" aria-hidden="true"><i></i><i></i></div><button type="button" class="pv-more" onclick="unlock()">${IC.lock}<span>${txt}</span></button>`:'';
+    const block=(id,h,body)=>`<div class="block dp" id="${id}" style="--tc:var(${cv})"><h3>${h}</h3>${body}</div>`;
+    const ss=[d.P.year.s,d.P.month.s,d.P.hour.s].map(s=>sipsin(d.dStem,s));
+    const want=gender==='male'?['정재','편재']:['정관','편관'];
+    const ys=[];for(let y=NOW;y<=NOW+15;y++)if(want.includes(sipsin(d.dStem,((y-4)%10+10)%10)))ys.push(y);
+    const fut=ys.filter(y=>y>NOW),peach=((CTX&&CTX.chart&&CTX.chart.명리&&CTX.chart.명리.신살)||[]).some(s=>String(s).indexOf('도화')===0);
+    const who=((해석.용신||[]).map(e=>(DP_WHO[LANG]||{})[e]).filter(Boolean))[0];
+    const end=LANG==='en'?'.':'。',gap=LANG==='en'?' ':'';
+    const love=`<p>${L.moon[w.moon[2]]||''}</p>`+(locked?'':`<p>${ss.some(x=>want.includes(x))?L.star:L.noStar}${peach?gap+L.peach:''}</p>`)+
+      loveTimeline(d.dStem,gender).replace(/<div class="lt-cap">[\s\S]*?<\/div>/,`<div class="lt-cap">${HEART} ${L.cap}</div>`)+
+      `<p>${fut.length?L.loveN(fut.length).replace('{Y}',Y(fut[0])):L.loveNo}${ys.includes(NOW)?gap+L.loveNow:''}</p>`+
+      (who?`<p>${L.who}${locked?lk:`<b>${who}</b>`}${end}</p>`:'')+more(L.btnLove);
+    const sig=해석.타이밍||[],f2=sig.filter(x=>x.연도>NOW);
+    const g=f2.filter(x=>x.등급>0).sort((a,b)=>b.등급-a.등급||a.연도-b.연도)[0],c=f2.filter(x=>x.등급<0).sort((a,b)=>a.등급-b.등급||a.연도-b.연도)[0];
+    const fill=(s,x)=>s.replace('${Y}',Y(x.연도)).replace('${T}',locked&&x.등급<0?lk:yearTheme(x.십신));
+    const money=`<p>${ss.some(x=>['정재','편재'].includes(x))?L.jae:L.noJae}</p>`+(g?`<p>${fill(L.good,g)}</p>`:'')+(c?`<p>${fill(L.bad,c)}</p>`:'')+((g||c)?more(L.btnMoney):'');
+    let rows=sig.map(x=>({y:x.연도,a:x.나이,t:yearTheme(x.십신),n:'',k:x.등급<0?'tm-cau':'tm-good'}));
+    const nx=해석.다음대운;if(nx&&nx.연도>=NOW&&nx.연도<=NOW+14)rows.push({y:nx.연도,a:CTX.chart.나이+(nx.연도-NOW),t:L.turn,n:L.turnN,k:'tm-star'});
+    rows.sort((a,b)=>a.y-b.y);
+    let hid=0;if(locked){let n=0;rows=rows.filter(x=>x.y<=NOW||++n<=3||(hid++,false));}
+    const map=`<p class="tm-lead">${L.lead(f2.filter(x=>x.등급>0).length,f2.filter(x=>x.등급<0).length)} <span class="tm-lg"><i class="d-g"></i>${L.op}</span><span class="tm-lg"><i class="d-c"></i>${L.ca}</span></p>
+      <div class="tm-list"><div class="tm-now">${L.now} · ${NOW}</div>${rows.map(r=>{const m=locked&&r.y>NOW;return `<div class="tm-row ${r.k}"><span class="tm-dot"></span><div class="tm-yr">${m?lk:`${r.y}<i>· ${L.age(r.a)}</i>`}</div><div class="tm-mid"><span class="tm-badge">${r.t}</span>${r.n?`<span class="tm-note">${r.n}</span>`:''}</div></div>`;}).join('')}</div>${hid?`<p class="tm-more">${IC.lock} ${L.hid(hid)}</p>`:''}`+more(L.btnMap);
+    const nb=h=>h.replace(/(<b><span class="lk">[\s\S]*?<\/svg>(?:<\/span>)+<\/b>|<span class="lk">[\s\S]*?<\/svg>(?:<\/span>)+)([。，、.])/g,'<span style="white-space:nowrap">$1$2</span>');
+    return nb(block('dp-love',IC.heart+L.love,love)+block('dp-money',L.money,money)+(rows.length?block('dp-map',L.map,map):''));
+  }catch(e){return '';}
+}
 function renderForeign(t,d,w,noTime,conv){
   const F=FI18N[LANG]||FI18N.en;
   document.getElementById("result").innerHTML=`
@@ -3211,6 +3296,7 @@ function renderForeign(t,d,w,noTime,conv){
         </div>
       </div>`;
     })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
+    ${depthBlocks(d,w,CTX.chart.성별==='남'?'male':'female',CTX.chart.해석,t.cv)}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
@@ -3323,10 +3409,10 @@ function restoreSession(){
     if(s.paid){PAID_ID=s.paid;}
     if(s.ctx){CTX=s.ctx;CTX.chat=s.ctx.chat||s.chat||[];}
     if(Array.isArray(s.months)&&s.months.length)MONTHS=s.months;
-    if(s.kn)window._KN=s.kn;
+    if(s.kn&&LANG!=='ko')window._KN=s.kn;
     const r=document.getElementById('result');
     const htmlLang=(typeof LANG!=='undefined')?LANG:'';
-    if(s.html&&r&&(!s.lang||s.lang===htmlLang)){r.innerHTML=s.html;document.body.classList.add('has-result');} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
+    if(s.html&&r&&(!s.lang||s.lang===htmlLang)){r.innerHTML=s.html;if(LANG==='ko'){const _n=document.getElementById('sec-name');if(_n)_n.remove();}document.body.classList.add('has-result');} // 저장된 결과 화면 그대로 복원(AI 재호출 없음)
     else{ if((s.mode||'solo')==='compat')runCompat();else run(); return; } // 언어가 다르면 현재 언어로 새로 생성
     try{breakResult();}catch(e){}
     try{if(CTX&&CTX.chat&&CTX.chat.length>0)renderChat();}catch(e){}
@@ -3645,7 +3731,7 @@ function snsShare(p){
   const url='https://wheny.vercel.app';
   const ko=(window._KN&&window._KN.ko);
   const nm=(document.querySelector('.knm-hangul')||{}).innerText||'';
-  const txt=(ko?'내 사주로 지은 한국 이름 ✨ '+nm:'I got my Korean name from my birth chart ✨ '+nm);
+  const txt=(LANG==='ko'?'언제인지까지 말해주는 사주, Wheny에서 봤어 🌙':'I got my Korean name from my birth chart ✨ '+nm);
   if(p==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url),'_blank');
   else if(p==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');
   else if(p==='kakao'){ if(window.Kakao&&window.Kakao.Share){try{window.Kakao.Share.sendDefault({objectType:'text',text:txt+'\n'+url,link:{webUrl:url,mobileWebUrl:url}});return;}catch(e){}} try{navigator.clipboard.writeText(txt+' '+url);}catch(e){} alert(ko?'링크 복사됨 — 카카오톡에 붙여넣어 공유하세요':'Link copied — paste into KakaoTalk'); }
@@ -3876,11 +3962,12 @@ function storyShare(kind){
 }
 function shareKoreanName(){storyShare('name');} // 기존 호출부 호환
 function storyBlock(nameOnly){
-  const S=_sl();
+  const S=_sl(),ko=LANG==='ko';
+  if(ko&&nameOnly)return ''; // 한국어 무료: 이름 카드 없음 + 타이밍 카드는 유료
   return `<div class="story9">
     <div class="s9-h"><b>${S.save}</b><span>${S.note}</span></div>
     <div class="s9-grid">
-      <button type="button" onclick="storyShare('name')"><b>${S.name}</b><i>${S.nameSub}</i></button>
+      ${ko?'':`<button type="button" onclick="storyShare('name')"><b>${S.name}</b><i>${S.nameSub}</i></button>`}
       ${nameOnly?'':`<button type="button" onclick="storyShare('timing')"><b>${S.timing}</b><i>${S.timingSub}</i></button>`}
     </div></div>`;
 }
@@ -4027,7 +4114,7 @@ const TEACH_I18N={
 function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEACH_I18N.ko[k];return {nm:t.nm,ds:t.ds};}
 const I18N={
   ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'한자 또는 한글 이름 · 비워둬도 돼요',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍',
-  sample:`<div class="smp"><div class="smp-kick"><span>예시 결과</span><i>1990.05.15 · 여</i></div><div class="smp-row1"><div class="smp-nm">편지윤</div><div class="smp-meta"><div class="smp-hz">片 芝 潤 · Pyeon Jiyun</div><div class="smp-rm">부족한 목(木) 기운을 채운 이름</div></div></div><div class="smp-grid"><div class="smp-cell"><span>가장 강한 해</span><b>2027 · 3월</b></div><div class="smp-cell is-locked"><span>사랑의 달</span><b><span class="smp-fog">2026 · 9월</span></b></div><div class="smp-cell is-locked"><span>재물의 달</span><b><span class="smp-fog">2027 · 7월</span></b></div></div><p class="smp-cap">1990.05.15 여성의 실제 풀이 예시 — 내 생년월일로 바꾸면 20초.</p></div>`},
+  sample:`<div class="smp"><div class="smp-kick"><span>예시 결과</span><i>1990.05.15 · 여</i></div><div class="smp-row1"><div class="smp-nm">지윤</div><div class="smp-meta"><div class="smp-hz">芝 潤</div><div class="smp-rm">별명으로 쓰면 좋은 이름 · 목(木) 기운</div></div></div><div class="smp-grid"><div class="smp-cell"><span>가장 강한 해</span><b>2027 · 3월</b></div><div class="smp-cell is-locked"><span>사랑의 달</span><b><span class="smp-fog">2026 · 9월</span></b></div><div class="smp-cell is-locked"><span>재물의 달</span><b><span class="smp-fog">2027 · 7월</span></b></div></div><p class="smp-cap">1990.05.15 여성의 실제 풀이 예시 — 내 생년월일로 바꾸면 20초.</p></div>`},
   en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
   sample:`<div class="smp"><div class="smp-kick"><span>Sample reading</span><i>1990.05.15 · F</i></div><div class="smp-row1"><div class="smp-nm">편지윤</div><div class="smp-meta"><div class="smp-hz">片 芝 潤 · Pyeon Jiyun</div><div class="smp-rm">the Wood your chart was missing</div></div></div><div class="smp-grid"><div class="smp-cell"><span>Strongest year</span><b>2027 · March</b></div><div class="smp-cell is-locked"><span>Love window</span><b><span class="smp-fog">Sep 2026</span></b></div><div class="smp-cell is-locked"><span>Money window</span><b><span class="smp-fog">Jul 2027</span></b></div></div><p class="smp-cap">A real reading for 1990-05-15 — yours takes 20 seconds.</p></div>`},
   ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
