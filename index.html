@@ -93,14 +93,20 @@
   /* 영문 히어로 부제 — 광고 문구와 이어지는 한 줄(한국어·일본어·중국어 화면에는 없음) */
   .hero-sub{color:#d6cfbe;font-size:13px;line-height:1.55;margin:9px auto 0;max-width:330px;word-break:keep-all;padding:0 4px}
   /* ── 첫 화면 결과 예시(샘플) 카드 — 폼보다 먼저 "내가 뭘 받는지"를 보여준다(광고 유입 96%가 폼 앞에서 이탈) ── */
-  .trv{margin:14px 0 12px;padding:12px 15px 11px;border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:17px;background:linear-gradient(160deg,rgba(201,169,97,.10),rgba(255,255,255,.015))}
-  .trv-h{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
-  .trv-i{margin:9px 0 0;padding:0}
+  /* 첫 화면 후기: 가로로 끊김 없이 흐른다. 4개 이상이면 두 줄이 서로 반대로 흐른다 */
+  .trv{margin:14px 0 12px;overflow:hidden;min-width:0}
+  .trv-h{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold);text-align:center;margin-bottom:9px}
+  .trv-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .trv-row+.trv-row{margin-top:9px}
+  .trv-t{display:flex;width:max-content;animation:trvRoll 30s linear infinite;will-change:transform}
+  .trv-row.rev .trv-t{animation-direction:reverse}
+  @keyframes trvRoll{to{transform:translate3d(-50%,0,0)}}
+  .trv-i{box-sizing:border-box;flex:none;width:236px;margin:0 10px 0 0;padding:12px 14px 11px;border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:16px;background:linear-gradient(160deg,rgba(201,169,97,.12),rgba(255,255,255,.02));display:flex;flex-direction:column}
   .trv-s{font-size:14px;letter-spacing:.12em;color:#f6cf72;line-height:1}
-  .trv-i blockquote{margin:5px 0 0;padding:0;border:0;font-size:15.5px;font-weight:700;line-height:1.55;color:#fff1cc}
-  .trv-i figcaption{margin-top:4px;font-size:11px;color:#a8a296}
-  .trv-i.sub{margin-top:11px;padding-top:11px;border-top:1px solid rgba(201,169,97,.16)}
-  .trv-i.sub blockquote{font-size:13px;font-weight:600;color:#e9e1cd}
+  .trv-i blockquote{margin:7px 0 0;padding:0;border:0;font-size:14px;font-weight:700;line-height:1.5;color:#fff1cc;word-break:keep-all;overflow-wrap:anywhere}
+  .trv-i figcaption{margin-top:auto;padding-top:7px;font-size:11px;color:#a8a296}
+  @media(hover:hover){.trv-row:hover .trv-t{animation-play-state:paused}}
+  @media(prefers-reduced-motion:reduce){.trv-t{animation:none}.trv-row{overflow-x:auto}.trv-i[aria-hidden]{display:none}}
   .smp{position:relative;margin:14px 0 12px;padding:12px 14px 10px;border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:17px;overflow:hidden;
     background:radial-gradient(120% 140% at 86% -30%, rgba(231,211,161,.17), transparent 56%),linear-gradient(180deg,#191820,#101015);
     box-shadow:0 18px 44px -32px rgba(0,0,0,.95), inset 0 1px 0 rgba(231,211,161,.08)}
@@ -4298,15 +4304,22 @@ function renderAstraBadge(){
 /* 첫 화면 후기 — 본인이 공개에 동의한 실제 후기만 넣을 것(지어내기·수정 금지, 줄일 땐 원문 일부만 인용) */
 var TOP_REVIEWS=[
  {n:{ja:'ミカゲ',ko:'미카게',en:'Mikage'},r:5,o:'ja',t:{ja:'想像以上に当たっていて本当に驚きました！',ko:'상상 이상으로 잘 맞아서 정말 놀랐어요!',en:'It was so much more accurate than I imagined, I was truly surprised!',zh:'比想象中还要准，真的很惊讶！'}},
- {n:{ko:'단무지',ja:'ダンムジ',en:'Danmuji'},r:5,o:'ko',t:{ko:'헐~~ 완전 소름!!! 이거 진짜 대박이네요~ 정확도가 장난이 아닌데요!',ja:'えっ〜〜 完全に鳥肌!!! これ本当にすごいですね〜 精度が半端ないです！',en:'Whoa~~ total goosebumps!!! This is seriously amazing~ the accuracy is no joke!',zh:'天呐~~ 完全起鸡皮疙瘩!!! 这个真的太厉害了~ 准确度不是开玩笑的！'}}
+ {n:{ko:'단무지',ja:'ダンムジ',en:'Danmuji'},r:5,o:'ko',t:{ko:'헐~~ 완전 소름!!! 이거 진짜 대박이네요~ 정확도가 장난이 아닌데요!',ja:'えっ〜〜 完全に鳥肌!!! これ本当にすごいですね〜 精度が半端ないです！',en:'Whoa~~ total goosebumps!!! This is seriously amazing~ the accuracy is no joke!',zh:'天呐~~ 完全起鸡皮疙瘩!!! 这个真的太厉害了~ 准确度不是开玩笑的！'}},
+ {n:{ko:'저스틴',ja:'ジャスティン',en:'Justin'},r:5,o:'ko',t:{ko:'나의 운명이 이토록 딱 맞게 나오는걸 보고 소름 돋았어요ㅎ 앞으로 일어날 일들에 참조가 잘될것 같아요',ja:'自分の運命がここまでぴったり出てきて鳥肌が立ちました（笑）これから起こることの参考になりそうです',en:'I got goosebumps seeing my fate come out this spot-on, haha. I think it will be a good reference for what lies ahead.',zh:'看到自己的命运竟然这么准，起鸡皮疙瘩了哈哈。对以后会发生的事应该很有参考价值。'}},
+ {n:{ko:'yumyum',ja:'yumyum',en:'yumyum'},r:5,o:'ko',t:{ko:'인생 전체적인 흐름과 이름풀이로 시작해 건강, 재물, 사업이나 사람 등 광범위하게 이야기해줘서 좋았습니다. 신기하네요.',ja:'人生全体の流れと名前の読み解きから始まり、健康、財運、仕事や人間関係まで幅広く話してくれてよかったです。不思議ですね。',en:'It started with the overall flow of my life and a reading of my name, then covered health, money, business and people. I liked how wide-ranging it was. Fascinating.',zh:'从人生整体走向和姓名解读开始，健康、财运、事业、人际都讲得很全面，很喜欢。真神奇。'}}
 ];
 var TOP_RV_L={ko:{h:'먼저 본 분들의 후기',tr:{ja:'일본어 후기 번역'}},ja:{h:'実際に見た方の声',tr:{ko:'韓国語の口コミを翻訳'}},en:{h:'From people who tried it',tr:{ja:'Translated from Japanese',ko:'Translated from Korean'}},zh:{h:'真实用户评价',tr:{ja:'译自日语',ko:'译自韩语'}}};
 function topReviewHTML(){
   var L=TOP_RV_L[LANG]||TOP_RV_L.en;
   var list=TOP_REVIEWS.slice().sort(function(a,b){return (b.o===LANG)-(a.o===LANG);});
   if(!list.length)return '';
-  return '<div class="trv"><div class="trv-h">'+L.h+'</div>'+list.map(function(x,i){var tr=x.o!==LANG&&L.tr[x.o];
-    return '<figure class="trv-i'+(i?' sub':'')+'"><div class="trv-s" aria-label="'+x.r+'/5">'+'★'.repeat(x.r)+'</div><blockquote>'+(x.t[LANG]||x.t.en)+'</blockquote><figcaption>'+(x.n[LANG]||x.n.en)+(tr?' · '+tr:'')+'</figcaption></figure>';}).join('')+'</div>';
+  var card=function(x,hide){var tr=x.o!==LANG&&L.tr[x.o];
+    return '<figure class="trv-i"'+(hide?' aria-hidden="true"':'')+'><div class="trv-s" aria-label="'+x.r+'/5">'+'★'.repeat(x.r)+'</div><blockquote>'+(x.t[LANG]||x.t.en)+'</blockquote><figcaption>'+(x.n[LANG]||x.n.en)+(tr?' · '+tr:'')+'</figcaption></figure>';};
+  var row=function(a,rev){var n=Math.ceil(4/a.length),half=[],i; // 반쪽이 화면 폭보다 넓어야 이음새가 안 보인다
+    for(i=0;i<n;i++)half=half.concat(a);
+    return '<div class="trv-row'+(rev?' rev':'')+'"><div class="trv-t" style="animation-duration:'+half.length*4.5+'s">'+half.concat(half).map(function(x,k){return card(x,k>=a.length);}).join('')+'</div></div>';};
+  var two=list.length>=4;
+  return '<div class="trv"><div class="trv-h">'+L.h+'</div>'+(two?row(list.filter(function(_,i){return i%2===0;}))+row(list.filter(function(_,i){return i%2;}),1):row(list))+'</div>';
 }
 function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   updateSEO(l);
@@ -4423,10 +4436,10 @@ async function rvmUpload(onP){
   return _rvm.map(m=>m.path);
 }
 const SAT={
- ko:{q:'이 결과, 얼마나 맞았나요?',sub:'가볍게 별점만 눌러도 돼요',c:'운영자만 읽어요 · 공개되지 않아요',thx:'별점 저장됐어요 💛 한 줄 더 남겨주시면 큰 도움이 돼요 (선택)'},
- en:{q:'How accurate was this reading?',sub:'A quick star rating is enough',c:'Only the team reads this · never public',thx:'Saved 💛 One more line would help a lot (optional)'},
- ja:{q:'この鑑定、どのくらい当たってましたか？',sub:'星の評価だけでもOK',c:'運営だけが読みます・公開されません',thx:'保存しました 💛 一言添えていただけると助かります（任意）'},
- zh:{q:'这次解读准吗？',sub:'点个星级也可以',c:'只有运营团队会看 · 不会公开',thx:'已保存 💛 再写一句会帮大忙（可选）'}
+ ko:{q:'이 결과, 얼마나 맞았나요?',sub:'가볍게 별점만 눌러도 돼요',thx:'별점 저장됐어요 💛 한 줄 더 남겨주시면 큰 도움이 돼요 (선택)'},
+ en:{q:'How accurate was this reading?',sub:'A quick star rating is enough',thx:'Saved 💛 One more line would help a lot (optional)'},
+ ja:{q:'この鑑定、どのくらい当たってましたか？',sub:'星の評価だけでもOK',thx:'保存しました 💛 一言添えていただけると助かります（任意）'},
+ zh:{q:'这次解读准吗？',sub:'点个星级也可以',thx:'已保存 💛 再写一句会帮大忙（可选）'}
 };
 /* 별 클릭 = 즉시 비공개 저장(브라우저당 하루 1회), 그 뒤 한 줄 입력은 선택 */
 function rateStar(n){
@@ -4453,7 +4466,6 @@ function openReview(preset){
   f.innerHTML=`<div class="rv-formbox"><div class="rv-starrow">${[1,2,3,4,5].map(i=>`<span class="rv-star${i<=_rvStar?' on':''}" onclick="starPick(${i})">★</span>`).join('')}</div>`+
     `<input id="rvName" maxlength="20" placeholder="${L.nameph}"><textarea id="rvText" maxlength="300" placeholder="${L.ph}"></textarea>`+
     `<div class="rv-media" id="rvMedia" hidden><div class="rv-thumbs" id="rvThumbs"></div><button type="button" class="rv-add" id="rvAdd" onclick="document.getElementById('rvFile').click()">📷 ${rvmL().add}</button><input type="file" id="rvFile" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden onchange="rvmPick(this)"><div class="rv-media-sub">${rvmL().sub}</div></div>`+
-    `<div class="rv-consent"><span>${s.c}</span></div>`+
     `<div class="rv-btns"><button class="rv-cancel" onclick="document.getElementById('rvform').innerHTML=''">${L.cancel}</button><button class="rv-submit" onclick="submitReview()">${L.submit}</button></div></div>`;
   rvmInit();
   f.scrollIntoView({behavior:'smooth',block:'center'});
@@ -4466,7 +4478,7 @@ async function submitReview(){
   let media=[];
   try{media=await rvmUpload(p=>{if(btn)btn.textContent=rvmL().up(p);});}
   catch(e){alert(rvmL().fail);if(btn){btn.disabled=false;btn.textContent=L.submit;}return;}
-  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:_rvStar,name,text,media,lang:LANG,sid:window.rvSid?window.rvSid():''})})
+  fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'rating',rating:_rvStar,name,text,media,pub:1,lang:LANG,sid:window.rvSid?window.rvSid():''})})
     .then(r=>r.json()).then(d=>{ if(d&&d.ok){const f=document.getElementById('rvform');if(f)f.innerHTML=`<div class="rv-sat-sub" style="margin-top:12px">${L.thanks}</div>`;} else {alert(d&&d.needSetup?L.setup:L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;}} })
     .catch(()=>{ alert(L.fail); if(btn){btn.disabled=false;btn.textContent=L.submit;} });
 }
