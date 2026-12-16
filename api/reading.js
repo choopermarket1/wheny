@@ -355,6 +355,120 @@ ${lang&&lang!=='ko'?NO_HANGUL_RULE:''}
 - 출력 언어: ${langName(lang)}. 네이티브처럼.`;
 
 // 대화(챗봇) 모드 — 앞선 대화를 기억하고 이어서 상담
+// [OTHER-BEGIN] 질문에 적힌 다른 사람 생일 → 띠·일간을 서버가 계산(AI가 띠를 짐작해 틀리던 문제)
+const ZOD_HANJA = "子丑寅卯辰巳午未申酉戌亥", STEM_HANJA = "甲乙丙丁戊己庚辛壬癸";
+const ZOD_NAME = {
+  ko: ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"],
+  en: ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"],
+  ja: ["子(ねずみ)", "丑(うし)", "寅(とら)", "卯(うさぎ)", "辰(たつ)", "巳(へび)", "午(うま)", "未(ひつじ)", "申(さる)", "酉(とり)", "戌(いぬ)", "亥(いのしし)"],
+  zh: ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"],
+};
+function birthsInText(text) {
+  const s = String(text || ""), out = [], used = [], NOWY = new Date().getFullYear();
+  const yy = (v) => { const n = +v; return v.length === 4 ? n : n <= NOWY % 100 ? 2000 + n : 1900 + n; };
+  const add = (i, len, y, m, d) => {
+    if (used.some(([a, b]) => i < b && i + len > a)) return;
+    if (y < 1900 || y > NOWY) return;
+    if (m !== undefined && (m < 1 || m > 12 || d < 1 || d > new Date(Date.UTC(y, m, 0)).getUTCDate())) return;
+    used.push([i, i + len]); out.push({ i, y, m, d });
+  };
+  const run = (re, f) => { for (const x of s.matchAll(re)) f(x); };
+  run(/(?<!\d)(\d{4}|\d{2})\s*(?:년|年)\s*(\d{1,2})\s*(?:월|月)\s*(\d{1,2})\s*(?:일|日)?/g, (x) => add(x.index, x[0].length, yy(x[1]), +x[2], +x[3]));
+  run(/(?<!\d)(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})(?!\d)/g, (x) => add(x.index, x[0].length, +x[1], +x[2], +x[3]));
+  run(/(?<!\d)(\d{2})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/g, (x) => add(x.index, x[0].length, yy(x[1]), +x[2], +x[3]));
+  run(/(?<!\d)((?:19|20)\d{2})(\d{2})(\d{2})(?!\d)/g, (x) => add(x.index, x[0].length, +x[1], +x[2], +x[3]));
+  run(/(?<![\d-])(\d{2})(\d{2})(\d{2})(?![\d원円])/g, (x) => add(x.index, x[0].length, yy(x[1]), +x[2], +x[3]));
+  const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+  run(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi, (x) => add(x.index, x[0].length, +x[3], MON.indexOf(x[1].toLowerCase()) + 1, +x[2]));
+  run(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b/gi, (x) => add(x.index, x[0].length, +x[3], MON.indexOf(x[2].toLowerCase()) + 1, +x[1]));
+  run(/(?<!\d)(\d{4}|\d{2})\s*(?:년생|年生まれ|年生|年出生)/g, (x) => add(x.index, x[0].length, yy(x[1])));
+  run(/\bborn\s+in\s+(\d{4})\b/gi, (x) => add(x.index, x[0].length, +x[1]));
+  return out.sort((a, b) => a.i - b.i).slice(0, 4);
+}
+function otherBlock(text, lang, chart) {
+  const N = ZOD_NAME[lang] || ZOD_NAME.en, lunar = /음력|lunar|旧暦|农历|農曆|阴历/i.test(String(text || ""));
+  const zod = (y) => { const k = (((y - 4) % 12) + 12) % 12; return `${N[k]}(${STEM_HANJA[(((y - 4) % 10) + 10) % 10]}${ZOD_HANJA[k]})`; };
+  const rows = birthsInText(text).map((b) => {
+    if (b.m === undefined) return `- ${b.y}: ${zod(b.y)} (1월~2월 초 생이면 ${zod(b.y - 1)})`;
+    if (lunar) return `- ${b.y}-${b.m}-${b.d} (음력/양력 확인 필요): 음력이면 ${zod(b.y)}. 일간은 말하지 마라`;
+    const md = b.m * 100 + b.d;
+    const z = md < 203 ? zod(b.y - 1) : md <= 205 ? `${zod(b.y - 1)} 또는 ${zod(b.y)} (입춘 경계라 태어난 시각에 따라 다름)` : zod(b.y);
+    const j = Math.floor(Date.UTC(b.y, b.m - 1, b.d) / 864e5) + 2440588, k = (((j + 49) % 60) + 60) % 60; // 2000-01-01 = 戊午
+    return `- ${b.y}-${b.m}-${b.d}: ${z}, 일주 ${STEM_HANJA[k % 10]}${ZOD_HANJA[k % 12]}`;
+  });
+  const ok = ZOD_NAME.ko.indexOf(chart && chart.띠), nm = (a) => a.map((k) => N[k]).join("·");
+  const mine = ok < 0 ? "" : ((m) => `\n\n[본인 띠 — 서버 계산값]\n- 본인: ${N[ok]}\n- 잘 맞는 띠: 삼합 ${nm(m.sam)}, 육합 ${nm(m.yuk)}\n- 부딪히는 띠: 충 ${nm(m.chung)}, 원진 ${nm(m.won)}`)(zodMatches(ok));
+  return mine + "\n\n[질문에 나온 생일 — 서버 계산값]\n" + (rows.length ? rows.join("\n") : "- 없음") +
+    "\n※ 다른 사람의 띠·일주는 위 값만 그대로 써라. 위에 없는 띠·사주 글자·나이는 짐작해서 말하지 말고, 필요하면 생년월일을 물어라. 자세한 궁합은 '궁합' 메뉴에서 두 사람 생일을 넣으면 정확하다고 안내하라. 입춘(2월 4일경) 기준이라 1월~2월 초 생은 흔히 아는 띠와 다를 수 있다고 한마디 덧붙여라.";
+}
+
+/* 답이 나가기 전에 문장마다 계산값과 대조한다. 지시문만으로는 AI가 지어내는 걸 못 막는다(2026-07 채팅 연도 오답, 2026-12 띠 오답).
+   - 연도 옆 간지가 틀리면 올바른 간지로 교정, 띠·일간·나이가 계산값과 다르면 그 문장을 내보내지 않는다. */
+const G10 = "갑을병정무기경신임계", J12 = "자축인묘진사오미신유술해";
+const gzOf = (y) => [(((y - 4) % 10) + 10) % 10, (((y - 4) % 12) + 12) % 12];
+const WONJIN = [7, 6, 9, 8, 11, 10, 1, 0, 3, 2, 5, 4];
+const zodMatches = (k) => ({ sam: [(k + 4) % 12, (k + 8) % 12], yuk: [(13 - k) % 12], chung: [(k + 6) % 12], won: [WONJIN[k]] });
+const ZK = "쥐|소|호랑이|범|토끼|용|뱀|말|양|원숭이|닭|개|돼지", zkIdx = (s) => (s === "범" ? 2 : ZOD_NAME.ko.indexOf(s));
+function zodTalk(s, lang) { // 문장에서 '누구의 띠' 이야기만 뽑는다 → [{k, rel}] rel=어울리는 띠 이야기
+  const out = [], push = (k, rel) => { if (k >= 0) out.push({ k, rel }); };
+  for (const x of s.matchAll(new RegExp(`(?<![가-힣])(${ZK})띠(?!\\s*(?:의\\s*)?해)(인|이|야|라|고|예|입|잖|네|니|였|로|는|은)?`, "g"))) push(zkIdx(x[1]), !x[2] || x[2] === "는" || x[2] === "은");
+  if (lang === "en") {
+    const A = ZOD_NAME.en.join("|");
+    for (const x of s.matchAll(new RegExp(`(?:\\b(?:are|is|was|were|as|'re|'s|’re|’s|am)\\s+(?:an?|the)\\s+|\\bborn (?:in|under) (?:the |a )?(?:year of the )?)(?:(?:Wood|Fire|Earth|Metal|Water|Yin|Yang)\\s+)*(${A})\\b`, "g"))) push(ZOD_NAME.en.indexOf(x[1]), false);
+    for (const x of s.matchAll(new RegExp(`\\b(${A})(?: sign| person| people| native|-born|s\\b)`, "g"))) push(ZOD_NAME.en.indexOf(x[1]), true);
+  }
+  if (lang === "ja") {
+    const J = "ねずみ|うし|とら|うさぎ|たつ|へび|うま|ひつじ|さる|とり|いぬ|いのしし".split("|");
+    for (const x of s.matchAll(new RegExp(`([${ZOD_HANJA}]|${J.join("|")})(?:年|どし)(?=生まれ|の(?:人|方|彼|相手|あなた)|です|だ|なの)`, "g"))) {
+      if (/\d{4}年は?[、\s]*$/.test(s.slice(0, x.index))) continue; // '2026年は午年です'는 그 해의 띠
+      push(x[1].length === 1 ? ZOD_HANJA.indexOf(x[1]) : J.indexOf(x[1]), false);
+    }
+  }
+  if (lang === "zh") for (const x of s.matchAll(/(?<!金)(?:属相?|生肖)(?:是|为)?([鼠牛虎兔龙蛇马羊猴鸡狗猪])/g)) push(ZOD_NAME.zh.indexOf(x[1]), false);
+  return out;
+}
+function makeFactGuard(chart, chartB, userText, lang) {
+  const own = ZOD_NAME.ko.indexOf(chart && chart.띠), b = chartB ? ZOD_NAME.ko.indexOf(chartB.띠) : -1;
+  const births = birthsInText(userText), ident = new Set([own, b].filter((k) => k >= 0)), stems = new Set(), by = [birthYearOf(chart), chartB ? birthYearOf(chartB) : 0].filter(Boolean);
+  const lunar = /음력|lunar|旧暦|农历|農曆|阴历/i.test(userText);
+  for (const x of births) {
+    by.push(x.y); const k = gzOf(x.y)[1], prev = (k + 11) % 12, md = (x.m || 0) * 100 + (x.d || 0);
+    if (!x.m) { ident.add(k); ident.add(prev); } else if (lunar || md > 205) ident.add(k); else if (md < 203) ident.add(prev); else { ident.add(k); ident.add(prev); }
+    if (x.m && !lunar) stems.add((((Math.floor(Date.UTC(x.y, x.m - 1, x.d) / 864e5) + 2440588 + 49) % 10) + 10) % 10);
+  }
+  zodTalk(userText, lang).forEach((z) => ident.add(z.k)); // 손님이 직접 말한 띠
+  const rel = new Set(ident); if (own >= 0) { const m = zodMatches(own); [...m.sam, ...m.yuk, ...m.chung, ...m.won].forEach((k) => rel.add(k)); }
+  for (const c of [chart, chartB]) { const d = c && c.명식 && String(c.명식.일주 || ""); if (d) { const i = STEM_HANJA.indexOf(d[0]); if (i >= 0) stems.add(i); } }
+  const multi = by.length > 1;
+  const bad = (s) => {
+    if (own >= 0 && zodTalk(s, lang).some((z) => !(z.rel ? rel : ident).has(z.k))) return true;
+    if (own >= 0 && lang === "ko") { const m = s.match(new RegExp(`(?:너는|넌|네가|당신은|본인은)\\s*(?:[가-힣]{1,6}\\s+)?(${ZK})띠`)); if (m && zkIdx(m[1]) !== own) return true; }
+    if (stems.size) for (const x of s.matchAll(/(?<![가-힣])([갑을병정무기경신임계])(?:목|화|토|금|수)?\s*일간|([甲乙丙丁戊己庚辛壬癸])[木火土金水]?(?:の)?\s*(?:日干|日主|일간)/g)) if (!stems.has(x[1] ? G10.indexOf(x[1]) : STEM_HANJA.indexOf(x[2]))) return true;
+    if (multi) for (const c of s.split(/[,、，]/)) if (by.every((y) => fixAgePairs(c, y) !== c)) return true; // 두 사람 이상이면 누구 나이와도 안 맞을 때만 버린다
+    return false;
+  };
+  const fixGz = (s) => s
+    .replace(new RegExp(`((?:19|20)\\d{2})(년\\s*\\(?|년은\\s*)([${G10}])([${J12}])(?=년|\\)|\\()`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + G10[g] + J12[j]; })
+    .replace(new RegExp(`((?:19|20)\\d{2})(年?\\s*[（(]?|年は)([${STEM_HANJA}])([${ZOD_HANJA}])(?!\\s*[月월日일])`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + STEM_HANJA[g] + ZOD_HANJA[j]; });
+  let buf = "", sent = 0, cut = 0;
+  const run = (part) => part.split(/(?<=[.!?。！？\n])/).map((s) => {
+    const f = fixGz(multi ? s : fixAgePairs(s, by[0] || 0));
+    if (bad(f)) { cut++; return /\n$/.test(s) ? "\n" : ""; }
+    sent += f.trim().length; return f;
+  }).join("");
+  return {
+    push(x) { buf += x; const c = maskFlushPoint(buf); if (!c) return ""; const o = run(buf.slice(0, c)); buf = buf.slice(c); return o; },
+    end() { let o = run(buf); buf = ""; if (cut && sent < 25) o += (o && !/\n$/.test(o) ? "\n" : "") + (GUARD_MSG[lang] || GUARD_MSG.en); return o; },
+  };
+}
+const GUARD_MSG = {
+  ko: "이건 계산으로 확인된 값이 없어서 짐작으로 답하지 않을게요. 상대의 생년월일(양력·음력)을 알려주면 계산해서 말해줄게요.",
+  en: "I don't have a calculated value for that, so I won't guess. Give me the person's full date of birth and I'll work from that.",
+  ja: "ここは計算で確かめた値がないので、推測ではお答えしません。お相手の生年月日を教えてもらえれば、計算してお伝えします。",
+  zh: "这一点没有经过计算确认，我不会凭猜测回答。告诉我对方的出生年月日，我会计算后再回答。",
+};
+// [OTHER-END]
+
 const CHAT = (persona, lang, chart) => `${langRule(lang)}너는 동양 사주명리·서양 점성술에 능한 운명 상담가다. 아래 페르소나로 사용자와 '이어지는 상담 대화'를 한다.
 ${personaVoice(persona, lang)}
 [규칙]
@@ -746,6 +860,7 @@ export default async function handler(req, res) {
       system = CHAT(persona, lang, chartIn) + factBlock(chart);
       if (chartBIn) system += "\n\n[상대방 명식 B]\n" + JSON.stringify(chartBIn, null, 2) + factBlock(chartB, "상대") +
         "\n※ 지금은 두 사람의 '궁합·관계' 상담이다. A=본인, B=상대. 재회·결혼·이별·속마음·궁합 관련 질문에 두 명식(오행 상생상극·일간 관계·대운)을 함께 근거로 답하라.";
+      system += otherBlock(hist.filter((m) => m.role === "user").map((m) => m.content).join("\n"), lang, chart);
       msgs = hist;
       maxTok = 2400;
     } else if (compat) {
@@ -757,7 +872,7 @@ export default async function handler(req, res) {
       msgs = [{ role: "user", content: userContent }];
     } else if (focused) {
       system = FOCUS(persona, lang, question);
-      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chartIn, null, 2) + factBlock(chart);
+      userContent = `다음은 내 사주·점성술 계산 결과야. 이 질문 하나에만 집중해서 답해줘: "${question}"\n\n` + JSON.stringify(chartIn, null, 2) + factBlock(chart) + otherBlock(question, lang, chart);
       maxTok = 4200;
       msgs = [{ role: "user", content: userContent }];
     } else {
@@ -767,6 +882,7 @@ export default async function handler(req, res) {
       msgs = [{ role: "user", content: userContent }];
     }
 
+    const userSaid = chat ? messages.filter((m) => m && m.role === "user").map((m) => String(m.content || "")).join("\n") : String(question || "");
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
     // --- 모델 선택 (2026-08 비용 절감) ---
@@ -817,7 +933,7 @@ export default async function handler(req, res) {
       }
       // 본문 스트리밍: 외국어는 문장 단위로 확정해 한글을 걷어낸 뒤 내보낸다(청크 경계에서 글자가 깨지지 않게).
       const guard = makeScrubber(lang, { keep: keepNames });
-      const ages = makeAgeFixer(chartB ? 0 : birthYearOf(chart)); // 궁합은 두 사람 나이가 섞이므로 건드리지 않는다
+      const ages = makeFactGuard(chart, chartB, userSaid, lang); // 띠·일간·간지·나이를 계산값과 대조
       s.on("text", (t0) => {
         const t = ages.push(t0); if (!t) return;
         const out = guard ? guard.push(t) : t;
@@ -837,7 +953,7 @@ export default async function handler(req, res) {
       messages: msgs,
     });
     let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-    text = isTeaser ? maskFutureYears(guardTeaser(text, lang, chart), lang) : fixAgePairs(text, chartB ? 0 : birthYearOf(chart));
+    text = isTeaser ? maskFutureYears(guardTeaser(text, lang, chart), lang) : ((g) => g.push(text) + g.end())(makeFactGuard(chart, chartB, userSaid, lang));
     text = scrubForeignText(text, lang, { keep: keepNames }); // 외국어 본문에 한글 0글자
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
     return res.status(200).json({ reading: text });

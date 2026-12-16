@@ -62,6 +62,7 @@ export default async function handler(req, res) {
         .filter((p) => /^reviews\/[a-z0-9]{8,24}\/[a-z0-9]{1,20}(-[A-Za-z0-9]+)?\.(jpg|mp4|mov|webm)$/.test(p)).slice(0, 4);
       const rec = { r: rating, n: name, t: text, l: lang, s: sid, d: Date.now() };
       if (media.length) rec.m = media;
+      if (b.pub === 1) rec.p = 1; // '공개되지 않아요' 문구를 뺀 뒤에 쓴 후기
       const g = String(req.headers["x-vercel-ip-country"] || "").toUpperCase(); if (/^[A-Z]{2}$/.test(g)) rec.g = g; // 어느 나라에서 남겼는지(국가 코드만)
       const item = JSON.stringify(rec);
       await cmd(["LPUSH", "wheny:reviews", item]);
