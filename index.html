@@ -1172,6 +1172,7 @@ function wipeMyData(){ // 이 기기에 남은 Wheny 기록(사주 결과·채�
 <a id="gumroadOverlayLink" href="https://choopermarket.gumroad.com/l/wheny" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout</a>
 <a id="gumroadOverlayLinkJa" href="https://choopermarket.gumroad.com/l/wheny-ja" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout (JA)</a>
 <a id="gumroadOverlayLinkKo" href="https://choopermarket.gumroad.com/l/wheny-ko" style="display:none" aria-hidden="true" tabindex="-1" rel="noopener">Wheny · Gumroad checkout (KO)</a><!-- 일본어 전용 상품. gumroad.js는 로드 시점의 href를 붙잡으므로 링크를 언어별로 따로 둔다 -->
+<script src="myeongni2.js"></script><!-- 숨은 글자(지장간) 오행 점수·강약·합충. msr.js보다 먼저 -->
 <script src="msr.js"></script><!-- manseryeok: KASI 분단위 절기·공식음력·대운 (로드 실패시 자체엔진 폴백) -->
 <script>
 /* ===== 공통 천문 ===== */
@@ -2300,7 +2301,9 @@ function yongsin(d){
   const G={木:'火',火:'土',土:'金',金:'水',水:'木'},C={木:'土',土:'水',水:'火',火:'金',金:'木'};
   const dmEl=STEMS[d.dStem][2];
   const inEl=Object.keys(G).find(e=>G[e]===dmEl),sikEl=G[dmEl],jaeEl=C[dmEl],gwanEl=Object.keys(C).find(e=>C[e]===dmEl);
-  const w={...d.el},mEl=BRANCHES[d.P.month.b][2];w[mEl]=(w[mEl]||0)+2;
+  // 강약: 글자 수가 아니라 지지 속 숨은 글자(지장간)까지 점수로 본다. 파일이 안 불러와지면 예전 방식(글자 수+월지 가중)
+  let w=null;try{if(typeof MY2!=='undefined')w=MY2.elScore(d.dStem,[d.P.year,d.P.month,d.P.day].concat(d.noTime?[]:[d.P.hour]));}catch(e){}
+  if(!w){w={...d.el};const mEl=BRANCHES[d.P.month.b][2];w[mEl]=(w[mEl]||0)+2;}
   const support=(w[dmEl]||0)+(w[inEl]||0),drain=(w[sikEl]||0)+(w[jaeEl]||0)+(w[gwanEl]||0);
   const strong=support>=drain;
   return {신강약:strong?'신강':'신약',일간오행:dmEl,용신후보:strong?[sikEl,jaeEl,gwanEl]:[inEl,dmEl],기준:'억부(강약) 참고 — 조후 등 다른 관점도 있음'};
@@ -2719,7 +2722,7 @@ function compatEvidence(ce){
 function chartOf(Y,M,D,h,mi,tz,gender,noTime){
   const b={year:Y,month:M,day:D,hour:h,minute:mi,tz,gender},d=computeSaju(b),w=computeWest(b),age=NOW-Y;
   let el=d.el;
-  if(noTime){el={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{el[STEMS[p.s][2]]++;el[BRANCHES[p.b][2]]++;});d.el=el;}
+  if(noTime){el={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{el[STEMS[p.s][2]]++;el[BRANCHES[p.b][2]]++;});d.el=el;d.noTime=true;}
   const c={성별:gender==='female'?'여':'남',나이:age,
     명식:{시주:noTime?"미상(시간 모름)":d.P.hour.h,일주:d.P.day.h,월주:d.P.month.h,년주:d.P.year.h},
     일간:dmFull(d),띠:d.zodiac,오행분포:el,
@@ -3154,7 +3157,7 @@ function run(){
   }
   const b={year:Y,month:M,day:D,hour:h,minute:mi,tz,gender};
   const d=computeSaju(b),w=computeWest(b),age=NOW-Y,t=TEACHERS[picked];
-  if(noTime){const e={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{e[STEMS[p.s][2]]++;e[BRANCHES[p.b][2]]++;});d.el=e;} // 시주 제외 3주 오행
+  if(noTime){const e={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{e[STEMS[p.s][2]]++;e[BRANCHES[p.b][2]]++;});d.el=e;d.noTime=true;} // 시주 제외 3주 오행
   const r=report(picked,d,w,age,gender),missing=r.missing;
   // MCP식 날짜 계산: 미래 세운(연도별 20년)·월운(월별 12개월)을 미리 계산해 AI에 제공 → 특정 연/월 질문에 정확히 답
   const seun=[];for(let y=NOW;y<=NOW+20;y++){const g=yearGZ(y),ss=sipsin(d.dStem,g.s);seun.push({연도:y,간지:g.k,십신:ss,테마:YEAR_THEME[ss]||ss});}
