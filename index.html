@@ -2263,6 +2263,14 @@ const ELEM_ACT={木:"결정이 나면 일단 시작하고 보는",火:"감정이
 const ELEM_SCENE={木:"새로 시작하는 일",火:"사람들 앞에 서는 일",土:"끝까지 붙잡고 있는 일",金:"끊고 매듭짓는 일",水:"눈치로 흐름을 타는 일"};
 const MISSING_SCENE={金:"돈이 걸린 결정을 미루는",水:"분위기를 읽다가 말아버리는",木:"첫발을 떼는",火:"속마음을 표현하는",土:"버틸 때 중심을 잡는"};
 const GYEOK_SCENE={비견격:"혼자 판을 짜야 결과가 나오는 자리",겁재격:"사람과 부딪히면서 크는 자리",식신격:"만들고 표현할 때 힘이 붙는 자리",상관격:"기존 틀을 깨야 빛나는 자리",정재격:"꾸준히 쌓을 때 안정되는 자리",편재격:"큰 판이 열릴 때 움직이는 자리",정관격:"맡은 자리를 지킬 때 인정받는 자리",편관격:"밀어붙여야 풀리는 자리",정인격:"배우고 문서로 남길 때 커지는 자리",편인격:"방향을 틀 때 살아나는 자리"};
+// 겉 여덟 글자에 없는 오행을 '속(지장간)에 숨은 것(hid)'과 '정말 없는 것(none)'으로 나눈다. 계산 파일이 없으면 전부 none(예전 방식)
+function gapOfD(d){const miss=Object.keys(d.el).filter(k=>d.el[k]===0);let w=null;
+  try{if(typeof MY2!=='undefined')w=MY2.elScore(d.dStem,[d.P.year,d.P.month,d.P.day].concat(d.noTime?[]:[d.P.hour]));}catch(e){}
+  return{hid:miss.filter(k=>w&&w[k]>0),none:miss.filter(k=>!(w&&w[k]>0))};}
+function gapOfC(c){const miss=(c&&c.없는오행)||[];let w=null;
+  try{if(typeof MY2!=='undefined'){const n=MY2._internal.natalOf(c);if(n)w=MY2.elScore(n.dS,n.pos.map(x=>x[1]));}}catch(e){}
+  return{hid:miss.filter(k=>w&&w[k]>0),none:miss.filter(k=>!(w&&w[k]>0))};}
+const _eun=w=>_jag(w)==='이'?'은':'는';
 const _jag=w=>{const c=String(w).slice(-1),n=c.charCodeAt(0);if(n<0xAC00||n>0xD7A3)return '가';return (n-0xAC00)%28?'이':'가';};
 function sipsin(di,oi){const GEN={木:"火",火:"土",土:"金",金:"水",水:"木"},CON={木:"土",土:"水",水:"火",火:"金",金:"木"};
   const me=STEMS[di],o=STEMS[oi],same=me[3]===o[3];
@@ -2334,13 +2342,15 @@ const OHCOL={木:'#8fbf86',火:'#e0655a',土:'#e8b84b',金:'#dcd0b5',水:'#7f95c
 const OHNAME_EN={木:'Wood',火:'Fire',土:'Earth',金:'Metal',水:'Water'};
 function ohAxisLabel(e){return LANG==='en'?OHNAME_EN[e]:e;}
 function ohWords(){return OHWORD[LANG]||OHWORD.en;}
-function ohLegend(el){
+function ohLegend(el,hid){
   if(LANG==='ko')return '';
   const W=ohWords();
   const cap={en:'Wood · Fire · Earth · Metal · Water — the five elements your chart is built from (in everyday words: Growth · Passion · Stability · Drive · Flow). None is “better”; the mix just shows where your strengths sit.',
     ja:'成長・情熱・安定・決断・柔軟 — あなたの命式をつくる5つの気。多い少ないに良し悪しはなく、強みの場所を示すだけです。',
     zh:'成长·热情·稳定·决断·变通 — 构成你命盘的五行能量。多少没有好坏，只说明你的强项在哪里。'}[LANG]||'';
-  return `<div class="oh-legend">${['木','火','土','金','水'].map(e=>`<span class="oh-li"><i style="background:${OHCOL[e]}"></i>${LANG==='en'?OHNAME_EN[e]+' <span style="opacity:.65">· '+W[e]+'</span>':e+' '+W[e]}<b>${(el&&el[e])||0}</b></span>`).join('')}</div><p class="oh-cap">${cap}</p>`;
+  const hn=(hid||[]).map(ohAxisLabel),hidLine=hn.length?({en:`<b>${hn.join(' and ')}</b> ${hn.length>1?'do':'does'} not show on the surface of your chart, but ${hn.length>1?'they sit':'it sits'} hidden inside it. `,
+    ja:`<b>${hn.join('・')}</b>の気は表には出ていませんが、内側に隠れています。`,zh:`<b>${hn.join('、')}</b>之气表面看不到，其实藏在命盘里面。`}[LANG]||''):'';
+  return `<div class="oh-legend">${['木','火','土','金','水'].map(e=>`<span class="oh-li"><i style="background:${OHCOL[e]}"></i>${LANG==='en'?OHNAME_EN[e]+' <span style="opacity:.65">· '+W[e]+'</span>':e+' '+W[e]}<b>${(el&&el[e])||0}</b></span>`).join('')}</div><p class="oh-cap">${hidLine}${cap}</p>`;
 }
 const HEALTH={木:"간·눈·근육(유연성)",火:"심장·혈압·표현력",土:"위장·소화·중심",金:"폐·대장·결단력",水:"신장·호르몬·융통성"};
 const CLOSER={
@@ -2385,7 +2395,7 @@ function report(persona,d,w,age,gender){
   const past=pastPivot(d,age),cur=curDaewoon(d,age),nxt=nextDaewoon(d,age);
   const topEl=Object.entries(d.el).sort((a,c)=>c[1]-a[1])[0][0];
   const sameEl=(O2W[topEl]||[]).includes(w.sun[2])||(O2W[topEl]||[]).includes(w.moon[2]);
-  const pct=sameEl?92:76,pastAge=Math.round(past.age),pastYear=past.startYear,missTxt=missing.length?MISSING_JAB[missing[0]]:"균형";
+  const pct=sameEl?92:76,pastAge=Math.round(past.age),pastYear=past.startYear,missTxt=missing.length?MISSING_JAB[missing[0]]:"균형",gap=gapOfD(d),h0=gap.hid.includes(missing[0]);
   const ss=[d.P.year.s,d.P.month.s,d.P.hour.s].map(s=>sipsin(d.dStem,s));
   const jae=ss.some(x=>["정재","편재"].includes(x)),gwan=ss.some(x=>["정관","편관"].includes(x));
   const mt=MOON_T[w.moon[2]],yt=YEAR_THEME[sipsin(d.dStem,yearGZ(NOW).s)],hz=missing.length?HEALTH[missing[0]]:HEALTH[dmEl],cl=CLOSER[persona];
@@ -2414,7 +2424,9 @@ function report(persona,d,w,age,gender){
   const 상대형={木:'차분히 키워주는 성장형',火:'밝게 이끌어주는 열정형',土:'듬직하게 품는 안정형',金:'분명하고 곧은 원칙형',水:'유연하고 지혜로운 소통형'};
   const 용신상대=용신L.length?용신L.map(e=>상대형[e]||e):[];
   const _gapTxt=missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려요`:`큰 편중 없이 고른 편이에요`;
-  const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${missing.map(m=>MISSING_JAB[m]).join('·')}${_jag(missing.map(m=>MISSING_JAB[m]).join('·'))} 비어서 그래요. `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]} 쪽이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
+  const _jb=a=>a.map(m=>MISSING_JAB[m]).join('·'),_hj=_jb(gap.hid),_nj=_jb(gap.none);
+  const _gapWhy=_hj&&_nj?`${_hj}${_eun(_hj)} 속에 숨어 있고, ${_nj}${_eun(_nj)} 비어서 그래요.`:_hj?`${_hj}${_jag(_hj)} 겉으로 안 나오고 속에 숨어 있어서 그래요.`:`${_nj}${_jag(_nj)} 비어서 그래요.`;
+  const charDetail=`${hasG?`${GYEOK_SCENE[격국]}예요(${격국}). `:'이 사람은 한쪽으로 치우치지 않고 고루 쓰는 타입이에요. '}${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요. ${strongEls.length?`${strongEls.map(e=>ELEM_SCENE[e]).join(', ')}에는 남보다 손이 빨라요. `:''}${missing.length?`대신 ${_gapTxt}. ${_gapWhy} `:`${_gapTxt}. `}${용신Txt?`${용신Txt} 기운이 오는 해·사람·환경에서 일이 풀려요.${기신Txt?` ${기신Txt} 쪽이 강해지는 때는 같은 일을 해도 두 배로 지쳐요.`:''} `:''}겉으로는 ${w.sun[1]}처럼 보이는데 속은 ${w.moon[1]} 쪽이라 ${mt} 면이 늘 안에 남아 있어요. ${cl[0]}`;
   const love=`감정은 <b>달별자리</b>(<b>${w.moon[1]}</b>)가 말해줘요 — 생일로 정해지는 <b>태양별자리(${w.sun[1]})</b>가 겉으로 보이는 나라면, 달별자리는 <b>태어난 시각</b>으로 정해지는 속마음이에요. ${mt} 편이에요. ${도화기질?'타고난 <b>매력(도화)</b>이 있어 이성 눈에 잘 띄고, ':''}${gwan?"<b>인연 자리(관성)</b>를 갖춰 좋은 상대를 알아보는 눈이 있어요":"인연 자리(관성)가 뚜렷하진 않아 좋은 인연도 스쳐 지나가기 쉬우니, 재보기보다 표현이 답이에요"}. 밀당보다 <b>먼저 마음을 여는 쪽</b>이 훨씬 잘 풀려요. ${용신상대.length?`잘 맞는 상대는 너를 살리는 <b>${용신L.map(elName).join('·')}</b> 기운 — <b>${용신상대.join('·')}</b>이 곁에 있으면 흐름이 안정돼요. `:''}지금 <b>${cur.k} 대운</b>에선 ${gwan?'관계가 한 단계 진전되기 좋아, 미루던 관계면 지금이 매듭지을 때':'혼자 애태우기보다 움직여야 결과가 나는 시기'}예요. ${cl[1]}`;
   const money=`${jae?"재물 그릇(재성)을 갖춰 버는 힘 자체는 있어요":"큰 재성이 뚜렷하진 않아 한 방보다 꾸준히 쌓는 방식이 맞아요"}. ${warnYr?`다만 <b>${warnYr.연도}년(${warnYr.십신})</b>은 <b>${warnYr.조언||'지출·손실 조심'}</b> — 큰 지출·보증·동업은 이 해를 피하세요.`:missing.length?`다만 결정적 순간 돈이 새기 쉬우니 매듭짓는 힘을 사람·시스템으로 보완하세요.`:"오행이 고루 있어 큰 기복 없이 모으는 안정형이에요."} ${goodYr?`반대로 <b>${goodYr.연도}년(${goodYr.십신}${goodYr.특수&&goodYr.특수.length?'·'+goodYr.특수.join('·'):''})</b>엔 ${goodYr.조언||'버는 문이 크게 열려요'} — 투자·큰 결정은 이때로 몰아요.`:`투자·큰 지출은 <b>${cur.k} 대운</b>의 결을 보고 타이밍을 잡으세요.`} ${cl[2]}`;
   const year=`<b>${NOW}년(${yearGZ(NOW).k})</b>은 당신에게 <b>${yt}</b>${josa(yt,'이에요/예요')}. 지금 <b>${cur.k} 대운</b>과 겹쳐 변화의 진폭이 큰 해라, 새로 크게 벌이기보다 <b>있는 걸 정리하고 방향을 선택</b>하는 데 힘을 쓰는 게 이득이에요. 상반기엔 준비, 하반기엔 실행으로 나눠 가면 실수를 줄일 수 있어요. ${cl[3]}`;
@@ -2427,22 +2439,22 @@ function report(persona,d,w,age,gender){
   const advice=`지금 <b>${cur.k} 대운</b>은 힘을 모으는 구간이에요. ${goodYr?`<b>${goodYr.연도}년(${goodYr.십신})을 노려요</b> — ${goodYr.조언||'흐름이 크게 열리는 해'}.`:''}${warnYr?` 단 <b>${warnYr.연도}년</b>은 지키고,`:' 큰 결정은'} ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년) 대운 전환</b> 전에 이직·계약·결혼 같은 큰 결정을 몰아서 하세요.`:'이 대운 안에서 결판을 보세요.'}`;
   const P={
     dokseol:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음 대운이 갈렸어. 관계든 일이든 판이 한 번 크게 바뀌는 시기였고, 너도 느꼈을 거야. 그 흐름이 지금까지 이어져.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려. ${missTxt}${_jag(missTxt)} 비어서 그래. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어. 어디서든 큰 흠 없이 굴러가.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이야.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 한 번씩 걸려. ${missTxt}${_jag(missTxt)} ${h0?'속에 숨어 있어서':'비어서'} 그래. 본인이 제일 잘 알잖아.`:`오행은 그럭저럭 갖췄어. 어디서든 큰 흠 없이 굴러가.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이야.`,
       when:`지금 <b>${cur.k}</b> 대운이야. ${nxt?`판이 바뀌는 건 <b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터니까 그전에 정리할 건 정리해 두면 좋아.`:`이 흐름 안에서 결판나. 한눈팔지 말고 여기에 집중해.`}`},
     wiro:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵 삶의 결이 한 번 바뀌었어요. 크고 작은 변화가 많았을 텐데, 그게 지금의 당신을 만든 거예요. 잘 지나왔어요.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 마음이 자주 상했을 거예요. ${missTxt}${_jag(missTxt)} 조금 비어서요. 그거 당신 잘못 아니에요.`:`오행이 고루 있어서 속이 단단한 편이에요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리에서 마음이 자주 상했을 거예요. ${missTxt}${_jag(missTxt)} ${h0?'속에 숨어 있어서요':'조금 비어서요'}. 그거 당신 잘못 아니에요.`:`오행이 고루 있어서 속이 단단한 편이에요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운 안에 있어요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 결이 달라져요. 그때까지 너무 조급해하지 말아요.`:`이 시기 안에서 당신 자리를 찾게 돼요.`}`},
     coach:{head:`<b>${pastAge}살(${pastYear}년)</b>에 대운이 바뀌며 방향이 한 번 꺾였습니다. 지금 흐름의 출발점이 그 시기예요.`,
-      me:`${missing.length?`약점은 하나입니다. ${MISSING_SCENE[missing[0]]} 자리 — ${missTxt}${_jag(missTxt)} 비어 결정이 늦어집니다. 사람과 시스템으로 메우세요.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편입니다.`,
+      me:`${missing.length?`약점은 하나입니다. ${MISSING_SCENE[missing[0]]} 자리 — ${missTxt}${_jag(missTxt)} ${h0?'속에 숨어 있어 결정이 늦어집니다. 사람과 시스템으로 꺼내 쓰세요':'비어 결정이 늦어집니다. 사람과 시스템으로 메우세요'}.`:`오행 밸런스가 좋아 실행력은 갖췄습니다.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편입니다.`,
       when:`현재 <b>${cur.k}</b> 대운. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>이 다음 분기점입니다. 큰 결정(이직·계약·이사)은 <b>그 전후로 타이밍</b>을 잡으세요.`:`이 대운 안에서 승부를 봐야 합니다.`}`},
     shin:{head:`<b>${pastAge}살(${pastYear}년)</b> 즈음, 큰 물이 한 번 바뀌었네. 인연도 일도 그때 결이 갈렸어.`,
-      me:`${missing.length?`${missTxt}의 기운이 비었네. ${MISSING_SCENE[missing[0]]} 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`} ${dmFull(d)}의 기운을 타고나 ${ELEM_ACT[dmEl]} 편일세.`,
+      me:`${missing.length?`${missTxt}의 기운이 ${h0?'속에 숨었네':'비었네'}. ${MISSING_SCENE[missing[0]]} 자리에 자꾸 바람이 들지.`:`오행이 두루 도니 뿌리는 깊네.`} ${dmFull(d)}의 기운을 타고나 ${ELEM_ACT[dmEl]} 편일세.`,
       when:`지금은 <b>${cur.k}</b> 대운 자리. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 문이 하나 열려. 그 전엔 무리 말고 몸을 낮추게.`:`이 자리에서 매듭이 지어질 게야.`}`},
     dosa:{head:`<b>${pastAge}살(${pastYear}년)</b>. 거기서 한 번 꺾였다. 길게 말 안 하마 — 그때부터가 지금 흐름이다.`,
-      me:`${missing.length?`${missTxt}가 비었다. ${MISSING_SCENE[missing[0]]} 자리에서 샌다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`} ${dmFull(d)} 일간. ${ELEM_ACT[dmEl]} 편이다.`,
+      me:`${missing.length?`${missTxt}${_jag(missTxt)} ${h0?'속에 숨었다':'비었다'}. ${MISSING_SCENE[missing[0]]} 자리에서 샌다. 알면 막아라.`:`오행은 갖췄다. 그릇 탓은 하지 마라.`} ${dmFull(d)} 일간. ${ELEM_ACT[dmEl]} 편이다.`,
       when:`지금은 <b>${cur.k}</b> 대운이다. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>에 판이 바뀐다. 그 전까지는 벌이지 말고 다져라. 그거면 된다.`:`이 안에서 결판난다. 한눈팔지 마라.`}`},
     doryeong:{head:`<b>${pastAge}살(${pastYear}년)</b> 무렵에 흐름이 한 번 크게 바뀌었죠. 그 시간 지나오느라 애썼어요 — 그게 지금의 당신을 만들었어요.`,
-      me:`${missing.length?`${MISSING_SCENE[missing[0]]} 자리가 조금 비어 있는데, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
+      me:`${missing.length?`${MISSING_SCENE[missing[0]]} ${h0?'자리에서 쓸 힘이 속에 숨어 있는데':'자리가 조금 비어 있는데'}, 그건 흠이 아니라 <b>미리 알면 챙길 수 있는 자리</b>예요. 제가 그때그때 짚어드릴게요.`:`오행이 고루 있어서 어디 가서도 제 몫 하는 사주예요. 와, 이거 예쁘게 잘 타고났어요.`} ${dmFull(d)} 일간이라 ${ELEM_ACT[dmEl]} 편이고요.`,
       when:`지금은 <b>${cur.k}</b> 대운이에요. ${nxt?`<b>${Math.round(nxt.age)}살(${nxt.startYear}년)</b>부터 새 문이 열려요. 그때까지 준비해두면 그 해가 진짜 당신 해가 돼요. 좋은 날 곧 와요.`:`이 흐름 안에서 당신 자리가 만들어져요. 제가 응원할게요.`}`},
   }[persona];
   return{P,pct,cur,missing,charDetail,love,loveTime,money,year,future3,strength,health,advice};
@@ -2561,7 +2573,7 @@ function lifeGraph(d){
 }
 
 // 오행 밸런스 레이더(오각형) — 木火土金水 균형, 비어있는 기운은 빨강 축
-function ohaengRadar(el){
+function ohaengRadar(el,hid){hid=hid||[];
   const els=['木','火','土','金','水'],cnt=els.map(e=>el[e]||0),maxS=Math.max(4,...cnt);
   const C=100,R=64,ang=i=>(-90+i*72)*Math.PI/180,pt=(i,r)=>[C+r*Math.cos(ang(i)),C+r*Math.sin(ang(i))];
   const poly=r=>els.map((e,i)=>pt(i,r).map(v=>v.toFixed(1)).join(',')).join(' ');
@@ -2569,8 +2581,8 @@ function ohaengRadar(el){
   const axes=els.map((e,i)=>{const[x,y]=pt(i,R);return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="oh-axis"/>`;}).join("");
   const dp=els.map((e,i)=>pt(i,R*(cnt[i]/maxS||.001)).map(v=>v.toFixed(1)).join(',')).join(' ');
   const OHC={木:'#8fbf86',火:'#e0655a',土:'#e8b84b',金:'#dcd0b5',水:'#7f95cf'};
-  const verts=els.map((e,i)=>{const[x,y]=pt(i,R*(cnt[i]/maxS||.001)),m=cnt[i]===0;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${m?'#e0655a':'#c9a961'}" stroke="#0a0a0d" stroke-width="1"/>`;}).join("");
-  const labels=els.map((e,i)=>{const[x,y]=pt(i,R+19),m=cnt[i]===0;return `<text x="${x.toFixed(1)}" y="${(y).toFixed(1)}" class="oh-lbl" style="fill:${m?'#e0655a':OHC[e]}${LANG==='en'?';font-size:9.5px;font-weight:700;letter-spacing:.3px':''}">${ohAxisLabel(e)}</text><text x="${x.toFixed(1)}" y="${(y+13).toFixed(1)}" class="oh-cnt" style="fill:${m?'#e0655a':'#b7ad97'}">${m?U('zero'):cnt[i]}</text>`;}).join("");
+  const verts=els.map((e,i)=>{const[x,y]=pt(i,R*(cnt[i]/maxS||.001)),m=cnt[i]===0&&!hid.includes(e);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${m?'#e0655a':'#c9a961'}" stroke="#0a0a0d" stroke-width="1"/>`;}).join("");
+  const labels=els.map((e,i)=>{const[x,y]=pt(i,R+19),hd=hid.includes(e),m=cnt[i]===0&&!hd;return `<text x="${x.toFixed(1)}" y="${(y).toFixed(1)}" class="oh-lbl" style="fill:${m?'#e0655a':OHC[e]}${LANG==='en'?';font-size:9.5px;font-weight:700;letter-spacing:.3px':''}">${ohAxisLabel(e)}</text><text x="${x.toFixed(1)}" y="${(y+13).toFixed(1)}" class="oh-cnt" style="fill:${m?'#e0655a':'#b7ad97'}">${m?U('zero'):hd?U('hid'):cnt[i]}</text>`;}).join("");
   return `<svg viewBox="0 0 200 200" class="oh-svg">${grid}${axes}<polygon points="${dp}" class="oh-data"/>${verts}${labels}</svg>`;
 }
 
@@ -2851,14 +2863,14 @@ function summaryCard(d,r,w,t,chart,age){
   try{
     const who=chart&&chart.이름?`${chart.이름}님`:'당신';
     const dmEl=d.dm[2]||'';
-    const miss=(r&&r.missing)||[];
+    const miss=(r&&r.missing)||[],gp=gapOfD(d);
     const nxt=(typeof nextDaewoon==='function')?nextDaewoon(d,age):null;
     const cur=(typeof curDaewoon==='function')?curDaewoon(d,age):null;
     const tiles=[
       ['일간 · 나', dmFull(d)],
       ['띠', d.zodiac],
       ['태양 · 달', `${w.sun[1]} · ${w.moon[1]}`],
-      ['오행', miss.length?`${miss.join('·')} 비어있음`:'고르게 갖춤'],
+      ['오행', miss.length?[gp.hid.length?`${gp.hid.join('·')} 속에 숨음`:'',gp.none.length?`${gp.none.join('·')} 비어있음`:''].filter(Boolean).join(', '):'고르게 갖춤'],
       ['지금 대운', cur?`${cur.k}`:'—'],
     ];
     const tileHtml=tiles.map(([l,v])=>`<div class="sc-tile"><span class="sc-l">${l}</span><b class="sc-v">${v}</b></div>`).join('');
@@ -3020,8 +3032,8 @@ function nameReading(d,chart,missing,need,gk,gh){
   if(ch.length<2||ch.length!==[...nm].length)return head+`<p>한자 이름은 획수와 뜻으로 봐야 해서, 정밀 풀이에서 감정해드려요.</p>${nick}${more}</div>`;
   const want=missing.length?missing:need.slice(0,2),hit=ch.filter(x=>want.includes(x.e));
   const fill=hit.length
-    ?`사주에 ${missing.length?'없는':'약한'} <b>${[...new Set(hit.map(x=>x.e))].map(el).join('·')}</b> 기운을 이름의 <b>‘${[...new Set(hit.map(x=>x.c))].join('·')}’</b> 소리가 채워줘요. 사주와 잘 맞는 이름이에요.`
-    :`사주에 ${missing.length?'없는':'약한'} <b>${want.map(el).join('·')}</b> 기운은 이름 소리에는 들어 있지 않아요. 이름이 나쁘다는 뜻은 아니고, 한자 뜻이나 별명으로 채울 수 있는 자리예요.`;
+    ?`사주에 ${missing.length?(gapOfD(d).hid.length?'겉으로 없는':'없는'):'약한'} <b>${[...new Set(hit.map(x=>x.e))].map(el).join('·')}</b> 기운을 이름의 <b>‘${[...new Set(hit.map(x=>x.c))].join('·')}’</b> 소리가 채워줘요. 사주와 잘 맞는 이름이에요.`
+    :`사주에 ${missing.length?(gapOfD(d).hid.length?'겉으로 없는':'없는'):'약한'} <b>${want.map(el).join('·')}</b> 기운은 이름 소리에는 들어 있지 않아요. 이름이 나쁘다는 뜻은 아니고, 한자 뜻이나 별명으로 채울 수 있는 자리예요.`;
   const flow=ch.slice(1).map((x,i)=>{const p=ch[i];
     const t=p.e===x.e?'같은 기운이 겹쳐 색이 또렷해요':(EL_GEN[p.e]===x.e||EL_GEN[x.e]===p.e)?'서로 살려주는 사이예요':'서로 부딪혀 긴장감이 있어요';
     return `${p.c}와 ${x.c}는 ${t}`.replace(/^(.)와 (.)는/,(_,m,n)=>`<b>${m}</b>${hasJong(m)?'과':'와'} <b>${n}</b>${hasJong(n)?'은':'는'}`);}).join('. ')+'.';
@@ -3069,15 +3081,15 @@ function koreanName(d,chart,해석){
     const _mean=c=>ko?c.m:((KNAME_MEAN[c.h]||{})[LANG]||c.e);
     // 성씨 뜻 — 언어별(ko/en/ja/zh)로 있으면 그 뜻, 없으면 빈 문자열
     const _surMean=()=>{const S=sur||{}; if(ko) return S.m||''; if(LANG==='ja') return S.ja||S.e||''; if(LANG==='zh') return S.zh||S.e||''; return S.e||'';};
-    const _lack=missing.length>0;
+    const _lack=missing.length>0,_hidE=_lack&&gapOfD(d).hid.length>0; // 숨은 오행이 있으면 '하나도 없다'고 하지 않는다
     const whyTxt=(()=>{
       const m1=_mean(c1),m2=_mean(c2),mS=_surMean();
       const nmLoc=ko?(sur.k+gk):(LANG==='ja'?kata:roman); // 일본어·중국어 화면에 한글 이름이 남지 않게
       const sT=mS?`（${mS}）`:'', sE=mS?` (${mS})`:'';
       if(ko) return `성 <b>${sur.h}</b>${mS?`('${mS}')`:''} + 이름 <b>${c1.h}</b>('${m1}')·<b>${c2.h}</b>('${m2}') = <b>${nmLoc}</b>. ${_lack?`사주에 <b>${els}</b> 기운이 한 칸도 없어서, 이름 두 글자를 다 그 기운으로 골랐어요.`:`사주에서 <b>${els}</b> 기운이 가장 얇아서, 그 자리를 이름으로 받쳤어요.`}`;
-      if(LANG==='ja') return `姓の<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）・<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`四柱に<b>${els}</b>の気がまったくないため、名の二字ともその気で選びました。`:`四柱で<b>${els}</b>の気が最も薄いので、その気を名の二字で補いました。`}`;
-      if(LANG==='zh') return `姓<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）·<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`命盘里<b>${els}</b>之气一点也没有，所以名字两字都取了这个五行。`:`命盘里<b>${els}</b>之气最薄，所以用名字补上了这一块。`}`;
-      return `Surname <b>${sur.h}</b>${sE} + <b>${c1.h}</b> (${m1}) · <b>${c2.h}</b> (${m2}) = <b>${nmLoc}</b>. ${_lack?`Your chart has no <b>${els}</b> at all, so both name characters were chosen for that element.`:`<b>${els}</b> is the thinnest element in your chart, so the name carries it.`}`;
+      if(LANG==='ja') return `姓の<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）・<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`${_hidE?`四柱の表には<b>${els}</b>の気が出ていないため、名の二字ともその気で選びました。`:`四柱に<b>${els}</b>の気がまったくないため、名の二字ともその気で選びました。`}`:`四柱で<b>${els}</b>の気が最も薄いので、その気を名の二字で補いました。`}`;
+      if(LANG==='zh') return `姓<b>${sur.h}</b>${sT}＋<b>${c1.h}</b>（${m1}）·<b>${c2.h}</b>（${m2}）＝<b>${nmLoc}</b>。${_lack?`${_hidE?`命盘表面看不到<b>${els}</b>之气，所以名字两字都取了这个五行。`:`命盘里<b>${els}</b>之气一点也没有，所以名字两字都取了这个五行。`}`:`命盘里<b>${els}</b>之气最薄，所以用名字补上了这一块。`}`;
+      return `Surname <b>${sur.h}</b>${sE} + <b>${c1.h}</b> (${m1}) · <b>${c2.h}</b> (${m2}) = <b>${nmLoc}</b>. ${_lack?`${_hidE?`<b>${els}</b> never ${e1!==e2?'show':'shows'} on the surface of your chart, so both name characters were chosen to bring ${e1!==e2?'them':'it'} out.`:`Your chart has no <b>${els}</b> at all, so both name characters were chosen for that element.`}`:`<b>${els}</b> is the thinnest element in your chart, so the name carries it.`}`;
     })();
     const shareL={ko:'9:16 스토리카드로 저장',en:'Save 9:16 story card',ja:'9:16ストーリーで保存',zh:'保存9:16故事卡'}[LANG]||'Save 9:16 story card';
     const kickL={ko:'K-FORTUNE · 이름 카드',en:'K-FORTUNE · NAME CARD',ja:'韓国式 占い · 名前カード',zh:'韩国算命 · 名字卡'}[LANG]||'K-FORTUNE · NAME CARD';
@@ -3158,7 +3170,7 @@ function run(){
   const b={year:Y,month:M,day:D,hour:h,minute:mi,tz,gender};
   const d=computeSaju(b),w=computeWest(b),age=NOW-Y,t=TEACHERS[picked];
   if(noTime){const e={木:0,火:0,土:0,金:0,水:0};[d.P.year,d.P.month,d.P.day].forEach(p=>{e[STEMS[p.s][2]]++;e[BRANCHES[p.b][2]]++;});d.el=e;d.noTime=true;} // 시주 제외 3주 오행
-  const r=report(picked,d,w,age,gender),missing=r.missing;
+  const r=report(picked,d,w,age,gender),missing=r.missing,_gp=gapOfD(d);
   // MCP식 날짜 계산: 미래 세운(연도별 20년)·월운(월별 12개월)을 미리 계산해 AI에 제공 → 특정 연/월 질문에 정확히 답
   const seun=[];for(let y=NOW;y<=NOW+20;y++){const g=yearGZ(y),ss=sipsin(d.dStem,g.s);seun.push({연도:y,간지:g.k,십신:ss,테마:YEAR_THEME[ss]||ss});}
   const worun=[];{const base=NOW*12+new Date().getMonth();for(let i=0;i<12;i++){const t=base+i,Y=Math.floor(t/12),M=(t%12)+1;let mp;try{mp=computeSaju({year:Y,month:M,day:15,hour:12,minute:0,tz:9}).P.month;}catch(e){continue;}worun.push({연월:`${Y}-${String(M).padStart(2,'0')}`,간지:mp.k,십신:sipsin(d.dStem,mp.s)});}}
@@ -3190,10 +3202,10 @@ function run(){
     ${lockTopBar()}
     ${coreSummary(r)}
     <div class="block" data-concern="rel" style="--tc:var(${t.cv})"><h3>당신이라는 사람</h3><p>${r.P.me}</p>
-      <div class="chips"><span class="chip">일간 <b>${dmFull(d)}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${missing.length?`<span class="chip warn">없는 오행 <b>${missing.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
+      <div class="chips"><span class="chip">일간 <b>${dmFull(d)}</b></span><span class="chip">띠 <b>${d.zodiac}</b></span><span class="chip">태양별자리 <b>${w.sun[1]}</b></span><span class="chip">달별자리 <b>${w.moon[1]}</b></span>${_gp.none.length?`<span class="chip warn">없는 오행 <b>${_gp.none.join('·')}</b></span>`:''}${_gp.hid.length?`<span class="chip">숨은 오행 <b>${_gp.hid.join('·')}</b></span>`:''}${noTime?`<span class="chip warn">⚠ 시간 미상 · 시주와 달별자리는 참고만</span>`:''}</div></div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}오행 밸런스</h3>
-      ${ohaengRadar(d.el)}
-      <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${missing.length?` — <b style="color:#e0655a">${missing.join('·')}</b> 기운이 비어있어요`:' — 고르게 갖췄어요'}</p></div>
+      ${ohaengRadar(d.el,gapOfD(d).hid)}
+      <p style="margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--dim)">木火土金水 다섯 기운의 균형${!missing.length?' — 고르게 갖췄어요':`${_gp.hid.length?`<br><b style="color:var(--gold2)">${_gp.hid.join('·')}</b> 기운이 겉엔 없지만 속에 숨어 있어요`:''}${_gp.none.length?`<br><b style="color:#e0655a">${_gp.none.join('·')}</b> 기운이 비어있어요`:''}`}</p></div>
     ${koreanName(d,chart,chart.해석)}<!-- 한국어: 입력한 이름 감정(오행 밸런스 바로 아래) -->
     <div class="block" style="--tc:var(${t.cv})"><h3>성격 · 기질 자세히</h3><p>${r.charDetail}</p></div>
     <div class="block" data-paid="1" data-prev="3" data-cta="나와 잘 맞는 상대 보기" data-concern="love" style="--tc:var(${t.cv})"><h3>연애 · 인연</h3><p>${r.love}</p></div>
@@ -3326,9 +3338,9 @@ function renderForeign(t,d,w,noTime,conv){
       const c2Lbl=({en:'2 · Your Name',ko:'2 · 한국 이름',ja:'2 · 韓国名',zh:'2 · 韩国名'})[LANG]||'2 · Your Name';
       const c3Lbl=({en:'3 · Your Chart',ko:'3 · 내 사주 핵심',ja:'3 · 鑑定ハイライト',zh:'3 · 解读重点'})[LANG]||'3 · Your Chart';
       const nameMsg=({
-        dokseol:({en:`I named you ${kname}. You lack ${kels} — stop drifting and anchor yourself.`,ko:`네 이름은 ${kname}. ${kels} 기운이 비어서 채워 줬어.`,ja:`あなたの韓国名は ${kname}。${kels} の気を補ったよ。`,zh:`你的韩国名字叫 ${kname}，补的就是 ${kels}。`})[LANG],
+        dokseol:({en:`I named you ${kname}. It gives you more ${kels} — stop drifting and anchor yourself.`,ko:`네 이름은 ${kname}. ${kels} 기운이 비어서 채워 줬어.`,ja:`あなたの韓国名は ${kname}。${kels} の気を補ったよ。`,zh:`你的韩国名字叫 ${kname}，补的就是 ${kels}。`})[LANG],
         wiro:({en:`I chose ${kname} for you. Let ${kels} energy hold you steady.`,ko:`${kname}이라는 이름을 지었어요. 부족한 ${kels} 기운이 따뜻하게 지켜줄 거예요.`,ja:`${kname} という名前を選びました。${kels} が優しく支えてくれます。`,zh:`我为你取名 ${kname}，让 ${kels} 稳稳托住你。`})[LANG],
-        dosa:({en:`Your name is ${kname}. It supplies the ${kels} your chart is missing.`,ko:`이름은 ${kname}이다. 명식에 없는 ${kels}을 채웠다.`,ja:`名は ${kname}。命式に欠けた ${kels} を補う。`,zh:`名为 ${kname}，补足你命局所缺之 ${kels}。`})[LANG]
+        dosa:({en:`Your name is ${kname}. It strengthens the ${kels} in your chart.`,ko:`이름은 ${kname}이다. 명식에 없는 ${kels}을 채웠다.`,ja:`名は ${kname}。命式の ${kels} を補う。`,zh:`名为 ${kname}，补强你命局之 ${kels}。`})[LANG]
       })[picked]||`${kname} · ${kels}`;
       const dmRaw=(d.dm||[])[0]||'';
       const dmEn=({甲:'Wood (Gap)',乙:'Wood (Eul)',丙:'Fire (Byeong)',丁:'Fire (Jeong)',戊:'Earth (Mu)',己:'Earth (Gi)',庚:'Metal (Gyeong)',辛:'Metal (Sin)',壬:'Water (Im)',癸:'Water (Gye)'})[dmRaw]||dmRaw;
@@ -3353,7 +3365,7 @@ function renderForeign(t,d,w,noTime,conv){
       </div>`;
     })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     ${depthBlocks(d,w,CTX.chart.성별==='남'?'male':'female',CTX.chart.해석,t.cv)}
-    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el)}${ohLegend(d.el)}</div>
+    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el,gapOfD(d).hid)}${ohLegend(d.el,gapOfD(d).hid)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>
@@ -3634,6 +3646,7 @@ const UI18N={
   err:{ko:'연결이 잠시 불안정해요. 잠시 후 다시 시도해주세요.',en:'The connection hiccuped. Please try again shortly.',ja:'接続が少し不安定です。しばらくして再度お試しください。',zh:'连接不太稳定，请稍后再试。'},
   empty:{ko:'(빈 응답이에요. 다시 한 번 물어봐 주세요.)',en:'(Empty response. Please ask again.)',ja:'(応答が空でした。もう一度質問してください。)',zh:'(回复为空，请再问一次。)'},
   slow:{ko:'답변이 좀 늦네요 🐢 잠시 후 같은 질문을 다시 보내주세요.',en:"Taking a bit long 🐢 Please resend the same question in a moment.",ja:'返答が少し遅れています 🐢 少し待って同じ質問を再送してください。',zh:'回复有点慢 🐢 请稍后再发送相同的问题。'},
+  hid:{ko:'숨음',en:'hidden',ja:'内側',zh:'暗藏'},
   zero:{ko:'없음',en:'none',ja:'なし',zh:'无'},
   lockTitle:{ko:'당신의 ‘언제’가 여기 잠겨 있어요',en:"Your 'when' is locked here",ja:'あなたの「いつ」はここに',zh:'你的「何时」锁在这里'},
   lockDesc:{ko:'과거는 맞혔죠? 결혼·재물·이직이 <b>몇 년 몇 월</b>인지 — 정밀 리포트에서 콕 집어드려요.',en:'The past checked out, right? The exact <b>year and month</b> of your marriage, wealth and career moves — revealed in the full reading.',ja:'過去は当たりましたよね？結婚・財運・転職が<b>何年何月</b>か — 精密鑑定で的確に。',zh:'过去说准了吧？结婚·财运·跳槽在<b>哪年哪月</b>——精密解读为你点破。'},
@@ -4824,7 +4837,7 @@ const DOM_JA=[
  ['事業と成長が開ける年','事業は、偏財の星(大きな財とチャンス)と、食神・傷官の星(生産・アイデア)がともに動かします。上の年は、起業・拡大・新規事業を強めます。','偏財の年はスケールアップを(投資・拡大・新市場への進出)、食神・傷官の年は新しい商品・コンテンツ・技術で競い、流れに乗って。','劫財が強いときは、共同事業と資金管理が漏れがち。持ち分・契約・キャッシュフローは、いつもはっきり書面に。'],
  ['移動と変化が強まる年','引っ越し・転職・海外行き・大きな移住は、駅馬の気と重なります。上の年に場所を変えることは、流れに乗りやすいもの。あなたの命式には<b>駅馬</b>まで宿っているので、移動そのものがあなたにとってチャンスになります。','方角は、あなたに欠けている気の方向がおすすめ — 木=東、火=南、金=西、水=北、土=中央。五行のページで、欠けている気の方角を確認して。','具体的な引っ越しや契約の日取りは、その月の運とあなたの日主との関係で決まります。先生に尋ねれば、吉日を教えてくれます。']
 ];
-const LETTER_JA={sat:'夜が更けるまで、あなたの命式をそっと見つめていました。',dmIntro:'あなたの日主、{el} — {trait}ですね。',solid:'外は硬く見えても、内にはまだ開ききっていない心があります。よく分かっています。',worked:'この数年、本当によく頑張りましたね。でも、どうしても伝えたいことがあります —',door:'あなたの扉が大きく開きます',after:'ごろ',when:'そのときが来たら、どうかためらわないで。',missTxt:'持ちすぎているからではなく、{miss}が少し空いているからこそ、あなたはもっと強くなれる人です。その空いた場所は、人と習慣で満たしていけばいいのです。',balTxt:'あなたの五行はバランスよく整っていて、どこに置かれても自分で中心を保てる人です。',map:'この本は、私があなたのために描いた小さな地図です。赤い星をつけた所だけでも心に留めておいて、道に迷いそうなときにまた開いてみてください。',cheer:'あなたの次の季節を応援して、'};
+const LETTER_JA={sat:'夜が更けるまで、あなたの命式をそっと見つめていました。',dmIntro:'あなたの日主、{el} — {trait}ですね。',solid:'外は硬く見えても、内にはまだ開ききっていない心があります。よく分かっています。',worked:'この数年、本当によく頑張りましたね。でも、どうしても伝えたいことがあります —',door:'あなたの扉が大きく開きます',after:'ごろ',when:'そのときが来たら、どうかためらわないで。',missTxt:'持ちすぎているからではなく、{miss}が少し空いているからこそ、あなたはもっと強くなれる人です。その空いた場所は、人と習慣で満たしていけばいいのです。',hidTxt:'持ちすぎているからではなく、{miss}が表に出ていないからこそ、あなたはもっと強くなれる人です。その気は、人と習慣の力で引き出していけばいいのです。',balTxt:'あなたの五行はバランスよく整っていて、どこに置かれても自分で中心を保てる人です。',map:'この本は、私があなたのために描いた小さな地図です。赤い星をつけた所だけでも心に留めておいて、道に迷いそうなときにまた開いてみてください。',cheer:'あなたの次の季節を応援して、'};
 const CONCEPT_JA={intro:'木(もく)や陰陽といった言葉が初めてでも大丈夫。まずはこの1ページだけ読んでみてください。ここから先の本すべてを解くための、鍵になります。',yinTitle:'陰陽(いんよう)',yin:'この世界のすべては、二つの極性のどちらかを帯びています — <b>陽</b>(能動的・外向き・明るい)か、<b>陰</b>(受容的・内向き・静か)。良い悪いではなく、昼と夜のように、互いを必要とする二つの半分です。',fiveTitle:'五行(ごぎょう)',five:'陰陽の上に、あらゆる気は五つの種類に分けられます — <b>木・火・土・金・水</b>。それぞれが季節・方角・性質を表します。あなたの性格は、生まれ持ったこの五つの<b>配合</b>そのものです。',pillarTitle:'天干・地支と四柱',pillar:'生まれた<b>年・月・日・時</b>が、それぞれ二文字の「柱」になります — 上に<b>天干</b>、下に<b>地支</b>。全部で八文字。どの文字も、五行のいずれかが陰か陽の形をとったものです。',dmTitle:'日主 = あなた自身',dm:'その八文字のうち、<b>日</b>柱の天干が<b>あなた自身</b> — 「日主」です。すべての読み解きは、たった一つの問いに集約されます。残り七つの文字と、これから来る年月は、この「あなた」をどう扱うのか?',noteTitle:'先生からの一言',note:'漢字を覚えようと気負わなくて大丈夫。絵とハイライト、そして私の手書きのメモをたどってくれれば、すべて私が案内します。'};
 // ── 중국어(ZH) 콘텐츠 ──
 const OHAENG_DESC_ZH={木:'树木向上生长的能量——成长、规划、原则、被认可。',火:'烈火燃烧的能量——热情、表达、人缘、直觉。',土:'大地承载的能量——信任、耐心、调和、务实。',金:'金属坚定的能量——决断、原则、执行、正义。',水:'流水通达的能量——智慧、灵活、机变、随和。'};
@@ -4890,7 +4903,7 @@ const DOM_ZH=[
  ['生意 · 扩张运打开的年份','生意运由偏财（大财与机会）与食伤（生产、点子）共同造就。上述年份，创业、扩张、新事业的能量会增强。','偏财之年就把盘子做大（投资、扩张、开拓新市场），食神 · 伤官之年就用新产品、内容、技术来一决高下，顺流而上。','当劫财强旺的年份，合伙与资金管理容易漏；股权、合同、现金流一定要白纸黑字写清楚。'],
  ['移动 · 搬迁 · 变化能量强的年份','搬家、跳槽、出国、大的迁移都与驿马能量相扣。在上述年份挪动位置，更容易顺流而行。 你的命式还带着<b>驿马</b>，所以移动本身就会成为你的机会。','方向以补足你所缺五行的一方为宜——木=东，火=南，金=西，水=北，土=中央。请到前面的五行页查看你所缺能量的方位。','具体的搬迁或签约日期（择日），要结合当月月运与你日主的关系才准确。向老师询问日期，会为你点出吉日。']
 ];
-const LETTER_ZH={sat:'夜深了，我静静地端详着你的命式。',dmIntro:'你的日主，{el}——一个{trait}。',solid:'外表看着坚硬，心里却还有一份没能完全舒展的心事吧。我都懂。',worked:'这些年，你真的很努力。可是有一句话我最想告诉你——',door:'一扇门将为你大大打开',after:'大约在',when:'那一刻到来时，请千万别犹豫。',missTxt:'不是因为你拥有得太多，而是因为{miss}稍稍空了一点，你反而是那种只会愈发坚强的人。那处空缺，用人和习惯去填满就好。',balTxt:'你的五行匀称齐整——无论人生把你放在哪里，你都能自己稳住重心。',map:'这本书，是我为你标注好的一张小小地图。哪怕只把画了红星的地方放在心上，当你觉得快要迷路时，再拿出来看看就好。',cheer:'为你的下一个季节加油，——'};
+const LETTER_ZH={sat:'夜深了，我静静地端详着你的命式。',dmIntro:'你的日主，{el}——一个{trait}。',solid:'外表看着坚硬，心里却还有一份没能完全舒展的心事吧。我都懂。',worked:'这些年，你真的很努力。可是有一句话我最想告诉你——',door:'一扇门将为你大大打开',after:'大约在',when:'那一刻到来时，请千万别犹豫。',missTxt:'不是因为你拥有得太多，而是因为{miss}稍稍空了一点，你反而是那种只会愈发坚强的人。那处空缺，用人和习惯去填满就好。',hidTxt:'不是因为你拥有得太多，而是因为{miss}没有显露在表面，你反而是那种只会愈发坚强的人。那份力量，靠人和习惯慢慢引出来就好。',balTxt:'你的五行匀称齐整——无论人生把你放在哪里，你都能自己稳住重心。',map:'这本书，是我为你标注好的一张小小地图。哪怕只把画了红星的地方放在心上，当你觉得快要迷路时，再拿出来看看就好。',cheer:'为你的下一个季节加油，——'};
 const CONCEPT_ZH={intro:'如果「木」「阴阳」这类词对你还很陌生，请先读这一页。它是打开后面整本书的钥匙。',yinTitle:'阴阳（陰陽）',yin:'在这套体系里，万物都带着两种极性之一——<b>阳</b>（主动、向外、明亮）或<b>阴</b>（承受、向内、安静）。它们不是好与坏，而是彼此需要的两半，就像白天与黑夜。',fiveTitle:'五行（五行）',five:'在阴阳之上，一切能量又被归为五类——<b>木、火、土、金、水</b>。每一种都对应一个季节、一个方位和一组特质。你的性格，不过是你与生俱来的这五者的独特<b>配比</b>。',pillarTitle:'天干、地支与四柱',pillar:'你出生的<b>年、月、日、时</b>各自化作一「柱」，由两个字组成——上为<b>天干</b>，下为<b>地支</b>。合共八个字。每个字都是五行之一，且带阴或阳之形。',dmTitle:'日主 = 你',dm:'在这八个字中，你<b>日</b>柱的天干，就是<b>你自己</b>——即「日主」。整篇解读只问一个问题：其余七个字，以及往后的岁月，如何对待这个「你」？',noteTitle:'老师的一句话',note:'不必费心去背那些汉字。只要跟着图画、跟着高亮和我手写的批注走就好——我会一路带你把一切看明白。'};
 
 // 오행별 생활 처방(실천 루틴) — 색·방향·음식·활동·매일 습관
@@ -4920,7 +4933,7 @@ function gTrait(g){const a=GYEOK_TRAIT[g]||[];return (LANG==='ja'?a[2]:LANG==='z
 const GONGMANG_PILLAR={년:['조상·초년운·윗사람','ancestry, early years, elders','先祖・幼少期・目上','祖辈·早年·长辈'],월:['부모·직장·사회 기반','parents, career, social footing','親・職場・社会基盤','父母·职场·社会根基'],일:['배우자·나 자신','spouse and your own core','配偶・自分自身','配偶与自身'],시:['자식·말년·결실','children, later years, harvest','子・晩年・実り','子女·晚年·成果']};
 function buildPdfDoc(){
   if(!CTX||!CTX.chart)return'';
-  const c=CTX.chart,P=pdfP(LANG),m=c.명리||{},el=c.오행분포||{},miss=c.없는오행||[];
+  const c=CTX.chart,P=pdfP(LANG),m=c.명리||{},el=c.오행분포||{},miss=c.없는오행||[],gp=gapOfC(c);
   const seun=c['세운(연도별)']||[],worun=c['월운(월별)']||[],dw=c.대운||[];
   const nm=c.이름||'—',pages=[];
   const th=(x)=>yearTheme?yearTheme(x):x, order=['木','火','土','金','水'];
@@ -4969,7 +4982,7 @@ function buildPdfDoc(){
         <p style="margin:0 0 14px;font-size:24px">${nm} 님께,</p>
         <p style="margin:0 0 12px">밤이 깊도록 당신의 명식을 가만히 들여다보았어요.<br>${hl(dmName+' 일간')} — ${DM_LETTER[dmL]}이더군요.<br>겉은 단단해 보여도 속엔 아직 못다 편 마음이 있지요. 다 압니다.</p>
         <p style="margin:0 0 12px">지난 몇 해, 참 애 많이 썼어요.<br>그런데 이건 꼭 말해주고 싶어요 —<br>${gy.length?hl(gy.join('·')+'년','#b7efc5'):hl('앞으로 몇 해','#b7efc5')} 즈음, ${wave('당신의 문이 크게 열립니다')}.<br>그때가 오면 부디 망설이지 말아요. ${star('#d64545')}</p>
-        <p style="margin:0 0 12px">${miss.length?`가진 게 넘쳐서가 아니라, ${hl(miss.join('·')+' 기운','#ffd0dc')}이 조금 비어 있어 오히려 더 단단해질 사람이에요. 그 자리는 사람과 습관으로 채우면 돼요.`:'오행이 고루 갖춰져, 어디에 놓여도 스스로 중심을 잡는 사람이에요.'}</p>
+        <p style="margin:0 0 12px">${miss.length?`가진 게 넘쳐서가 아니라, ${hl(miss.join('·')+' 기운','#ffd0dc')}이 ${gp.hid.length?'겉에 드러나지 않아':'조금 비어 있어'} 오히려 더 단단해질 사람이에요. 그 자리는 사람과 습관으로 ${gp.hid.length?'꺼내 쓰면':'채우면'} 돼요.`:'오행이 고루 갖춰져, 어디에 놓여도 스스로 중심을 잡는 사람이에요.'}</p>
         <p style="margin:0 0 4px">이 책은 제가 당신을 위해 짚어둔 작은 지도예요.<br>빨간 별(${star('#d64545')}) 친 곳만이라도 마음에 담아두면,<br>길을 잃을 것 같을 때 다시 꺼내 보면 돼요.</p>`;
       closeLine=`당신의 다음 계절을 응원하며,<br><span style="font-size:28px">— ${tSign} 드림</span>`;
     }else if(LANG==='en'){
@@ -4977,7 +4990,7 @@ function buildPdfDoc(){
         <p style="margin:0 0 14px;font-size:24px">Dear ${nm},</p>
         <p style="margin:0 0 12px">I sat with your chart late into the night.<br>${hl('Your Day Master, '+elLabel(dmL))} — someone ${DM_LETTER_EN[dmL]}.<br>You look solid on the outside, yet there is a heart not fully unfolded within. I understand.</p>
         <p style="margin:0 0 12px">You have worked so hard these past years.<br>But here is what I most want to tell you —<br>around ${gy.length?hl(gy.join(' · '),'#b7efc5'):hl('the years ahead','#b7efc5')}, ${wave('a door opens wide for you')}.<br>When that time comes, please do not hesitate. ${star('#d64545')}</p>
-        <p style="margin:0 0 12px">${miss.length?`Not because you have too much, but because ${hl(miss.map(elLabel).join(' · '),'#ffd0dc')} runs a little empty, you are someone who will only grow stronger. Fill that space with people and habits.`:'Your five elements are evenly set — you steady yourself wherever life places you.'}</p>
+        <p style="margin:0 0 12px">${miss.length?`Not because you have too much, but because ${hl(miss.map(elLabel).join(' · '),'#ffd0dc')} ${gp.hid.length?(miss.length>1?'do':'does')+' not show on the surface':'runs a little empty'}, you are someone who will only grow stronger. Fill that space with people and habits.`:'Your five elements are evenly set — you steady yourself wherever life places you.'}</p>
         <p style="margin:0 0 4px">This book is a small map I marked out for you.<br>Keep even just the red stars (${star('#d64545')}) in your heart,<br>and take it out again whenever you feel lost.</p>`;
       closeLine=`Cheering on your next season,<br><span style="font-size:28px">— ${tSign}</span>`;
     }else{
@@ -4986,7 +4999,7 @@ function buildPdfDoc(){
       const dmLine=LT.dmIntro.replace('{el}',hl(elLabel(dmL))).replace('{trait}',traitX);
       const yrs=gy.length?hl(gy.join(' · '),'#b7efc5'):hl(LANG==='ja'?'これから数年':'未来几年','#b7efc5');
       const doorSent=LANG==='ja'?`${yrs}${LT.after}、${wave(LT.door)}。`:`${LT.after}${yrs}，${wave(LT.door)}。`;
-      const missLine=miss.length?LT.missTxt.replace('{miss}',hl(miss.map(elLabel).join(' · '),'#ffd0dc')):LT.balTxt;
+      const missLine=miss.length?(gp.hid.length?LT.hidTxt:LT.missTxt).replace('{miss}',hl(miss.map(elLabel).join(' · '),'#ffd0dc')):LT.balTxt;
       body=`
         <p style="margin:0 0 14px;font-size:24px">${greet}</p>
         <p style="margin:0 0 12px">${LT.sat}<br>${dmLine}<br>${LT.solid}</p>
@@ -5044,7 +5057,7 @@ function buildPdfDoc(){
     <div style="font-size:44px;text-align:center;color:#2a2118;margin:1mm 0 0">${boxit(ILGAN)}</div>
     <div style="text-align:center;margin-top:5px">${pen(P4("↑ 이게 바로 '나 자신'이에요!","↑ this character is YOU!","↑ これがまさに「あなた自身」!","↑ 这就是「你自己」!"))}</div>
     ${pdfBiyu(P4(`사주 여덟 글자 중 <b>태어난 날의 첫 글자(일간)</b>가 바로 '<b>나 자신</b>'이에요. 나머지 일곱 글자는 모두 이 '나'를 둘러싼 환경·인연·재물로 읽습니다. 당신의 나는 <b>${dmEl}</b>의 기운 — ${(OH_BIYU[dmEl]||'').replace(/^.*?은 /,'')}`,`Of your eight characters, the <b>first character of your birth-day — the Day Master</b> — is <b>you yourself</b>. The other seven are read as the world around this "you": people, luck and wealth. Your Day Master carries the energy of <b>${elLabel(dmEl)}</b> — ${(OHb[dmEl]||'').replace(/^(Wood|Fire|Earth|Metal|Water) is /,'It is ')}`,`八字のうち<b>生まれた日の最初の文字(日主)</b>が、まさに「<b>あなた自身</b>」です。残り七つの文字は、この「あなた」を取り巻く環境・縁・財として読みます。あなたは<b>${dmEl}</b>の気 — ${(OH_BIYU_JA[dmEl]||'').replace(/^.*?は/,'')}`,`八字之中，<b>出生那天的第一个字(日主)</b>，正是「<b>你自己</b>」。其余七个字，都作为围绕这个「你」的环境、缘分、财富来读。你是<b>${dmEl}</b>之气 — ${(OH_BIYU_ZH[dmEl]||'').replace(/^.*?是/,'')}`))}
-    ${bl([`<b>${LB('coreEnergy')}</b> — ${hl(elLabel(dmEl))}: ${OHd[dmEl]||''}`, miss.length?P4(`<b>비어 있는 기운</b> — ${hl(miss.join('·'),'#ffd0dc')}. 결핍이 아니라 사람·환경·습관으로 채워가는 '과제'입니다.`,`<b>${LB('missing')}</b> — ${hl(miss.map(elLabel).join(', '),'#ffd0dc')}. Not a flaw, but an area to fill through people, environment and habit.`,`<b>${LB('missing')}</b> — ${hl(miss.map(elLabel).join('・'),'#ffd0dc')}。欠点ではなく、人・環境・習慣で満たしていく「課題」です。`,`<b>${LB('missing')}</b> — ${hl(miss.map(elLabel).join('、'),'#ffd0dc')}。这并非缺陷，而是通过人、环境、习惯去填补的「课题」。`):P4('<b>균형</b> — 오행이 고르게 갖춰져 어디에 놓여도 중심을 잡습니다.',`<b>${LB('balance')}</b> — your five elements are even; you steady yourself anywhere.`,`<b>${LB('balance')}</b> — 五行が均等に備わり、どこに置かれても中心を保てます。`,`<b>${LB('balance')}</b> — 五行匀称齐备，无论置身何处都能稳住重心。`)])}`));
+    ${bl([`<b>${LB('coreEnergy')}</b> — ${hl(elLabel(dmEl))}: ${OHd[dmEl]||''}`, miss.length?[gp.hid.length?P4(`<b>숨은 기운</b> — ${hl(gp.hid.join('·'),'#ffd0dc')}. 겉 글자에는 없지만 속에 숨어 있어요. 사람·환경·습관으로 꺼내 쓰는 기운입니다.`,`<b>Hidden element</b> — ${hl(gp.hid.map(elLabel).join(', '),'#ffd0dc')}. It does not show on the surface, but it sits inside your chart. People, environment and habit bring it out.`,`<b>隠れた気</b> — ${hl(gp.hid.map(elLabel).join('・'),'#ffd0dc')}。表の文字にはありませんが、内側に隠れています。人・環境・習慣で引き出していく気です。`,`<b>暗藏的能量</b> — ${hl(gp.hid.map(elLabel).join('、'),'#ffd0dc')}。表面的字里没有，其实藏在里面，可以通过人、环境、习惯引出来。`):'',gp.none.length?P4(`<b>비어 있는 기운</b> — ${hl(gp.none.join('·'),'#ffd0dc')}. 결핍이 아니라 사람·환경·습관으로 채워가는 '과제'입니다.`,`<b>${LB('missing')}</b> — ${hl(gp.none.map(elLabel).join(', '),'#ffd0dc')}. Not a flaw, but an area to fill through people, environment and habit.`,`<b>${LB('missing')}</b> — ${hl(gp.none.map(elLabel).join('・'),'#ffd0dc')}。欠点ではなく、人・環境・習慣で満たしていく「課題」です。`,`<b>${LB('missing')}</b> — ${hl(gp.none.map(elLabel).join('、'),'#ffd0dc')}。这并非缺陷，而是通过人、环境、习惯去填补的「课题」。`):''].filter(Boolean).join('<br>'):P4('<b>균형</b> — 오행이 고르게 갖춰져 어디에 놓여도 중심을 잡습니다.',`<b>${LB('balance')}</b> — your five elements are even; you steady yourself anywhere.`,`<b>${LB('balance')}</b> — 五行が均等に備わり、どこに置かれても中心を保てます。`,`<b>${LB('balance')}</b> — 五行匀称齐备，无论置身何处都能稳住重心。`)])}`));
   // 4.5 같은 일주(日柱) 유명인 — 공개 생일로 실제 계산. 일주 완전일치 우선, 없으면 같은 일간
   try{
     const userDay=(c.명식?.일주||'').replace(/[^甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]/g,'');
@@ -5075,7 +5088,7 @@ function buildPdfDoc(){
     ${bl(P4(['오행(五行)은 세상을 이루는 <b>다섯 가지 기운</b> — 나무(木)·불(火)·흙(土)·쇠(金)·물(水)입니다.','오행의 <b>많고 적음</b>이 당신의 성향과 강약을 만듭니다. 많은 기운은 타고난 재능(과하면 독), 없는 기운은 채워야 할 자리예요.'],['The <b>Five Elements (五行)</b> are the five energies that make up the world — <b>Wood 木, Fire 火, Earth 土, Metal 金, Water 水</b>. Everything, including you, is a blend of these five.','How much or little of each you carry shapes your temperament and your strengths. An abundant element is an inborn gift (a poison in excess); a missing one is a gap to fill.'],['五行(五行)は世界を形づくる<b>五つの気</b> — 木・火・土・金・水です。あなたを含むすべてが、この五つの配合でできています。','五行の<b>多い少ない</b>があなたの性質と強弱をつくります。多い気は生まれ持った才能(過ぎると毒)、無い気は補うべき場所です。'],['<b>五行</b>是构成世界的<b>五种气</b> — 木、火、土、金、水。包括你在内的万物，都是这五者的配比。','五行的<b>多与少</b>塑造你的性情与强弱。多的气是天赋(过则为毒)，缺的气是要补的地方。']))}
     ${pdfBiyu(P4('위 그림의 <b>바깥 화살표(→)는 상생</b>, 서로 살려주는 사이예요. 나무는 불을 지피고(木→火), 불은 재가 되어 흙이 되고(火→土), 흙은 쇠를 품고(土→金), 쇠는 물을 맺히게 하고(金→水), 물은 다시 나무를 키우죠(水→木). <b>안쪽 점선은 상극</b>, 서로 눌러주는 사이예요. 이 다섯이 밀고 당기며 균형을 잡는 것이 사주의 큰 그림입니다.','In the diagram, the <b>outer arrows (→) are the "generating" cycle</b> — each element feeds the next: Wood feeds Fire (木→火), Fire makes Earth as ash (火→土), Earth holds Metal (土→金), Metal condenses Water (金→水), and Water grows Wood again (水→木). The <b>inner dashed lines are the "controlling" cycle</b>, where each element restrains another. The whole art of a reading is how these five push and pull into balance.','図の<b>外側の矢印(→)は相生</b>、互いを生かし合う関係です。木は火を生み(木→火)、火は灰となり土に(火→土)、土は金を含み(土→金)、金は水を結び(金→水)、水はまた木を育てます(水→木)。<b>内側の点線は相剋</b>、互いを抑える関係です。この五つが押し引きしてバランスを取る — それが命式の全体像です。','图中<b>外圈的箭头(→)是相生</b>，互相滋养的关系。木生火(木→火)，火化为灰生土(火→土)，土蕴金(土→金)，金凝水(金→水)，水又养木(水→木)。<b>内圈的虚线是相克</b>，互相制约的关系。这五者推拉之间取得平衡 — 便是八字的全局。'))}`));
   // 6-10 오행 5개 (심화)
-  order.forEach(e=>{const cnt=el[e]||0,o=OH5x[e];const state=cnt>=3?`${LB('strong')} (${cnt}${P.count})`:cnt===0?LB('emptyS'):`${LB('weak')} (${cnt}${P.count})`;
+  order.forEach(e=>{const cnt=el[e]||0,o=OH5x[e];const state=cnt>=3?`${LB('strong')} (${cnt}${P.count})`:cnt===0?(gp.hid.includes(e)?P4('겉엔 없고 속에 숨어 있음','hidden beneath the surface','表にはなく内側に隠れている','表面没有，藏在里面'):LB('emptyS')):`${LB('weak')} (${cnt}${P.count})`;
     const balTxt=P4(`${e}의 기운이 넘치지도 모자라지도 않게 자리 잡았습니다. 위 성향이 강점으로 무난하게 드러나되, 한쪽으로 치우치지 않아 어느 상황에서도 중심을 안정적으로 잡습니다.`,`Your ${elLabel(e)} sits neither in excess nor in lack. The temperament above shows up as an easy strength, and because it never tips too far, you stay centred in any situation.`,`${elLabel(e)}の気が、多すぎず少なすぎず、ちょうどよく収まっています。上の性質が強みとして無理なく表れ、一方に偏らないので、どんな場面でも安定して中心を保てます。`,`${elLabel(e)}之气不多不少、恰到好处。上面的性情作为强项自然显现，又不偏向一边，因此无论何种处境都能稳稳守住重心。`);
     pages.push(pg(pdfHead(`${P.ohaeng} · ${elLabel(e)}`,nm)+`${svgEl(e,96)}
     <div style="font-size:40px;text-align:center;color:${ELCOLOR[e]};margin:1mm 0 0">${elLabel(e)} <span style="font-size:18px;color:#b08d57">${cnt}${P.count}</span></div>
@@ -5411,8 +5424,9 @@ function buildCompatPdfDoc(){
   _pdfCh=0;
   const elOf=s=>((String(s||'').match(/[木火土金水]/)||[])[0])||'';
   const ilA=KO?(A.일간||''):(A.일간||'').replace(/[가-힣]/g,''), ilB=KO?(B.일간||''):(B.일간||'').replace(/[가-힣]/g,'');
-  const dmA=elOf(A.일간),dmB=elOf(B.일간);
-  const polA=/陽/.test(A.일간||'')?'Y':'N', polB=/陽/.test(B.일간||'')?'Y':'N';
+  const stOf=c=>STEMS.find(x=>x[0]===String(c.명식?.일주||'')[0]),stA=stOf(A),stB=stOf(B);
+  const dmA=stA?stA[2]:elOf(A.일간),dmB=stB?stB[2]:elOf(B.일간);
+  const polA=(stA?stA[3]==='陽':/陽/.test(A.일간||''))?'Y':'N', polB=(stB?stB[3]==='陽':/陽/.test(B.일간||''))?'Y':'N';
   const brA=(A.명식?.일주||'').slice(-1), brB=(B.명식?.일주||'').slice(-1);
   const GEN2={木:'火',火:'土',土:'金',金:'水',水:'木'},CON2={木:'土',土:'水',水:'火',火:'金',金:'木'};
   const tenGodOf=(de,dp,oe,op)=>{const sp=(dp===op);if(!de||!oe)return'';if(de===oe)return sp?'비견':'겁재';if(GEN2[de]===oe)return sp?'식신':'상관';if(GEN2[oe]===de)return sp?'편인':'정인';if(CON2[de]===oe)return sp?'편재':'정재';if(CON2[oe]===de)return sp?'편관':'정관';return'';};
@@ -5499,20 +5513,21 @@ function buildCompatPdfDoc(){
       pdfPen(P4('선생님 한마디','A note from me','先生から一言','老师一句话'),o.조언||'')));
   });
   // ── 오행 보완 ──
-  const aMiss=A.없는오행||[],bMiss=B.없는오행||[];
+  const aMiss=A.없는오행||[],bMiss=B.없는오행||[],aHid=gapOfC(A).hid,bHid=gapOfC(B).hid;
   const aFillsB=(bMiss||[]).filter(e=>(A.오행분포?.[e]||0)>0),bFillsA=(aMiss||[]).filter(e=>(B.오행분포?.[e]||0)>0);
-  const gapTxt=(who,other,miss,fills)=>{
+  const gapTxt=(who,other,miss,fills,hid)=>{
     if(!miss.length)return P4(`${who} 님은 오행이 고루 갖춰져 스스로 중심이 단단해요.`,`${who} is well-balanced and self-steady.`,`${who}さんは五行が整い、自分で中心を保てます。`,`${who}五行齐备，自能稳住重心。`);
     const ko=fills.length?`이 중 <b>${fills.map(elLabel).join('·')}</b>을(를) ${other} 님이 채워줘요. 좋은 신호!`:`${other} 님도 약해, 둘 다 바깥(사람·환경)에서 함께 채우면 좋아요.`;
     const en=fills.length?`Of these, ${other} carries <b>${fills.map(elLabel).join(', ')}</b> — a good sign!`:`${other} is also light; fill it together from outside.`;
     const ja=fills.length?`うち<b>${fills.map(elLabel).join('・')}</b>を${other}さんが補います。良い兆し!`:`${other}さんも弱め。二人で外から補って。`;
     const zh=fills.length?`其中<b>${fills.map(elLabel).join('、')}</b>由${other}补足——好兆头!`:`${other}也弱，两人一起从外部补足。`;
-    return P4(`${who} 님에게 없는 기운: <b>${miss.map(elLabel).join('·')}</b>. ${ko}`,`Missing in ${who}: <b>${miss.map(elLabel).join(', ')}</b>. ${en}`,`${who}さんに無い気: <b>${miss.map(elLabel).join('・')}</b>。${ja}`,`${who}缺的气: <b>${miss.map(elLabel).join('、')}</b>。${zh}`);
+    const hn=(hid||[]).map(elLabel),hT=hn.length?P4(` (${hn.join('·')} 기운은 겉엔 없지만 속에 숨어 있어요.)`,` (${hn.join(', ')} ${hn.length>1?'sit':'sits'} hidden beneath the surface.)`,`（${hn.join('・')}の気は表にはなく、内側に隠れています。）`,`（${hn.join('、')}之气表面没有，其实藏在里面。）`):'';
+    return P4(`${who} 님에게 ${hn.length?'겉으로 ':''}없는 기운: <b>${miss.map(elLabel).join('·')}</b>.${hT} ${ko}`,`${hn.length?`Not on the surface for ${who}`:`Missing in ${who}`}: <b>${miss.map(elLabel).join(', ')}</b>.${hT} ${en}`,`${who}さんに${hn.length?'表では':''}無い気: <b>${miss.map(elLabel).join('・')}</b>。${hT}${ja}`,`${who}${hn.length?'表面':''}缺的气: <b>${miss.map(elLabel).join('、')}</b>。${hT}${zh}`);
   };
   const noteTxt=(aFillsB.length||bFillsA.length)?P4('서로의 빈자리를 채워주는 사이예요. 이런 궁합이 오래갑니다.','You fill each other\'s gaps — this kind of match lasts.','互いの空きを補い合える二人。こういう相性は長続きします。','你们能互补空缺——这样的缘分能长久。'):P4('닮은 점이 많아요. 비슷한 만큼 편하지만, 둘 다 약한 부분은 함께 채워야 해요.','You are alike — comfy, but shore up your shared weak spots together.','似た者同士。楽な分、共通の弱点は一緒に補って。','你们很相似——舒服，但共同的弱点要一起补。');
   pages.push(pg(pdfHead(P4('오행 보완 — 빈자리를 채워주나요','Filling each other\'s gaps','五行の補い合い','五行互补'),null)+
-    pdfSub(P4(nmA+'의 빈 기운',nmA+'\'s gaps',nmA+'さんの空き',nmA+'的空缺'),[gapTxt(nmA,nmB,aMiss,bFillsA)])+
-    pdfSub(P4(nmB+'의 빈 기운',nmB+'\'s gaps',nmB+'さんの空き',nmB+'的空缺'),[gapTxt(nmB,nmA,bMiss,aFillsB)])+
+    pdfSub(P4(nmA+'의 빈 기운',nmA+'\'s gaps',nmA+'さんの空き',nmA+'的空缺'),[gapTxt(nmA,nmB,aMiss,bFillsA,aHid)])+
+    pdfSub(P4(nmB+'의 빈 기운',nmB+'\'s gaps',nmB+'さんの空き',nmB+'的空缺'),[gapTxt(nmB,nmA,bMiss,aFillsB,bHid)])+
     pdfPen(P4('선생님 한마디','A note from me','先生から一言','老师一句话'),noteTxt)));
   // ── 항목별 궁합 (재회·결혼·속마음·타이밍·주의·총평) ──
   const GEN={木:'火',火:'土',土:'金',金:'水',水:'木'},CON={木:'土',土:'水',水:'火',火:'金',金:'木'};
@@ -5544,7 +5559,7 @@ function buildCompatPdfDoc(){
   const friction=(rk==='aConB'||rk==='bConA');
   pages.push(pg(pdfHead('⚠️ '+P4('조심할 점','What to watch','気をつける点','需当心'),null)+
     pdfSub(P4('부딪히는 지점','Friction points','ぶつかる点','冲突点'),[friction?P4('두 일간이 <b>상극(서로 누르는) 관계</b>라, 끌리는 만큼 <b>주도권 다툼·자존심 충돌</b>이 생기기 쉬워요. 이길 문제가 아니라 <b>존중</b>의 문제예요.','Your day masters are in a <b>controlling relationship</b> — as strong as the attraction is, so are <b>power struggles and pride clashes</b>. It\'s not about winning but <b>respect</b>.','二つの日主が<b>相剋(抑え合う)関係</b>で、惹かれる分<b>主導権争い・プライドの衝突</b>が起きやすい。勝ち負けでなく<b>敬意</b>の問題です。','两个日主是<b>相克(互相压制)</b>，越吸引越易<b>争主导、拼自尊</b>。不是输赢，而是<b>尊重</b>。'):rk==='same'?P4('<b>같은 기운</b>이라 편한 대신, 둘 다 세지면 <b>비슷하게 고집</b>을 부려요. 한 사람이 먼저 숙이는 연습이 필요해요.','<b>Same energy</b> is comfy, but when both dig in you\'re <b>equally stubborn</b>. Practice one of you yielding first.','<b>同じ気</b>で楽な反面、双方が強まると<b>似た頑固さ</b>が出ます。どちらかが先に折れる練習を。','<b>同气</b>虽舒服，但都强时会<b>一样固执</b>。练习一方先低头。'):P4('큰 충돌은 적지만, <b>무심함·거리감</b>이 조용히 쌓일 수 있어요. 먼저 표현하고 자주 확인해 주세요.','Few big clashes, but <b>indifference and distance</b> can quietly build. Express first and check in often.','大きな衝突は少ないが、<b>無関心・距離感</b>が静かに溜まりがち。先に表現し、こまめに確認を。','大冲突少，但<b>冷淡·距离感</b>会悄悄累积。先表达，常确认。')])+
-    pdfSub(P4('공통 약점','Shared weak spots','共通の弱点','共同弱点'),[(function(){const both=['木','火','土','金','水'].filter(e=>(A.오행분포?.[e]||0)===0&&(B.오행분포?.[e]||0)===0);return both.length?P4(`둘 다 <b>${both.map(elLabel).join('·')}</b> 기운이 비어 있어, 그 영역(예: ${both[0]==='火'?'표현·열정':both[0]==='水'?'융통·소통':both[0]==='金'?'결단·마무리':both[0]==='木'?'추진·시작':'안정·인내'})에서 둘 다 약할 수 있어요. 함께 의식적으로 채우세요.`,`You both lack <b>${both.map(elLabel).join(', ')}</b>, so you may both be weak there — fill it consciously together.`,`二人とも<b>${both.map(elLabel).join('・')}</b>が空で、その領域が弱めかも。一緒に意識して補って。`,`两人都缺<b>${both.map(elLabel).join('、')}</b>，那方面可能都弱，一起有意识地补。`):P4('서로의 약한 오행이 달라, 한쪽이 다른 쪽을 받쳐줄 수 있어요. 좋은 신호!','Your weak elements differ, so each can prop up the other. A good sign!','弱い五行が異なり、片方が支えられます。良い兆し!','弱的五行不同，可互相支撑。好兆头!');})()])+
+    pdfSub(P4('공통 약점','Shared weak spots','共通の弱点','共同弱点'),[(function(){const both=['木','火','土','金','水'].filter(e=>(A.오행분포?.[e]||0)===0&&(B.오행분포?.[e]||0)===0);return both.length?P4(`둘 다 <b>${both.map(elLabel).join('·')}</b> 기운이 겉에 없어, 그 영역(예: ${both[0]==='火'?'표현·열정':both[0]==='水'?'융통·소통':both[0]==='金'?'결단·마무리':both[0]==='木'?'추진·시작':'안정·인내'})에서 둘 다 약할 수 있어요. 함께 의식적으로 채우세요.`,`Neither of you shows <b>${both.map(elLabel).join(', ')}</b> on the surface, so you may both be weak there — fill it consciously together.`,`二人とも<b>${both.map(elLabel).join('・')}</b>が表に出ておらず、その領域が弱めかも。一緒に意識して補って。`,`两人表面都没有<b>${both.map(elLabel).join('、')}</b>，那方面可能都弱，一起有意识地补。`):P4('서로의 약한 오행이 달라, 한쪽이 다른 쪽을 받쳐줄 수 있어요. 좋은 신호!','Your weak elements differ, so each can prop up the other. A good sign!','弱い五行が異なり、片方が支えられます。良い兆し!','弱的五行不同，可互相支撑。好兆头!');})()])+
     pdfPen(P4('선생님 한마디','A note from me','先生から一言','老师一句话'),P4('조심할 점을 미리 아는 커플이 제일 오래가요. 약점은 숨기지 말고 같이 보세요. ★','Couples who know their pitfalls last longest — face weak spots together. ★','注意点を先に知るカップルが一番長続き。弱点は隠さず一緒に。★','提前知道注意点的一对最长久。弱点别藏，一起面对。★'))));
   // 6) 재회 가능성
   pages.push(pg(pdfHead('🔄 '+P4('재회 가능성','Reunion','復縁の可能性','复合可能'),null)+
