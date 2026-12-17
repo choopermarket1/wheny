@@ -89,6 +89,7 @@
     margin:22px 0 4px;font-weight:600;letter-spacing:.01em}
   @media(max-width:430px){header{padding:12px 0 8px}.brand{font-size:46px}.tagline{font-size:16px;margin:15px 0 2px}.mun{width:38px;height:38px;margin-bottom:9px}}
   .tagline b{color:var(--gold);font-weight:700}
+  @media(max-width:430px) and (max-height:720px){html[lang=ja] .mun{display:none}}
   .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
   /* 영문 히어로 부제 — 광고 문구와 이어지는 한 줄(한국어·일본어·중국어 화면에는 없음) */
   .hero-sub{color:#d6cfbe;font-size:13px;line-height:1.55;margin:9px auto 0;max-width:330px;word-break:keep-all;padding:0 4px}
@@ -841,6 +842,10 @@
     if(!r){try{h=new URL(document.referrer).hostname;}catch(e){}
       r=!h||h===location.hostname?'direct':/tiktok/.test(h)?'tiktok':/instagram/.test(h)?'instagram':/facebook|fb\./.test(h)?'facebook':/threads/.test(h)?'threads':/t\.co$|twitter|x\.com/.test(h)?'x':/youtu/.test(h)?'youtube':/google|bing|yahoo|naver|duckduckgo/.test(h)?'search':'other';}
     S=r.slice(0,20);try{sessionStorage.setItem('wt_src',S);}catch(e){}}
+  /* 반반 테스트(일본어 첫 화면): a=후기 먼저, b=입력칸 먼저. 브라우저에 a/b만 기억. ?ab=a|b 는 미리보기용(집계 안 함). 문제가 생기면 항상 a */
+  var AB='',ABF='';try{ABF=(/[?&]ab=([ab])(?:&|$)/.exec(location.search)||[])[1]||'';}catch(e){}
+  window.abHero=function(){if(ABF)return ABF;if(AB)return AB;try{AB=localStorage.getItem('wt_ab1')||'';}catch(e){}
+    if(AB!=='a'&&AB!=='b'){AB=Math.random()<.5?'a':'b';try{localStorage.setItem('wt_ab1',AB);}catch(e){}}return AB;};
   var STG={form_start:'form',form_done:'form_done',teaser_view:'teaser',result_view:'result',paywall_view:'paywall',checkout_open:'checkout',paid_unlock:'paid'};
   /* Meta 픽셀 표준 이벤트 매핑 (값·개인정보 없이 이벤트명만) */
   var FBQ={paywall_view:['trackCustom','PaywallView']}; /* Lead·ViewContent·InitiateCheckout·Purchase는 값·통화를 실어 보내야 해서 아래 fbLead()·fbViewContent()·fbInitiateCheckout()·fbPurchase()가 직접 쏩니다 */
@@ -853,7 +858,7 @@
     if(FBQ[ev]&&typeof fbq==='function'){try{fbq(FBQ[ev][0],FBQ[ev][1]);}catch(e){}}
     /* 폼 완료 = Lead. 아래 매핑표 대신 직접 쏜다(값·통화 동봉 + 하루 1회 dedupe 방해 없이) */
     if(ev==='form_done'&&typeof fbLead==='function'){try{fbLead();}catch(e){}}
-    var b=JSON.stringify({e:ev,l:lang(),s:S,v:(meta&&meta.via)||'',x:x});
+    var b=JSON.stringify({e:ev,l:lang(),s:S,v:(meta&&meta.via)||'',x:x,ab:(lang()==='ja'&&!ABF)?window.abHero():''});
     if(navigator.sendBeacon)navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'}));
     else fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});
   }catch(e){}};
@@ -942,9 +947,16 @@
     /* 스크롤 절반 */
     var SC=false;window.addEventListener('scroll',function(){if(SC)return;var h=document.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>=.5){SC=true;trackEvent('scroll_50',{x:bucket()});}},{passive:true});
     /* 결과·결제벽 감지 + 설문 타이밍 */
+    var PV=false,PT=null,PIN=new Set(),PW=new WeakSet(),PO=('IntersectionObserver'in window)?new IntersectionObserver(function(es){
+      es.forEach(function(e){var on=e.isIntersecting&&(e.intersectionRatio>=.5||e.intersectionRect.height>=innerHeight*.4);if(on)PIN.add(e.target);else PIN.delete(e.target);});
+      if(PIN.size&&!PT&&!PV)PT=setTimeout(function(){PT=null;PIN.forEach(function(x){if(!x.isConnected)PIN.delete(x);});if(PIN.size&&!PV&&document.visibilityState==='visible'){PV=true;trackEvent('paywall_view');}},1000);
+      if(!PIN.size&&PT){clearTimeout(PT);PT=null;}
+    },{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]}):null;
+    function watchPay(){if(!PO||PV)return;document.querySelectorAll('.lockcard,.locktop').forEach(function(x){if(!PW.has(x)){PW.add(x);PO.observe(x);}});}
     var n=0,seenR=0,seenP=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
       if(r&&r.children.length){trackEvent('result_view');if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}}if(!seenR)seenR=Date.now();}
-      if(lc){trackEvent('paywall_view');if(!seenP){seenP=Date.now();if(STAGE!=='paid'){try{history.pushState({wtGuard:1},'');PUSHED=true;}catch(e){}if(FROMCO){FROMCO=false;setTimeout(function(){exitModal('checkout_back');},1200);}}}}
+      watchPay();
+      if(lc){if(!seenP){seenP=Date.now();if(STAGE!=='paid'){try{history.pushState({wtGuard:1},'');PUSHED=true;}catch(e){}if(FROMCO){FROMCO=false;setTimeout(function(){exitModal('checkout_back');},1200);}}}}
       /* 결과 본 지 10초: 맞았나요? */
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
       /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
@@ -4275,7 +4287,7 @@ const I18N={
   sample:''},
   en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
   sample:''},
-  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',tagline:'<b>本物の韓国名</b>と「いつ」が分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
+  ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',heroSub:'生年月日だけ・まずは1分無料',tagline:'出会いも結婚も、<br><b>「いつ」</b>が年と月で分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
   sample:''},
   zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机',
   sample:''}
@@ -4431,7 +4443,8 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const dl=document.getElementById('dateLbl');if(dl)dl.textContent=T.birth;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const hs=document.getElementById('heroSub');if(hs){const _hs=T.heroSub||'';hs.innerHTML=_hs;hs.hidden=!_hs;}
-  const sc=document.getElementById('sampleCard');if(sc){const h=topReviewHTML();sc.innerHTML=h;sc.hidden=!h;}
+  const sc=document.getElementById('sampleCard');if(sc){const h=topReviewHTML();sc.innerHTML=h;sc.hidden=!h;
+    const fm=document.getElementById('form');let vb='a';try{if(l==='ja')vb=window.abHero();}catch(e){}if(fm)fm.insertAdjacentElement(vb==='b'?'afterend':'beforebegin',sc);} // 일본어 반반 테스트: b만 후기를 폼 아래로
   if(typeof updateCta==='function'){try{updateCta();}catch(e){}}
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf){nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
