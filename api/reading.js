@@ -256,12 +256,14 @@ const MYEONGNI_RULE = `- [명식]에 '명리'(격국·용신·신살·십이운�
   · 신살은 '라벨 = 뜻' 등식을 문장에 옮기지 마라. 이름을 문장 앞에 세우면 사람이 아니라 해설을 읽게 된다. 그 신살이 만드는 생활 장면을 먼저 말하고, 이름은 맨 뒤에 한 번만 괄호로 붙이거나 아예 빼라. (예: "역마가 있어 이동·이직·해외에 강한 사주입니다" ✗ / "자리를 옮기는 일에서 유난히 잘 풀립니다. 한 곳에 오래 붙어 있으면 답답해집니다" ○) 있는 것만 쓰고 지어내지 말며, 겁주지 마라.
   · 십이운성으로 각 기둥 기운의 강약(장생·건록·제왕=왕성, 병·사·묘·절=약함)을 읽어 시기·분야별 에너지를 말하라.
   · 공망(비어 헛도는 지지)이 어느 자리(연·월·일·시)에 걸리는지로 '공들여도 잘 안 잡히는 영역'을 짚되, 대운·세운이 채워주는 때도 함께.
-- [명식]에 '명리2'(지장간·십신분포·신강약·조후·용신방향·원국합충)가 있으면 가장 정밀한 재료로 반드시 활용하라:
+- [명식]에 '명리2'(오행점수·숨은오행·지장간·십신분포·신강약·조후·용신방향·원국합충)가 있으면 가장 정밀한 재료로 반드시 활용하라:
   · 지장간: 천간에 없어도 지장간에 재성·관성이 있으면 '숨은 재물그릇·숨은 인연자리'가 있는 것. "재성/관성이 없다"는 단정은 지장간까지 확인하고 하라.
   · 십신분포(%)로 에너지 배분을 콕 짚어라: 높은 것=타고난 무기, 낮은 것=사람·시스템으로 빌려야 할 힘.
-  · 신강약(점수·통근)과 '용신방향' 오행이 오는 해·대운 = 풀리는 때. 조후(겨울생은 火, 여름생은 水)가 채워지는 시기도 핵심 타이밍.
+  · 오행이 강하다·약하다는 글자 개수('오행분포')가 아니라 '오행점수'로 판단하라. '숨은오행'에 있는 오행은 "하나도 없다"고 하지 말고 "겉으로는 안 보이지만 속에 있다"고 말하라. 점수 숫자는 문장에 쓰지 마라.
+  · '신강약'의 정도가 '거의 반반'이면 강하다·약하다로 단정하지 마라. '용신방향' 오행이 오는 해·대운 = 풀리는 때. 조후(계절)는 참고일 뿐이며 '등급'과 어긋나면 등급을 따르라.
+  · '등급'이라는 말과 +2·-2 같은 숫자는 내부 값이다. 어떤 언어로도 출력하지 말고 '특히 좋은 해', '조심할 해'로 바꿔 말하라. 일간(타고난 오행)이 무엇인지와 그 오행이 강한지는 다른 얘기다 — '거의 반반'이면 일간 오행이 strong·強い·강하다고 쓰지 말고 balanced(균형에 가깝다)로 말하라.
   · 원국합충: 원국 안의 충(흔들리는 자리)·합(묶인 자리)·형(마찰)·원진을 성격·가족·자리 해석에 써라.
-- 【합충 = 타이밍 1순위 근거】 '세운(연도별)'의 '합충' 태그와 '해석.타이밍'의 특수 태그는 그 해의 '실제 사건 신호'다(일지충=이동·이별·환경 재편, 일지합=인연·결속, 월지충=직장·기반 변동, 형=마찰·관재 조심, 삼합 局=그 오행이 대세, 일간합=제안·유혹·인연). 시기를 말하는 항목의 연도는 이 태그가 뜬 해를 최우선으로 지목하고, 무슨 일이 벌어지는지 태그 내용을 근거로 붙여라.`;
+- 【합충 = 타이밍 1순위 근거】 '세운(연도별)'의 '합충' 태그와 '해석.타이밍'의 특수 태그는 그 해에 변화가 생기기 쉽다는 근거다. 이별·이직·다툼이 '일어난다'고 단정하거나 겁주지 말고 '~하기 쉬운 때'로만 말하라(일지충=이동·이별·환경 재편, 일지합=인연·결속, 월지충=직장·기반 변동, 형=마찰·관재 조심, 삼합 局=그 오행이 대세, 일간합=제안·유혹·인연). 좋은 해·조심할 해의 방향은 반드시 '등급'을 따르고, 그중 이 태그가 뜬 해를 먼저 지목해, 무슨 일이 벌어지는지 태그 내용을 근거로 붙여라.`;
 
 // 사실 고정(할루시네이션 차단) — 계산표 밖 즉석 계산·지어내기 금지
 const FACT_RULE = `- 【사실 고정】 연·월의 간지·십신은 반드시 [명식]의 '세운(연도별)'·'월운(월별)'·'대운' 표에서 그대로 인용하라. 표에 없는 연·월을 즉석에서 60갑자 계산하거나 추측해 단정하지 마라 — 표 범위 밖이면 그 사실을 밝히고 해당 대운의 큰 흐름으로만 말하라. [명식]에 없는 신살·격국·용신·간지를 지어내지 마라. 계산값이 없는 부분은 단정 대신 경향으로 말하라.`;
@@ -400,6 +402,27 @@ function relSentence(a, b, lang) {
 }
 // 생일 하나 → 확실할 때만 띠 번호(경계일·음력·연도만 있으면 null)
 const sureZod = (b, lunar) => { const md = (b.m || 0) * 100 + (b.d || 0); return !b.m || lunar || (md >= 203 && md <= 205) ? null : (((b.y - (md < 203 ? 1 : 0) - 4) % 12) + 12) % 12; };
+// 본인 원국의 십신(지장간까지) → '네 사주에 상관이 세다'처럼 없는 글자를 지어내는 것을 막는다
+const SIPSIN = ["비견", "겁재", "식신", "상관", "편재", "정재", "편관", "정관", "편인", "정인"];
+const HIDDEN = { 子: "壬癸", 丑: "癸辛己", 寅: "戊丙甲", 卯: "甲乙", 辰: "乙癸戊", 巳: "戊庚丙", 午: "丙己丁", 未: "丁乙己", 申: "戊壬庚", 酉: "庚辛", 戌: "辛丁戊", 亥: "戊甲壬" };
+function natalGods(chart) {
+  const P = (chart && chart.명식) || {}, day = STEM_HANJA.indexOf(String(P.일주 || "")[0]); if (day < 0) return null;
+  const god = (c) => { const i = STEM_HANJA.indexOf(c), rel = ((i >> 1) - (day >> 1) + 5) % 5; return SIPSIN[rel * 2 + ((i + day) % 2)]; };
+  const out = new Set();
+  for (const k of ["년주", "월주", "일주", "시주"]) { const p = String(P[k] || ""); if (STEM_HANJA.includes(p[0]) && p[0] && k !== "일주") out.add(god(p[0])); for (const c of HIDDEN[p[1]] || "") out.add(god(c)); }
+  return out;
+}
+// 계산 블록이 한국어라 외국어 답이 한국어로 새는 일이 있다 → 맨 끝에서 그 언어로 한 번 더 못박는다
+const LANG_LAST = {
+  en: "\n\n[OUTPUT LANGUAGE] The notes above are internal. Write your whole answer in English only. Never use Korean characters.",
+  ja: "\n\n【出力言語】上のメモは内部用です。答えは最初から最後まで日本語だけで書いてください。ハングルは一文字も使わないこと。",
+  zh: "\n\n【输出语言】以上是内部资料。请从头到尾只用简体中文回答，绝对不要出现韩文。",
+};
+const LANG_NUDGE = { en: "(Answer in English only.)", ja: "（日本語だけで答えてください）", zh: "（请只用简体中文回答）" };
+const LANG_RETRY = { en: "Sorry, I couldn't put that answer together. Please ask once more.", ja: "すみません、うまくお答えできませんでした。もう一度聞いてください。", zh: "抱歉，刚才没能好好回答。请再问一次。" };
+// 외국어 질문에 한국어로 답하기 시작했는지(앞부분만 보고 판정) — 그대로 두면 한글이 지워져 글자 몇 개만 남는다
+const startsKorean = (x) => { const c = String(x || "").slice(0, 160).replace(/[^\p{L}]/gu, ""), h = (c.match(/[가-힣]/g) || []).length; return h >= 6 && h / c.length > 0.25; };
+const MENU_NAME = { ko: "궁합", en: "Compatibility", ja: "相性", zh: "合婚" };
 function otherBlock(text, lang, chart) {
   const N = ZOD_NAME[lang] || ZOD_NAME.en, lunar = /음력|lunar|旧暦|农历|農曆|阴历/i.test(String(text || ""));
   const zod = (y) => { const k = (((y - 4) % 12) + 12) % 12; return `${N[k]}(${STEM_HANJA[(((y - 4) % 10) + 10) % 10]}${ZOD_HANJA[k]})`; };
@@ -410,12 +433,13 @@ function otherBlock(text, lang, chart) {
     const md = b.m * 100 + b.d;
     const z = md < 203 ? zod(b.y - 1) : md <= 205 ? `${zod(b.y - 1)} 또는 ${zod(b.y)} (입춘 경계라 태어난 시각에 따라 다름)` : zod(b.y);
     const j = Math.floor(Date.UTC(b.y, b.m - 1, b.d) / 864e5) + 2440588, k = (((j + 49) % 60) + 60) % 60; // 2000-01-01 = 戊午
-    return `- ${b.y}-${b.m}-${b.d}: ${z}, 일주 ${STEM_HANJA[k % 10]}${ZOD_HANJA[k % 12]}(일간 오행 ${EL[k % 10]})` + (meZ >= 0 && sureZod(b, lunar) !== null ? `\n  → 본인과의 띠 관계(이 판정 그대로 말할 것): ${relSentence(meZ, sureZod(b, lunar), lang)}` : "");
+    return `- ${b.y}-${b.m}-${b.d}: ${z}, 일주 ${STEM_HANJA[k % 10]}${ZOD_HANJA[k % 12]}(일간 오행 ${EL[k % 10]})` + (meZ >= 0 && sureZod(b, lunar) !== null ? `\n  → 본인과의 띠 관계(판정은 그대로, 말투는 페르소나대로): ${relSentence(meZ, sureZod(b, lunar), lang)}` : "");
   });
+  const ng = natalGods(chart), natal = ng ? `\n※ [본인 원국 십신 — 서버 계산값] 있는 것: ${SIPSIN.filter((g) => ng.has(g)).join("·")} / 없는 것: ${SIPSIN.filter((g) => !ng.has(g)).join("·") || "없음"}. 없는 십신이 '사주에 있다·세다'고 말하지 마라(대운·세운에서 오는 것과 구분).` : "", last = LANG_LAST[lang] || "";
   const ok = ZOD_NAME.ko.indexOf(chart && chart.띠), nm = (a) => a.map((k) => N[k]).join("·");
   const mine = ok < 0 ? "" : ((m) => `\n\n[본인 띠 — 서버 계산값]\n- 본인: ${N[ok]}\n- 잘 맞는 띠: 삼합 ${nm(m.sam)}, 육합 ${nm(m.yuk)}\n- 부딪히는 띠: 충 ${nm(m.chung)}, 원진 ${nm(m.won)}`)(zodMatches(ok));
   return mine + "\n\n[질문에 나온 생일 — 서버 계산값]\n" + (rows.length ? rows.join("\n") : "- 없음") +
-    "\n※ 띠끼리 맞는지 안 맞는지는 네가 판단하지 말고 위 '띠 관계'·'본인 띠' 값만 그대로 써라. 거기에 없는 띠와의 관계는 '합도 충도 아닌 무난한 사이'로만 말하라. 다른 사람의 오행은 '일간 오행' 하나만 말할 수 있고, 성격·미래·시기는 생일만으로 단정하지 마라.\n※ 다른 사람의 띠·일주는 위 값만 그대로 써라. 위에 없는 띠·사주 글자·나이는 짐작해서 말하지 말고, 필요하면 생년월일을 물어라. 자세한 궁합은 '궁합' 메뉴에서 두 사람 생일을 넣으면 정확하다고 안내하라. 입춘(2월 4일경) 기준이라 1월~2월 초 생은 흔히 아는 띠와 다를 수 있다고 한마디 덧붙여라.";
+    `\n※ 띠끼리 맞는지 안 맞는지는 네가 판단하지 말고 위 '띠 관계'·'본인 띠' 값만 그대로 써라. 거기에 없는 띠와의 관계는 '합도 충도 아닌 무난한 사이'로만 말하라. 다른 사람의 오행은 '일간 오행' 하나만 말할 수 있고, 성격·미래·시기는 생일만으로 단정하지 마라.\n※ 다른 사람의 띠·일주는 위 값만 그대로 써라. 위에 없는 띠·사주 글자·나이는 짐작해서 말하지 말고, 필요하면 생년월일을 물어라. 자세한 궁합은 '${MENU_NAME[lang] || MENU_NAME.en}' 메뉴에서 두 사람 생일을 넣으면 정확하다고 안내하라.${birthsInText(text).some((b) => !b.m || b.m * 100 + b.d <= 205) ? " 이 생일은 입춘(2월 4일경) 전후라 흔히 아는 띠와 다를 수 있다고 한마디 덧붙여라." : " 위 생일은 입춘과 상관없으니 '띠가 다를 수 있다'는 말은 하지 마라."}\n※ 【짐작 금지 — 다른 지시보다 우선】 [명식]·[서버 계산값]에 적힌 것만 사실로 말하라. 손님이 말하지 않은 사정(함께 사는지, 상대의 성격·마음·직업·과거 일)을 아는 척하지 마라. 손님이 겪은 일도 '있었을 거야'처럼 단정하지 말고 '그런 기운이 들어온 시기'까지만 말하라. 등급 숫자(-2~2)는 내부 값이니 말하지 마라. 달(월)은 '월운(월별)' 표에 있는 달과 십신만 말하라. 띠가 바뀌는 기준은 입춘(2월 4일경)이지 설날·음력설이 아니다. 근거가 없으면 '그건 사주만으로는 알 수 없다'고 말하라. 지어낸 일화·지인 이야기도 하지 마라.${natal}${last}`;
 }
 
 /* 답이 나가기 전에 문장마다 계산값과 대조한다. 지시문만으로는 AI가 지어내는 걸 못 막는다(2026-07 채팅 연도 오답, 2026-12 띠 오답).
@@ -457,9 +481,16 @@ const REL_RE = {
   ja: { neg: /冲|対冲|相性[^。]{0,10}(?:悪|良くな|よくな|いまいち|合わな)|(?:ぶつか|衝突)[^。]{0,6}(?:組み合わせ|関係|相性|干支)/, pos: /三合|支合|六合|相性[^。]{0,8}(?:いい|良い|よい|ぴったり|抜群)|よく(?:合|調和)|相性のいい/ },
   zh: { neg: /相冲|犯冲|相克|相害|不(?:是)?(?:特别|太|很|那么)?(?:合拍|相合|合适|顺|搭|配)|有点(?:卡|拧|冲)|不合/, pos: /三合|六合|(?:很|挺|比较|非常)(?:合|配|搭)|相合|合得来|绝配|天生一对/ },
 };
-function relWords(s, lang) { // '충은 아니야'처럼 부정하면 그 말은 세지 않는다
-  const R = REL_RE[lang] || REL_RE.en, NO = { ko: /^[^.,]{0,10}(?:아니|아닌|않|없)/, en: /^\b/, ja: /^[^。、]{0,8}(?:ではな|じゃな|でもな|はな)/, zh: /^$/ }[lang] || /^$/;
-  const hit = (re) => { for (const m of s.matchAll(new RegExp(re.source, re.flags.replace("g", "") + "g"))) { const pre = s.slice(Math.max(0, m.index - 22), m.index), post = s.slice(m.index + m[0].length); if (lang === "en" ? /\b(?:not|no|isn['’]t|aren['’]t|neither|nor|without|never)\b[^.,]*$/i.test(pre) : lang === "zh" ? /(?:不是|并非|没有|不算|既不|也不|不)$/.test(pre) : NO.test(post)) continue; return true; } return false; };
+const REL_STRONG = {
+  ko: { neg: /(?:정면|직접)\s*충돌|충돌하는\s*(?:조합|사이|띠|관계)|상충|상극|원진|충(?:이야|이라|이다|하는|인\s)/, pos: /삼합|육합|천생연분|찰떡/ },
+  en: { neg: /\bclash(?:es|ing)?\b|\bincompatible\b|opposing (?:signs|animals)/i, pos: /\btrine\b|\bharmon(?:y|ious)\b|(?:great|perfect|excellent|ideal) (?:match|pair\w*|fit)/i },
+  ja: { neg: /冲|対冲|相性[^。]{0,6}(?:悪い|最悪)/, pos: /三合|支合|六合|相性[^。]{0,4}(?:抜群|ぴったり)/ },
+  zh: { neg: /相冲|犯冲|相克|相害/, pos: /三合|六合|绝配|天生一对/ },
+};
+const REL_MID = { ko: /무난|합도\s*충도|평범|보통/, en: /\bneutral\b|\bneither\b/i, ja: /ふつう|普通|合でも/, zh: /平常|普通|一般|既不|中性/ };
+function relWords(s, lang, strong) { // '충은 아니야'처럼 부정하면 그 말은 세지 않는다
+  const R = strong ? REL_STRONG[lang] || REL_STRONG.en : REL_RE[lang] || REL_RE.en, NO = { ko: /^[^.,]{0,10}(?:아니|아닌|않|없)/, en: /^\b/, ja: /^[^。、]{0,8}(?:ではな|じゃな|でもな|はな)/, zh: /^$/ }[lang] || /^$/;
+  const hit = (re) => { for (const m of s.matchAll(new RegExp(re.source, re.flags.replace("g", "") + "g"))) { const pre = s.slice(Math.max(0, m.index - 22), m.index), post = s.slice(m.index + m[0].length); if (lang === "en" ? /\b(?:not|no|isn['’]t|aren['’]t|neither|nor|without|never)\b[^.,]*$/i.test(pre) : lang === "zh" ? /(?:不是|并非|没有?|不算|既不|也不|不|无|谈不上|算不上)[^，。,]{0,4}$/.test(pre) : NO.test(post)) continue; return true; } return false; };
   return { neg: hit(R.neg), pos: hit(R.pos) };
 }
 function makeFactGuard(chart, chartB, userText, lang) {
@@ -485,31 +516,41 @@ function makeFactGuard(chart, chartB, userText, lang) {
     const named = seen.some((k) => others.includes(k));
     if (!named && /(?:19|20)\d{2}/.test(s)) return false; // 해의 운 이야기
     if (!named && chartB) return false; // 궁합 풀이는 일간·일지 합충도 다루므로 띠를 말한 문장만 본다
-    const { neg, pos } = relWords(s, lang);
+    const { neg, pos } = relWords(s, lang, verdict === "mid");
     return verdict === "good" ? neg : verdict === "bad" ? pos : neg || pos;
   };
+  const ng = natalGods(chart);
+  const luckNow = chart ? luckTurns(chart).filter((x) => x.y <= thisYear()).pop() : null;
   const bad = (s) => {
+    if (luckNow && luckNow.y !== thisYear() && /(?:올해부터|今年から|今年开始|从今年|(?:since|from|starting) this year)[^.。]{0,18}(?:대운|大運|大运|luck (?:cycle|pillar)|ten-year)/i.test(s)) return true;
+    if (ng && lang === "ko") { // 원국에 없는 십신을 있다고 하거나, 상관(傷官)을 직장 상사로 풀이한 문장
+      for (const x of s.matchAll(/(?:사주|원국|명식|팔자|타고난)[^.]{0,16}?(비견|겁재|식신|상관|편재|정재|편관|정관|편인|정인)[^.]{0,8}?(?:세|강하|강한|많|있|발달|뚜렷)/g)) if (!ng.has(x[1]) && !/(?:대운|세운|올해|내년|\d{4})/.test(x[0]) && !/없/.test(s)) return true;
+      if (/상관\s*[(（][^)）]*(?:상사|관리자)/.test(s)) return true;
+    }
     if (own >= 0 && zodTalk(s, lang).some((z) => !(z.rel ? rel : ident).has(z.k))) return true;
     if (own >= 0 && lang === "ko") { const m = s.match(new RegExp(`(?:너는|넌|네가|당신은|본인은)\\s*(?:[가-힣]{1,6}\\s+)?(${ZK})띠`)); if (m && zkIdx(m[1]) !== own) return true; }
     if (stems.size) for (const x of s.matchAll(/(?<![가-힣])([갑을병정무기경신임계])(?:목|화|토|금|수)?\s*일간|([甲乙丙丁戊己庚辛壬癸])[木火土金水]?(?:の)?\s*(?:日干|日主|일간)/g)) if (!stems.has(x[1] ? G10.indexOf(x[1]) : STEM_HANJA.indexOf(x[2]))) return true;
     if (multi) for (const c of s.split(/[,、，]/)) if (by.every((y) => fixAgePairs(c, y) !== c)) return true; // 두 사람 이상이면 누구 나이와도 안 맞을 때만 버린다
     return false;
   };
-  const fixGz = (s) => s
+  const fixGz = (s) => (births.length ? s.replace(/病午/g, "丙午").replace(/(?:the )?(?:Lunar|Chinese) New Year(?: \(early February\))?/g, "the start of spring (Ipchun, around February 4)").replace(/旧正月|春節/g, "立春").replace(/春节|农历新年|农历年/g, "立春").replace(/음력\s*설|설날/g, "입춘") : s)
     .replace(new RegExp(`((?:19|20)\\d{2})(년\\s*\\(?|년은\\s*)([${G10}])([${J12}])(?=년|\\)|\\()`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + G10[g] + J12[j]; })
     .replace(new RegExp(`((?:19|20)\\d{2})(年?\\s*[（(]?|年は)([${STEM_HANJA}])([${ZOD_HANJA}])(?!\\s*[月월日일])`, "g"), (_, y, m) => { const [g, j] = gzOf(+y); return y + m + STEM_HANJA[g] + ZOD_HANJA[j]; });
-  let buf = "", sent = 0, cut = 0, relSaid = false, odd = false;
+  let buf = "", sent = 0, cut = 0, relCut = 0, relSaid = false, odd = false, boldOpen = false;
   const run = (part) => part.split(/(?<=[.!?。！？\n])/).map((s) => {
     const f = fixGz(multi ? s : fixAgePairs(s, by[0] || 0));
     const drop = (o) => { if ((f.match(/\*\*/g) || []).length % 2) odd = !odd; return o + (/\n$/.test(s) ? "\n" : ""); }; // 굵은 글씨 표시가 반쪽만 남지 않게
     if (bad(f)) { cut++; return drop(""); }
-    if (badRel(f)) { if (relSaid) return drop(""); relSaid = true; const o = others.map((k) => relSentence(own, k, lang)).join(" "); sent += o.length; return drop((/^\s*/.exec(f)[0] || "") + o + (lang === "ja" || lang === "zh" ? "" : " ")); }
+    if (badRel(f)) { relCut++; if (relSaid) return drop(""); relSaid = true; const o = others.map((k) => relSentence(own, k, lang)).join(" "); sent += o.length; return drop((/^\s*/.exec(f)[0] || "") + o + (lang === "ja" || lang === "zh" ? "" : " ")); }
+    if (verdict && !relSaid && others.some((k) => animalsIn(f, lang).includes(k))) { const w = relWords(f, lang); if (verdict === "good" ? w.pos : verdict === "bad" ? w.neg : (REL_MID[lang] || REL_MID.en).test(f)) relSaid = true; } // 이미 맞게 말했으면 같은 문장을 또 넣지 않는다
     let g = f; if (odd && g.includes("**")) { g = g.replace("**", ""); odd = false; }
-    sent += g.trim().length; return g;
+    if (/^[\s*]+$/.test(g) && g.includes("**") && !boldOpen) return g.replace(/\*/g, "");
+    if ((g.match(/\*\*/g) || []).length % 2) boldOpen = !boldOpen;
+    sent += g.replace(/[\s*]/g, "").length; return g;
   }).join("");
   return {
     push(x) { buf += x; const c = maskFlushPoint(buf); if (!c) return ""; const o = run(buf.slice(0, c)); buf = buf.slice(c); return o; },
-    end() { let o = run(buf); buf = ""; if (cut && sent < 25) o += (o && !/\n$/.test(o) ? "\n" : "") + (GUARD_MSG[lang] || GUARD_MSG.en); return o; },
+    end() { let o = run(buf); buf = ""; if (relCut && sent < 12) { const x = others.map((k) => relSentence(own, k, lang)).join(" "); o += x; sent += x.length; } if (cut && sent < 25) o += (o && !/\n$/.test(o) ? "\n" : "") + (GUARD_MSG[lang] || GUARD_MSG.en); return o; },
   };
 }
 const GUARD_MSG = {
@@ -934,6 +975,7 @@ export default async function handler(req, res) {
     }
 
     const userSaid = chat ? messages.filter((m) => m && m.role === "user").map((m) => String(m.content || "")).join("\n") : String(question || "");
+    const askMsgs = (n) => (foreign && (chat || n) ? msgs.map((m, i) => (i === msgs.length - 1 ? { ...m, content: m.content + "\n\n" + (LANG_NUDGE[lang] || LANG_NUDGE.en) } : m)) : msgs);
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
     // --- 모델 선택 (2026-08 비용 절감) ---
@@ -963,10 +1005,10 @@ export default async function handler(req, res) {
       res.setHeader("Content-Type", "text/plain; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-transform");
       res.setHeader("X-Accel-Buffering", "no");
-      const s = client.messages.stream({
+      if (isTeaser) {
+        const s = client.messages.stream({
         model: MODEL, max_tokens: maxTok, thinking: { type: "disabled" }, system, messages: msgs,
       });
-      if (isTeaser) {
         // 연도·연도 지칭이 청크 경계에서 잘릴 수 있으니, 확정 못 하는 꼬리는 붙잡아뒀다가 다음 청크와 합쳐 가린다.
         // 가림은 매번 '지금까지 받은 텍스트 전체'에 적용하고 새로 늘어난 부분만 내보낸다
         // (문장 첫머리 대문자·괄호 속 연도 삭제가 청크 경계에서 어긋나지 않게).
@@ -985,25 +1027,47 @@ export default async function handler(req, res) {
       // 본문 스트리밍: 외국어는 문장 단위로 확정해 한글을 걷어낸 뒤 내보낸다(청크 경계에서 글자가 깨지지 않게).
       const guard = makeScrubber(lang, { keep: keepNames });
       const ages = makeFactGuard(chart, chartB, userSaid, lang); // 띠·일간·간지·나이를 계산값과 대조
-      s.on("text", (t0) => {
+      const emit = (t0) => {
         const t = ages.push(t0); if (!t) return;
         const out = guard ? guard.push(t) : t;
         if (out) { try { res.write(out); } catch (_) {} }
-      });
-      try { await s.finalMessage(); } catch (e) { /* 부분 전송 상태로 종료 */ }
+      };
+      let leaked = false;
+      for (let n = 0; n < 3; n++) { // 한국어로 새면 손님에게 보내기 전에 끊고 다시 쓴다
+        leaked = false; let head = "", open = !foreign;
+        const s = client.messages.stream({
+          model: MODEL, max_tokens: maxTok, thinking: { type: "disabled" }, system, messages: askMsgs(n),
+        });
+        s.on("text", (t0) => {
+          if (leaked) return;
+          if (open) return emit(t0);
+          head += t0; if (head.length < 60) return;
+          if (startsKorean(head)) { leaked = true; try { s.abort(); } catch (_) {} return; }
+          open = true; emit(head); head = "";
+        });
+        try { await s.finalMessage(); } catch (e) { /* 부분 전송 상태로 종료 */ }
+        if (!leaked && !open && head) { if (startsKorean(head)) leaked = true; else emit(head); }
+        if (!leaked) break;
+      }
+      if (leaked) { try { res.write(LANG_RETRY[lang] || LANG_RETRY.en); } catch (_) {} return res.end(); }
       const rest = ages.end(); if (rest) { const o = guard ? guard.push(rest) : rest; if (o) { try { res.write(o); } catch (_) {} } }
       if (guard) { const tail = guard.end(); if (tail) { try { res.write(tail); } catch (_) {} } }
       return res.end();
     }
 
-    const msg = await client.messages.create({
-      model: MODEL, // 품질/속도/비용 균형. 최고 품질은 claude-opus-4-8
-      max_tokens: maxTok,
-      thinking: { type: "disabled" }, // 창작(운세 해석)엔 사고블록 불필요
-      system,
-      messages: msgs,
-    });
-    let text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    let msg, text = "";
+    for (let n = 0; n < 3; n++) {
+      msg = await client.messages.create({
+        model: MODEL, // 품질/속도/비용 균형. 최고 품질은 claude-opus-4-8
+        max_tokens: maxTok,
+        thinking: { type: "disabled" }, // 창작(운세 해석)엔 사고블록 불필요
+        system,
+        messages: askMsgs(n),
+      });
+      text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+      if (!foreign || isTeaser || !startsKorean(text)) break;
+      if (n === 2) return res.status(200).json({ reading: LANG_RETRY[lang] || LANG_RETRY.en });
+    }
     text = isTeaser ? maskFutureYears(guardTeaser(text, lang, chart), lang) : ((g) => g.push(text) + g.end())(makeFactGuard(chart, chartB, userSaid, lang));
     text = scrubForeignText(text, lang, { keep: keepNames }); // 외국어 본문에 한글 0글자
     if (!text) return res.status(502).json({ error: "빈 응답", raw: JSON.stringify(msg).slice(0, 400) });
