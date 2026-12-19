@@ -902,6 +902,8 @@
     if(v==='enough')return R.enough;
     if(v==='later')return R.later;
     return '';}
+  /* 입력 전 이탈 설문: "생일 넣기 싫어요" 선택 시 결제벽의 trust 문구를 재사용해 안심시킨다 */
+  function formReact(v){var R=RX[lang()]||RX.en;if(v==='no_birth')return R.trust;return '';}
   function survey(id,qk,ak,vals,ev,host,append,react){try{
     if(!host||document.getElementById(id))return;var k='wt:sv:'+D+':'+id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
     var L=SV[lang()]||SV.en,d=document.createElement('div');d.id=id;d.className='wt-sv';
@@ -963,7 +965,7 @@
       if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false,payReact);
       if(typeof updateCta==='function'){try{updateCta();}catch(e){}} // 결과/잠금 상태가 바뀌면 하단 고정 CTA도 따라온다
       /* 30초 지나도 입력 시작 안 함: 뭐가 걸렸어요? */
-      if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false);
+      if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false,formReact);
       if(++n>400)clearInterval(t);},1500);});
 })();</script>
 </head>
