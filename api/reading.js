@@ -52,10 +52,10 @@ function rateLimited(ip) {
   return arr.length > MAX;
 }
 
-// --- 결제 검증. 국내(ko)=포트원 V2 / 해외(en·ja·zh)=Gumroad 라이선스 키($4.90).
+// --- 결제 검증. 국내(ko)=포트원 V2 / 그 외=Dodo Payments(예전 구매자는 Gumroad 라이선스 키도 인정).
 //   ⚠ 국내 무료 공개(PORTONE_API_SECRET 미설정)는 '국내'에만 적용된다 — 해외 잠금과는 별개.
-const PRICE = Number(process.env.WHENY_PRICE || 5900); // 런칭 특가 5,900원(정가 39,800원·1달 한정). WHENY_PRICE env로 즉시 변경 가능
-const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 글로벌 표시가($29 → $4.90). 실청구는 Gumroad 상품가(wheny = $4.90)와 같게 유지할 것
+const PRICE = Number(process.env.WHENY_PRICE || 5900); // 한국어 5,900원 (2026-12-18 확정: 한국어 5,900원 / 영어 $4.90 / 일본어 ¥590 / 중국어 $4.90)
+const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 영어·중국어 $4.90 — 실청구는 Dodo 상품의 통화별 가격과 같아야 한다
 const GUMROAD_FREE = process.env.GUMROAD_FREE === "1"; // 긴급 개방 스위치: 1이면 해외도 라이선스 없이 무료
 // 무료 판정은 '화면 언어'가 아니라 '접속 국가'(Vercel x-vercel-ip-country)로 한다 — 언어만 한국어로 바꿔 무료로 보는 구멍 차단.
 //   헤더가 없을 때(로컬 개발 등)만 예전처럼 언어로 판단.
@@ -87,9 +87,9 @@ async function verifyPayment(paymentId, lang, country) {
       return { ok: false, code: 402, msg: ko ? "환불된 결제예요. 다시 결제해주세요." : "This payment was refunded — please purchase again." };
     return { ok: false, code: 402, msg: ko ? "결제가 아직 확인되지 않았어요. 결제를 마친 뒤 다시 열어주세요." : "We couldn’t confirm that payment. Please finish the payment and reopen this page." };
   }
-  // 2) 해외 접속인데 라이선스 키가 없음 → $4.90 잠금 (언어 무관. 단 국내 포트원 결제가 켜져 있고 결제건이 오면 3)에서 검증)
+  // 2) 해외 접속인데 결제 증표가 없음 → 잠금 (언어 무관. 단 국내 포트원 결제가 켜져 있고 결제건이 오면 3)에서 검증)
   if (!isKR(country, lang) && !GUMROAD_FREE && !(process.env.PORTONE_API_SECRET && paymentId))
-    return { ok: false, code: 402, msg: (!lang || lang === "ko") ? "해외 접속은 $4.90 결제 후 전체 리딩을 볼 수 있어요." : "A $4.90 unlock is required for the full reading." };
+    return { ok: false, code: 402, msg: ({ ko: "전체 리딩은 5,900원 결제 후 볼 수 있어요.", ja: "鑑定の全文は¥590のお支払い後にご覧いただけます。", zh: "支付 $4.90 后即可查看完整解读。" })[lang || "ko"] || "A $4.90 unlock is required for the full reading." };
   // 3) 국내: 포트원 V2 검증 (PORTONE_API_SECRET 없으면 무료 — 신규 MID 심사 전 무료 공개 유지)
   const secret = process.env.PORTONE_API_SECRET;
   if (!secret) {
@@ -765,7 +765,10 @@ function teaserChart(chart) { // 맛보기에 필요한 값만. 연도표·미�
 const BODY_WEAK = /(?:身体|体|からだ|カラダ)(?:が|は|も|の方が)?\s*(?:少し|やや|元々|もともと)?\s*弱|病弱|虚弱|身弱|身(?:が|は|も)\s*弱|身体(?:比较|较|有点|偏|很|也|本来就)*\s*弱|身子(?:比较|较|有点|偏|很)*弱|体质(?:比较|较|有点|偏|很)*弱|体弱|身弱|몸이\s*(?:좀\s*|조금\s*|원래\s*)?약|신약|\b(?:weak|frail|fragile|sickly)\s+(?:body|constitution|health|self|day\s*master)\b|\b(?:body|constitution|health)\s+(?:is|runs|isn['’]t)\s+(?:\w+\s+)?(?:weak|frail|fragile|strong)\b|\bphysically\s+(?:weak|frail)\b|\bweak\s+in\s+your\s+chart\b|\bchart\s+(?:runs|is)\s+(?:\w+\s+)?(?:weak|lean|thin)\b/i;
 const ENGINE_WORD = /等級|等级|规则引擎|規則引擎|ルールエンジン|규칙\s*엔진|등급|\brule\s+engine\b|\bgrade\s+(?:is\s+)?[-−+]?\d/i;
 const KNUM = "〇零一二三四五六七八九十";
+const LOCK_TALK = /ロック|有料版|課金|\bunlock(?:ed|ing|s)?\b|\bpaywall\b|解锁|解鎖|付费|잠금|🔒/i; // 잠금 안내는 화면이 맡는다 — 모델이 쓰면 지운다
+const HANGUL_SENT = /[\uAC00-\uD7A3]{2,}\s+[\uAC00-\uD7A3]/; // 외국어 글에 한국어가 두 낱말 이상 섞이면 한글만 빼도 문장이 깨지므로 문장째 버린다
 function badSentence(s, chart) {
+  if (LOCK_TALK.test(s)) return true;
   if (BODY_WEAK.test(s) || ENGINE_WORD.test(s)) return true;
   const by = birthYearOf(chart), now = thisYear(); if (!by) return false;
   const turns = pastTurns(chart), okY = new Set([now, by, ...turns.map((t) => t.y)]), okA = new Set([now - by, ...turns.map((t) => t.a)]);
@@ -786,7 +789,7 @@ function guardTeaser(text, lang, chart) {
     if (/^\s*#/.test(ln)) return line && ln.trim().replace(/^#+\s*/, "## ") === head && /\n$/.test(ln) ? ln + line + "\n\n" : ln;
     const nl = /\n$/.test(ln) ? "\n" : "", body = nl ? ln.slice(0, -1) : ln;
     const sents = body.match(/[^。！？!?.]*(?:[。！？!?]+|\.(?=[\s"'”’)\]]|$)|\.(?=\S))+["'”’」』）)]*\s*|[^。！？!?.]+$/g) || [body];
-    return sents.filter((x) => !badSentence(x, chart)).join("") + nl;
+    return sents.filter((x) => !badSentence(x, chart) && !(lang && lang !== "ko" && HANGUL_SENT.test(x))).join("") + nl;
   }).join("");
 }
 // 유료 풀이·상담: '연도(나이)'가 붙어 나오는 곳만 계산값으로 바로잡는다(만 나이 표기 1살 차이는 그대로 둔다)
@@ -824,8 +827,8 @@ ${(TEASER_SECS[lang] || TEASER_SECS.en).map((s) => '  ## ' + s).join('\n')}
 - 셋째 항목: 올해의 큰 주제 하나만. 특정 월·골든타임·결혼/재물 시점은 쓰지 마라.
 - ⛔ 올해(${thisYear()}년)보다 뒤의 연도는 절대 쓰지 마라(예: ${thisYear() + 2}, ${thisYear() + 4} 금지). '몇 살에', '다음 대운' 처럼 미래 시점을 가리키는 나이·대운도 금지. 연도는 과거와 올해만.
 ${STRENGTH_RULE}
-- 마지막 줄은 잠금 안내 한 문장: 잠금을 풀면 '몇 년 몇 월'인지 나온다는 뜻을 그 언어로.
-${FACT_RULE}
+- 잠금·결제·유료·해제 안내는 쓰지 마라(화면에 이미 있다). 셋째 항목의 내용으로 끝내라.
+${lang === 'ja' ? '- 文体は最初から最後まで「です・ます」で統一する。「だ・である」や体言止めを混ぜない。\n' : ''}${FACT_RULE}
 ${HAESEOK_RULE}
 ${CONSISTENCY_RULE}
 ${lang !== 'ko' ? NO_HANGUL_RULE : ''}
@@ -873,8 +876,7 @@ export default async function handler(req, res) {
       freeKR: FREE_KR_ON && !process.env.PORTONE_API_SECRET && isKR(String(req.headers["x-vercel-ip-country"] || "").toUpperCase(), "ko"),
       gumroad: { productId: GUMROAD_PRODUCT_ID },
       checkout: {
-        provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "gumroad",
-        gumroad: process.env.GUMROAD_CHECKOUT_URL || "https://choopermarket.gumroad.com/l/wheny",
+        provider: process.env.LEMON_CHECKOUT_URL ? "lemonsqueezy" : "dodo",
         lemonsqueezy: process.env.LEMON_CHECKOUT_URL || "",
         // 결제벽 설문 "비싸요" 반응용 할인코드 — Gumroad에서 코드 만든 뒤 env WHENY_DISCOUNT_CODE / WHENY_DISCOUNT_PCT(숫자) 넣으면 노출
         discount: { code: process.env.WHENY_DISCOUNT_CODE || "", pct: String(process.env.WHENY_DISCOUNT_PCT || "").replace(/[^0-9]/g, "") },

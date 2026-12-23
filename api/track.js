@@ -25,22 +25,28 @@ export default async function handler(req, res) {
       const field = [e, clean(b.l, 2), clean(b.s, 20), country, x].join("|");
       await cmd(["HINCRBY", "wheny:ev:" + day, field, "1"]);
       await cmd(["EXPIRE", "wheny:ev:" + day, String(180 * 86400)]);
+      const ab = b.ab === "a" || b.ab === "b" ? b.ab : ""; // 반반 테스트: 기존 통계는 그대로 두고 따로 센다
+      if (ab) {
+        await cmd(["HINCRBY", "wheny:ab:" + day, [ab, e, clean(b.l, 2), clean(b.s, 20)].join("|"), "1"]);
+        await cmd(["EXPIRE", "wheny:ab:" + day, String(180 * 86400)]);
+      }
       return res.status(204).end();
     }
     // GET ?days=7&key=… → 날짜별 집계 (Vercel env WHENY_STATS_KEY 와 같은 key 필요 — 아무나 통계 못 보게)
     const SK = process.env.WHENY_STATS_KEY;
     if (!SK || String((req.query && req.query.key) || "") !== SK) return res.status(403).json({ ok: false, error: "forbidden" });
     const days = Math.max(1, Math.min(60, parseInt((req.query && req.query.days) || "7", 10) || 7));
+    const pre = (req.query && req.query.ab) ? "wheny:ab:" : "wheny:ev:"; // &ab=1 이면 반반 테스트 집계
     const out = {};
     for (let i = 0; i < days; i++) {
       const d = new Date(Date.now() + 9 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
-      const r = await cmd(["HGETALL", "wheny:ev:" + d]);
+      const r = await cmd(["HGETALL", pre + d]);
       const arr = r.result || [];
       const m = {};
       for (let j = 0; j < arr.length; j += 2) m[arr[j]] = parseInt(arr[j + 1], 10) || 0;
       out[d] = m;
     }
-    return res.status(200).json({ ok: true, fields: "event|lang|source|country|extra", days: out });
+    return res.status(200).json({ ok: true, fields: pre === "wheny:ab:" ? "variant|event|lang|source" : "event|lang|source|country|extra", days: out });
   } catch (err) {
     return res.status(200).json({ ok: false, error: String(err).slice(0, 100) });
   }
