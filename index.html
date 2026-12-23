@@ -1724,7 +1724,7 @@ function restoreAccess(){try{const a=JSON.parse(localStorage.getItem(ACCESS_KEY)
 function payNote(){
   if(payProviderId()==='portone')return ''; // 국내 원화(PortOne) — 결제창이 원화·한국어라 안내 불필요
   if(payProviderId()==='dodo'){
-    const d={ko:'Dodo Payments 안전 결제창에서 카드·Apple Pay·Google Pay로 결제해요. 결제가 끝나면 자동으로 돌아와 잠금이 풀려요.',en:'Secure checkout by Dodo Payments — card, Apple Pay or Google Pay. You come back here automatically and the reading unlocks.',ja:'Dodo Paymentsの安全な決済画面でカード・Apple Pay・Google Payでお支払いください。決済後は自動で戻り、ロックが解除されます。',zh:'在 Dodo Payments 安全收银台用银行卡、Apple Pay 或 Google Pay 付款，完成后自动返回并解锁。'}[LANG]||'Secure checkout by Dodo Payments — card, Apple Pay or Google Pay. You come back here automatically and the reading unlocks.';
+    const d={ko:'Dodo Payments 안전 결제창에서 카드·Apple Pay·Link로 결제해요. 결제가 끝나면 자동으로 돌아와 잠금이 풀려요.',en:'Secure checkout by Dodo Payments — card, Apple Pay or Link. You come back here automatically and the reading unlocks.',ja:'Dodo Paymentsの安全な決済画面でカード・Apple Pay・Linkでお支払いください。決済後は自動で戻り、ロックが解除されます。',zh:'在 Dodo Payments 安全收银台用银行卡、Apple Pay 或 Link 付款，完成后自动返回并解锁。'}[LANG]||'Secure checkout by Dodo Payments — card, Apple Pay or Link. You come back here automatically and the reading unlocks.';
     return `<div class="lc-pay-note">${d}</div>`;
   }
   return '';
@@ -2075,7 +2075,7 @@ function payBadgesHTML(){try{
   if(k==='portone')inner=`<span class="w">💳 ${P.card}</span><em>PortOne</em>`;
   else if(k==='gumroad')inner=`<span class="w">VISA</span><span class="w">Mastercard</span><span>PayPal</span><em>Gumroad</em>`;
   else if(k==='lemonsqueezy')inner=`<span class="w">VISA</span><span class="w">Mastercard</span><span>PayPal</span><em>Lemon</em>`;
-  else inner=`<span class="w">Apple&nbsp;Pay</span><span class="w">G&nbsp;Pay</span><span>VISA</span><span>Mastercard</span><em>Dodo</em>`;
+  else inner=`<span class="w">Apple&nbsp;Pay</span><span class="w">VISA</span><span class="w">Mastercard</span><span>Link</span><em>Dodo</em>`;
   return `<div class="lc-payb" aria-label="${P.badges}">${inner}</div>`;
 }catch(e){return '';}}
 function lockCTA(){
@@ -4466,7 +4466,7 @@ const BIZ={regNo:'310-86-01763',eatNoKo:'제 2024-부산해운대-0897 호',eatN
 function payMethodText(s){
   const p=payProviderId();
   if(p==='portone')return '결제수단: 신용·체크카드 등 (전자결제대행 PortOne · 5,900원)';
-  return ({ko:'결제수단: 신용·체크카드 · Apple Pay · Google Pay (Dodo Payments 안전 결제 · 5,900원 부가세 포함)',en:'Payment: card, Apple Pay or Google Pay via Dodo Payments (secure checkout, $4.90)',ja:'決済手段: クレジットカード・Apple Pay・Google Pay（Dodo Payments 安全決済 · ¥590）',zh:'支付方式: 信用卡·Apple Pay·Google Pay（Dodo Payments 安全结算 · $4.90）'})[LANG]||'Payment: card, Apple Pay or Google Pay via Dodo Payments (secure checkout, $4.90)';
+  return ({ko:'결제수단: 신용·체크카드 · Apple Pay · Link (Dodo Payments 안전 결제 · 5,900원 부가세 포함)',en:'Payment: card, Apple Pay or Link via Dodo Payments (secure checkout, $4.90)',ja:'決済手段: クレジットカード・Apple Pay・Link（Dodo Payments 安全決済 · ¥590）',zh:'支付方式: 信用卡·Apple Pay·Link（Dodo Payments 安全结算 · $4.90）'})[LANG]||'Payment: card, Apple Pay or Link via Dodo Payments (secure checkout, $4.90)';
 }
 function renderStatic(){
   const s=STATIC_I18N[LANG]||STATIC_I18N.en||STATIC_I18N.ko;
