@@ -1878,7 +1878,7 @@ async function verifyDodoPayment(pid){
 async function fetchDodoSession(){
   // 결제창 언어를 화면 언어로 고정하려면 서버에서 체크아웃 세션을 만들어야 한다(정적 링크는 언어 강제 불가)
   try{
-    const r=await fetch('/api/dodo-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:LANG})});
+    const r=await fetch('/api/dodo-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:LANG,sid:(window.rvSid?window.rvSid():'')})});
     if(!r.ok)return '';
     const d=await r.json();
     return (d&&d.checkout_url)||'';

@@ -15,7 +15,7 @@
 //     이벤트가 옵니다. 등록 전에도 /api/dodo-verify 로 고객 셀프 복구는 그대로 동작합니다.
 //
 // 저장소: Upstash Redis REST (UPSTASH_REDIS_REST_* 또는 Vercel KV_REST_API_*)
-//   key = wheny:pay:<payment_id>  (JSON: payment_id/email/amount/currency/lang/created_at/event)
+//   key = wheny:pay:<payment_id>  (JSON: payment_id/email/amount/currency/lang/sid/created_at/event)
 //   키가 없으면 기록 없이 200을 돌려준다(웹훅 재시도 폭주 방지). 결제 자체엔 영향 없음.
 //
 // 환경변수: DODO_API_KEY(재검증, 필수) · UPSTASH_REDIS_REST_URL/TOKEN(선택) · DODO_WEBHOOK_SECRET(선택)
@@ -84,6 +84,9 @@ export default async function handler(req, res) {
     event: type || "payment.succeeded",
     at: Date.now(),
   };
+  // 브라우저별 sid(후기 wheny:reviews 와 맞춤용) — Dodo 재검증 응답의 metadata.sid만 신뢰한다. 빈 값은 저장하지 않는다.
+  const sid = String((v && v.sid) || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  if (sid) rec.sid = sid;
   const stored = await kv(["SET", "wheny:pay:" + pid, JSON.stringify(rec), "EX", KEEP_SEC]);
   res.status(200).json({ ok: true, stored: stored !== null, payment_id: pid });
 }

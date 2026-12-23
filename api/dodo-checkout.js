@@ -32,6 +32,9 @@ export default async function handler(req, res) {
   const body = readBody(req);
   const raw = String(body.lang || "en").toLowerCase().slice(0, 2);
   const lang = LANGS.includes(raw) ? raw : "en";
+  // 브라우저별 무작위 id(localStorage.wheny_sid) — 후기(wheny:reviews)와 결제를 잇는 용도. 개인정보 아님.
+  // review.js와 같은 정리 규칙: 영숫자만, 최대 24자, 빈 값은 metadata에 넣지 않는다.
+  const sid = String(body.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
 
   const payload = {
     product_cart: [{ product_id: DODO_PRODUCT_ID, quantity: 1 }],
@@ -41,7 +44,7 @@ export default async function handler(req, res) {
     // 결제창에서 뒤로/취소해도 우리 사이트로 돌아오게(기존엔 뒤로가기 버튼 자체가 없었다)
     cancel_url: `https://wheny.vercel.app/${lang}?dodo_payment=cancel`,
     billing_currency: CURRENCY[lang] || "USD",
-    metadata: { lang, src: "wheny-" + lang },
+    metadata: Object.assign({ lang, src: "wheny-" + lang }, sid ? { sid } : {}),
     customization: { force_language: lang, theme: "dark", show_order_details: true },
     // 결제 완료 후 Dodo의 '결제 완료' 화면을 건너뛰고 곧바로 우리 사이트로 복귀
     // (그 화면에서 탭을 닫으면 잠금이 안 풀리던 '돈 냈는데 안 열린다' 경로 제거)

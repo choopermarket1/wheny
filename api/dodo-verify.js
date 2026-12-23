@@ -28,5 +28,7 @@ export default async function handler(req, res) {
     res.status(503).json({ valid: false, reason: "unavailable" });
     return;
   }
-  res.status(200).json(v);
+  // sid는 서버(웹훅 → wheny:pay 기록)에서만 쓰므로 클라이언트 응답에는 내보내지 않는다.
+  const { sid: _sid, ...pub } = v;
+  res.status(200).json(pub);
 }

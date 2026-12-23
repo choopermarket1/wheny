@@ -35,7 +35,7 @@ async function kvPayment(id) {
     if (!rec || !rec.payment_id) return null;
     const amt = Number(rec.amount) || 0;
     if (amt <= 0 && freeExpired(rec.created_at)) return { valid: false, reason: "expired" };
-    return { valid: true, reason: "ok", email: rec.email || "", amount: amt || (amt <= 0 ? 0 : 1), currency: rec.currency || "", product: "", via: "kv", free: amt <= 0 };
+    return { valid: true, reason: "ok", email: rec.email || "", amount: amt || (amt <= 0 ? 0 : 1), currency: rec.currency || "", product: "", via: "kv", free: amt <= 0, sid: String(rec.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24) };
   } catch (_) { return null; }
 }
 
@@ -101,7 +101,7 @@ export async function verifyDodoPayment(paymentId) {
       else if (products.length && !products.includes(DODO_PRODUCT_ID)) res = { valid: false, reason: "other_product" };
       else if (amount <= 0 && !discounted) res = { valid: false, reason: "unpaid", status };
       else if (amount <= 0 && freeExpired(p && p.created_at)) res = { valid: false, reason: "expired" };
-      else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "", free: amount <= 0 };
+      else res = { valid: true, reason: "ok", email, amount, currency, product: products[0] || "", free: amount <= 0, sid: String((p && p.metadata && p.metadata.sid) || "").replace(/[^a-z0-9]/gi, "").slice(0, 24) };
     }
   } catch (e) {
     const kv = await kvPayment(id); // 네트워크 오류 → 웹훅 기록으로 확인(캐시는 하지 않는다)
