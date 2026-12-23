@@ -93,7 +93,12 @@
   .tagsub{color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
   /* 영문 히어로 부제 — 광고 문구와 이어지는 한 줄(한국어·일본어·중국어 화면에는 없음) */
   .hero-sub{color:#d6cfbe;font-size:13px;line-height:1.55;margin:9px auto 0;max-width:330px;word-break:keep-all;padding:0 4px}
-  /* ── 첫 화면 결과 예시(샘플) 카드 — 폼보다 먼저 "내가 뭘 받는지"를 보여준다(광고 유입 96%가 폼 앞에서 이탈) ── */
+  /* 첫 화면 신뢰 한 줄(후기 캐러셀은 폼 아래로 옮기고, 위에는 한 줄만) */
+  .proofline{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 10px;font-size:11.5px;line-height:1.45;color:#cfc9bb;min-width:0}
+  .proofline .pl-st{color:#f6cf72;font-size:11px;letter-spacing:.06em;white-space:nowrap;flex:none}
+  .proofline q{quotes:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px;font-weight:600;min-width:0}
+  .proofline .pl-n{color:#8f897b;white-space:nowrap;font-size:11px;flex:none}
+  /* ── 첫 화면 후기 캐러셀 — 입력폼 '아래'로 이동했다(예전엔 폼 위 390px를 차지해 첫 화면에서 폼이 밀렸다) ── */
   /* 첫 화면 후기: 가로로 끊김 없이 흐른다. 4개 이상이면 두 줄이 서로 반대로 흐른다 */
   .trv{margin:14px 0 12px;overflow:hidden;min-width:0}
   .trv-h{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold);text-align:center;margin-bottom:9px}
@@ -195,7 +200,7 @@
   @media(max-width:400px){.locktop{flex-direction:column;align-items:stretch}.locktop .lt-b{width:100%}}
   /* 결과를 보는 중에는 홈 소개·가격표·입력폼을 다시 보여주지 않는다(중복 화면 제거). 후기 칸은 결과를 본 뒤에 써야 하므로 남긴다 */
   body.has-result #form,body.has-result #onboard,body.has-result #astraBadge,body.has-result #whyw,
-  body.has-result #pricing,body.has-result #disclaimer,
+  body.has-result #pricing,body.has-result #disclaimer,body.has-result #proof,body.has-result #sampleCard,
   body.has-result #wxShelf,body.has-result #wxPv{display:none!important}
   body.has-result .restore-banner{display:none!important}
   body.has-result{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -260,6 +265,32 @@
   .lockcard-teaser .lk-fade{position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 6%,var(--card)) 88%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:var(--gold2)}
   .lockcard-teaser .lk-fade .ic svg{width:18px;height:18px}
   .lockcard-trust{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:12px;font-weight:600;color:var(--green,#8fbf86)}
+  /* ── 결제벽 전환 강화(2): 잠긴 결과 미리보기(peek) · 1회 결제 안내 · 결제수단 배지 ── */
+  .lcp{position:relative;margin:2px 0 14px;padding:11px 12px 0;text-align:left;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:13px;background:linear-gradient(180deg,rgba(201,169,97,.10),rgba(255,255,255,.015));overflow:hidden}
+  .lcp-h{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .lcp-h b{font:inherit;letter-spacing:.04em;text-transform:none;color:#8f897b;font-weight:700}
+  .lcp-card{padding:9px 10px 10px;border:1px solid rgba(201,169,97,.18);border-radius:10px;background:rgba(0,0,0,.30)}
+  .lcp-blur{filter:blur(2.2px);opacity:.9;user-select:none;pointer-events:none}
+  .lcp-nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .lcp-hz{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;color:#fff1cc;letter-spacing:.08em}
+  .lcp-ro{font-size:11px;color:var(--gold2);letter-spacing:.14em}
+  .lcp-el{margin-left:auto;font-size:10px;color:#a8a296;white-space:nowrap}
+  .lcp-g{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:9px}
+  .lcp-g i{display:block;height:24px;border-radius:3px;background:rgba(201,169,97,.16)}
+  .lcp-g i.on{background:linear-gradient(180deg,#e7d3a1,#c9a961)}
+  .lcp-g i.hot{background:#c0705f}
+  .lcp-lb{display:flex;justify-content:space-between;margin-top:3px;font-size:9px;color:#8f897b;letter-spacing:.02em}
+  .lcp-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;font-size:11px;color:#cfc9bb}
+  .lcp-r b{color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .lcp-fade{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin:-8px -12px 0;padding:24px 0 9px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 10%,var(--card)) 66%);color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.02em}
+  .lcp-fade .ic svg{width:14px;height:14px}
+  .lc-once{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:800;line-height:1.45;color:#8fbf86;text-align:center}
+  .lc-payb{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:0 0 11px}
+  .lc-payb span{display:inline-flex;align-items:center;gap:4px;min-height:23px;padding:3px 8px;border:1px solid rgba(255,255,255,.16);border-radius:6px;background:rgba(255,255,255,.06);color:#e8e2d4;font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1}
+  .lc-payb span.w{background:#fff;color:#111;border-color:#fff}
+  .lc-payb em{font-style:normal;font-size:10.5px;color:#8f897b;font-weight:700;letter-spacing:.02em}
+  .lc-sv{margin:12px 0 0}
+  .lc-sv+.wt-sv{margin-top:6px;border-color:rgba(201,169,97,.45)}
   .leap{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--paperdim)}
   .leap input{width:auto}
   .lbl-t{font-family:"Noto Serif KR",serif;font-size:15px;color:var(--paper);margin:22px 0 10px;font-weight:700}
@@ -823,6 +854,27 @@
   .wt-modal .wt-lv{font-size:15px;font-weight:800;color:#e7d3a1;line-height:1.5;margin:0 28px 10px 0}
   .wt-modal .wt-a button{padding:9px 14px;font-size:13.5px}.wt-modal .wt-priv{margin-top:10px}
   .wt-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#8b8577;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+  /* ── 첫 화면 압축(모바일) — 스타일시트 맨 끝(기본 규칙을 확실히 덮도록) — 히어로를 짧게 줄여 후킹 문구와 생년월일 입력이 스크롤 없이 한 화면에 들어오게 한다.
+     0~5초 이탈 75%(US)·57%(JP) 대응: 문구는 줄이고 폼은 위로 올린다. (아래 430px 규칙보다 뒤에 있어 우선 적용) */
+  @media(max-width:560px){
+    header{padding:6px 0 2px}
+    .mun{width:26px;height:26px;margin-bottom:5px}
+    .brand{font-size:36px}
+    .brand::after{bottom:-7px;width:46%}
+    .tagline{font-size:15.5px;line-height:1.32;margin:11px auto 2px;max-width:340px}
+    .hero-sub{font-size:12px;line-height:1.45;margin:6px auto 0;max-width:318px}
+    .tagsub{font-size:9px;letter-spacing:.12em}
+    .kf-kick{margin:9px 0 -6px;font-size:9px;letter-spacing:2px;padding:4px 9px;gap:6px}
+    .kf-kick i{font-size:9px}
+    #astraBadge .astra{padding:9px 12px;margin-bottom:8px}
+    .card{padding:18px 16px;border-radius:18px}
+    .seg{padding:3px;margin-bottom:4px}.seg button{padding:9px;font-size:14px}
+    button.go{margin-top:14px;padding:15px}
+    .priceline{margin-top:9px}.form-note{margin-top:8px}
+    #sampleCard{margin-top:14px}
+    .pickline{margin:15px 0 10px}
+    .t{flex:0 0 37%;max-width:158px}
+  }
 .pf-list{list-style:none;margin:16px 0 0;padding:0 0 0 16px;border-left:1px solid rgba(201,169,97,.28)}
 .pf-row{position:relative;padding:0 0 20px}.pf-row:last-child{padding-bottom:4px}
 .pf-row::before{content:"";position:absolute;left:-21px;top:7px;width:9px;height:9px;border-radius:50%;background:#c9a961}
@@ -882,8 +934,8 @@
     var box=document.createElement('div');box.className='wt-fb';
     box.innerHTML='<div class="wt-q">'+(v==='other'?L.lv:L.more)+'</div><textarea maxlength="300" placeholder="'+L.otherph+'"></textarea><div class="wt-fbrow"><span class="wt-priv">'+L.priv+'</span><button type="button" class="wt-skip">'+L.skip+'</button><button type="button" class="wt-send">'+L.send+'</button></div>';
     var ta=box.querySelector('textarea'),done=function(sent){if(sent){box.innerHTML='<div class="wt-q">'+L.thx+'</div>';}else{box.remove();}if(onDone)onDone(sent);};
-    box.querySelector('.wt-send').addEventListener('click',function(){var t=(ta.value||'').trim();if(v==='other'&&t.length<2){ta.focus();return;}window.sendFeedback(v,t,stage);done(true);});
-    box.querySelector('.wt-skip').addEventListener('click',function(){if(v&&v!=='other')window.sendFeedback(v,'',stage);done(false);});
+    box.querySelector('.wt-send').addEventListener('click',function(){var t=(ta.value||'').trim();if(v==='other'&&t.length<2){ta.focus();return;}window.sendFeedback(v==='other'?'other':'',t,stage);done(true);}); // 객관식 선택은 누른 순간 이미 저장 → 여기는 한 줄만
+    box.querySelector('.wt-skip').addEventListener('click',function(){done(false);}); // 선택값은 탭 시점에 저장됨(빈 기록을 또 보내지 않는다)
     d.appendChild(box);setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},50);
   }
   /* 결제벽 설문 답별 반응: 비싸요→할인코드(env에 있을 때만) / 못 믿겠어요→환불 보장 / 충분→잠긴 내용 안내 / 나중에→저장 안내 */
@@ -911,10 +963,40 @@
     /* 언어를 바꿨을 때 아직 누르지 않은 설문 문구도 함께 바꿔주기 위해 기록해 둔다 */
     (window._SVQ=window._SVQ||[]).push({id:id,qk:qk,ak:ak,vals:vals,node:d});
     d.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent(ev,{x:v});d.dataset.answered='1';try{localStorage.setItem('wt:sv:'+D+':ans','1');}catch(e2){}
+      /* 이탈 이유는 '누른 순간' 바로 저장 — 한 줄 입력 없이 닫아도 이유가 남는다(수집 0의 원인 제거) */
+      if(ev==='exit_why'){try{window.sendFeedback(v,'',id==='wtForm'?'form':'paywall');}catch(e3){}}
       var r=react?react(v):'';d.innerHTML='<div class="wt-q">'+L.thx+'</div>'+(r?'<div class="wt-r">'+r+'</div>':'');
       if(ev==='exit_why')fbBox(d,L,v,id==='wtForm'?'form':'paywall',function(sent){if(!r&&!sent)setTimeout(function(){d.remove();},300);});
       else if(!r)setTimeout(function(){d.remove();},1500);});
     if(append)host.appendChild(d);else host.insertAdjacentElement('afterend',d);
+  }catch(e){}}
+  /* ── 결제벽 설문: '화면에 실제로 보인 순간'부터 시간을 재고, 설문도 잠금 카드 안에 띄운다 ──
+     기존: 결제벽이 DOM에 생긴 지 20초 뒤 카드 '아래'에 붙여서 화면 밖에 있었고(수집 0), 백버튼 가드는 결과가 그려질 때 걸려 결제벽을 보기 전에 이탈 모달이 떴다. */
+  var payIn=0,PAYQ=false,payObs=null,payLc=null;
+  function paySurvey(){try{
+    if(PAYQ)return;if(STAGE==='checkout'||STAGE==='paid')return;
+    var lc=document.querySelector('.lockcard');if(!lc)return;
+    PAYQ=true;var m=document.createElement('div');m.className='lc-sv';
+    var tr=lc.querySelector('.lockcard-trust');
+    if(tr&&tr.parentNode)tr.parentNode.insertBefore(m,tr);else lc.appendChild(m);
+    survey('wtPay','q2','a2',V2,'exit_why',m,false,payReact);
+  }catch(e){}}
+  /* 결제벽이 실제로 화면에 보인 순간(PV=paywall_view)에서만 호출한다 — 보기 전 이탈을 가두지 않게 */
+  function armGuard(){
+    if(!PUSHED&&STAGE!=='paid'){try{history.pushState({wtGuard:1},'');PUSHED=true;}catch(e){}}
+    if(FROMCO){FROMCO=false;setTimeout(function(){exitModal('checkout_back');},1200);}
+  }
+  function armPay(lc){try{
+    payLc=lc;
+    if(!('IntersectionObserver' in window)){armGuard();payIn=payIn||Date.now();return;}
+    if(payObs){try{payObs.disconnect();}catch(e){}}
+    payObs=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!payIn)payIn=Date.now();}
+      else if(payIn){var dw=Date.now()-payIn;payIn=0;
+        /* 결제벽을 4초 이상 보다가 화면에서 벗어나면(스크롤 이탈) 1탭 설문을 한 번 띄운다 */
+        if(dw>4e3&&!PAYQ&&STAGE!=='checkout'&&STAGE!=='paid')exitModal('paywall_scroll');}
+    });},{threshold:.3});
+    payObs.observe(lc);
   }catch(e){}}
   /* 떠나려는 순간(뒤로가기) / 결제창에서 돌아온 순간: 이유 1탭 + 자유 입력 모달. 브라우저당 하루 1회, 인라인 설문에 이미 답했으면 생략 */
   var PUSHED=false,FROMCO=false;try{var rh=new URL(document.referrer).hostname;FROMCO=/dodopayments|gumroad|lemonsqueezy|portone|tosspayments/.test(rh)&&!/payment_id|gumroad_key|paymentId/.test(location.search);}catch(e){}
@@ -925,6 +1007,7 @@
     m.innerHTML='<div class="wt-sv" role="dialog" aria-modal="true"><button type="button" class="wt-x" aria-label="close">×</button><div class="wt-lv">'+L.lv+'</div><div class="wt-q">'+L[qk]+'</div><div class="wt-a">'+L[ak].map(function(a,i){return '<button type="button" data-v="'+vals[i]+'">'+a+'</button>';}).join('')+'</div><div class="wt-priv">'+L.priv+'</div></div>';
     var close=function(){m.remove();};m.querySelector('.wt-x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close();});
     m.querySelector('.wt-sv').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');trackEvent('exit_why',{x:stage+'.'+v});
+      try{window.sendFeedback(v,'',stage);}catch(e3){} /* 모달도 누른 순간 저장 */
       var d=m.querySelector('.wt-sv');d.innerHTML='<button type="button" class="wt-x" aria-label="close">×</button><div class="wt-q">'+L.thx+'</div>';d.querySelector('.wt-x').addEventListener('click',close);
       fbBox(d,L,v,stage,function(){setTimeout(close,900);});});
     document.body.appendChild(m);
@@ -951,18 +1034,18 @@
     /* 결과·결제벽 감지 + 설문 타이밍 */
     var PV=false,PT=null,PIN=new Set(),PW=new WeakSet(),PO=('IntersectionObserver'in window)?new IntersectionObserver(function(es){
       es.forEach(function(e){var on=e.isIntersecting&&(e.intersectionRatio>=.5||e.intersectionRect.height>=innerHeight*.4);if(on)PIN.add(e.target);else PIN.delete(e.target);});
-      if(PIN.size&&!PT&&!PV)PT=setTimeout(function(){PT=null;PIN.forEach(function(x){if(!x.isConnected)PIN.delete(x);});if(PIN.size&&!PV&&document.visibilityState==='visible'){PV=true;trackEvent('paywall_view');}},1000);
+      if(PIN.size&&!PT&&!PV)PT=setTimeout(function(){PT=null;PIN.forEach(function(x){if(!x.isConnected)PIN.delete(x);});if(PIN.size&&!PV&&document.visibilityState==='visible'){PV=true;trackEvent('paywall_view');armGuard();}},1000);
       if(!PIN.size&&PT){clearTimeout(PT);PT=null;}
     },{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]}):null;
     function watchPay(){if(!PO||PV)return;document.querySelectorAll('.lockcard,.locktop').forEach(function(x){if(!PW.has(x)){PW.add(x);PO.observe(x);}});}
-    var n=0,seenR=0,seenP=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
+    var n=0,seenR=0,t=setInterval(function(){var r=document.getElementById('result'),lc=document.querySelector('.lockcard');
       if(r&&r.children.length){trackEvent('result_view');if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}}if(!seenR)seenR=Date.now();}
+      if(lc&&lc!==payLc)armPay(lc); /* 카드가 다시 그려져도 관찰을 이어간다 */
       watchPay();
-      if(lc){if(!seenP){seenP=Date.now();if(STAGE!=='paid'){try{history.pushState({wtGuard:1},'');PUSHED=true;}catch(e){}if(FROMCO){FROMCO=false;setTimeout(function(){exitModal('checkout_back');},1200);}}}}
+      /* 결제벽이 화면에 6초 이상 머물면 1탭 설문을 잠금 카드 안(버튼 아래)에 띄운다 */
+      if(payIn&&!PAYQ&&Date.now()-payIn>6e3&&STAGE!=='checkout'&&STAGE!=='paid')paySurvey();
       /* 결과 본 지 10초: 맞았나요? */
       if(seenR&&Date.now()-seenR>1e4&&r&&r.children.length)survey('wtFit','q3','a3',V3,'result_fit',r,true);
-      /* 결제벽 본 지 20초, 결제창 안 열었으면: 안 산 이유 */
-      if(seenP&&Date.now()-seenP>2e4&&lc&&STAGE!=='checkout'&&STAGE!=='paid')survey('wtPay','q2','a2',V2,'exit_why',lc,false,payReact);
       if(typeof updateCta==='function'){try{updateCta();}catch(e){}} // 결과/잠금 상태가 바뀌면 하단 고정 CTA도 따라온다
       /* 30초 지나도 입력 시작 안 함: 뭐가 걸렸어요? */
       if(!FS&&!seenR&&Date.now()-T0>3e4)survey('wtForm','q1','a1',V1,'exit_why',document.getElementById('form'),false,formReact);
@@ -1009,8 +1092,8 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
   <!-- 틱톡(@wheny.owl) 유입 배지 — ?ref=tiktok 일 때만 한 줄 -->
   <div id="astraBadge"></div>
 
-  <!-- 결과 예시 카드: H1 아래·입력폼 위. "생년월일부터 넣어라"보다 "이런 걸 받는다"를 먼저 보여준다(applyLang이 언어별로 채움) -->
-  <div id="sampleCard"></div>
+  <!-- 첫 화면: 후기 캐러셀은 폼 아래로 내리고(입력을 가리지 않게) 여기엔 별점 한 줄만 -->
+  <div id="proof" class="proofline" hidden></div>
 
   <!-- 사주가 처음인 해외 유저용 안내 — 접힌 상태 1줄(필요할 때만 펼침). 첫 화면의 CTA를 가리지 않게 입력카드 뒤로 옮겼다 -->
 
@@ -1116,6 +1199,9 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
       </select>
     </details>
   </div>
+
+  <!-- 후기 캐러셀 — 폼 아래로 이동(첫 화면은 후킹 문구+생년월일 입력에 집중) -->
+  <div id="sampleCard"></div>
 
   <div id="onboard"></div>
 
@@ -1946,6 +2032,53 @@ function redoForm(){
   const f=document.getElementById('form');
   if(f)try{f.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){f.scrollIntoView();}
 }
+/* ===== 결제벽 전환 강화(2) =====
+   (a) 1회 결제·구독 아님 안심 문구  (b) 결제수단 배지(실제 지원 수단만)  (c) 잠긴 결과 미리보기(peek)
+   ⚠ 미리보기의 이름·날짜는 '예시' 문구로만 쓰고 실제 값처럼 보이지 않게 흐리게 처리한다 */
+const LOCKP_L={
+  ko:{once:'1회 결제 · 구독 아님 · 자동결제 없음',badges:'결제수단',card:'카드',pay:'Pay',
+    peek:'유료 리포트 예시',peekSub:'잠금 해제 후',locked:'잠금을 열면 내 결과가 이렇게 나와요',
+    name:'서윤',ro:'瑞潤 · SEO-YUN',el:'수(水) 보강',
+    love:'연애·재물이 풀리는 달',money:'직장·이동 타이밍',val1:'2027. 04',val2:'2026. 11'},
+  en:{once:'One-time payment · no subscription · no auto-renewal',badges:'Pay with',card:'Card',pay:'',
+    peek:'Your paid report',peekSub:'sample · behind the lock',locked:'Unlock to see yours like this',
+    name:'瑞潤',ro:'Seo-yun',el:'Water 水',
+    love:'Love & money — best month',money:'Career / move timing',val1:'2027.04',val2:'2026.11'},
+  ja:{once:'1回払い · サブスクなし · 自動更新なし',badges:'お支払い方法',card:'カード',pay:'',
+    peek:'有料鑑定書の例',peekSub:'ロック解除後',locked:'ロックを開くと、こんな結果が出ます',
+    name:'ソユン',ro:'瑞潤',el:'水を補う',
+    love:'恋愛・お金が動く月',money:'仕事・引越しの時期',val1:'2027. 04',val2:'2026. 11'},
+  zh:{once:'一次付费 · 无订阅 · 不自动续费',badges:'支付方式',card:'银行卡',pay:'',
+    peek:'付费报告示例',peekSub:'解锁后',locked:'解锁后你的结果长这样',
+    name:'瑞潤',ro:'Seo-yun',el:'补水 水',
+    love:'爱情·财运最好的月份',money:'事业·搬迁时机',val1:'2027.04',val2:'2026.11'}
+};
+function lockpL(){return LOCKP_L[LANG]||LOCKP_L.en;}
+function peekCardHTML(){try{
+  const P=lockpL();
+  /* 12개월 타이밍 막대 — 값은 예시(흐리게 처리해 실제 값으로 오해되지 않게) */
+  const bars=[0,0,1,0,2,0,0,1,0,0,1,0].map(v=>`<i class="${v===1?'on':v===2?'hot':''}"></i>`).join('');
+  const mon=['J','F','M','A','M','J','J','A','S','O','N','D'].map(m=>`<span>${m}</span>`).join('');
+  return `<div class="lcp">
+    <div class="lcp-h"><span>${P.peek}</span> <b>· ${P.peekSub}</b></div>
+    <div class="lcp-card">
+      <div class="lcp-nm lcp-blur"><span class="lcp-hz">${P.name}</span><span class="lcp-ro">${P.ro}</span><span class="lcp-el">${P.el}</span></div>
+      <div class="lcp-g">${bars}</div><div class="lcp-lb">${mon}</div>
+      <div class="lcp-r"><span>${P.love}</span><b class="lcp-blur">${P.val1}</b></div>
+      <div class="lcp-r"><span>${P.money}</span><b class="lcp-blur">${P.val2}</b></div>
+    </div>
+    <div class="lcp-fade">${IC.lock||''}<span>${P.locked}</span></div>
+  </div>`;
+}catch(e){return '';}}
+function payBadgesHTML(){try{
+  const P=lockpL(),k=payProviderId();
+  let inner;
+  if(k==='portone')inner=`<span class="w">💳 ${P.card}</span><em>PortOne</em>`;
+  else if(k==='gumroad')inner=`<span class="w">VISA</span><span class="w">Mastercard</span><span>PayPal</span><em>Gumroad</em>`;
+  else if(k==='lemonsqueezy')inner=`<span class="w">VISA</span><span class="w">Mastercard</span><span>PayPal</span><em>Lemon</em>`;
+  else inner=`<span class="w">Apple&nbsp;Pay</span><span class="w">G&nbsp;Pay</span><span>VISA</span><span>Mastercard</span><em>Dodo</em>`;
+  return `<div class="lc-payb" aria-label="${P.badges}">${inner}</div>`;
+}catch(e){return '';}}
 function lockCTA(){
   if(!isLocked())return '';
   const L=lv(LOCK_L);
@@ -1956,6 +2089,9 @@ function lockCTA(){
   <p class="lc-desc">${LANG==='ko'&&payProviderId()!=='portone'?(L.descG||L.desc):L.desc}</p>
   <div class="lc-listcap">${L.listCap}</div>
   <ul class="lc-list">${L.items.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${peekCardHTML()}
+  <div class="lc-once">✓ ${lockpL().once}</div>
+  ${payBadgesHTML()}
   <button class="lockcard-btn" onclick="unlock()">${L.btn} · ${priceMain()} →</button>${payNote()}
   ${licenseBoxHTML()}
   <div class="lockcard-trust"><span>✓ ${L.kasi}</span><span>✓ ${L.refund}</span>${payProviderId()==='portone'?'':`<span>✓ ${paySecureLabel()}</span>`}</div>
@@ -4287,11 +4423,11 @@ function TT(k){const t=(TEACH_I18N[LANG]||TEACH_I18N.en||TEACH_I18N.ko)[k]||TEAC
 const I18N={
   ko:{solo:'내 사주',compat:'궁합',solar:'양력',lunar:'음력',birth:'생년월일',btime:'태어난 시',unknown:'시간 모름',gender:'성별',pickGender:'성별 선택',female:'여자',male:'남자',name:'이름 (선택)',namePH:'예: 홍길동',tz:'기준 시간대',pickTeacher:'선생님 선택',adv:'시간대 설정',lunarOpt:'음력(구력) 생년월일이에요',more:'이름·선생님 바꾸기 (선택)',go:'내 사주 보기',goCompat:'💞 두 사람 궁합 보기',pTitle:'💞 상대방 (양력 기준)',pBirth:'상대 생년월일',pTime:'상대 태어난 시',note:"태어난 시각을 모르면 '시간 모름'",leap:'이 달은 윤달이에요',tagline:'<b>언제</b>인지까지 말해주는 사주',tagsub:'사주와 별자리로 함께 읽는 내 타이밍',
   sample:''},
-  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month things move',heroSub:'No generic horoscopes. Enter your birthday to see your Korean name &amp; timing.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
+  en:{solo:'My Fortune',compat:'Compatibility',solar:'Solar',lunar:'Lunar',birth:'Date of birth',btime:'Time of birth',unknown:'Unknown',gender:'Gender',pickGender:'Select gender',female:'Female',male:'Male',name:'Name (optional)',namePH:'Hanja or your name · optional',tz:'Time zone',pickTeacher:'✨ Choose your reader',more:'Name & reader (optional)',pickSub:'Korean grandmothers & masters read the old way — and give you a Korean name.',adv:'Calendar & time zone',lunarOpt:'My birth date is lunar (old calendar)',go:'See my Korean name & timing →',goCompat:'💞 See the match',pTitle:'💞 Partner (solar date)',pBirth:"Partner's date of birth",pTime:"Partner's time of birth",note:"Don't know the time? Choose Unknown",leap:'This month is a leap month',tagline:'Your <b>free Korean name</b> — and the exact month love returns',heroSub:'Not a generic horoscope — when love, money and moves actually happen. No sign-up.',tagsub:'K-FORTUNE · BIRTH CHART × KOREAN NAME × TIMING',kf:'K-FORTUNE',kfKr:'Korean name & timing',
   sample:''},
   ja:{solo:'私の四柱',compat:'相性',solar:'新暦',lunar:'旧暦',birth:'生年月日',btime:'生まれた時刻',unknown:'不明',gender:'性別',pickGender:'性別を選択',female:'女性',male:'男性',name:'名前(任意)',namePH:'漢字または名前・任意',tz:'タイムゾーン',pickTeacher:'占い師を選ぶ',more:'名前・占い師（任意）',pickSub:'韓国のおばあちゃんと先生たちが、昔ながらの四柱推命で鑑定します。',adv:'タイムゾーン',lunarOpt:'生年月日は旧暦です',go:'鑑定を見る',goCompat:'💞 二人の相性を見る',pTitle:'💞 お相手 (新暦)',pBirth:'お相手の生年月日',pTime:'お相手の生まれた時刻',note:'時刻が不明なら「不明」',leap:'この月は閏月です',heroSub:'生年月日だけ・まずは1分無料',tagline:'出会いも結婚も、<br><b>「いつ」</b>が年と月で分かる',tagsub:'韓国式 四柱推命 · 韓国名 × タイミング',kf:'韓国式 占い',kfKr:'韓国名とタイミング',
   sample:''},
-  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'拿到你真正的<b>韩国名字</b>与「何时」',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机',
+  zh:{solo:'我的八字',compat:'合婚',solar:'阳历',lunar:'农历',birth:'出生日期',btime:'出生时辰',unknown:'不知道',gender:'性别',pickGender:'请选择性别',female:'女',male:'男',name:'姓名(可选)',namePH:'汉字或姓名·可留空',tz:'时区',pickTeacher:'选择老师',more:'姓名·老师（可选）',adv:'时区',lunarOpt:'我的生日是农历',go:'查看我的解读',goCompat:'💞 查看两人合婚',pTitle:'💞 对方 (阳历)',pBirth:'对方出生日期',pTime:'对方出生时辰',note:'不知道时辰就选“不知道”',leap:'这个月是闰月',tagline:'<b>韩国名字</b>免费看——爱情·财运何时动',tagsub:'韩国式 八字 · 韩国名 × 时机',kf:'韩国算命',kfKr:'韩国名与时机',
   sample:''}
 };
 // 하단 정적 섹션(면책·유료상품카드·사업자푸터) 언어별 렌더 — 외국어에서 한국어로 남던 것 수정
@@ -4426,6 +4562,17 @@ var TOP_REVIEWS=[
  {n:{ko:'yumyum',ja:'yumyum',en:'yumyum'},r:5,o:'ko',t:{ko:'인생 전체적인 흐름과 이름풀이로 시작해 건강, 재물, 사업이나 사람 등 광범위하게 이야기해줘서 좋았습니다. 신기하네요.',ja:'人生全体の流れと名前の読み解きから始まり、健康、財運、仕事や人間関係まで幅広く話してくれてよかったです。不思議ですね。',en:'It started with the overall flow of my life and a reading of my name, then covered health, money, business and people. I liked how wide-ranging it was. Fascinating.',zh:'从人生整体走向和姓名解读开始，健康、财运、事业、人际都讲得很全面，很喜欢。真神奇。'}}
 ];
 var TOP_RV_L={ko:{h:'먼저 본 분들의 후기',tr:{ja:'일본어 후기 번역'}},ja:{h:'実際に見た方の声',tr:{ko:'韓国語の口コミを翻訳'}},en:{h:'From people who tried it',tr:{ja:'Translated from Japanese',ko:'Translated from Korean'}},zh:{h:'真实用户评价',tr:{ja:'译自日语',ko:'译自韩语'}}};
+/* 첫 화면 신뢰 한 줄 — 공개에 동의한 실제 후기 1개만 짧게(지어내기 금지). 캐러셀 전체는 폼 아래에 그대로 둔다 */
+function proofHTML(){try{
+  if(typeof TOP_REVIEWS==='undefined'||!TOP_REVIEWS.length)return '';
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});};
+  var list=TOP_REVIEWS.filter(function(x){return x.o===LANG;});
+  if(!list.length)list=TOP_REVIEWS;
+  var x=list[0],q=String((x.t[LANG]||x.t.en)||''),n=(x.n[LANG]||x.n.en)||'';
+  q=q.replace(/^[^\w\uAC00-\uD7A3\u3040-\u30FF\u4E00-\u9FFF]+/,'').replace(/\s+/g,' ').slice(0,52);
+  if(!q)return '';
+  return '<span class="pl-st" aria-label="'+(x.r||5)+'/5">'+'★'.repeat(x.r||5)+'</span><q>'+esc(q)+'</q><span class="pl-n">— '+esc(n)+'</span>';
+}catch(e){return '';}}
 function topReviewHTML(){
   var L=TOP_RV_L[LANG]||TOP_RV_L.en;
   var list=TOP_REVIEWS.slice().sort(function(a,b){return (b.o===LANG)-(a.o===LANG);});
@@ -4446,7 +4593,8 @@ function applyLang(l){const T=I18N[l]||I18N.en||I18N.ko;
   const tl=document.querySelector('.tagline');if(tl)tl.innerHTML=T.tagline;
   const hs=document.getElementById('heroSub');if(hs){const _hs=T.heroSub||'';hs.innerHTML=_hs;hs.hidden=!_hs;}
   const sc=document.getElementById('sampleCard');if(sc){const h=topReviewHTML();sc.innerHTML=h;sc.hidden=!h;
-    const fm=document.getElementById('form');let vb='a';try{if(l==='ja')vb=window.abHero();}catch(e){}if(fm)fm.insertAdjacentElement(vb==='b'?'afterend':'beforebegin',sc);} // 일본어 반반 테스트: b만 후기를 폼 아래로
+    const fm=document.getElementById('form');let vb='b';try{if(l==='ja'&&typeof window.abHero==='function')vb=window.abHero();}catch(e){}if(fm)fm.insertAdjacentElement(vb==='b'?'afterend':'beforebegin',sc);} // 후기 캐러셀은 폼 아래(일본어 ?ab=a 미리보기만 위로)
+  const pf=document.getElementById('proof');if(pf){const ph=proofHTML();pf.innerHTML=ph;pf.hidden=!ph;}
   if(typeof updateCta==='function'){try{updateCta();}catch(e){}}
   const ts=document.querySelector('.tagsub');if(ts){ts.textContent=T.tagsub;ts.style.display=(l==='ko')?'':'none';} // 글로벌은 상단 K-FORTUNE 락업으로 대체(중복 제거)
   const nf=document.getElementById('nameField');if(nf){nf.style.display=(l==='ko')?'':'none'; // 이름·성명학은 한국어 전용
