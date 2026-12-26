@@ -36,13 +36,17 @@ export default async function handler(req, res) {
   // review.js와 같은 정리 규칙: 영숫자만, 최대 24자, 빈 값은 metadata에 넣지 않는다.
   const sid = String(body.sid || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
 
+  const rawHost = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+  const okHost = rawHost === "wheny.vercel.app" || /^(www\.)?trywheny\.com$/.test(rawHost) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(rawHost);
+  const origin = okHost ? `https://${rawHost}` : "https://wheny.vercel.app";
+
   const payload = {
     product_cart: [{ product_id: DODO_PRODUCT_ID, quantity: 1 }],
     // 복귀 주소에 쿼리스트링을 미리 넣지 않는다 — Dodo가 payment_id·status·email을 덧붙일 때
     // '?payment_id='와 겹쳐 결제번호를 못 읽던 위험(2026-12-15 점검 C)을 없앤다. 언어는 경로로 전달.
-    return_url: `https://wheny.vercel.app/${lang}`,
+    return_url: `${origin}/${lang}`,
     // 결제창에서 뒤로/취소해도 우리 사이트로 돌아오게(기존엔 뒤로가기 버튼 자체가 없었다)
-    cancel_url: `https://wheny.vercel.app/${lang}?dodo_payment=cancel`,
+    cancel_url: `${origin}/${lang}?dodo_payment=cancel`,
     billing_currency: CURRENCY[lang] || "USD",
     metadata: Object.assign({ lang, src: "wheny-" + lang }, sid ? { sid } : {}),
     customization: { force_language: lang, theme: "dark", show_order_details: true },

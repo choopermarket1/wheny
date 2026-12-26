@@ -2,7 +2,7 @@
 export default async function handler(req, res) {
   // CORS: 우리 사이트만
   const o = String(req.headers.origin || "");
-  let okO = false; try { const h = new URL(o).hostname; okO = h === "wheny.vercel.app" || /^(www\.)?(kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost"; } catch (_) {}
+  let okO = false; try { const h = new URL(o).hostname; okO = h === "wheny.vercel.app" || /^(www\.)?(trywheny\.com|kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost"; } catch (_) {}
   if (okO) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");

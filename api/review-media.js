@@ -13,7 +13,7 @@ const VIDEO_TYPES = { mp4: ["video/mp4"], mov: ["video/quicktime"], webm: ["vide
 const okHost = (o) => {
   try {
     const h = new URL(o).hostname;
-    return h === "wheny.vercel.app" || /^(www\.)?(kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) ||
+    return h === "wheny.vercel.app" || /^(www\.)?(trywheny\.com|kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) ||
       /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h);
   } catch (_) { return false; }
 };
