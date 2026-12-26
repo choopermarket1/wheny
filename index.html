@@ -3603,10 +3603,11 @@ function renderForeign(t,d,w,noTime,conv){
       </div>`;
     })()}<div class="ai-out" id="foreignReport"><div class="typing"><span class="lmsg">${loadingMsgs()[0]}</span><i></i><i></i><i></i></div></div></div>
     ${depthBlocks(d,w,CTX.chart.성별==='남'?'male':'female',CTX.chart.해석,t.cv)}
+    ${isLocked()?lockCTA():''}
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.penta}${F.ohaeng}</h3>${ohaengRadar(d.el,gapOfD(d).hid)}${ohLegend(d.el,gapOfD(d).hid)}</div>
-    <div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
+    ${isLocked()?'':`<div class="block" style="--tc:var(${t.cv})"><h3>${IC.chart}${F.lifegraph}</h3>${lifeGraph(d)}</div>
     <div class="block" style="--tc:var(${t.cv})"><h3>${IC.cal}${NOW} ${U('monthTitle')}</h3>${monthHeatmap(d.dStem)}
-      <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>
+      <p style="margin:10px 0 0;font-size:11.5px;color:var(--paperdim)">${U('mTapHint')}</p></div>`}
     <div class="block" style="--tc:var(${t.cv})"><h3>${F.myeongsik}</h3>
       <table style="text-align:center"><tr>${(()=>{const P=({en:['Hour','Day','Month','Year'],ja:['時','日','月','年'],zh:['时','日','月','年']})[LANG]||['Hour','Day','Month','Year'];return P.map(x=>`<th>${x}</th>`).join('');})()}</tr>
       <tr>${(()=>{
@@ -3632,10 +3633,9 @@ function renderForeign(t,d,w,noTime,conv){
       <div id="more" class="chat-thread"></div>
       <div class="chat-quota" data-chat-quota></div>
       <div class="chat-in"><input id="chatText" placeholder="${F.phEx}" onkeydown="if(event.key==='Enter'){sendText();return false}"/><button class="chat-send" style="--tc:var(${t.cv})" onclick="sendText()">${F.send}</button></div></div>
-    <div class="actions">${storyBlock()}<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save}</button>
+    <div class="actions">${storyBlock()}${isLocked()?'':`<button class="aibtn" style="animation:none" onclick="downloadPdf()">📄 ${pdfP(LANG).save}</button>
       <button class="saveh" onclick="saveReportHtml()">${lv(SAVE_L).btn}</button>
-      <p class="saveh-hint">${lv(SAVE_L).hint}</p></div>
-    ${isLocked()?lockCTA():''}
+      <p class="saveh-hint">${lv(SAVE_L).hint}</p>`}</div>
     <div class="note">${F.note}</div>`;
   saveSession();
   if(typeof fbViewContent==='function'){try{fbViewContent();}catch(e){}} // 결과 화면이 그려진 즉시 ViewContent(1.5초 폴링을 기다리지 않음)

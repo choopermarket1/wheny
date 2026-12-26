@@ -22,7 +22,7 @@ export const config = { maxDuration: 60 };
 function allowedOrigin(v) {
   try {
     const h = new URL(String(v)).hostname;
-    return h === "wheny.vercel.app" || /^(www\.)?(kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost" || h === "127.0.0.1";
+    return h === "wheny.vercel.app" || /^(www\.)?(trywheny\.com|kwoonse\.com|kunse\.kr|kunse\.co\.kr|kwoonse\.co\.kr)$/.test(h) || /^wheny(-[a-z0-9-]+)?-choopermarket1-8270s-projects\.vercel\.app$/.test(h) || h === "localhost" || h === "127.0.0.1";
   } catch (_) { return false; }
 }
 // IP는 원문 저장 안 함 — 해시(앞 16자)만 10분 키로 사용
