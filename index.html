@@ -266,7 +266,7 @@
   .lockcard-teaser .lk-fade .ic svg{width:18px;height:18px}
   .lockcard-trust{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:12px;font-weight:600;color:var(--green,#8fbf86)}
   /* ── 결제벽 전환 강화(2): 잠긴 결과 미리보기(peek) · 1회 결제 안내 · 결제수단 배지 ── */
-  .lcp{position:relative;margin:2px 0 14px;padding:11px 12px 0;text-align:left;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:13px;background:linear-gradient(180deg,rgba(201,169,97,.10),rgba(255,255,255,.015));overflow:hidden}
+  .lcp{position:relative;margin:2px 0 14px;padding:11px 12px 0;cursor:pointer;text-align:left;border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:13px;background:linear-gradient(180deg,rgba(201,169,97,.10),rgba(255,255,255,.015));overflow:hidden}
   .lcp-h{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
   .lcp-h b{font:inherit;letter-spacing:.04em;text-transform:none;color:#8f897b;font-weight:700}
   .lcp-card{padding:9px 10px 10px;border:1px solid rgba(201,169,97,.18);border-radius:10px;background:rgba(0,0,0,.30)}
@@ -1265,7 +1265,7 @@ if(location.hostname.endsWith("github.io"))location.replace("https://wheny-choop
   </footer>
 </div>
 
-<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<!-- 포트원(PortOne) SDK는 국내 포트원 결제가 실제로 켜졌을 때만 동적으로 로드한다(매 페이지 257KB 외부 스크립트 제거) -->
 <!-- Lemon Squeezy 스크립트는 env LEMON_CHECKOUT_URL 이 켜졌을 때만 동적으로 로드(평소엔 외부 코드 안 불러옴) -->
 <script>
 function wipeMyData(){ // 이 기기에 남은 Wheny 기록(사주 결과·채팅·결제 증표·언어설정) 전부 삭제
@@ -1554,6 +1554,19 @@ function dodoCheckoutUrl(){
 }
 let PAY={on:false,price:5900,priceUSD:4.9,storeId:"",channelKey:"",checkout:{provider:'dodo',lemonsqueezy:LEMON_URL_FALLBACK}},PAID_ID=null;
 let _UI_MODE=''; // 화면 가격·결제문구를 마지막으로 그린 결제 경로(portone/dodo/lemonsqueezy)
+let _ptSdk=null;
+function loadPortoneSDK(){
+  if(typeof window.PortOne!=='undefined')return Promise.resolve(true);
+  if(_ptSdk)return _ptSdk;
+  _ptSdk=new Promise(resolve=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.portone.io/v2/browser-sdk.js';
+    sc.onload=()=>resolve(typeof window.PortOne!=='undefined');
+    sc.onerror=()=>{_ptSdk=null;resolve(false);};
+    document.head.appendChild(sc);
+  });
+  return _ptSdk;
+}
 (async function initPay(){
   try{const r=await fetch('/api/reading');
     if(r.ok){const h=await r.json();
@@ -1563,6 +1576,7 @@ let _UI_MODE=''; // 화면 가격·결제문구를 마지막으로 그린 결제
         checkout:h.checkout||PAY.checkout};
     }
   }catch(e){}
+  try{if(payProviderId()==='portone')loadPortoneSDK();}catch(e){} // 국내 포트원이 켜진 날에만 SDK 로드
   syncPayUI(); // 서버 설정(포트원 키 유무)이 늦게 도착해도 화면 가격·결제 문구를 실제 결제와 맞춘다
 })();
 /* 국내 원화(PortOne) 결제가 실제로 열리는 상태인가 — 비밀키·스토어ID·채널키가 다 있어야 결제창이 뜬다 */
@@ -1603,7 +1617,7 @@ function disclaimerTxt(){return lv(DISCLAIM);}
    · 기본=Dodo Payments(전 언어, 통화별 가격). 국내 포트원 키가 들어오면 한국어만 PortOne
    · 무료 공개(국내) 또는 이미 결제(PAID_ID)면 어느 provider도 열지 않음. */
 const PG={
-  portone:{id:'portone',ready:()=>!!(PAY.on&&PAY.storeId&&PAY.channelKey&&window.PortOne),pay:()=>openPortone()},
+  portone:{id:'portone',ready:()=>!!(PAY.on&&PAY.storeId&&PAY.channelKey),pay:()=>openPortone()},
   dodo:{id:'dodo',ready:()=>!!dodoCheckoutUrl(),pay:()=>openDodo()},
   lemonsqueezy:{id:'lemonsqueezy',ready:()=>!!checkoutUrl('lemonsqueezy')&&typeof window.createLemonSqueezy==='function',pay:()=>openLemonsqueezy()}
 };
@@ -1977,7 +1991,8 @@ window.addEventListener('storage',function(e){
 });
 // ── PortOne 카드결제(국내) ──
 async function openPortone(){
-  if(!window.PortOne||!PAY.storeId||!PAY.channelKey){alert(pl('preparing'));return false;}
+  if(!PAY.storeId||!PAY.channelKey){alert(pl('preparing'));return false;}
+  if(!window.PortOne){const ok=await loadPortoneSDK();if(!ok||!window.PortOne){alert(pl('preparing'));return false;}}
   if(typeof trackEvent==='function'){try{trackEvent('checkout_open',{via:'portone'});}catch(e){}}
   try{fbInitiateCheckout('portone');}catch(e){}
   try{
@@ -2067,7 +2082,7 @@ function peekCardHTML(){try{
   /* 12개월 타이밍 막대 — 값은 예시(흐리게 처리해 실제 값으로 오해되지 않게) */
   const bars=[0,0,1,0,2,0,0,1,0,0,1,0].map(v=>`<i class="${v===1?'on':v===2?'hot':''}"></i>`).join('');
   const mon=['J','F','M','A','M','J','J','A','S','O','N','D'].map(m=>`<span>${m}</span>`).join('');
-  return `<div class="lcp">
+  return `<div class="lcp" role="button" tabindex="0" onclick="unlock()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();unlock();}">
     <div class="lcp-h"><span>${P.peek}</span> <b>· ${P.peekSub}</b></div>
     <div class="lcp-card">
       <div class="lcp-nm lcp-blur"><span class="lcp-hz">${P.name}</span><span class="lcp-ro">${P.ro}</span><span class="lcp-el">${P.el}</span></div>
@@ -2183,7 +2198,7 @@ const SUMMARY_L={
  ja:{core:'要点3行まとめ',timing:'重要な時期',action:'今すること',locked:'解放すると正確な年・月が見られます',lockedTip:'解放すると恋愛・金運・転職の<b>何年何月</b>と、今まず何をするかまで一度に出ます。',toc:{love:'恋愛',money:'金運',name:'韓国名',when:'いつ',chart:'命式'}},
  zh:{core:'核心3行',timing:'关键时机',action:'现在该做',locked:'解锁后可见具体年月',lockedTip:'解锁后一次性告诉你恋爱·财运·跳槽的<b>哪年哪月</b>，以及现在该先做什么。',toc:{love:'爱情',money:'财运',name:'韩文名',when:'何时',chart:'命盘'}}
 };
-function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.split(/(?<=[.!?。！？…])\s/);return (m[0]||t).slice(0,90);}
+function _firstSent(s){if(!s)return'';const t=String(s).replace(/<[^>]+>/g,'').trim();const m=t.replace(/([.!?。！？…])\s/g,'$1\u0001').split('\u0001');return (m[0]||t).slice(0,90);}
 function coreSummary(r){
   try{
     const L=SUMMARY_L[LANG]||SUMMARY_L.en||SUMMARY_L.ko;
@@ -2214,7 +2229,7 @@ function trimFreeKo(){
     if(n>0){
       const p=el.querySelector('h3~p');
       if(p){
-        const all=p.innerHTML.split(/(?<=[.!?])\s+/),cut=all.slice(0,n);
+        const all=p.innerHTML.replace(/([.!?])\s+/g,'$1\u0001').split('\u0001'),cut=all.slice(0,n);
         p.classList.remove('lockblur');
         p.innerHTML=mask(cut.join(' ')).replace(/→ <b>(20\d\d)<\/b>[^→.]*/g,(m,y)=>`→ <b>${y}</b> ${lk} `);
       }
@@ -3986,7 +4001,7 @@ async function sendChat(text,isFree){
   let acc='';
   try{
     const res=await fetch('/api/reading',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({mode:isFree?'free_chat':'chat',stream:true,chart:CTX.chart,chartB:CTX.chartB,persona:CTX.persona,lang:LANG,messages:CTX.chat,paymentId:PAID_ID})});
-    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearPaid();try{renderChat();}catch(e){}const lc=lockCTA();if(lc){const r=document.getElementById('result');if(r)r.insertAdjacentHTML('beforeend',lc);}} throw new Error(j.error||("연결 오류 "+res.status));}
+    if(!res.ok){let j={};try{j=await res.json()}catch(_){} if(j.needPay){clearPaid();try{renderChat();}catch(e){}if(!document.querySelector('.lockcard')){const lc=lockCTA();if(lc){const r=document.getElementById('result');if(r)r.insertAdjacentHTML('beforeend',lc);}}} throw new Error(j.error||("연결 오류 "+res.status));}
     if(res.body&&res.body.getReader){
       clearInterval(CHAT_TIMER);
       renderStreamStart();
@@ -5206,7 +5221,7 @@ function emoFor(t){for(let i=0;i<EMO_MAP.length;i++){if(t.indexOf(EMO_MAP[i][0])
 function pdfHead(t,n,noNum){const num=noNum?'':(++_pdfCh);const emo=emoFor(t);return `<div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #b08d57;padding-bottom:6px;margin-bottom:16px">${num?`<div style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#c9a961;font-weight:700;line-height:.9;flex:none">${num<10?'0'+num:num}</div>`:''}<div style="min-width:0;flex:1"><div style="font-size:10px;letter-spacing:2px;color:#b08d57;font-weight:700">WHENY${n?' · '+n:''}</div><h2 style="margin:3px 0 0;font-size:22.5px;color:#2a2118;line-height:1.25;word-break:keep-all"><span style="font-size:23px">${emo}</span> ${t}</h2></div></div>`;}
 // 불릿 목록(줄글 대신 단락별) · 키-값 목록
 // 긴 문장을 문장 단위로 끊어 각각 다른 줄로(읽기 쉽게)
-function splitSent(s){return String(s||'').split(/(?<=[.。!?！？])\s+/).map(t=>t.trim()).filter(Boolean);}
+function splitSent(s){return String(s||'').replace(/([.。!?！？])\s+/g,'$1\u0001').split('\u0001').map(t=>t.trim()).filter(Boolean);}
 function bl(items){const lines=(items||[]).filter(Boolean).flatMap(splitSent);return `<ul style="list-style:none;padding:0;margin:7px 0 0">${lines.map(x=>`<li style="display:flex;gap:10px;font-size:15.5px;line-height:1.92;color:#332c22;margin:0 0 11px;word-break:keep-all;overflow-wrap:anywhere"><span style="color:#b08d57;flex:none;font-size:16px;line-height:1.6">▪</span><span>${mkHi(x)}</span></li>`).join('')}</ul>`;}
 function kv(rows){return `<table style="width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 0">${rows.filter(Boolean).map(r=>`<tr><td style="padding:8px 10px;border-bottom:1px solid #eee;width:110px;color:#7a6f5c;vertical-align:top">${r[0]}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;color:#2a2118">${r[1]}</td></tr>`).join('')}</table>`;}
 function grabAiHtml(){const el=document.querySelector('#ai-box .ai-out')||document.getElementById('foreignReport')||document.querySelector('#result .ai-out');return el?el.innerHTML.replace(/<figure class="kph"[\s\S]*?<\/figure>/g,''):'';}
@@ -6135,7 +6150,7 @@ function spSnippet(){
   if(!box)return '';
   var ps=[...box.querySelectorAll('.ai-p, p')].map(p=>(p.textContent||'').trim()).filter(t=>t.length>25&&!/^(Reading|Loading|분석)/i.test(t));
   if(!ps.length)return '';
-  var sents=ps[0].split(/(?<=[.!?。])\s+/).slice(0,2).join(' ');
+  var sents=ps[0].replace(/([.!?。])\s+/g,'$1\u0001').split('\u0001').slice(0,2).join(' ');
   return sents.length>170?sents.slice(0,167)+'...':sents;
 }
 function spTab(i){_spManual=true;spGo(i);}

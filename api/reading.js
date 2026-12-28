@@ -961,7 +961,19 @@ export default async function handler(req, res) {
     // 단, teaser(무료 맛보기) 및 건강·인간관계 무료 샘플 2종(free_chat)은 결제 없이 허용.
     const isTeaser = mode === "teaser";
     const lastQ = Array.isArray(messages) && messages.length ? String((messages[messages.length - 1] || {}).content || "") : "";
-    const isFreeSampleChat = mode === "free_chat" && /(건강|체력|질병|Health|몸|인간관계|대인|Relationships|人間関係|人际关系|健康)/i.test(lastQ);
+    // 무료 주제(인간관계·건강) 버튼의 질문 문구는 화면 언어마다 다르다 — 예전엔 키워드만 보고 있어서
+    // ja/zh/ko의 '무료' 주제 버튼이 402(결제 필요)로 막혔다. 각 언어의 실제 주제 문구를 그대로 인정한다.
+    const FREE_TOPIC_Q = [
+      /내 편이 되는 사람과 조심해야 할 관계를 알려줘/,
+      /기운상 약한 부분과 평소 건강 관리 포인트를 알려줘/,
+      /Who is truly on my side, and which relationships I should be careful with\./i,
+      /My weaker energies and everyday health points to manage\./i,
+      /味方になる人と、注意すべき関係を教えて/,
+      /弱い気と、普段の健康管理のポイントを教えて/,
+      /谁是我的贵人，哪些关系要小心/,
+      /气上较弱的部分和日常健康管理要点/,
+    ];
+    const isFreeSampleChat = mode === "free_chat" && (/(건강|체력|질병|Health|몸|인간관계|대인|Relationships|人間関係|人际关系|健康)/i.test(lastQ) || FREE_TOPIC_Q.some((re) => re.test(lastQ)));
     const pay = (isTeaser || isFreeSampleChat) ? { ok: true, free: true } : await verifyPayment(paymentId, lang, String(req.headers["x-vercel-ip-country"] || "").toUpperCase());
     if (!pay.ok) return res.status(pay.code || 402).json({ error: pay.msg, needPay: true });
 
