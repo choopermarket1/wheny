@@ -58,7 +58,7 @@ export default async function handler(req, res) {
   // 2026-12-27: /ja 결제창이 접속 위치(GeoIP)로 국가를 대한민국에 먼저 놓으면
   //   POST /api/checkout/sessions/{id}/update-billing?locale=ja 가 409 Conflict 로 실패해
   //   결제 버튼이 「合計を更新しています…」에 멈추던 문제(12/23 정밀 진단).
-  //   일본어 세션은 처음부터 결제 국가를 JP로 넣어 日本·¥590(JCT ¥0)으로 열고,
+  //   일본어 세션은 처음부터 결제 국가를 JP로 넣어 日本·¥490(JCT ¥0)으로 열고,
   //   국가는 고객이 바꿀 수 있게 열어 둔다(allow_customer_editing_country).
   if (lang === "ja") {
     payload.billing_address = { country: "JP" };

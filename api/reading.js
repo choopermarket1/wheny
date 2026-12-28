@@ -54,7 +54,7 @@ function rateLimited(ip) {
 
 // --- 결제 검증. 국내(ko)=포트원 V2 / 그 외=Dodo Payments(예전 구매자는 Gumroad 라이선스 키도 인정).
 //   ⚠ 국내 무료 공개(PORTONE_API_SECRET 미설정)는 '국내'에만 적용된다 — 해외 잠금과는 별개.
-const PRICE = Number(process.env.WHENY_PRICE || 5900); // 한국어 5,900원 (2026-12-18 확정: 한국어 5,900원 / 영어 $4.90 / 일본어 ¥590 / 중국어 $4.90)
+const PRICE = Number(process.env.WHENY_PRICE || 5900); // 한국어 5,900원 (가격: 한국어 5,900원 / 영어 $4.90 / 일본어 ¥490 / 중국어 $4.90)
 const PRICE_USD = Number(process.env.WHENY_PRICE_USD || 4.9); // 영어·중국어 $4.90 — 실청구는 Dodo 상품의 통화별 가격과 같아야 한다
 const GUMROAD_FREE = process.env.GUMROAD_FREE === "1"; // 긴급 개방 스위치: 1이면 해외도 라이선스 없이 무료
 // 무료 판정은 '화면 언어'가 아니라 '접속 국가'(Vercel x-vercel-ip-country)로 한다 — 언어만 한국어로 바꿔 무료로 보는 구멍 차단.
@@ -89,7 +89,7 @@ async function verifyPayment(paymentId, lang, country) {
   }
   // 2) 해외 접속인데 결제 증표가 없음 → 잠금 (언어 무관. 단 국내 포트원 결제가 켜져 있고 결제건이 오면 3)에서 검증)
   if (!isKR(country, lang) && !GUMROAD_FREE && !(process.env.PORTONE_API_SECRET && paymentId))
-    return { ok: false, code: 402, msg: ({ ko: "전체 리딩은 5,900원 결제 후 볼 수 있어요.", ja: "鑑定の全文は¥590のお支払い後にご覧いただけます。", zh: "支付 $4.90 后即可查看完整解读。" })[lang || "ko"] || "A $4.90 unlock is required for the full reading." };
+    return { ok: false, code: 402, msg: ({ ko: "전체 리딩은 5,900원 결제 후 볼 수 있어요.", ja: "鑑定の全文は¥490のお支払い後にご覧いただけます。", zh: "支付 $4.90 后即可查看完整解读。" })[lang || "ko"] || "A $4.90 unlock is required for the full reading." };
   // 3) 국내: 포트원 V2 검증 (PORTONE_API_SECRET 없으면 무료 — 신규 MID 심사 전 무료 공개 유지)
   const secret = process.env.PORTONE_API_SECRET;
   if (!secret) {
