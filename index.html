@@ -3262,9 +3262,13 @@ function koToKata(s){
     if(v===2||v===6)syl=(c===11?'':BASE[c][1])+({2:'ヤ',6:'ヨ'})[v];
     else if(v===12||v===17)syl=(c===11?'':BASE[c][1])+({12:'ヨ',17:'ユ'})[v];
     else if(v===9)syl=(c===11?'ワ':BASE[c][2]+'ァ');
-    else if(v===10||v===11||v===14||v===15||v===19)syl=(c===11?'':BASE[c][2])+({10:'ェ',11:'ェ',14:'ェ',15:'ィ',19:'ィ'})[v];
+    else if(v===10||v===11||v===15)syl=BASE[c][2]+'ェ'; // ㅙ·ㅚ·ㅞ → 왜/웨 ウェ
+    else if(v===14)syl=BASE[c][2]+'ォ'; // ㅝ → 워 ウォ · 원 ウォン
+    else if(v===16)syl=c===11?'ウィ':BASE[c][2]+'ィ'; // ㅟ → 위 ウィ
+    else if(v===19)syl=c===11?'ウィ':BASE[c][1]; // ㅢ → 의 ウィ · 희 ヒ
     else if(v===1||v===3||v===5||v===7)syl=BASE[c][3];
-    else if(v===8||v===13)syl=BASE[c][4];
+    else if(v===8)syl=BASE[c][4];
+    else if(v===13)syl=BASE[c][2]; // ㅜ → 우 ウ · 준 ジュン
     else if(v===18)syl=BASE[c][2];
     else if(v===20)syl=BASE[c][1];
     out+=syl+(JONG[j]||'');
